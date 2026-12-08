@@ -1,16 +1,19 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where py >nul 2>nul
-if %errorlevel%==0 (
-  py -3 relay_moth_server.py
+if exist ".runtime\python.exe" (
+  ".runtime\python.exe" -I relay_moth_server.py
 ) else (
-  python relay_moth_server.py
+  where py >nul 2>nul
+  if not errorlevel 1 (
+    py -3 relay_moth_server.py
+  ) else (
+    python relay_moth_server.py
+  )
 )
 if errorlevel 1 (
-  echo.
-  echo Relay Moth Forest could not start.
-  echo Confirm Python 3 and a current WebGL2 browser are installed.
+  echo Extract the complete evaluation ZIP to a writable folder before launching.
+  echo A current WebGL2 browser is required. Source checkouts also need Python 3.
   pause
 )
 endlocal

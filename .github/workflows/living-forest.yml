@@ -1,0 +1,63 @@
+name: Living forest campaign and Windows evaluation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-forest-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  campaign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source identity
+        run: python tools/source_manifest.py --check
+      - name: Install genuine browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Walk the original and expanded campaign
+        run: python -u tests/current/living_forest_browser.py --out "${{ runner.temp }}/living-forest-campaign"
+      - name: Retain real browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: living-forest-campaign-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/living-forest-campaign
+          if-no-files-found: error
+          retention-days: 30
+  windows-evaluation:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build exact-source portable evaluator
+        run: python tools/build_windows_evaluation.py --out "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip"
+      - name: Independently extract and launch the bundled runtime
+        run: python tools/verify_evaluation.py "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip" --extract "${{ runner.temp }}/independent-evaluation" --launch --out "${{ runner.temp }}/evaluation/windows-package-inspection.json"
+      - name: Publish draft evaluation package
+        uses: actions/upload-artifact@v7
+        with:
+          name: Relay-Moth-Forest-Living-001-Windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evaluation
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

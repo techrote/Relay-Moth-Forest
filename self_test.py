@@ -40,7 +40,8 @@ def main():
     assert maps['schema']=='relay-moth-maps/v3.99'
     assert luts['schema']=='relay-moth-luts/v3.99'
     assert effects['schema']=='relay-moth-effects/v3.99'
-    assert len(story['rooms'])==9 and maps['grid']['width']==GW and maps['grid']['height']==GH
+    assert len(story['rooms'])>=9 and maps['grid']['width']==GW and maps['grid']['height']==GH
+    if 'campaign' in story:assert len(story['rooms'])==17 and story['campaign']['schema']=='relay-moth-campaign/v1'
 
     # Runtime atlas / bump map and category sheets.
     atlas,bump,spec=ROOT/hd['image'],ROOT/hd['bump_image'],ROOT/hd['specular_image'];assert atlas.exists() and bump.exists() and spec.exists();assert png_size(atlas)==tuple(hd['source_size'])==png_size(bump)==png_size(spec)
@@ -76,13 +77,13 @@ def main():
 
     # Authored traversal, population density, original-tree majority and objective uniqueness policy.
     routes=mini_units=wild_units=trees=0;all_moths=set();original_trees=0
-    for ri,spec in enumerate(story['rooms']):
+    for ri,spec in enumerate(story['rooms'][:9]):
         room=maps['rooms'][spec['key']];assert room.get('floor_microtile')==4;assert room.get('outer_border_depth',0)>=2
         cur=spawn(spec.get('previous_side'),spec.get('previous_fraction',.5));stage=0
         assert path_for(room,cur,cur,stage if spec['key']=='tin_stream' else 999)
         for obj in spec.get('objects',[]):
             target=tuple(room['objects'][obj['object_id']]);assert path_for(room,cur,target,stage if spec['key']=='tin_stream' else 999),(spec['key'],obj['object_id']);routes+=1;cur=target;stage+=1
-        if spec.get('next_side'):
+        if spec.get('next_side') and ri<8:
             target=door(spec['next_side'],spec.get('next_fraction',.5),1);assert path_for(room,cur,target,stage if spec['key']=='tin_stream' else 999),(spec['key'],'exit');routes+=1
         groups=room.get('mini_robot_groups',[])
         if ri<3:assert not groups
@@ -161,7 +162,8 @@ def main():
     assert end.index('renderShadowOverlay') < end.index("foliageFX?.render('background'") < end.index('flushWorldHD()') < end.index("foliageFX?.render('foreground'") < end.index('spriteFlush(this.foregroundHDNormal')
     live_render=js[js.index('  render(now){'):js.index('\n  renderObjectives',js.index('  render(now){'))];assert 'if(this.renderer.foliageFX?.ready)' in live_render and 'else this.renderHeroGrass(now)' in live_render
     assert hd.get('schema')=='relay-moth-hd-atlas/v4.14'
-    assert hd.get('specular_image')=='assets/sprite_specularmap.png'
+    assert hd.get('specular_image') in {'assets/sprite_specularmap.png','assets/forest_sprite_specularmap.png'}
+    assert (ROOT/'assets/sprite_specularmap.png').exists()
     for token in ('bgMaterialProg','bgNormalTex','bgSpecTex','uNormalTex','materialNormalCtx','materialSpecCtx','renderBackground(settings)'): assert token in js,token
     assert 'comfortable=distance>=46&&distance<=104' in follower and 'Math.min(212,20+d*1.06*rubber)' in follower
     foliage_meta=[v.get('foliage_fx') for v in hd.get('region_meta',{}).values() if isinstance(v,dict) and isinstance(v.get('foliage_fx'),dict)];assert len(foliage_meta)>=30
@@ -198,6 +200,15 @@ def main():
     subprocess.run(['node','--check',str(ROOT/'game.js')],check=True)
     subprocess.run(['node','--check',str(ROOT/'sprite_material.js')],check=True)
     subprocess.run(['node','--check',str(ROOT/'editor.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_life_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_campaign_life_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_presentation_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_progression_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_effect_isolation_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_runtime_coupling_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_editor_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'living_forest_campaign_regression.js')],check=True)
+    subprocess.run(['python',str(ROOT/'tests'/'current'/'living_forest_assets_regression.py')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'surfacefx_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'waterfield_bounded_regression_415.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'static_terrain_regression_415.js')],check=True)

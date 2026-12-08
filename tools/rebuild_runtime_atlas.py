@@ -57,7 +57,7 @@ for name,(x,y,w,h) in hd['regions'].items():
     runtime.alpha_composite(old_runtime.crop((x,y,x+w,y+h)),(x,y))
     bump.alpha_composite(old_bump.crop((x,y,x+w,y+h)),(x,y))
 
-runtime.save(AS/'sprite_runtime_atlas.png',compress_level=1)
-bump.save(AS/'sprite_bumpmap.png',compress_level=1)
+runtime.save(ROOT/hd['image'],compress_level=1)
+bump.save(ROOT/hd['bump_image'],compress_level=1)
 subprocess.run([sys.executable,str(ROOT/'tools'/'generate_material_maps_413.py')],check=True)
 print(f'Rebuilt {len(hd["regions"])} sprites into {size[0]}x{size[1]} runtime colour/bump/specular atlases.')

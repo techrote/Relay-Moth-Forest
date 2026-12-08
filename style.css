@@ -108,3 +108,9 @@ body.wysiwygEdit #game{filter:none}
 .editorInspectorType{font-size:8px;color:#ffe6a1;margin-bottom:4px}
 @media(max-width:800px){#editorPalette{width:150px}#editorInspector{width:168px}.editorToolGroup button{font-size:8px;padding:3px 4px}#editorToolbar{gap:3px}.editorPaletteHint{display:none}}
 body.wysiwygChromeHidden #editorToolbar,body.wysiwygChromeHidden #editorPalette,body.wysiwygChromeHidden #editorInspector,body.wysiwygChromeHidden #editorDiagnostics{display:none!important}
+
+/* Living chapter hints reserve the existing moth count and controls. */
+#objectiveHud.living{right:27%;max-width:none;max-height:13.4%;overflow:hidden;gap:2px}
+#objectiveHud.living .objectiveCurrent{font-size:1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+#objectiveHud .objectiveControl{font-size:.8em;color:#8fcbc2;font-weight:700;letter-spacing:0}
+#objectiveHud.living .objectiveDone{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.83em}

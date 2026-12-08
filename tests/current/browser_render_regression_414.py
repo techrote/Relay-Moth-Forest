@@ -150,24 +150,27 @@ WATER_FAULT_CASE=r'''()=>{
     e.clearPendingInvalidation();game.maps.rooms.tin_stream=structuredClone(__waterTinOriginal);game.rooms[idx]=new Room(idx,spec,game.maps);
     for(const o of spec.objects)game.state.completed.delete(o.object_id);
     game.graphics.waterQuality=2;game.enterRoom(idx,null);document.querySelector('#storyModal').classList.add('hidden');
-    const before=a.snapshot(),objective=spec.objects[0],expected=new Error('expected PERF-003 '+fault),burst=game.particles.burst,add=game.fx.add;
+    const before=a.snapshot(),objective=spec.objects[0],expected=new Error('expected PERF-003 '+fault),burst=game.particles.burst,add=game.fx.add,note=game.noteUpdateFault,log=console.error;
     [game.x,game.y]=game.room.center(game.room.objects[objective.object_id]);
     if(fault==='first-particle-burst')game.particles.burst=()=>{throw expected};
     else game.fx.add=function(kind,...args){if(kind===(fault==='objective-effect'?'objective_generic':'bridge_build'))throw expected;return add.call(this,kind,...args)};
-    let caught=null;
+    let caught=null,reported=null,expectedLogs=0;
+    game.noteUpdateFault=function(name,error,critical){if(name==='objective-celebration'&&error===expected)reported=error;return note.call(this,name,error,critical)};
+    console.error=function(...args){if(args[0]==='Relay Moth Forest update fault [objective-celebration]'&&args[1]===expected){expectedLogs++;return}return log.apply(this,args)};
     try{game.checkObjectives()}catch(error){caught=error}
-    finally{game.particles.burst=burst;game.fx.add=add}
-    a.check(caught===expected,fault+' injection did not reach the intended optional effect');
+    finally{game.particles.burst=burst;game.fx.add=add;game.noteUpdateFault=note;console.error=log}
+    a.check(caught===null&&reported===expected&&expectedLogs===1,fault+' injection was not isolated and reported by the intended optional effect');
+    a.check(game.updateFaultState.get('objective-celebration')?.last===expected.message,fault+' exact decorative fault diagnostic missing');
     a.check(game.state.isDone(objective.object_id)&&game.room.bridgeProgress===1,fault+' lost committed objective progress');
     for(const tile of game.room.bridgeSegments[0])a.check(game.room.bridgeOpen(tile.join(','))&&!game.room.blocked(tile),fault+' bridge collision did not commit');
-    // Assert immediately after the throw: no subsequent update or retry may be
+    // Assert immediately after the isolated fault: no subsequent update or retry may be
     // needed to reconcile the authoritative collision mask and either texture.
     a.authority(fault);const pixels=a.bounded(fault+' committed water before effects',before);
     const after=a.snapshot(),signature=game.renderer.surfaceFX.water.signature;
     game.checkObjectives();
     a.check(game.room.bridgeProgress===1&&game.renderer.surfaceFX.water.signature===signature,fault+' retry changed accepted progress');
     a.check(game.renderer.surfaceFX.water.rebuilds===after.field&&(game.renderer.waterMaskFullUploads||0)===after.legacy,fault+' retry rebuilt completed objective water');
-    results.push({fault,expectedErrorCaught:true,coherentBeforeNextUpdate:true,pixels});
+    results.push({fault,expectedErrorCaught:false,expectedErrorReported:true,isolated:true,coherentBeforeNextUpdate:true,pixels});
   }
   return results;
 }'''
@@ -183,11 +186,17 @@ def boot_offline_runtime(page, html):
         name=meta[key];page.locator('#auditAsset').set_input_files(str(ROOT/name))
         page.evaluate('(name)=>{window.__assets[name]=URL.createObjectURL(document.querySelector("#auditAsset").files[0])}',name)
     page.add_script_tag(content=SETUP)
-    for name in ('surfacefx.js','sprite_material.js','foliagefx.js','procedural_decor.js','static_terrain.js','editor_identity.js','editor_validation.js','editor.js','game.js'):
+    living=bool(json.loads((ROOT/'relay_moth_story.json').read_text()).get('campaign'))
+    modules=['surfacefx.js','sprite_material.js','foliagefx.js','procedural_decor.js','static_terrain.js']
+    if living:modules+=['forest_life.js','forest_presentation.js','forest_validation.js']
+    modules+=['editor_identity.js','editor_validation.js','editor.js']
+    if living:modules+=['forest_editor.js']
+    modules+=['game.js']
+    for name in modules:
         source=(ROOT/name).read_text()
         if name=='game.js':source=source.replace('img.src=url','img.src=window.__assets[url]||url')
         page.add_script_tag(content=source)
-    page.wait_for_function("document.body.dataset.ready==='1'",timeout=60000)
+    page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=60000)
 
 
 def run_final_native_gates(page, export_page_factory, export_check, result, out=None, runtime_errors=None):
@@ -243,7 +252,7 @@ def run_final_native_gates(page, export_page_factory, export_check, result, out=
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path);ap.add_argument('--chromium');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path);ap.add_argument('--chromium');ap.add_argument('--angle',choices=['gl-egl','swiftshader'],default='gl-egl');args=ap.parse_args()
     from playwright.sync_api import sync_playwright
     from raster_export_browser_415 import run_raster_export_checks
     if args.out:args.out.mkdir(parents=True,exist_ok=True)
@@ -252,7 +261,7 @@ def main():
     with sync_playwright() as p:
         executable=args.chromium or shutil.which('chromium')
         flags=['--no-sandbox','--disable-dev-shm-usage','--ignore-gpu-blocklist']
-        if sys.platform.startswith('linux'):flags+=['--use-gl=angle','--use-angle=gl-egl','--ozone-platform=headless']
+        if sys.platform.startswith('linux'):flags+=['--use-gl=angle','--use-angle='+args.angle,'--ozone-platform=headless','--enable-unsafe-swiftshader']
         browser=p.chromium.launch(executable_path=executable,headless=True,args=flags)
         page=browser.new_page(viewport={'width':960,'height':680});logs=[]
         page.on('pageerror',lambda e:logs.append(str(e)))
