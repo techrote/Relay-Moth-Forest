@@ -1,0 +1,36 @@
+name: Diagnose living forest Canvas policy
+on:
+  push:
+    branches: [renaissance/forest-policy-diagnostic-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prove game, content, materials and frozen oracle are unchanged
+        run: |
+          git diff --exit-code b841b5fe2a03424800cb1b4ed566431961ccd879 -- '*.js' '*.json' '*.css' '*.html' assets tests
+      - name: Install actual Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Compare cumulative drawing stages without changing acceptance
+        run: python -u tools/forest_static_policy_diagnostic.py --out "${{ runner.temp }}/forest-policy-diagnostic/stages.json"
+      - name: Retain all measured differences
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: forest-policy-diagnostic-${{ github.run_id }}
+          path: ${{ runner.temp }}/forest-policy-diagnostic
+          if-no-files-found: error
+          retention-days: 30
