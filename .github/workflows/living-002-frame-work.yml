@@ -8,6 +8,8 @@ on:
       - 'assets/**'
       - tests/current/forest_graphics_profiles_browser.py
       - tests/current/forest_profiler_browser.py
+      - tests/current/forest_encounter_usability_browser.py
+      - relay_moth_story.json
       - .github/workflows/living-002-frame-work.yml
       - tools/forest_frame_work_diagnostic.py
       - tools/forest_quality_cadence.py
@@ -15,7 +17,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-002-frame-work-${{ github.ref }}
+  group: living-002-frame-work-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   exact-reference-frame-work:
@@ -43,7 +45,7 @@ jobs:
         run: |
           test "$(git -C predecessor rev-parse HEAD)" = "8c96037297b322bd1bd9798701a6e92b2912920f"
           python predecessor/tools/source_manifest.py --root predecessor --check
-      - name: Attribute full native passes and compare exact corrective alternatives
+      - name: Compare frozen inputs with readback-inclusive cost and unchanged controls
         run: python -u candidate/tools/forest_frame_work_diagnostic.py --root predecessor --out "${{ runner.temp }}/frame-work/frame-work.json" --native 640x360 1920x1080 --samples 3
       - name: Preserve all source and negative findings
         if: always()
@@ -111,5 +113,30 @@ jobs:
         with:
           name: living-002-owner-timing-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/owner-timing
+          if-no-files-found: error
+          retention-days: 30
+  encounter-usability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source and prepare genuine browser
+        run: |
+          python tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise close encounters through ordinary inputs at natural cadence
+        run: python -u tests/current/forest_encounter_usability_browser.py --out "${{ runner.temp }}/encounter-usability"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-encounter-usability-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/encounter-usability
           if-no-files-found: error
           retention-days: 30

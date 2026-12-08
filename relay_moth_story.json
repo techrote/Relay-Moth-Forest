@@ -680,9 +680,9 @@
             "duration": 1.2,
             "prompt": "Stand beside the telescope and let the answering sky come into focus.",
             "lines": [
-              "The telescope finds the glow in the living mirror.",
-              "A small constellation draws itself into focus.",
-              "The distant lights answer, quietly, in their own time."
+              "The living mirror holds a small patch of the night.",
+              "The telescope points into the patient dark.",
+              "You wait for the distant lights to answer."
             ]
           }
         },
@@ -753,9 +753,9 @@
             "duration": 1.4,
             "prompt": "Stand beside the automaton. It will notice its visitor without being hurried.",
             "lines": [
-              "A window-eye opens beneath the ferns.",
-              "The automaton looks towards its visitor and takes a slow breath.",
-              "Its little guardians relax. A friend has come to visit."
+              "Beneath the ferns, the window-eyes are still resting.",
+              "You wait where the sleeping automaton can notice its visitor.",
+              "The little guardians watch with quiet interest."
             ]
           }
         },
