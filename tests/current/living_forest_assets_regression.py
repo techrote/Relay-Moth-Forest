@@ -28,18 +28,22 @@ for key,item in contract['original_files'].items():
 modspec=importlib.util.spec_from_file_location('derive',ROOT/'tools/generate_material_maps_413.py')
 mod=importlib.util.module_from_spec(modspec);modspec.loader.exec_module(mod)
 source=Image.open(ROOT/contract['source']).convert('RGBA')
+derived={}
 for name,info in spec.items():
  sx,sy,w,h=info['source'];tile=source.crop((sx,sy,sx+w,sy+h));alpha=np.array(tile)[...,3]
  assert hashlib.sha256(tile.tobytes()).hexdigest()==info['sha256']
  height,specular,normal=mod.derive(tile,.16 if info['element']=='far_forest' else .50)
- expected=dict(image=tile,bump_image=height,normal_image=normal,specular_image=specular)
- x,y,aw,ah=info['atlas'];assert (w,h)==(aw,ah)
- for key,want in expected.items():
-  with Image.open(ROOT/hd[key]) as whole:actual=np.array(whole.crop((x,y,x+w,y+h)))
-  assert np.array_equal(actual,np.array(want)),(name,key,'material derivation drift')
-  assert np.array_equal(actual[...,3],alpha),(name,key,'alpha drift')
+ derived[name]=dict(image=tile,bump_image=height,normal_image=normal,specular_image=specular)
  v=(np.asarray(normal)[...,:3].astype(float)-128)/127
  if np.any(alpha>5):assert np.max(np.abs(np.linalg.norm(v[alpha>5],axis=1)-1))<.013,name
+# Decode each output once; the exact oracle is unchanged, with bounded memory.
+for key in ('image','bump_image','normal_image','specular_image'):
+ with Image.open(ROOT/hd[key]) as whole:
+  for name,info in spec.items():
+   x,y,w,h=info['atlas'];assert (w,h)==tuple(info['source'][2:])
+   actual=np.array(whole.crop((x,y,x+w,y+h)));want=np.array(derived[name][key])
+   assert np.array_equal(actual,want),(name,key,'material derivation drift')
+   assert np.array_equal(actual[...,3],np.array(derived[name]['image'])[...,3]),(name,key,'alpha drift')
 for name in hd['roles']['forest_environment'].values():assert name in spec
 for name in hd['roles']['forest_decor']:assert name in spec
 print('PASS 544 preserved legacy regions and 34 exact colour/height/normal/specular sprites')

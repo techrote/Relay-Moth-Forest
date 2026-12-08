@@ -12,7 +12,7 @@ The presentation consumes the simulation's bounded public arrays directly: `node
 
 Nurseries and saplings have separate dormant and open silhouettes. Restored activation reveals leaves and lantern flowers gradually. Mills have an exposed wheel, reciprocating piston, water response, and local light. Relay towers pass visible small signals. Surveyors carry flags, gardeners water, mechanics turn tools, lantern carriers lift lamps, and nearby residents can pass physical seeds or copper keys. Sleeping automata retain their crouched, moss-covered body while their eyes awaken.
 
-Machine roots are at `node.y + 10 * scale`. Residents use the existing robot frames at scale 0.69 and bottom `resident.y + 8`. These anchors are shared with editor placement. Do not substitute rigid follower formations or change companion positions in this layer.
+Machine roots are at `node.y + 10 * scale`, with the shared authoring/runtime scale range 0.25–4. Residents use the existing robot frames at scale 0.69 and bottom `resident.y + 8`. These anchors are shared with editor placement. Do not substitute rigid follower formations or change companion positions in this layer.
 
 Moving parts integrate angular phase from bounded simulation deltas. Activation changes angular speed without multiplying the absolute wall clock, so restoring an old room cannot abruptly jump the wheel orientation.
 
@@ -23,6 +23,8 @@ Moving parts integrate angular phase from bounded simulation deltas. Activation 
 Visual roles live in `hd_remake_atlas.json`: `roles.forest_environment`, `roles.forest_decor`, and `roles.living_forest`. Eight semantic atmosphere presets live in `relay_moth_effects.json` under `forest_atmospheres.presets`. The presets select established LUT elements, with bounded particle density and light radius. They do not contain story logic.
 
 Physical machinery, carried tools, residents, and creatures use ordinary colour/normal/specular sprites. Rotation and horizontal flipping pass through the existing shared material transforms. New resources are coordinate matched 4096×4096 atlases; every original allocation and texel remains unchanged. The source height sheet remains an authoring resource.
+
+Sixteen light-emitting assets declare normalized source coordinates in their region metadata as `forest_emitter`. Both visible glow and local light apply the actual sprite center, scale, rotation, and flip to that same attachment. The automaton's sleeping and awake face share the full body rectangle and transform; restoration does not rely on an approximate facial offset.
 
 Run `python tools/build_living_forest_assets.py` to regenerate all original living-forest artwork. Run it with `--from-sheet` to preserve edits to `assets/sprites_living_forest.png`. Both modes derive matched height, normal, and specular maps. The four original atlases remain immutable inputs. The normal category rebuild tools respect the selected output filenames.
 
@@ -56,5 +58,7 @@ A WeakMap is keyed by simulation instance; changing rooms replaces the machine-s
 
 This recovery edition was reauthored after the hosted execution environment discarded its temporary checkout. It preserves the agreed interfaces and authored sprite names but does not assert byte equality with the unavailable earlier checkpoint. Fresh tests and screenshots must match this edition.
 
-Run `node tests/current/forest_presentation_regression.js` and `python tests/current/living_forest_assets_regression.py`. These check fixed budgets, 20,000 simulation frames, phase continuity, private export geometry, all rotating selection bounds, original atlas texel and metadata preservation, exact material derivation, normal lengths, alpha agreement, and semantic role references. They are regression checks, not substitutes for a real browser traversal.
+Run `node tests/current/forest_presentation_regression.js`, `node tests/current/forest_presentation_integration.js`, and `python tests/current/living_forest_assets_regression.py`. These check fixed budgets, 20,000 simulation frames, phase continuity, private export geometry, all rotating selection bounds, original atlas texel and metadata preservation, exact material derivation, normal lengths, alpha agreement, and semantic role references. The integration test instantiates the actual production Room and environment System for all eight new rooms, including 30 machines in 60 dormant/restored poses, plus explicit normalized empty sprite strings, scale 4 and string-valued moth varieties. They are regression checks, not substitutes for a real browser traversal.
+
+Actual captured playtesting caught a normalization mismatch that isolated fixtures initially missed: absent authored sprite overrides become empty strings in the simulation. The renderer now treats empty/blank strings as the default kind sprite. The integration test permanently covers this boundary, ensuring all 24 default-sprite machines remain visible.
 

@@ -36,7 +36,7 @@ SPECS = [
     ("pump_house", 1.45, "tree_metal"), ("millwheel", .90, "tree_metal"),
     ("sluice", 1.30, "tree_metal"), ("observatory", 1.45, "tree_metal"),
     ("mycelial_canopy", 1.30, "far_forest"), ("mycelial_bud", .55, "far_forest"),
-    ("automaton", 1.60, "tree_metal"), ("automaton_eye", .30, "tree_lights"),
+    ("automaton", 1.60, "tree_metal"), ("automaton_eye", 1.60, "tree_lights"),
     ("reservoir_lantern", .85, "tree_lights"), ("relay_arch", 1.85, "tree_metal"),
     ("heart_cradle", 1.65, "tree_metal"), ("heart_rotor", .80, "tree_metal"),
     ("copper_reed", .80, "far_forest"), ("seed_lantern", .50, "tree_lights"),
@@ -54,6 +54,18 @@ DEFAULTS = dict(nursery="forest_nursery_bed", relay="forest_relay_tower",
                 automaton="forest_automaton", sluice="forest_sluice",
                 heart="forest_heart_cradle", plant="forest_sapling",
                 lamp="forest_lantern_stalk")
+# Normalized source-art coordinates, shared by local light and visible glow.
+# These are visual authoring anchors; they have no gameplay authority.
+EMITTERS = {
+    "nursery_bed": [64/128, 35/128], "lantern_stalk": [89/128, 49/128],
+    "signal_dish": [70/128, 17/128], "relay_tower": [64/128, 16/128],
+    "pump_house": [68/128, 68/128], "sluice": [64/128, 99/128],
+    "observatory": [39/128, 46/128], "mycelial_canopy": [64/128, 48/128],
+    "mycelial_bud": [64/128, 48/128], "automaton": [64/128, 47/128],
+    "reservoir_lantern": [89/128, 49/128], "relay_arch": [64/128, 21/128],
+    "heart_cradle": [64/128, 87/128], "sapling": [82/128, 53/128],
+    "hand_lantern": [64/128, 67/128], "seed_lantern": [64/128, 67/128],
+}
 ORIGINALS = dict(image="assets/sprite_runtime_atlas.png",
                  bump_image="assets/sprite_bumpmap.png",
                  normal_image="assets/sprite_normalmap.png",
@@ -272,10 +284,13 @@ def draw_sprite(name,size=256):
         p.line([(110,84),(101,66)],"ink",12);p.line([(110,84),(101,66)],"metal",7)
         p.stem(66,29,19,-8);p.moss(25,61,62,9);p.moss(26,105,72,10)
     elif name=="automaton_eye":
-        p.oval((25,41,103,87),"deep","gold",3)
-        for x in (47,81):
-            p.oval((x-10,50,x+10,74),"mint","teal",3)
-            p.oval((x-4,54,x+1,63),"shine",None)
+        # The entire 128px pose shares the body's coordinates. Only this face
+        # plate is opaque; no approximate world-space facial offset is needed.
+        p.plate((41,37,88,58),"shade",False)
+        for x in (52,76):
+            p.oval((x-5,40,x+5,51),"mint","teal",1)
+            p.oval((x-2,41,x,45),"shine",None)
+        p.line([(60,54),(65,56),(70,54)],"gold",1)
     elif name=="relay_arch":
         p.plate((9,103,34,120),"deep");p.plate((94,103,119,120),"deep")
         p.poly([(15,106),(19,43),(36,22),(64,10),(93,25),(111,47),(113,107),(98,107),(96,50),(81,35),(63,27),(45,35),(34,50),(31,107)],"copper")
@@ -474,6 +489,7 @@ def build(root=ROOT, from_sheet=False):
         meta[name]=dict(channel="FOREST",element=item["element"],tint_strength=.05,
                         world_scale=item["scale"],category="living_forest",high_resolution=True,
                         source_sheet="living_forest",forest_asset_version=1)
+        if name[7:] in EMITTERS:meta[name]["forest_emitter"]=EMITTERS[name[7:]]
     roles=hd.setdefault("roles",{})
     roles["living_forest"]=list(spec)
     roles["forest_environment"]=DEFAULTS

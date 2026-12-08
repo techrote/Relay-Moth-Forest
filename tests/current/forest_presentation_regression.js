@@ -10,7 +10,7 @@ function test(name,fn){fn();passed++;console.log('PASS '+name);}
 function fixture(){
  const calls=[];
  const game={graphics:{forestAtmosphere:true,forestDetail:2},maps:{rooms:{}},room:{key:'test'},effects:{data:effects},
- art:{regions:atlas.regions,roles:atlas.roles,worldSize(n){const r=atlas.regions[n];assert(r,'unknown sprite '+n);const s=.18*(atlas.region_meta[n]?.world_scale??1);return[r[2]*s,r[3]*s];}},
+ art:{regions:atlas.regions,roles:atlas.roles,regionMeta(n){return atlas.region_meta[n]||{};},worldSize(n){const r=atlas.regions[n];assert(r,'unknown sprite '+n);const s=.18*(atlas.region_meta[n]?.world_scale??1);return[r[2]*s,r[3]*s];}},
  luts:{rgb(){return[.6,.8,.7]}},hdTint(){return[.6,.8,.7]},
  renderer:{addHD(...a){calls.push({type:'hd',a})},add(...a){calls.push({type:'fx',a})},addGround(...a){calls.push({type:'ground',a})}},
  state:{isDone(){throw Error('presentation read progression')}}};
@@ -25,6 +25,12 @@ test('Original rooms with no environment submit nothing',()=>{
 });
 test('All nine machine kinds have physical dormant and restored poses',()=>{
  for(const kind of Object.keys(P.DEFAULT_SPRITES)){const {game,calls}=fixture(),n=node(kind),l=life([n]);P.render(game,l);assert(hd(calls).length>0,kind);calls.length=0;n.activation=1;n.active=true;l.time=4;P.render(game,l);assert(hd(calls).length>0,kind);for(const a of hd(calls)){assert(a.slice(1,6).every(Number.isFinite));assert.equal(a[6],false);}}
+});
+test('Simulation-normalized empty sprite overrides select each default machine',()=>{
+ for(const kind of Object.keys(P.DEFAULT_SPRITES))for(const sprite of ['', '  ']){
+  const {game,calls}=fixture(),n={...node(kind),sprite},l=life([n]);P.render(game,l);
+  assert(hd(calls).length>0,kind+' normalized optional sprite');assert(P.nodeBounds(game,{kind,sprite,tile:[8,8]}));
+ }
 });
 test('Late restoration integrates phase without wall-clock angular jumps',()=>{
  const {game,calls}=fixture(),n=node('pump'),l=life([n]);l.time=100000;P.render(game,l);
@@ -102,6 +108,20 @@ test('Recovered simulation aliases, moth varieties and full editor scale range a
  for(const name of ['forest_winding_key','forest_hand_lantern','moth_orange','moth_mint','moth_cyan','moth_lilac'])assert(names.has(name),name);
  const pump=hd(calls).find(a=>a[0]==='forest_pump_house');assert.equal(pump[3],game.art.worldSize('forest_pump_house')[0]*4);
  const angle=hd(calls).find(a=>a[0]==='forest_millwheel')[7];calls.length=0;l.time=100;P.render(game,l);assert.equal(hd(calls).find(a=>a[0]==='forest_millwheel')[7],angle,'dormant wheel should remain still');
+});
+test('Automaton face and authored emitters share source coordinates, roots and mirror transforms',()=>{
+ const {game,calls}=fixture(),n={...node('automaton'),activation:1,active:true,scale:1.35},l=life([n]);P.render(game,l);
+ const body=hd(calls).find(a=>a[0]==='forest_automaton'),face=hd(calls).find(a=>a[0]==='forest_automaton_eye');
+ assert.deepEqual(face.slice(1,5),body.slice(1,5),'face pose must have identical center/extent');assert.equal(face[7],body[7]);
+ const lamp={...node('lamp'),activation:1,active:true,scale:1.2},ll=life([lamp]),meta=atlas.region_meta.forest_lantern_stalk;
+ assert(Array.isArray(meta.forest_emitter));
+ for(const flip of [false,true]){lamp.flip=flip;calls.length=0;P.render(game,ll);
+  const draw=hd(calls).find(a=>a[0]==='forest_lantern_stalk'),light=P.lights(game,ll)[0];
+  const dx=(flip?-1:1)*(meta.forest_emitter[0]-.5)*draw[3],dy=(meta.forest_emitter[1]-.5)*draw[4],rot=draw[7];
+  assert(Math.abs(light.x-(draw[1]+dx*Math.cos(rot)-dy*Math.sin(rot)))<1e-9);
+  assert(Math.abs(light.y-(draw[2]+dx*Math.sin(rot)+dy*Math.cos(rot)))<1e-9);
+  const glow=calls.find(c=>c.type==='fx'&&c.a[0]==='orb').a;assert.equal(glow[1],light.x);assert.equal(glow[2],light.y);
+ }
 });
 test('All eight moods resolve through authoritative semantic effects presets',()=>{
  const presets=effects.forest_atmospheres?.presets;assert.equal(Object.keys(presets).length,8);

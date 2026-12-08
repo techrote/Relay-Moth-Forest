@@ -39,12 +39,23 @@
   }
   function existing(game,name) {return !!name&&!!game.art?.regions?.[name];}
   function spriteName(game,n) {
-    const authored=typeof n.sprite==='string'?n.sprite:DEFAULT_SPRITES[n.kind];
+    const authored=typeof n.sprite==='string'&&n.sprite.trim()?n.sprite:DEFAULT_SPRITES[n.kind];
     return existing(game,authored)?authored:null;
   }
   function size(game,name,scale=1) {
     const wh=game.art.worldSize(name);
     return [number(wh?.[0])*scale,number(wh?.[1])*scale];
+  }
+  function emitter(game,n,time=0) {
+    const name=spriteName(game,n),s=clamp(n.scale??1,.25,4);
+    const [w,h]=name?size(game,name,s):[24*s,24*s];
+    const p=name?game.art.regionMeta?.(name)?.forest_emitter:null;
+    const u=Array.isArray(p)?clamp(p[0],0,1):.5;
+    const v=Array.isArray(p)?clamp(p[1],0,1):.47;
+    const dx=(n.flip?-1:1)*(u-.5)*w,dy=(v-.5)*h;
+    const rot=(n.kind==='lamp'||n.kind==='automaton')?Math.sin(time*.55+number(n.phase))*.012:0;
+    return{x:n.x+dx*Math.cos(rot)-dy*Math.sin(rot),
+      y:n.y+10*s-h*.5+dx*Math.sin(rot)+dy*Math.cos(rot),scale:s};
   }
   // Shared submission authority: callback receives centers, matching WebGL's
   // rotation origin. F8's private Canvas painter consumes the same descriptors.
@@ -80,7 +91,7 @@
         submit(name,n.x,base,1,1,nod);
         if(n.kind==='automaton'&&active>.01){
           // Eyes live on the original head plate; sleep remains a distinct pose.
-          submit('forest_automaton_eye',n.x,base-45*scale,.9,active,0,true);
+          submit('forest_automaton_eye',n.x,base,1,active,nod);
         }
         if(n.kind==='sluice')submit('forest_winding_key',n.x,base-40*scale,.65,1,phase*.55,true);
       }
@@ -126,8 +137,7 @@
       const n=life.nodes[i];if(!point(n)||n.hidden)continue;
       const a=clamp(n.activation??(n.active?1:0),0,1),s=clamp(n.scale??1,.25,4);
       if(a<.01)continue;
-      const nm=spriteName(game,n),height=nm?size(game,nm,s)[1]:24*s;
-      const x=n.x+(nm==='forest_lantern_stalk'?8*s:0),y=n.y+10*s-height*.53;
+      const {x,y}=emitter(game,n,time);
       fx('orb',x,y,24*s,20*s,baseColour,.06+a*.08);
       if(n.kind==='pump'||n.kind==='sluice'){
         const phase=(time*.22+number(n.phase))%1;
@@ -233,8 +243,8 @@
     for(let i=0;i<count(life.nodes,LIMITS.nodes)&&out.length<LIMITS.lights;i++){
       const n=life.nodes[i];if(!point(n)||n.hidden)continue;
       const a=clamp(n.activation??(n.active?1:0),0,1);if(a<.03)continue;
-      const name=spriteName(game,n),s=clamp(n.scale??1,.25,4),h=name?size(game,name,s)[1]:24;
-      out.push({x:n.x+(name==='forest_lantern_stalk'?8*s:0),y:n.y+10*s-h*.53,
+      const {x,y,scale:s}=emitter(game,n,number(life.time,nowSeconds));
+      out.push({x,y,
         radius:clamp(mood.radius??42,24,62)*s,intensity:(.06+.16*a)*(n.kind==='heart'?1.3:1),
         color:rgb(game,mood.element,mood.index)});
     }
