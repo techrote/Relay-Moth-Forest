@@ -73,12 +73,20 @@
         emit({name:part,x,y:center?bottom:bottom-h*.5,w,h,scale:sc,
           alpha,rot,flip:!!n.flip,node:n,part:part===name?'body':part});
       };
+      // The shared renderer sorts by the rotated quad's lowest corner. Keep
+      // rotary parts entirely behind their housing for every angle, including
+      // transparent square corners, without changing the global depth policy.
+      const rotorCenter=(part,mul)=>{
+        if(!existing(game,part))return base;
+        const [w,h]=size(game,part,scale*mul);
+        return base-Math.hypot(w,h)*.5-2*scale;
+      };
       if(n.kind==='pump'){
-        submit('forest_millwheel',n.x-27*scale,base-22*scale,.95,1,phase,true);
+        submit('forest_millwheel',n.x-27*scale,rotorCenter('forest_millwheel',.95),.95,1,phase,true);
         submit(name,n.x,base);
         submit('forest_piston',n.x+25*scale,base-12*scale+Math.sin(phase)*2.5*scale,.62);
       }else if(n.kind==='heart'){
-        submit('forest_heart_rotor',n.x,base-36*scale,1.7,1,phase*.45,true);
+        submit('forest_heart_rotor',n.x,rotorCenter('forest_heart_rotor',1.7),1.7,1,phase*.45,true);
         submit(name,n.x,base);
       }else if(n.kind==='nursery'&&name===DEFAULT_SPRITES.nursery){
         submit('forest_nursery_dormant',n.x,base);

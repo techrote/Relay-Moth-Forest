@@ -16,6 +16,8 @@ Machine roots are at `node.y + 10 * scale`, with the shared authoring/runtime sc
 
 Moving parts integrate angular phase from bounded simulation deltas. Activation changes angular speed without multiplying the absolute wall clock, so restoring an old room cannot abruptly jump the wheel orientation.
 
+Wheel and rotor centers also account for the full rotating quad's half-diagonal. The renderer's existing lowest-corner ordering therefore keeps each rotating part behind its housing through every angle; transparent corners cannot make it jump between foreground and background. The global sprite sorting policy is unchanged.
+
 ## Data and materials
 
 `map.environment` has schema `relay-moth-environment/v1`. Each machine has `id`, `kind`, `tile`, optional `objective`, `sprite`, `scale`, and links. Story completion remains in story data; placement remains in map data.

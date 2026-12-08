@@ -77,7 +77,7 @@ def sha(path):
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--out',type=Path,required=True)
- p.add_argument('--chromium',default='/tmp/chromium');p.add_argument('--angle',default='swiftshader')
+ p.add_argument('--chromium',help='Executable override; otherwise /tmp/chromium or installed Playwright Chromium');p.add_argument('--angle',default='swiftshader')
  p.add_argument('--samples',type=int,default=3);p.add_argument('--cpu-throttle',type=float,nargs='+',default=[1,4])
  p.add_argument('--width',type=int,default=640);p.add_argument('--height',type=int,default=360)
  a=p.parse_args();root=a.root.resolve()
@@ -119,7 +119,10 @@ def main():
       result['runs'].append(run);journal()
       # A separate browser process releases previous contexts/textures before
       # the next case, bounding diagnostic accumulation on software backends.
-      browser=pw.chromium.launch(executable_path=a.chromium,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle='+a.angle,'--enable-unsafe-swiftshader'])
+      launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle='+a.angle,'--enable-unsafe-swiftshader']}
+      executable=a.chromium or ('/tmp/chromium' if Path('/tmp/chromium').is_file() else None)
+      if executable:launch['executable_path']=executable
+      browser=pw.chromium.launch(**launch)
       try:
        context=browser.new_context(viewport={'width':max(960,a.width+2),'height':max(640,a.height+100)},device_scale_factor=1)
        page=context.new_page();page.set_default_timeout(120000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))

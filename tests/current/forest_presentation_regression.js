@@ -97,6 +97,17 @@ test('Authoring bounds include all rotating parts and piston travel without chan
  for(const a of hd(calls)){const [name,x,y,w,h,alpha,glow,rot]=a;for(const sx of[-1,1])for(const sy of[-1,1]){const xx=x+sx*w*.5*Math.cos(rot)-sy*h*.5*Math.sin(rot),yy=y+sx*w*.5*Math.sin(rot)+sy*h*.5*Math.cos(rot);assert(xx>=b.x0-1e-7&&xx<=b.x1+1e-7&&yy>=b.y0-1e-7&&yy<=b.y1+1e-7,kind+' '+name);}}calls.length=0;}
  }
 });
+test('Rotating parts remain behind their housing under the actual lowest-quad-corner depth rule',()=>{
+ const bottom=a=>a[2]+Math.abs(a[3]*.5*Math.sin(a[7]))+Math.abs(a[4]*.5*Math.cos(a[7]));
+ for(const kind of ['pump','heart'])for(const scale of [.25,1,1.35,4]){
+  const {game,calls}=fixture(),n={...node(kind),scale,activation:1,active:true},l=life([n]);
+  for(let frame=0;frame<720;frame++){
+   l.time=frame*.1;P.render(game,l);const rows=hd(calls);
+   const body=rows.find(a=>a[0]===P.DEFAULT_SPRITES[kind]),rotor=rows.find(a=>a[0]===(kind==='pump'?'forest_millwheel':'forest_heart_rotor'));
+   assert(bottom(rotor)<=bottom(body)-1.99*scale,kind+' rotor changed layer at '+frame);calls.length=0;
+  }
+ }
+});
 test('Missing optional art is skipped without suppressing valid ambient presentation',()=>{
  const {game,calls}=fixture(),n={...node('lamp'),sprite:'not_present'},l=life([n]);P.render(game,l);assert.equal(hd(calls).length,0);assert.equal(P.nodeBounds(game,n),null);
 });
