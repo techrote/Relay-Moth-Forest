@@ -345,14 +345,618 @@
       "previous_room": 7,
       "previous_side": "WEST",
       "previous_fraction": 0.5,
+      "next_room": 9,
+      "next_side": "EAST",
+      "next_fraction": 0.5,
+      "objects": []
+    },
+    {
+      "index": 9,
+      "key": "lantern_nurseries",
+      "title": "THE LANTERN NURSERIES",
+      "subtitle": "Warm seedbeds, patient gardeners and the smallest lights in the forest",
+      "intro": [
+        "The eastern path ends in a sheltered nursery. Small robots have kept the pots tidy through a very long night.",
+        "A water clock rests beside the lower pool. Its copper line leads to a sleeping seedbed, then a moth roost between the trees.",
+        "Stand beside a waiting mechanism and send a gentle pulse. The gardeners will know what to do next."
+      ],
+      "prompt": "Prime the water clock, wake the seedbed, then invite the moth roost to answer.",
+      "complete_line": "The nursery opens its little lantern flowers. A warm path climbs north between the trees.",
+      "pattern": "living_forest",
+      "previous_room": 8,
+      "previous_side": "WEST",
+      "previous_fraction": 0.5,
+      "next_room": 10,
+      "next_side": "NORTH",
+      "next_fraction": 0.72,
+      "objects": [
+        {
+          "object_id": "nursery_water",
+          "kind": "beacon",
+          "label": "WATER CLOCK",
+          "required": 1,
+          "complete_line": "The water clock begins its patient drip. A gardener reaches for a watering can.",
+          "hint": "The water clock waits beside the lower irrigation pool.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "nursery_bloom",
+          "kind": "lantern",
+          "label": "SLEEPING SEEDBED",
+          "required": 1,
+          "complete_line": "The nursery opens its lantern flowers. Little gardeners return to their beds.",
+          "hint": "The seedbed needs the water clock.",
+          "requires": [
+            "nursery_water"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "nursery_roost",
+          "kind": "bell",
+          "label": "MOTH ROOST",
+          "required": 1,
+          "complete_line": "Moths settle among the open leaves. The northern path answers with a soft light.",
+          "hint": "The roost is waiting for the lantern flowers.",
+          "requires": [
+            "nursery_bloom"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "nursery_smallest_pot",
+          "kind": "star",
+          "label": "THE SMALLEST POT",
+          "required": 1,
+          "complete_line": "Someone has labelled this tiny pot: FOR A VERY SMALL TREE.",
+          "hint": "A small pot hides beside the southern hedge.",
+          "optional": true
+        },
+        {
+          "object_id": "nursery_paper_wings",
+          "kind": "bell",
+          "label": "PAPER WINGS",
+          "required": 1,
+          "complete_line": "A paper moth folded by a gardener rocks in the warm air.",
+          "hint": "An old gift rests in the quiet northeast alcove.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "key": "signal_gardens",
+      "title": "THE FORGOTTEN SIGNAL GARDENS",
+      "subtitle": "Old greetings still wait among the listening leaves",
+      "intro": [
+        "The garden is full of small dishes, each listening in a slightly different direction.",
+        "A tuning fork leans towards a receiver. Beyond it, a tall transmitter is wrapped in ivy. Their copper lines have not forgotten where they lead.",
+        "Wake the fork, then the receiver and transmitter. The moths can carry a greeting without anyone having to follow in formation."
+      ],
+      "prompt": "Tune the listening fork, open the receiver, then wake the old transmitter.",
+      "complete_line": "A patient greeting travels across the garden. The eastern gate listens back.",
+      "pattern": "living_forest",
+      "previous_room": 9,
+      "previous_side": "SOUTH",
+      "previous_fraction": 0.72,
+      "next_room": 11,
+      "next_side": "EAST",
+      "next_fraction": 0.25,
+      "objects": [
+        {
+          "object_id": "signal_fork",
+          "kind": "bell",
+          "label": "LISTENING FORK",
+          "required": 1,
+          "complete_line": "The tuning fork gives one clear note. A nearby dish turns towards it.",
+          "hint": "The fork waits on the western listening terrace.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "signal_dish",
+          "kind": "lantern",
+          "label": "IVY RECEIVER",
+          "required": 1,
+          "complete_line": "The receiver catches the note and sends it along a copper branch.",
+          "hint": "The dish needs the listening fork.",
+          "requires": [
+            "signal_fork"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "signal_tower",
+          "kind": "beacon",
+          "label": "GARDEN TRANSMITTER",
+          "required": 1,
+          "complete_line": "The transmitter answers. Moths trace the old line towards the mills.",
+          "hint": "The transmitter listens for the receiver.",
+          "requires": [
+            "signal_dish"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "signal_old_hello",
+          "kind": "star",
+          "label": "AN OLD HELLO",
+          "required": 1,
+          "complete_line": "The receiver remembers a message: I AM STILL HERE. The next reply has room for a new voice.",
+          "hint": "A tiny receiver is tucked behind the western leaves.",
+          "optional": true,
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "signal_cups",
+          "kind": "bell",
+          "label": "TWO CUPS",
+          "required": 1,
+          "complete_line": "Two cups have been kept side by side. One is always a little warmer.",
+          "hint": "A quiet shelf waits in the southeast corner.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "key": "copperwater_mills",
+      "title": "THE COPPERWATER MILLS",
+      "subtitle": "Patient wheels beside a silver-brown river",
+      "intro": [
+        "The mill has forgotten the order of its own footsteps.",
+        "The pump can send water, but a closed sluice gives it nowhere to go. The wheel between them needs both a gentle push and an open way out.",
+        "Prime the pump and open the far sluice in either order, then return to the central wheel. The permanent footbridges let you inspect both banks safely."
+      ],
+      "prompt": "Prime the pump and open the far sluice, then return to the millwheel.",
+      "complete_line": "The mill turns lazily. Water and machinery keep the same gentle rhythm.",
+      "pattern": "living_forest",
+      "previous_room": 10,
+      "previous_side": "WEST",
+      "previous_fraction": 0.25,
+      "next_room": 12,
+      "next_side": "NORTH",
+      "next_fraction": 0.32,
+      "objects": [
+        {
+          "object_id": "mill_prime",
+          "kind": "beacon",
+          "label": "BANK PUMP",
+          "required": 1,
+          "complete_line": "The pump draws its first breath. Ripples move down the millrace.",
+          "hint": "The bank pump rests on the near side of the water.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "mill_sluice",
+          "kind": "lantern",
+          "label": "SINGING SLUICE",
+          "required": 1,
+          "complete_line": "The sluice opens its copper petals. The wheel now has a way to let water through.",
+          "hint": "Open the far sluice; the pump and sluice can be readied in either order.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "mill_wheel",
+          "kind": "bell",
+          "label": "COPPER MILLWHEEL",
+          "required": 1,
+          "complete_line": "The millwheel begins to turn. Water completes the circuit and a mechanic reaches for a different tool.",
+          "hint": "The wheel needs both a primed pump and an open sluice.",
+          "requires": [
+            "mill_prime",
+            "mill_sluice"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "mill_measuring_cup",
+          "kind": "star",
+          "label": "THE MEASURING CUP",
+          "required": 1,
+          "complete_line": "The cup is marked in drops, puddles and VERY GOOD RAIN.",
+          "hint": "A tiny workbench sits beside the lower pool.",
+          "optional": true
+        },
+        {
+          "object_id": "mill_water_song",
+          "kind": "bell",
+          "label": "WATER SONG",
+          "required": 1,
+          "complete_line": "Three water drops play a tune on a row of forgotten spoons.",
+          "hint": "Listen beside the far-bank reeds.",
+          "optional": true,
+          "interaction": "pulse"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "key": "mycelial_observatory",
+      "title": "THE MYCELIAL OBSERVATORY",
+      "subtitle": "A little instrument for looking at very large quiet things",
+      "intro": [
+        "The fungi are holding a pool perfectly still.",
+        "A survey robot has set out a living mirror, a lens and a little telescope. The mirror grows its own soft points of light; the lens remembers how to bring them together.",
+        "Wake the mirror and lens, then walk over to the telescope. Some answers arrive when nobody presses anything."
+      ],
+      "prompt": "Wake the living mirror and lens, then approach the waiting telescope.",
+      "complete_line": "An answering constellation appears in the patient glass. The eastern fern path opens.",
+      "pattern": "living_forest",
+      "previous_room": 11,
+      "previous_side": "SOUTH",
+      "previous_fraction": 0.32,
+      "next_room": 13,
+      "next_side": "EAST",
+      "next_fraction": 0.62,
+      "objects": [
+        {
+          "object_id": "observatory_spores",
+          "kind": "lantern",
+          "label": "LIVING MIRROR",
+          "required": 1,
+          "complete_line": "The fungi lift their pale lights. A quiet reflection gathers on the water.",
+          "hint": "The living mirror grows beneath the western canopy.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "observatory_lens",
+          "kind": "beacon",
+          "label": "MOON LENS",
+          "required": 1,
+          "complete_line": "The lens catches the rising spores and holds them in one small constellation.",
+          "hint": "The lens needs the living mirror.",
+          "requires": [
+            "observatory_spores"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "observatory_sky",
+          "kind": "star",
+          "label": "WAITING TELESCOPE",
+          "required": 1,
+          "complete_line": "The telescope answers with a constellation shaped like a small wandering moth.",
+          "hint": "After waking the lens, approach the telescope and look.",
+          "requires": [
+            "observatory_lens"
+          ]
+        },
+        {
+          "object_id": "observatory_first_drawing",
+          "kind": "star",
+          "label": "THE FIRST DRAWING",
+          "required": 1,
+          "complete_line": "A very old drawing of a star has six careful legs and two antennae.",
+          "hint": "An abandoned notebook rests behind the western fungi.",
+          "optional": true
+        },
+        {
+          "object_id": "observatory_leaf_moon",
+          "kind": "bell",
+          "label": "A LEAF MOON",
+          "required": 1,
+          "complete_line": "A pocket scope watches a moon-shaped hole in one leaf. It seems very pleased with its discovery.",
+          "hint": "A small instrument faces the far eastern leaves.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "key": "sleeping_automata",
+      "title": "THE SLEEPING AUTOMATA GROVE",
+      "subtitle": "Some machines have been dreaming long enough to grow a garden",
+      "intro": [
+        "A great automaton is asleep beneath a blanket of ferns.",
+        "The little guardians do not want it hurried. They have hung a night lamp beside its feet and left the old wake-up bell within reach.",
+        "Light the lamp first, then walk up to the automaton. It will recognise a visitor without being prodded. If you feel like staying, its little relay has a greeting to send as well."
+      ],
+      "prompt": "Light the night lamp, then approach the sleeping automaton.",
+      "complete_line": "The old machine stretches. Its guardians sit down for a rest; the reservoir path is open.",
+      "pattern": "living_forest",
+      "previous_room": 12,
+      "previous_side": "WEST",
+      "previous_fraction": 0.62,
+      "next_room": 14,
+      "next_side": "SOUTH",
+      "next_fraction": 0.72,
+      "objects": [
+        {
+          "object_id": "grove_nightlamp",
+          "kind": "lamp",
+          "label": "NIGHT LAMP",
+          "required": 1,
+          "complete_line": "The night lamp warms the ferns. A sleepy guardian lifts its head.",
+          "hint": "The lamp waits along the western fern path.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "grove_automaton",
+          "kind": "dawn",
+          "label": "SLEEPING AUTOMATON",
+          "required": 1,
+          "complete_line": "The automaton opens its little window-eyes and starts a slow breathing rhythm.",
+          "hint": "After lighting the lamp, walk up to the automaton and let it notice you.",
+          "requires": [
+            "grove_nightlamp"
+          ]
+        },
+        {
+          "object_id": "grove_greeting",
+          "kind": "beacon",
+          "label": "LONG-DISTANCE GREETING",
+          "required": 1,
+          "complete_line": "The automaton sends its first hello in many years.",
+          "hint": "Optional: the far relay can send a greeting once the automaton is awake.",
+          "requires": [
+            "grove_automaton"
+          ],
+          "optional": true,
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "grove_teacup",
+          "kind": "star",
+          "label": "GUARDIAN TEACUP",
+          "required": 1,
+          "complete_line": "A guardian has planted a flower in a chipped teacup.",
+          "hint": "Look beside the quiet southwest root.",
+          "optional": true
+        },
+        {
+          "object_id": "grove_sleep_schedule",
+          "kind": "bell",
+          "label": "SLEEP SCHEDULE",
+          "required": 1,
+          "complete_line": "The schedule reads: REST, REST, LISTEN FOR FRIENDS, REST.",
+          "hint": "A small service hatch hides behind the upper ferns.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "key": "moonlit_reservoir",
+      "title": "THE MOONLIT RESERVOIR",
+      "subtitle": "Four small islands keeping company with a very large moon",
+      "intro": [
+        "The trees step aside for a broad quiet reservoir.",
+        "Permanent causeways join the islands. A copper sluice can set the surface moving; an island lantern will give the moths somewhere to gather.",
+        "The far listening post has a path to the cathedral. The tide gauge prefers the longer northern walk."
+      ],
+      "prompt": "Wake the copper sluice, light the island lamp, then answer the listening post.",
+      "complete_line": "Ripples join the islands. A listening path leads west towards the cathedral.",
+      "pattern": "living_forest",
+      "previous_room": 13,
+      "previous_side": "NORTH",
+      "previous_fraction": 0.72,
+      "next_room": 15,
+      "next_side": "WEST",
+      "next_fraction": 0.68,
+      "objects": [
+        {
+          "object_id": "reservoir_sluice",
+          "kind": "beacon",
+          "label": "MOON SLUICE",
+          "required": 1,
+          "complete_line": "The sluice eases open. Silver ripples spread from its copper mouth.",
+          "hint": "The first island holds the reservoir sluice.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "reservoir_lamp",
+          "kind": "lantern",
+          "label": "ISLAND LAMP",
+          "required": 1,
+          "complete_line": "The island lamp gathers the water moths in a slow, bright orbit.",
+          "hint": "The island lamp waits for moving water.",
+          "requires": [
+            "reservoir_sluice"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "reservoir_post",
+          "kind": "bell",
+          "label": "LISTENING POST",
+          "required": 1,
+          "complete_line": "The post returns a soft note from beneath the branches. The cathedral has heard you.",
+          "hint": "The far listening post needs the island lamp.",
+          "requires": [
+            "reservoir_lamp"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "reservoir_tide_marks",
+          "kind": "star",
+          "label": "TIDE MARKS",
+          "required": 1,
+          "complete_line": "Tiny height marks record every remarkable puddle since the first rain.",
+          "hint": "A narrow northern path leads to an old gauge.",
+          "optional": true
+        },
+        {
+          "object_id": "reservoir_drifter",
+          "kind": "lamp",
+          "label": "THE LITTLE DRIFTER",
+          "required": 1,
+          "complete_line": "A lantern boat makes a small circle near the shore. Someone has tied it safely to a reed.",
+          "hint": "A quiet light waits beyond the southern causeway.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "key": "relay_cathedral",
+      "title": "THE RELAY CATHEDRAL",
+      "subtitle": "Branches, antennae and a song with room for every small voice",
+      "intro": [
+        "There is no roof here, only branches listening together.",
+        "Two relay boughs face one another across an open nave. Neither is more important than the other. When both answer, the heart bell can carry their shared note deeper into the forest.",
+        "Choose either side. The moths will show the lines that have awakened, and the little caretakers will keep their own steady rounds."
+      ],
+      "prompt": "Wake either relay bough, then the other; let the heart bell join them.",
+      "complete_line": "Both boughs answer as one. A living signal climbs towards the forest heart.",
+      "pattern": "living_forest",
+      "previous_room": 14,
+      "previous_side": "EAST",
+      "previous_fraction": 0.68,
+      "next_room": 16,
+      "next_side": "NORTH",
+      "next_fraction": 0.5,
+      "objects": [
+        {
+          "object_id": "cathedral_west",
+          "kind": "lantern",
+          "label": "WEST RELAY BOUGH",
+          "required": 1,
+          "complete_line": "The west bough answers. Moths trace its copper branches towards the bell.",
+          "hint": "Either relay bough can wake first.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "cathedral_east",
+          "kind": "lantern",
+          "label": "EAST RELAY BOUGH",
+          "required": 1,
+          "complete_line": "The east bough answers. Its lights find the waiting line from the west.",
+          "hint": "Either relay bough can wake first.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "cathedral_bell",
+          "kind": "bell",
+          "label": "HEART BELL",
+          "required": 1,
+          "complete_line": "The heart bell joins the two signals. Even the smallest lantern keeps its own note.",
+          "hint": "The heart bell listens for both boughs.",
+          "requires": [
+            "cathedral_west",
+            "cathedral_east"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "cathedral_small_choir",
+          "kind": "star",
+          "label": "THE SMALL CHOIR",
+          "required": 1,
+          "complete_line": "A row of tiny bell shells plays a song too quiet for large machines.",
+          "hint": "Listen behind the southwest roots.",
+          "optional": true,
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "cathedral_last_builder",
+          "kind": "beacon",
+          "label": "THE LAST BUILDER",
+          "required": 1,
+          "complete_line": "A tool is laid down beside an unfinished leaf. The next line belongs to someone else.",
+          "hint": "An old work perch overlooks the east bough.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "key": "forest_heart",
+      "title": "THE HEART OF THE FOREST",
+      "subtitle": "A small warm answer, with room to wander afterwards",
+      "intro": [
+        "The heart is much smaller than anyone expected.",
+        "It is not a great engine. It is a cradle of seeds, cups, little tools and carefully saved signals. Every place you helped has left one soft rhythm here.",
+        "Wake its breath and its memory in either order. Then stand beside the cradle and send one last gentle pulse. Nothing will ask your friends to stay behind."
+      ],
+      "prompt": "Wake the breath and memory of the forest, then greet its little heart.",
+      "complete_line": "The forest keeps its own gentle rhythm now. Every path remains yours to wander.",
+      "pattern": "living_forest",
+      "previous_room": 15,
+      "previous_side": "SOUTH",
+      "previous_fraction": 0.5,
       "next_room": null,
       "next_side": null,
       "next_fraction": 0.5,
-      "objects": []
+      "objects": [
+        {
+          "object_id": "heart_breath",
+          "kind": "beacon",
+          "label": "THE FOREST BREATH",
+          "required": 1,
+          "complete_line": "The heart takes a slow breath. Lantern seeds rock in the warm air.",
+          "hint": "The left-hand mechanism remembers water and growing things.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "heart_memory",
+          "kind": "star",
+          "label": "THE FOREST MEMORY",
+          "required": 1,
+          "complete_line": "Old greetings return, each in its own small voice.",
+          "hint": "The right-hand mechanism remembers listening and companionship.",
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "heart_song",
+          "kind": "dawn",
+          "label": "THE LITTLE HEART",
+          "required": 1,
+          "complete_line": "The little heart answers. Moths, machines and friends keep the song together.",
+          "hint": "The cradle is ready when breath and memory are awake.",
+          "requires": [
+            "heart_breath",
+            "heart_memory"
+          ],
+          "interaction": "pulse"
+        },
+        {
+          "object_id": "heart_first_seed",
+          "kind": "lamp",
+          "label": "THE FIRST SEED",
+          "required": 1,
+          "complete_line": "The first lantern seed is no bigger than a button. It has a very patient label.",
+          "hint": "A tiny pot waits in the northwest grove.",
+          "optional": true
+        },
+        {
+          "object_id": "heart_spare_seat",
+          "kind": "bell",
+          "label": "A SPARE TOOL",
+          "required": 1,
+          "complete_line": "A little tool waits beside the heart for whoever arrives next. Its handle has never been too large for a small hand.",
+          "hint": "A tidy tool stand waits beyond the eastern roots.",
+          "optional": true
+        }
+      ]
     }
   ],
   "notes": {
     "intro": "intro[0] is the lead line shown beneath the room description; intro[1:] is the two-sentence modal story body.",
     "external": "Room story text and objective metadata may be edited without modifying Python source."
+  },
+  "campaign": {
+    "schema": "relay-moth-campaign/v1",
+    "title": "The Living Mechanical Forest",
+    "original_rooms": 9,
+    "expansion_rooms": [
+      "lantern_nurseries",
+      "signal_gardens",
+      "copperwater_mills",
+      "mycelial_observatory",
+      "sleeping_automata",
+      "moonlit_reservoir",
+      "relay_cathedral",
+      "forest_heart"
+    ],
+    "completion_object": "heart_song",
+    "ending": {
+      "title": "THE FOREST KEEPS SINGING",
+      "lines": [
+        "The water clocks tick. The lantern gardens open. The old machines make room for the little ones.",
+        "Your moths have carried the song from branch to branch, and every friend has brought a different small rhythm.",
+        "The heart does not need you to keep turning it. Stay a while, or wander back. The forest will remember."
+      ]
+    }
   }
 }

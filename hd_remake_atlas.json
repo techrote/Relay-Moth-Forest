@@ -1,6 +1,6 @@
 {
   "schema": "relay-moth-hd-atlas/v4.14",
-  "image": "assets/sprite_runtime_atlas.png",
+  "image": "assets/forest_sprite_runtime_atlas.png",
   "source_size": [
     4096,
     4096
@@ -3269,6 +3269,210 @@
       372,
       145,
       260
+    ],
+    "forest_nursery_bed": [
+      8,
+      3340,
+      256,
+      256
+    ],
+    "forest_lantern_stalk": [
+      272,
+      3340,
+      256,
+      256
+    ],
+    "forest_signal_dish": [
+      536,
+      3340,
+      256,
+      256
+    ],
+    "forest_relay_tower": [
+      800,
+      3340,
+      256,
+      256
+    ],
+    "forest_pump_house": [
+      1064,
+      3340,
+      256,
+      256
+    ],
+    "forest_millwheel": [
+      1328,
+      3340,
+      256,
+      256
+    ],
+    "forest_sluice": [
+      1592,
+      3340,
+      256,
+      256
+    ],
+    "forest_observatory": [
+      1856,
+      3340,
+      256,
+      256
+    ],
+    "forest_mycelial_canopy": [
+      2120,
+      3340,
+      256,
+      256
+    ],
+    "forest_mycelial_bud": [
+      2384,
+      3340,
+      256,
+      256
+    ],
+    "forest_automaton": [
+      2648,
+      3340,
+      256,
+      256
+    ],
+    "forest_automaton_eye": [
+      2912,
+      3340,
+      256,
+      256
+    ],
+    "forest_reservoir_lantern": [
+      3176,
+      3340,
+      256,
+      256
+    ],
+    "forest_relay_arch": [
+      3440,
+      3340,
+      256,
+      256
+    ],
+    "forest_heart_cradle": [
+      3704,
+      3340,
+      256,
+      256
+    ],
+    "forest_heart_rotor": [
+      8,
+      3604,
+      256,
+      256
+    ],
+    "forest_copper_reed": [
+      272,
+      3604,
+      256,
+      256
+    ],
+    "forest_seed_lantern": [
+      536,
+      3604,
+      256,
+      256
+    ],
+    "forest_tool_stand": [
+      800,
+      3604,
+      256,
+      256
+    ],
+    "forest_water_channel": [
+      1064,
+      3604,
+      256,
+      256
+    ],
+    "forest_signal_plate": [
+      1328,
+      3604,
+      256,
+      256
+    ],
+    "forest_clockwork_beetle": [
+      1592,
+      3604,
+      256,
+      256
+    ],
+    "forest_sapling": [
+      1856,
+      3604,
+      256,
+      256
+    ],
+    "forest_watering_can": [
+      2120,
+      3604,
+      256,
+      256
+    ],
+    "forest_survey_flag": [
+      2384,
+      3604,
+      256,
+      256
+    ],
+    "forest_winding_key": [
+      2648,
+      3604,
+      256,
+      256
+    ],
+    "forest_hand_lantern": [
+      2912,
+      3604,
+      256,
+      256
+    ],
+    "forest_piston": [
+      3176,
+      3604,
+      256,
+      256
+    ],
+    "forest_nursery_dormant": [
+      3440,
+      3604,
+      256,
+      256
+    ],
+    "forest_sapling_dormant": [
+      3704,
+      3604,
+      256,
+      256
+    ],
+    "forest_teacups": [
+      8,
+      3872,
+      192,
+      192
+    ],
+    "forest_paper_moth": [
+      208,
+      3872,
+      192,
+      192
+    ],
+    "forest_notebook": [
+      408,
+      3872,
+      192,
+      192
+    ],
+    "forest_tide_gauge": [
+      608,
+      3872,
+      192,
+      192
     ]
   },
   "roles": {
@@ -4338,6 +4542,84 @@
       "foliage_v401_reed_r3c6",
       "foliage_v401_reed_r3c7",
       "foliage_v401_reed_r3c8"
+    ],
+    "living_forest": [
+      "forest_nursery_bed",
+      "forest_lantern_stalk",
+      "forest_signal_dish",
+      "forest_relay_tower",
+      "forest_pump_house",
+      "forest_millwheel",
+      "forest_sluice",
+      "forest_observatory",
+      "forest_mycelial_canopy",
+      "forest_mycelial_bud",
+      "forest_automaton",
+      "forest_automaton_eye",
+      "forest_reservoir_lantern",
+      "forest_relay_arch",
+      "forest_heart_cradle",
+      "forest_heart_rotor",
+      "forest_copper_reed",
+      "forest_seed_lantern",
+      "forest_tool_stand",
+      "forest_water_channel",
+      "forest_signal_plate",
+      "forest_clockwork_beetle",
+      "forest_sapling",
+      "forest_watering_can",
+      "forest_survey_flag",
+      "forest_winding_key",
+      "forest_hand_lantern",
+      "forest_piston",
+      "forest_nursery_dormant",
+      "forest_sapling_dormant",
+      "forest_teacups",
+      "forest_paper_moth",
+      "forest_notebook",
+      "forest_tide_gauge"
+    ],
+    "forest_environment": {
+      "nursery": "forest_nursery_bed",
+      "relay": "forest_relay_tower",
+      "pump": "forest_pump_house",
+      "observatory": "forest_observatory",
+      "automaton": "forest_automaton",
+      "sluice": "forest_sluice",
+      "heart": "forest_heart_cradle",
+      "plant": "forest_sapling",
+      "lamp": "forest_lantern_stalk"
+    },
+    "forest_decor": [
+      "forest_nursery_bed",
+      "forest_lantern_stalk",
+      "forest_signal_dish",
+      "forest_relay_tower",
+      "forest_pump_house",
+      "forest_millwheel",
+      "forest_sluice",
+      "forest_observatory",
+      "forest_mycelial_canopy",
+      "forest_mycelial_bud",
+      "forest_automaton",
+      "forest_reservoir_lantern",
+      "forest_relay_arch",
+      "forest_heart_cradle",
+      "forest_copper_reed",
+      "forest_seed_lantern",
+      "forest_tool_stand",
+      "forest_water_channel",
+      "forest_signal_plate",
+      "forest_clockwork_beetle",
+      "forest_sapling",
+      "forest_watering_can",
+      "forest_survey_flag",
+      "forest_winding_key",
+      "forest_hand_lantern",
+      "forest_teacups",
+      "forest_paper_moth",
+      "forest_notebook",
+      "forest_tide_gauge"
     ]
   },
   "notes": {
@@ -4391,6 +4673,14 @@
       "regions": 544,
       "method": "deterministic source-art height + source-space normal + unassociated specular",
       "split_parent_inheritance": 20
+    },
+    "living_forest": {
+      "schema": "relay-moth-living-art/v1",
+      "sprites": 34,
+      "authoring": "original deterministic pixel illustration; recovered edition, fresh qualification",
+      "preservation": "Original four atlases are immutable; legacy texels and regions retained exactly.",
+      "source": "assets/sprites_living_forest.png",
+      "source_height": "assets/sprites_living_forest_bump.png"
     }
   },
   "region_meta": {
@@ -10872,10 +11162,414 @@
         "width_scale": 1.0,
         "height_scale": 1.0
       }
+    },
+    "forest_nursery_bed": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 1.35,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.2734375
+      ]
+    },
+    "forest_lantern_stalk": {
+      "channel": "FOREST",
+      "element": "tree_lights",
+      "tint_strength": 0.05,
+      "world_scale": 1.0,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.6953125,
+        0.3828125
+      ]
+    },
+    "forest_signal_dish": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.2,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.546875,
+        0.1328125
+      ]
+    },
+    "forest_relay_tower": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.25,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.125
+      ]
+    },
+    "forest_pump_house": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.45,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.53125,
+        0.53125
+      ]
+    },
+    "forest_millwheel": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.9,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_sluice": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.3,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.7734375
+      ]
+    },
+    "forest_observatory": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.45,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.3046875,
+        0.359375
+      ]
+    },
+    "forest_mycelial_canopy": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 1.3,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.375
+      ]
+    },
+    "forest_mycelial_bud": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 0.55,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.375
+      ]
+    },
+    "forest_automaton": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.6,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.3671875
+      ]
+    },
+    "forest_automaton_eye": {
+      "channel": "FOREST",
+      "element": "tree_lights",
+      "tint_strength": 0.05,
+      "world_scale": 1.6,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_reservoir_lantern": {
+      "channel": "FOREST",
+      "element": "tree_lights",
+      "tint_strength": 0.05,
+      "world_scale": 0.85,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.6953125,
+        0.3828125
+      ]
+    },
+    "forest_relay_arch": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.85,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.1640625
+      ]
+    },
+    "forest_heart_cradle": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 1.65,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.6796875
+      ]
+    },
+    "forest_heart_rotor": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.8,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_copper_reed": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 0.8,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_seed_lantern": {
+      "channel": "FOREST",
+      "element": "tree_lights",
+      "tint_strength": 0.05,
+      "world_scale": 0.5,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.5234375
+      ]
+    },
+    "forest_tool_stand": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.75,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_water_channel": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.95,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_signal_plate": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.62,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_clockwork_beetle": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.35,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_sapling": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 1.0,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.640625,
+        0.4140625
+      ]
+    },
+    "forest_watering_can": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.35,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_survey_flag": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.6,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_winding_key": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.24,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_hand_lantern": {
+      "channel": "FOREST",
+      "element": "tree_lights",
+      "tint_strength": 0.05,
+      "world_scale": 0.32,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.5234375
+      ]
+    },
+    "forest_piston": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.5,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_nursery_dormant": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 1.35,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_sapling_dormant": {
+      "channel": "FOREST",
+      "element": "far_forest",
+      "tint_strength": 0.05,
+      "world_scale": 1.0,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_teacups": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.65,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_paper_moth": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.65,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_notebook": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.65,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
+    },
+    "forest_tide_gauge": {
+      "channel": "FOREST",
+      "element": "tree_metal",
+      "tint_strength": 0.05,
+      "world_scale": 0.65,
+      "category": "living_forest",
+      "high_resolution": true,
+      "source_sheet": "living_forest",
+      "forest_asset_version": 1
     }
   },
   "world_scale": 0.18,
-  "bump_image": "assets/sprite_bumpmap.png",
-  "specular_image": "assets/sprite_specularmap.png",
-  "normal_image": "assets/sprite_normalmap.png"
+  "bump_image": "assets/forest_sprite_bumpmap.png",
+  "specular_image": "assets/forest_sprite_specularmap.png",
+  "normal_image": "assets/forest_sprite_normalmap.png"
 }

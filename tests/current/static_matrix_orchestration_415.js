@@ -15,6 +15,8 @@ assert.equal(source.split(marker).length,2,'native fixture export marker must be
 const hooks=`
   root.matrixTest={parity,collectedParity,completeParityCase,collectParityMatrix,repairParityBaseline,
     captureNormalBaseline,assertNormalSources,measured,negativeControls,run,
+    legacyDefaultDifferences,legacyPolicyBuild,defaultPolicyQualification,compatibilityCohort,assertCompatibilityRooms,
+    HISTORICAL_ROOM_KEYS,EXPANSION_ROOM_KEYS,expansionNaturalCases,
     active:()=>parityMatrix,normal:()=>normalBaseline,
     replace(overrides){
       if(overrides.capture)capture=overrides.capture;
@@ -29,6 +31,11 @@ const hooks=`
       if(overrides.legacyCompatibility)legacyCompatibility=overrides.legacyCompatibility;
       if(overrides.eligibleCases)eligibleCases=overrides.eligibleCases;
       if(overrides.naturalCases)naturalCases=overrides.naturalCases;
+      if(overrides.expansionNaturalCases)expansionNaturalCases=overrides.expansionNaturalCases;
+      if(overrides.measured)measured=overrides.measured;
+      if(overrides.setNative)setNative=overrides.setNative;
+      if(overrides.paint)paint=overrides.paint;
+      if(overrides.transaction)transaction=overrides.transaction;
       if(overrides.fallbackCases)fallbackCases=overrides.fallbackCases;
       if(overrides.recoveryCases)recoveryCases=overrides.recoveryCases;
       if(overrides.ownershipCases)ownershipCases=overrides.ownershipCases;
@@ -83,12 +90,17 @@ function fixture(){
     setup(){f.events.push(api.active()?'setup in collection':'setup outside collection');f.actual=cloneMaps(f.wanted)}});
   api.captureNormalBaseline(()=>art.transformedNormal('lamp'));
   Object.assign(f,{api,context,game,art,g,key,canvas,capture,makeWork:work,snapshot});
-  f.case=(label,mode='patch',change=()=>{},uploads=[{channel:'color',x:0,y:0,width:1,height:1}])=>{
+  f.case=(label,mode='patch',change=()=>{},uploads=[{channel:'color',x:0,y:0,width:1,height:1}],referenceBuilder=null)=>{
     const before=capture(),beforeSnapshot=game.staticTerrainSnapshot;
     change();const observed=work();observed.patchBuilds=mode==='patch'?1:0;observed.floorCalls=mode==='patch'?25:0;observed.subUploads=mode==='patch'?uploads:[];
     observed.diagnostics={mode,rasterCells:observed.floorCalls,pixels:mode==='patch'?1:0};game.staticRefreshStats=observed.diagnostics;
-    const checked=api.collectedParity(label,mode,before,observed,beforeSnapshot);
+    const checked=api.collectedParity(label,mode,before,observed,beforeSnapshot,referenceBuilder);
     return api.completeParityCase({label,...observed,textures:checked.textures},mode,checked.failure);
+  };
+  f.compatibility=(room='quiet_nest',{channel=0,component=0,delta=0,cold=false}={})=>{
+    const expected=channels.map(()=>new Uint8Array([100,100,100,255]));
+    const sample=changed=>{const maps=cloneMaps(expected);if(changed)maps[channel][component]+=delta;return plain(api.legacyDefaultDifferences({width:1,maps},expected,'synthetic cohort control',true))};
+    return{room,native:[997,563],defaultCompatibility:sample(!cold),coldDefaultCompatibility:sample(cold)};
   };
   return f;
 }
@@ -252,34 +264,136 @@ test('a legitimate missing-normal-source full case repairs without inventing a s
 });
 
 test('run keeps original negative controls strict, then visits every matrix group despite pixel failures',()=>{
-  const f=fixture(),groups=[],legacy=[{observed:'legacy',defaultCompatibility:{qualified:true},coldDefaultCompatibility:{qualified:true}}];
+  const f=fixture(),groups=[],legacy=[f.compatibility()];
   const group=name=>()=>{assert(f.api.active(),name+' must run inside the matrix');groups.push(name);return[f.case(name)]};
   f.api.replace({nativeCropCases(){assert.equal(f.api.active(),null);return[{observed:'crop'}]},legacyCompatibility(){assert.equal(f.api.active(),null);return legacy},
     eligibleCases(width,height){assert(f.api.active());groups.push([width,height]);return{cases:[f.case(width+'x'+height,'patch',()=>{if(width===640)f.wanted[0][0]++})]}},
-    naturalCases:group('natural'),fallbackCases:group('fallback'),recoveryCases:group('recovery'),ownershipCases:group('live')});
-  assert.throws(()=>f.api.run(),/native parity matrix rejected 1\/7 cases/);
-  assert.deepEqual(groups,[[640,360],[997,563],[1280,720],'natural','fallback','recovery','live']);
+    naturalCases:group('natural'),fallbackCases:group('fallback'),recoveryCases:group('recovery'),ownershipCases:group('live'),expansionNaturalCases:group('expansion')});
+  assert.throws(()=>f.api.run(),/native parity matrix rejected 1\/8 cases/);
+  assert.deepEqual(groups,[[640,360],[997,563],[1280,720],'natural','fallback','recovery','live','expansion']);
   assert.equal(f.events[0],'setup outside collection');assert.equal(f.events.at(-1),'restore room');
   const matrix=f.context.__staticRasterDiagnostics.matrix;
-  assert.equal(matrix.completed,true);assert.equal(matrix.cases.length,7);assert.equal(matrix.cases[0].parityPassed,false);
+  assert.equal(matrix.completed,true);assert.equal(matrix.cases.length,8);assert.equal(matrix.cases[0].parityPassed,false);
   assert(matrix.cases.slice(1).every(row=>row.parityPassed));assert.equal(f.api.active(),null);
   const result=f.context.__staticRasterDiagnostics.matrixResult;
   assert.deepEqual(plain(result.legacyCompatibility),legacy);assert.deepEqual(plain(result.nativeCrop),[{observed:'crop'}]);
   assert.deepEqual(plain(result.legacyPolicyNegativeControls.map(entry=>entry.accepted)),[true,false,false,false,false]);
-  assert.equal(result.negativeControls.length,3);assert.equal(result.native.length,3);assert.equal(result.liveOwnership.length,1);
+  assert.equal(result.negativeControls.length,3);assert.equal(result.native.length,3);assert.equal(result.liveOwnership.length,1);assert.equal(result.expansionNaturalRooms.length,1);
   assert.doesNotThrow(()=>JSON.stringify(f.context.__staticRasterDiagnostics));
 });
 
 test('a collected old-default policy violation remains fatal after all matrix groups pass',()=>{
-  const f=fixture(),groups=[],legacy=[{defaultCompatibility:{qualified:false,textures:{color:{max:2}}},coldDefaultCompatibility:{qualified:true}}];
+  const f=fixture(),groups=[],legacy=[f.compatibility('quiet_nest',{delta:2})];
   const group=name=>()=>{groups.push(name);return[f.case(name)]};
   f.api.replace({nativeCropCases(){return[]},legacyCompatibility(){return legacy},
-    eligibleCases(w,h){groups.push([w,h]);return{cases:[f.case(w+'x'+h)]}},naturalCases:group('natural'),fallbackCases:group('fallback'),recoveryCases:group('recovery'),ownershipCases:group('live')});
+    eligibleCases(w,h){groups.push([w,h]);return{cases:[f.case(w+'x'+h)]}},naturalCases:group('natural'),fallbackCases:group('fallback'),recoveryCases:group('recovery'),ownershipCases:group('live'),expansionNaturalCases:group('expansion')});
   assert.throws(()=>f.api.run(),/selected color policy exceeded its explicit default-legacy compatibility bound in 1 room\/size cases/);
-  assert.equal(groups.length,7);const diagnostic=f.context.__staticRasterDiagnostics;
-  assert.equal(diagnostic.matrix.aborted,true);assert.equal(diagnostic.matrix.failures.length,0);assert.equal(diagnostic.matrix.cases.length,7);
+  assert.equal(groups.length,8);const diagnostic=f.context.__staticRasterDiagnostics;
+  assert.equal(diagnostic.matrix.aborted,true);assert.equal(diagnostic.matrix.failures.length,0);assert.equal(diagnostic.matrix.cases.length,8);
   assert(diagnostic.matrix.cases.every(row=>row.parityPassed));assert.deepEqual(plain(diagnostic.matrixResult.legacyCompatibility),legacy);
   assert.deepEqual(plain(diagnostic.legacyDefaultPolicyRejected),legacy);
+});
+
+function stubPassingMatrix(f,legacy,{expansionFailure=false}={}){
+  const groups=[],group=name=>()=>{groups.push(name);return[f.case(name)]};
+  f.api.replace({nativeCropCases(){return[]},legacyCompatibility(){return legacy},
+    eligibleCases(w,h){groups.push([w,h]);return{cases:[f.case(w+'x'+h)]}},naturalCases:group('natural'),
+    fallbackCases:group('fallback'),recoveryCases:group('recovery'),ownershipCases:group('live'),
+    expansionNaturalCases(){groups.push('expansion');f.game.room.key='lantern_nurseries';return[f.case('expansion frozen selected-policy parity','patch',
+      ()=>{if(expansionFailure)f.wanted[0][0]++},[{channel:'color',x:0,y:0,width:1,height:1}],f.api.legacyPolicyBuild)]}});
+  return groups;
+}
+
+test('historical qualification uses fixed identities and rejects missing duplicate or unknown rooms',()=>{
+  const f=fixture(),old=plain(f.api.HISTORICAL_ROOM_KEYS),added=plain(f.api.EXPANSION_ROOM_KEYS),all=[...old,...added];
+  assert.equal(old.length,9);assert.equal(added.length,8);
+  assert.doesNotThrow(()=>f.api.assertCompatibilityRooms([...all].reverse()),'order must not control scope');
+  assert.throws(()=>f.api.assertCompatibilityRooms(all.slice(1)),/fixed nine historical and eight expansion/);
+  assert.throws(()=>f.api.assertCompatibilityRooms([...all.slice(1),all[1]]),/fixed nine historical and eight expansion/);
+  assert.throws(()=>f.api.assertCompatibilityRooms([...all,'unqualified_new_room']),/unknown room identity/);
+  for(const room of old){
+    const entry=f.compatibility(room,{delta:2});entry.defaultPolicyQualification={cohort:'expansion',accepted:true};
+    const scope=f.api.defaultPolicyQualification(entry);
+    assert.equal(scope.cohort,'historical');assert.equal(scope.rgbBoundEnforced,true);assert.equal(scope.accepted,false);
+  }
+  for(const room of ['unqualified_new_room','constructor','__proto__',null,undefined]){
+    const entry=f.compatibility();entry.room=room;const scope=f.api.defaultPolicyQualification(entry);assert.equal(scope.cohort,'unknown');assert.equal(scope.accepted,false);
+  }
+});
+
+test('new-room RGB diagnostics retain raw historical-bound failures without failing exact composition',()=>{
+  for(const cold of [false,true]){
+    const f=fixture(),entry=f.compatibility('lantern_nurseries',{delta:3,cold}),raw=plain(entry),groups=stubPassingMatrix(f,[entry]);
+    const result=f.api.run(),scope=f.api.defaultPolicyQualification(entry);
+    assert.equal(groups.length,8);assert.equal(result.parityMatrix.completed,true);assert.equal(result.parityMatrix.failures.length,0);
+    assert.equal(scope.rgbDiagnosticOnly,true);assert.equal(scope.rgbBoundEnforced,false);assert.equal(scope.alphaMaterialExact,true);assert.equal(scope.accepted,true);
+    assert.equal(entry[cold?'coldDefaultCompatibility':'defaultCompatibility'].qualified,false);
+    assert.deepEqual(plain(entry),raw,'scope must not rewrite the observed difference or its raw qualified:false');
+    assert.deepEqual(plain(result.expansionDefaultRgbDiagnostics),[raw]);
+    assert.deepEqual(plain(result.legacyPolicyNegativeControls.map(x=>x.accepted)),[true,false,false,false,false]);
+    assert.equal(result.defaultCompatibilityScope.alphaAndMaterialsExactForAllRooms,true);
+  }
+});
+
+test('new-room alpha and material differences remain fatal in warm and cold default references',()=>{
+  for(const cold of [false,true])for(const change of [{channel:0,component:3,delta:-1},{channel:1,component:0,delta:1},{channel:2,component:0,delta:1}]){
+    const f=fixture(),entry=f.compatibility('lantern_nurseries',{...change,cold}),groups=stubPassingMatrix(f,[entry]);
+    assert.equal(f.api.defaultPolicyQualification(entry).alphaMaterialExact,false);
+    assert.throws(()=>f.api.run(),/default-legacy compatibility bound in 1 room\/size cases/);
+    assert.equal(groups.length,8);assert.deepEqual(plain(f.context.__staticRasterDiagnostics.legacyDefaultPolicyRejected),[plain(entry)]);
+    assert.equal(f.context.__staticRasterDiagnostics.matrix.failures.length,0,'default material rejection is separate from selected-policy pixel failures');
+  }
+});
+
+test('unknown or incomplete compatibility evidence cannot pass the final matrix gate',()=>{
+  for(const kind of ['unknown','missing-cold','missing-alpha']){
+    const f=fixture(),entry=f.compatibility(kind==='unknown'?'unqualified_new_room':'lantern_nurseries');
+    if(kind==='missing-cold')delete entry.coldDefaultCompatibility;
+    if(kind==='missing-alpha')delete entry.defaultCompatibility.textures.color.channelBytes;
+    const groups=stubPassingMatrix(f,[entry]);
+    assert.throws(()=>f.api.run(),/default-legacy compatibility bound in 1 room\/size cases/);
+    assert.equal(groups.length,8);assert.equal(f.api.defaultPolicyQualification(entry).accepted,false);
+  }
+});
+
+test('a new-room frozen selected-policy mismatch remains fatal despite diagnostic-only default RGB',()=>{
+  const f=fixture(),entry=f.compatibility('lantern_nurseries',{delta:3}),builders=[];
+  f.api.replace({reference(builder){builders.push(builder);return cloneMaps(f.wanted)}});
+  stubPassingMatrix(f,[entry],{expansionFailure:true});
+  assert.throws(()=>f.api.run(),/native parity matrix rejected 1\/8 cases/);
+  assert(builders.includes(f.api.legacyPolicyBuild),'targeted parity must invoke the independent frozen selected-policy builder');
+  const diagnostic=f.context.__staticRasterDiagnostics;
+  assert.equal(diagnostic.matrix.completed,true);assert.equal(diagnostic.matrix.failures.length,1);
+  assert.equal(diagnostic.matrix.failures[0].room,'lantern_nurseries');
+  assert.equal(diagnostic.matrix.cases.at(-1).parityPassed,false);
+  assert.equal(diagnostic.matrix.cases.at(-1).diagnosticRepair.outsideMeasuredWork,true);
+  assert.equal(diagnostic.matrixResult.expansionDefaultRgbDiagnostics[0].defaultCompatibility.qualified,false);
+});
+
+test('targeted Nursery native-case orchestration edits both implicated cells and undoes with the independent oracle',()=>{
+  // This executes the real case driver with lightweight command adapters. Its
+  // actual Canvas/WebGL byte comparisons run only in the genuine browser gate.
+  const f=fixture(),actions=[],stack=[],key='lantern_nurseries';
+  const sourceMaps={rooms:{[key]:{path_cells:[[1,8]],water:[],walls:[],bridge_cells:[],decor_exclusions:[],blocker_styles:{},large_trees:[]}}},original=JSON.stringify(sourceMaps);
+  const Room=class{constructor(index,spec,maps){const r=maps.rooms[spec.key];this.key=spec.key;this.index=index;
+    for(const [field,name] of [['walls','walls'],['water','water'],['path_cells','paths'],['bridge_cells','bridgeCells'],['decor_exclusions','decorExclusions']])this[name]=new Set(r[field].map(t=>t.join(',')));
+    this.border=new Set();this.blockerStyles=r.blocker_styles;this.largeTrees=r.large_trees;
+  }};
+  f.context.Room=Room;f.game.storyData={rooms:[{key}]};
+  const e=f.context.rmfEditor,rebind=()=>{f.game.room=f.game.rooms[0]=new Room(0,{key},f.game.maps)};
+  f.game.enterRoom=()=>{rebind();f.art.transformedNormal('lamp')};e.rawRoom=()=>f.game.maps.rooms[key];
+  e.undoOne=()=>{if(!stack.length)return false;f.game.maps.rooms[key]=stack.pop();rebind();actions.push({undo:true});return true};
+  f.api.replace({setNative(w,h){f.game.renderer.nativeW=w;f.game.renderer.nativeH=h},
+    transaction(_label,action){stack.push(structuredClone(e.rawRoom()));action()},
+    paint(kind,x,y){const r=e.rawRoom();r.path_cells=r.path_cells.filter(t=>t[0]!==x||t[1]!==y);r.water=r.water.filter(t=>t[0]!==x||t[1]!==y);r[kind==='water'?'water':'path_cells'].push([x,y]);rebind();actions.push({kind,tile:[x,y]})},
+    measured(label,action,mode,options){assert.equal(mode,'patch');assert.equal(options.referenceBuilder,f.api.legacyPolicyBuild);action();return{label,commandFlowOnly:true}}
+  });
+  const result=plain(f.api.expansionNaturalCases(sourceMaps));
+  assert.deepEqual(result[0].native,[997,563]);assert.equal(result[0].cases.length,4);
+  assert.deepEqual(actions,[{kind:'water',tile:[1,8]},{undo:true},{kind:'path',tile:[5,5]},{undo:true}]);
+  assert.deepEqual(result[0].cases.map(x=>x.pixel),[[44,352],[44,352],[133,423],[133,423]]);
+  for(const row of result[0].cases){const [x,y]=row.pixel;assert.deepEqual([Math.floor((x+.5)*640/997/16),Math.floor((563-1-y+.5)*360/563/16)],row.tile)}
+  assert.equal(JSON.stringify(f.game.maps),original);assert.equal(JSON.stringify(sourceMaps),original);assert.equal(stack.length,0);
 });
 
 console.log('Static native matrix orchestration PASS ('+passed+' scenarios; synthetic byte/control-flow checks, not native raster evidence).');

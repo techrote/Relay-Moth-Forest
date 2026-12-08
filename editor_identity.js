@@ -9,7 +9,7 @@
     moth:'moth_pickups',
     robot:'decor_robots',
     wildlife:'creature_groups',
-    mini:'mini_robot_groups'
+    mini:'mini_robot_groups',machine:'environment.nodes',resident:'environment.residents',habitat:'environment.habitats'
   });
 
   function entries(maps,type){
@@ -17,7 +17,8 @@
     if(!field)return[];
     const out=[];
     for(const [roomKey,room] of Object.entries(maps?.rooms||{})){
-      for(const obj of room?.[field]||[]){
+      const rows=field.split('.').reduce((v,k)=>v?.[k],room);
+      for(const obj of Array.isArray(rows)?rows:[]){
         const id=String(obj?.id||'').trim();
         if(id)out.push({type,roomKey,id,obj});
       }

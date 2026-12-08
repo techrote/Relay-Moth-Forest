@@ -52,6 +52,7 @@
           <button data-editor-category="wildlife">WILDLIFE</button>
           <button data-editor-category="mini">MINI ROBOTS</button>
           <button data-editor-category="ambient">AMBIENT</button>
+          <button data-editor-category="forest">LIVING FOREST</button>
         </div>
         <input id="editorPaletteSearch" placeholder="filter palette…" autocomplete="off">
         <div id="editorPaletteGrid"></div>
@@ -219,6 +220,12 @@
       <label>Orbit chaos <input type="number" min="0" max="2" step="0.05" data-gfx="mothChaos"></label>
       <div class="settingsNote">Values are editable directly. Ambient light fades from INITIAL to COMPLETE after the room's final objective. Press B during play to force the complete-light state globally.</div>
     </section>
+    <section>
+      <h3>LIVING FOREST</h3>
+      <label class="toggleRow">Spores and glimmers <input type="checkbox" data-gfx="forestAtmosphere"></label>
+      <label>Forest detail <input type="number" min="0" max="3" step="1" data-gfx="forestDetail"></label>
+      <div class="settingsNote">Detail controls ambient accents. Machines and inhabitants remain visible at every setting.</div>
+    </section>
   </div>
   <div class="settingsFooter"><button id="resetGraphics">RESET DEFAULTS</button><button data-close="graphicsMenu">CLOSE</button></div>
 </div>
@@ -269,9 +276,13 @@
 <script src="foliagefx.js"></script>
 <script src="procedural_decor.js"></script>
 <script src="static_terrain.js"></script>
+<script src="forest_life.js"></script>
+<script src="forest_presentation.js"></script>
+<script src="forest_validation.js"></script>
 <script src="editor_identity.js"></script>
 <script src="editor_validation.js"></script>
 <script src="editor.js"></script>
+<script src="forest_editor.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

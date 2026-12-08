@@ -2562,6 +2562,220 @@
         ]
       },
       "count": 174
+    },
+    "living_forest": {
+      "image": "assets/sprites_living_forest.png",
+      "bump_image": "assets/sprites_living_forest_bump.png",
+      "size": [
+        2048,
+        1280
+      ],
+      "regions": {
+        "forest_nursery_bed": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "forest_lantern_stalk": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "forest_signal_dish": [
+          512,
+          0,
+          256,
+          256
+        ],
+        "forest_relay_tower": [
+          768,
+          0,
+          256,
+          256
+        ],
+        "forest_pump_house": [
+          1024,
+          0,
+          256,
+          256
+        ],
+        "forest_millwheel": [
+          1280,
+          0,
+          256,
+          256
+        ],
+        "forest_sluice": [
+          1536,
+          0,
+          256,
+          256
+        ],
+        "forest_observatory": [
+          1792,
+          0,
+          256,
+          256
+        ],
+        "forest_mycelial_canopy": [
+          0,
+          256,
+          256,
+          256
+        ],
+        "forest_mycelial_bud": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "forest_automaton": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "forest_automaton_eye": [
+          768,
+          256,
+          256,
+          256
+        ],
+        "forest_reservoir_lantern": [
+          1024,
+          256,
+          256,
+          256
+        ],
+        "forest_relay_arch": [
+          1280,
+          256,
+          256,
+          256
+        ],
+        "forest_heart_cradle": [
+          1536,
+          256,
+          256,
+          256
+        ],
+        "forest_heart_rotor": [
+          1792,
+          256,
+          256,
+          256
+        ],
+        "forest_copper_reed": [
+          0,
+          512,
+          256,
+          256
+        ],
+        "forest_seed_lantern": [
+          256,
+          512,
+          256,
+          256
+        ],
+        "forest_tool_stand": [
+          512,
+          512,
+          256,
+          256
+        ],
+        "forest_water_channel": [
+          768,
+          512,
+          256,
+          256
+        ],
+        "forest_signal_plate": [
+          1024,
+          512,
+          256,
+          256
+        ],
+        "forest_clockwork_beetle": [
+          1280,
+          512,
+          256,
+          256
+        ],
+        "forest_sapling": [
+          1536,
+          512,
+          256,
+          256
+        ],
+        "forest_watering_can": [
+          1792,
+          512,
+          256,
+          256
+        ],
+        "forest_survey_flag": [
+          0,
+          768,
+          256,
+          256
+        ],
+        "forest_winding_key": [
+          256,
+          768,
+          256,
+          256
+        ],
+        "forest_hand_lantern": [
+          512,
+          768,
+          256,
+          256
+        ],
+        "forest_piston": [
+          768,
+          768,
+          256,
+          256
+        ],
+        "forest_nursery_dormant": [
+          1024,
+          768,
+          256,
+          256
+        ],
+        "forest_sapling_dormant": [
+          1280,
+          768,
+          256,
+          256
+        ],
+        "forest_teacups": [
+          1536,
+          768,
+          192,
+          192
+        ],
+        "forest_paper_moth": [
+          1792,
+          768,
+          192,
+          192
+        ],
+        "forest_notebook": [
+          0,
+          1024,
+          192,
+          192
+        ],
+        "forest_tide_gauge": [
+          256,
+          1024,
+          192,
+          192
+        ]
+      }
     }
   },
   "notes": [

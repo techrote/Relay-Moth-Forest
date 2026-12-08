@@ -234,5 +234,82 @@
     "Bridge-build effects use params to communicate segment progress and horizontal construction direction.",
     "All v3.91 special effects resolve their base colour through dedicated EFFECTS-channel LUT elements.",
     "v3.99: Space/pulse has an independent fx_pulse LUT base colour and a transient emissive light."
-  ]
+  ],
+  "forest_atmospheres": {
+    "schema": "relay-moth-forest-atmosphere/v1",
+    "presets": {
+      "nursery": {
+        "element": "tree_lights",
+        "index": 224,
+        "secondary": "far_forest",
+        "secondary_index": 210,
+        "spores": 12,
+        "mist": 0.08,
+        "radius": 40
+      },
+      "signal": {
+        "element": "moth_spark",
+        "index": 182,
+        "secondary": "tree_metal",
+        "secondary_index": 164,
+        "spores": 8,
+        "mist": 0.11,
+        "radius": 42
+      },
+      "mill": {
+        "element": "fx_water",
+        "index": 214,
+        "secondary": "tree_lights",
+        "secondary_index": 191,
+        "spores": 6,
+        "mist": 0.12,
+        "radius": 44
+      },
+      "observatory": {
+        "element": "fx_magic",
+        "index": 218,
+        "secondary": "moth_wings",
+        "secondary_index": 185,
+        "spores": 18,
+        "mist": 0.1,
+        "radius": 46
+      },
+      "automata": {
+        "element": "tree_lights",
+        "index": 192,
+        "secondary": "far_forest",
+        "secondary_index": 166,
+        "spores": 8,
+        "mist": 0.07,
+        "radius": 43
+      },
+      "reservoir": {
+        "element": "fx_water",
+        "index": 232,
+        "secondary": "moth_spark",
+        "secondary_index": 199,
+        "spores": 10,
+        "mist": 0.14,
+        "radius": 48
+      },
+      "cathedral": {
+        "element": "moth_spark",
+        "index": 232,
+        "secondary": "fx_magic",
+        "secondary_index": 214,
+        "spores": 14,
+        "mist": 0.08,
+        "radius": 46
+      },
+      "heart": {
+        "element": "tree_lights",
+        "index": 242,
+        "secondary": "fx_magic",
+        "secondary_index": 228,
+        "spores": 16,
+        "mist": 0.06,
+        "radius": 52
+      }
+    }
+  }
 }
