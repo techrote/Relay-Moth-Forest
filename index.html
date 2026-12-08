@@ -72,6 +72,14 @@
       <div id="roomSubtitle"></div>
       <div id="roomLead"></div>
     </div>
+    <section id="forestEncounterPanel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="forestEncounterTitle">
+      <div id="forestEncounterTitle"></div>
+      <p id="forestEncounterPrompt"></p>
+      <div id="forestEncounterOptions"></div>
+      <p id="forestEncounterResult" aria-live="polite"></p>
+      <div class="forestEncounterActions"><button id="forestEncounterConfirm">SET ROUTE</button><button id="forestEncounterCancel">LEAVE FOR NOW</button></div>
+      <div class="forestEncounterHint">arrows / D-pad: choose · Space / Enter / A: set · Escape / B: leave</div>
+    </section>
     <div id="objectiveHud"></div>
     <div id="mothHud">✦ 2</div>
     <button id="levelButton" title="Level select / save controls">☰</button>
@@ -277,6 +285,7 @@
 <script src="procedural_decor.js"></script>
 <script src="static_terrain.js"></script>
 <script src="forest_life.js"></script>
+<script src="forest_encounters.js"></script>
 <script src="forest_presentation.js"></script>
 <script src="forest_validation.js"></script>
 <script src="editor_identity.js"></script>

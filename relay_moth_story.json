@@ -358,7 +358,7 @@
       "intro": [
         "The eastern path ends in a sheltered nursery. Small robots have kept the pots tidy through a very long night.",
         "A water clock rests beside the lower pool. Its copper line leads to a sleeping seedbed, then a moth roost between the trees.",
-        "Stand beside a waiting mechanism and send a gentle pulse. The gardeners will know what to do next."
+        "Inspect the water clock and choose where its drip should go. The long copper pipe reaches the dry seedbeds; the short loop returns to the pool. There is no wrong turn you cannot change. Then wake the flowers and their moth roost."
       ],
       "prompt": "Prime the water clock, wake the seedbed, then invite the moth roost to answer.",
       "complete_line": "The nursery opens its little lantern flowers. A warm path climbs north between the trees.",
@@ -375,9 +375,33 @@
           "kind": "beacon",
           "label": "WATER CLOCK",
           "required": 1,
-          "complete_line": "The water clock begins its patient drip. A gardener reaches for a watering can.",
-          "hint": "The water clock waits beside the lower irrigation pool.",
-          "interaction": "pulse"
+          "complete_line": "The water clock sends a patient drip to the seedbeds. A gardener reaches for a watering can.",
+          "hint": "Inspect the water clock beside the lower pool, then direct its drip towards the seedbeds.",
+          "interaction": "pulse",
+          "encounter": {
+            "schema": "relay-moth-encounter/v1",
+            "kind": "selector",
+            "node": "nursery-clock",
+            "prompt": "The water clock has two gentle routes. The dry seedbeds are waiting beyond the copper pipe. Where should its first drip go?",
+            "options": [
+              {
+                "id": "recirculate",
+                "label": "Return to the holding pool",
+                "target": null,
+                "completes": false,
+                "preview": "The short return loop keeps the water beside the clock.",
+                "result": "Water circles back into the holding pool. The seedbeds are still dry; inspect the valve whenever you like."
+              },
+              {
+                "id": "seedbeds",
+                "label": "Feed the seedbeds",
+                "target": "nursery-bed",
+                "completes": true,
+                "preview": "The long copper line leads to the sleeping seedbeds.",
+                "result": "A slow drip follows the copper line to the seedbeds. The water clock can keep this rhythm on its own."
+              }
+            ]
+          }
         },
         {
           "object_id": "nursery_bloom",
@@ -410,7 +434,8 @@
           "required": 1,
           "complete_line": "Someone has labelled this tiny pot: FOR A VERY SMALL TREE.",
           "hint": "A small pot hides beside the southern hedge.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "seed"
         },
         {
           "object_id": "nursery_paper_wings",
@@ -419,7 +444,8 @@
           "required": 1,
           "complete_line": "A paper moth folded by a gardener rocks in the warm air.",
           "hint": "An old gift rests in the quiet northeast alcove.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "greet"
         }
       ]
     },
@@ -431,7 +457,7 @@
       "intro": [
         "The garden is full of small dishes, each listening in a slightly different direction.",
         "A tuning fork leans towards a receiver. Beyond it, a tall transmitter is wrapped in ivy. Their copper lines have not forgotten where they lead.",
-        "Wake the fork, then the receiver and transmitter. The moths can carry a greeting without anyone having to follow in formation."
+        "Wake the western fork, then inspect the ivy receiver. You may listen to the old western echo or turn its dish towards the eastern transmitter. Its moving light shows where the note is going."
       ],
       "prompt": "Tune the listening fork, open the receiver, then wake the old transmitter.",
       "complete_line": "A patient greeting travels across the garden. The eastern gate listens back.",
@@ -458,11 +484,35 @@
           "label": "IVY RECEIVER",
           "required": 1,
           "complete_line": "The receiver catches the note and sends it along a copper branch.",
-          "hint": "The dish needs the listening fork.",
+          "hint": "After waking the fork, inspect the receiver and face the waiting eastern transmitter.",
           "requires": [
             "signal_fork"
           ],
-          "interaction": "pulse"
+          "interaction": "pulse",
+          "encounter": {
+            "schema": "relay-moth-encounter/v1",
+            "kind": "selector",
+            "node": "signal-dish",
+            "prompt": "The ivy receiver can face the old echo to the west or the waiting transmitter to the east. Follow the note onwards when you are ready.",
+            "options": [
+              {
+                "id": "old_echo",
+                "label": "Listen to the western echo",
+                "target": "signal-echo",
+                "completes": false,
+                "preview": "A remembered hello travels back towards the little western receiver.",
+                "result": "The dish catches an old hello from the west. It is a lovely detour; the eastern transmitter is still waiting."
+              },
+              {
+                "id": "transmitter",
+                "label": "Answer the eastern transmitter",
+                "target": "signal-tower",
+                "completes": true,
+                "preview": "The eastern copper branch carries the note onwards to the mills.",
+                "result": "The receiver faces the eastern transmitter. A travelling note finds the next listening branch."
+              }
+            ]
+          }
         },
         {
           "object_id": "signal_tower",
@@ -484,7 +534,8 @@
           "complete_line": "The receiver remembers a message: I AM STILL HERE. The next reply has room for a new voice.",
           "hint": "A tiny receiver is tucked behind the western leaves.",
           "optional": true,
-          "interaction": "pulse"
+          "interaction": "pulse",
+          "discovery_response": "listen"
         },
         {
           "object_id": "signal_cups",
@@ -493,7 +544,8 @@
           "required": 1,
           "complete_line": "Two cups have been kept side by side. One is always a little warmer.",
           "hint": "A quiet shelf waits in the southeast corner.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "greet"
         }
       ]
     },
@@ -565,7 +617,8 @@
           "complete_line": "Three water drops play a tune on a row of forgotten spoons.",
           "hint": "Listen beside the far-bank reeds.",
           "optional": true,
-          "interaction": "pulse"
+          "interaction": "pulse",
+          "discovery_response": "chime"
         }
       ]
     },
@@ -616,10 +669,22 @@
           "label": "WAITING TELESCOPE",
           "required": 1,
           "complete_line": "The telescope answers with a constellation shaped like a small wandering moth.",
-          "hint": "After waking the lens, approach the telescope and look.",
+          "hint": "Stand beside the telescope and let the answering sky come into focus.",
           "requires": [
             "observatory_lens"
-          ]
+          ],
+          "encounter": {
+            "schema": "relay-moth-encounter/v1",
+            "kind": "observe",
+            "node": "observatory-scope",
+            "duration": 1.2,
+            "prompt": "Stand beside the telescope and let the answering sky come into focus.",
+            "lines": [
+              "The telescope finds the glow in the living mirror.",
+              "A small constellation draws itself into focus.",
+              "The distant lights answer, quietly, in their own time."
+            ]
+          }
         },
         {
           "object_id": "observatory_first_drawing",
@@ -628,7 +693,8 @@
           "required": 1,
           "complete_line": "A very old drawing of a star has six careful legs and two antennae.",
           "hint": "An abandoned notebook rests behind the western fungi.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "listen"
         },
         {
           "object_id": "observatory_leaf_moon",
@@ -676,10 +742,22 @@
           "label": "SLEEPING AUTOMATON",
           "required": 1,
           "complete_line": "The automaton opens its little window-eyes and starts a slow breathing rhythm.",
-          "hint": "After lighting the lamp, walk up to the automaton and let it notice you.",
+          "hint": "Stand beside the automaton. It will notice its visitor without being hurried.",
           "requires": [
             "grove_nightlamp"
-          ]
+          ],
+          "encounter": {
+            "schema": "relay-moth-encounter/v1",
+            "kind": "observe",
+            "node": "grove-automaton",
+            "duration": 1.4,
+            "prompt": "Stand beside the automaton. It will notice its visitor without being hurried.",
+            "lines": [
+              "A window-eye opens beneath the ferns.",
+              "The automaton looks towards its visitor and takes a slow breath.",
+              "Its little guardians relax. A friend has come to visit."
+            ]
+          }
         },
         {
           "object_id": "grove_greeting",
@@ -701,7 +779,8 @@
           "required": 1,
           "complete_line": "A guardian has planted a flower in a chipped teacup.",
           "hint": "Look beside the quiet southwest root.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "seed"
         },
         {
           "object_id": "grove_sleep_schedule",
@@ -710,7 +789,8 @@
           "required": 1,
           "complete_line": "The schedule reads: REST, REST, LISTEN FOR FRIENDS, REST.",
           "hint": "A small service hatch hides behind the upper ferns.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "rest"
         }
       ]
     },
@@ -783,7 +863,8 @@
           "required": 1,
           "complete_line": "A lantern boat makes a small circle near the shore. Someone has tied it safely to a reed.",
           "hint": "A quiet light waits beyond the southern causeway.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "greet"
         }
       ]
     },
@@ -846,7 +927,8 @@
           "complete_line": "A row of tiny bell shells plays a song too quiet for large machines.",
           "hint": "Listen behind the southwest roots.",
           "optional": true,
-          "interaction": "pulse"
+          "interaction": "pulse",
+          "discovery_response": "chime"
         },
         {
           "object_id": "cathedral_last_builder",
@@ -867,7 +949,7 @@
       "intro": [
         "The heart is much smaller than anyone expected.",
         "It is not a great engine. It is a cradle of seeds, cups, little tools and carefully saved signals. Every place you helped has left one soft rhythm here.",
-        "Wake its breath and its memory in either order. Then stand beside the cradle and send one last gentle pulse. Nothing will ask your friends to stay behind."
+        "Wake its breath and its memory in either order. Then stand beside the cradle and send one last gentle pulse. Stay for its answer or keep walking; a second pulse skips to the conclusion. Nothing will ask your friends to stay behind."
       ],
       "prompt": "Wake the breath and memory of the forest, then greet its little heart.",
       "complete_line": "The forest keeps its own gentle rhythm now. Every path remains yours to wander.",
@@ -917,7 +999,8 @@
           "required": 1,
           "complete_line": "The first lantern seed is no bigger than a button. It has a very patient label.",
           "hint": "A tiny pot waits in the northwest grove.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "seed"
         },
         {
           "object_id": "heart_spare_seat",
@@ -926,7 +1009,8 @@
           "required": 1,
           "complete_line": "A little tool waits beside the heart for whoever arrives next. Its handle has never been too large for a small hand.",
           "hint": "A tidy tool stand waits beyond the eastern roots.",
-          "optional": true
+          "optional": true,
+          "discovery_response": "greet"
         }
       ]
     }
@@ -956,6 +1040,11 @@
         "The water clocks tick. The lantern gardens open. The old machines make room for the little ones.",
         "Your moths have carried the song from branch to branch, and every friend has brought a different small rhythm.",
         "The heart does not need you to keep turning it. Stay a while, or wander back. The forest will remember."
+      ],
+      "sequence": [
+        "A patient drip from the nursery joins the little heart.",
+        "The mills, the listening gardens and the sleepy grove answer in their own rhythms.",
+        "Every small light keeps its place. The forest can carry its song from here."
       ]
     }
   }

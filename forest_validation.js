@@ -1,6 +1,7 @@
 'use strict';
 (function(root,factory){const api=factory();if(typeof module!=='undefined'&&module.exports)module.exports=api;root.RelayForestValidation=api})(typeof globalThis!=='undefined'?globalThis:window,function(){
   const SCHEMA='relay-moth-environment/v1';
+  const encounters=typeof RelayForestEncounters!=='undefined'?RelayForestEncounters:(typeof require==='function'?require('./forest_encounters.js'):null);
   const kinds=['nursery','relay','pump','observatory','automaton','sluice','heart','plant','lamp'];
   const profiles=['gardener','mechanic','surveyor','lantern','guardian','scavenger'];
   const habitats=['moth','firefly','rabbit','squirrel','cat','gnome','pixie','mushroom_pixie'];
@@ -13,6 +14,8 @@
       const id=obj?.object_id;if(typeof id!=='string'||!id||all.has(id))emit('FOREST_OBJECTIVE_ID',sp.key,'Story objective IDs must be nonempty and unique.',{type:'objective',id});else all.set(id,{obj,room:sp.key});
       if(obj?.interaction!=null&&!['visit','pulse'].includes(obj.interaction))emit('FOREST_INTERACTION',sp.key,'Interaction must be visit or pulse.',{type:'objective',id});
       if(obj?.optional!=null&&typeof obj.optional!=='boolean')emit('FOREST_OPTIONAL',sp.key,'Optional flag must be boolean.',{type:'objective',id});
+      if(obj?.discovery_response!=null&&(!obj.optional||!['seed','listen','greet','chime','rest'].includes(obj.discovery_response)))emit('FOREST_DISCOVERY_RESPONSE',sp.key,'Discovery responses must use a supported local gesture on an optional encounter.',{type:'objective',id});
+      if(obj?.encounter){const rawNodes=maps?.rooms?.[sp.key]?.environment?.nodes,nodes=new Set((Array.isArray(rawNodes)?rawNodes:[]).map(n=>n?.id));for(const message of encounters?.errors(obj.encounter,nodes,obj)||['Encounter validator unavailable.'])emit('FOREST_ENCOUNTER',sp.key,message,{type:'objective',id});}
       if(obj?.requires!=null&&!Array.isArray(obj.requires))emit('FOREST_PREREQUISITES',sp.key,'Prerequisites must be an explicit list.',{type:'objective',id});
     }
     for(const [id,{obj,room}] of all)for(const dep of Array.isArray(obj.requires)?obj.requires:[]){
@@ -23,6 +26,7 @@
     function visit(id){if(visiting.has(id)){emit('FOREST_PREREQUISITE_CYCLE',all.get(id)?.room,'Restoration prerequisites contain a cycle.',{type:'objective',id});return}if(visited.has(id)||!all.has(id))return;visiting.add(id);for(const dep of Array.isArray(all.get(id).obj.requires)?all.get(id).obj.requires:[])if(typeof dep==='string')visit(dep);visiting.delete(id);visited.add(id)}
     for(const id of all.keys())visit(id);
     if(story?.campaign){if(story.campaign.schema!=='relay-moth-campaign/v1')emit('FOREST_CAMPAIGN_SCHEMA',null,'Unknown campaign schema.');if(!all.has(story.campaign.completion_object))emit('FOREST_ENDING',null,'Campaign ending must refer to a story objective.')}
+    const sequence=story?.campaign?.ending?.sequence;if(sequence!=null&&(!Array.isArray(sequence)||sequence.length<2||sequence.length>6||sequence.some(s=>typeof s!=='string'||!s.trim()||s.length>180)))emit('FOREST_CONCLUSION_SEQUENCE',null,'Conclusion needs two to six concise stages.');
     const persistent=new Map();
     for(const [roomKey,room] of Object.entries(maps?.rooms||{})){
       const env=room?.environment;if(env==null)continue;

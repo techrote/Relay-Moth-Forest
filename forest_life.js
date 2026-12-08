@@ -117,7 +117,7 @@
       const remembered=this.memory.get(this.roomKey),records=new Map(list(remembered&&remembered.residents,LIMITS.residents).map(x=>[x.id,x]));
       for(const raw of list(env.residents,LIMITS.residents)){
         if(!raw||!id(raw.id)||this.residentById.has(raw.id)||!own(PROFILES,raw.profile)||!tile(raw.tile)){this._diagnostic('Invalid or duplicate resident');continue;}
-        const t=tile(raw.tile),p=PROFILES[raw.profile],a={id:raw.id,name:label(raw.name,raw.id),profile:raw.profile,archetype:raw.profile,variant:label(raw.variant,'ivy'),homeX:t[0]*16+8,homeY:t[1]*16+8,spawnX:t[0]*16+8,spawnY:t[1]*16+8,homeRadius:clamp(finite(raw.home_radius,38),8,112),workNode:id(raw.work_node),x:t[0]*16+8,y:t[1]*16+8,vx:0,vy:0,tx:t[0]*16+8,ty:t[1]*16+8,lookX:t[0]*16+8,lookY:t[1]*16+8,rng:hash(this.roomKey+raw.id),phase:(hash(raw.id)%6283)/1000,gait:0,state:'rest',task:'rest',intent:'',gesture:'',carrying:'',partner:'',think:0,taskUntil:0,reactUntil:0,cooldown:0,socialCooldown:0,watchCooldown:0,stuck:0,decision:0,hidden:false,lastX:t[0]*16+8,lastY:t[1]*16+8,speed:p.speed,curiosity:p.curiosity};
+        const t=tile(raw.tile),p=PROFILES[raw.profile],a={id:raw.id,name:label(raw.name,raw.id),profile:raw.profile,archetype:raw.profile,variant:label(raw.variant,'ivy'),homeX:t[0]*16+8,homeY:t[1]*16+8,spawnX:t[0]*16+8,spawnY:t[1]*16+8,homeRadius:clamp(finite(raw.home_radius,38),8,112),workNode:id(raw.work_node),x:t[0]*16+8,y:t[1]*16+8,vx:0,vy:0,tx:t[0]*16+8,ty:t[1]*16+8,lookX:t[0]*16+8,lookY:t[1]*16+8,rng:hash(this.roomKey+raw.id),phase:(hash(raw.id)%6283)/1000,gait:0,state:'rest',task:'rest',intent:'',gesture:'',carrying:'',partner:'',think:0,taskUntil:0,reactUntil:0,cooldown:0,socialCooldown:0,watchCooldown:0,stuck:0,decision:0,hidden:false,lastX:t[0]*16+8,lastY:t[1]*16+8,speed:p.speed,curiosity:p.curiosity,routineStage:'rest',stageElapsed:0,stageDuration:1,taskStarted:0,workCycles:0,returningHome:false};
         a.think=rnd(a)*.4;a.taskUntil=.3+rnd(a);
         const saved=records.get(a.id);
         if(saved&&saved.spawnX===a.spawnX&&saved.spawnY===a.spawnY&&saved.profile===a.profile&&saved.workNode===a.workNode&&this._clear(saved.x,saved.y)){
@@ -186,7 +186,36 @@
       else a.stuck=Math.max(0,a.stuck-dt*2);
       return false;
     }
-    _setTask(a,task,seconds,gesture=''){a.task=a.state=task;a.taskUntil=this.clock+seconds;a.gesture=gesture;a.think=this.clock+.25;}
+    _setTask(a,task,seconds,gesture=''){a.task=a.state=task;a.taskUntil=this.clock+seconds;a.taskStarted=this.clock;a.gesture=gesture;a.think=this.clock+.25;}
+    _workTarget(a,node){
+      // Stable work approach: a bounded ring, nearest clear reachable side.
+      const preferred=hash(a.id+node.id)%8,candidates=[];
+      for(let k=0;k<8;k++){const angle=((preferred+k)%8)*Math.PI/4,x=node.x+Math.cos(angle)*17,y=node.y+Math.sin(angle)*17;
+        if(Math.hypot(x-a.homeX,y-a.homeY)<=a.homeRadius&&this._clear(x,y))candidates.push({x,y,d:Math.hypot(x-a.x,y-a.y)+k*.12});}
+      candidates.sort((x,y)=>x.d-y.d);if(!candidates.length)return false;
+      a.tx=candidates[0].x;a.ty=candidates[0].y;return true;
+    }
+    _routinePose(a){
+      const elapsed=Math.max(0,this.clock-finite(a.taskStarted,this.clock)),duration=Math.max(.01,a.taskUntil-finite(a.taskStarted,this.clock));
+      const work=['tend','maintain','repair','observe','illuminate','guard','inspect','forage','offer'].includes(a.task);
+      if(a.task==='travel'){a.routineStage='approach';a.stageElapsed=elapsed;a.stageDuration=duration;}
+      else if(work){const prepare=Math.min(.45,duration*.2),settle=Math.min(.5,duration*.22);
+        if(elapsed<prepare){a.routineStage='prepare';a.stageElapsed=elapsed;a.stageDuration=prepare;}
+        else if(elapsed<duration-settle){a.routineStage='work';a.stageElapsed=elapsed-prepare;a.stageDuration=Math.max(.01,duration-prepare-settle);}
+        else{a.routineStage='settle';a.stageElapsed=Math.max(0,elapsed-duration+settle);a.stageDuration=settle;}
+      }else{a.routineStage=a.task==='sleep'?'rest':a.task;a.stageElapsed=elapsed;a.stageDuration=duration;}
+    }
+    noticeDiscovery(objective,x,y,kind){
+      if(!id(objective)||!Number.isFinite(x)||!Number.isFinite(y)||!['seed','listen','greet','chime','rest'].includes(kind))return false;
+      let count=0;
+      for(const a of this.residents){if(count>=2)break;if(a.hidden||a.partner||Math.hypot(a.x-x,a.y-y)>96)continue;
+        a.lookX=x;a.lookY=y;a.reactUntil=this.clock+2.1;
+        this._setTask(a,'watch',2.1,kind==='rest'?'sleep':kind==='listen'?'scan':kind==='chime'?'nod':kind==='seed'?'look':'wave');count++;
+      }
+      // Local responses leave actor identity and carried ownership untouched.
+      for(const n of this.nodes)if(Math.hypot(n.x-x,n.y-y)<56){n.signal=1;this._emit(n);break;}
+      this._event('discovery',{objective,kind,residents:count});return true;
+    }
     _beginSocial(a){
       if(this.interactions.length>=LIMITS.interactions||a.socialCooldown>this.clock||a.partner||a.reactUntil>this.clock)return false;
       let probes=0;
@@ -207,13 +236,18 @@
       // Pulses and social gestures may pause a trip. Keep its target and intent:
       // a scavenger must reach home before handing over its carried fragment.
       if(a.intent&&Math.hypot(a.tx-a.x,a.ty-a.y)>3){this._setTask(a,'travel',.5);return;}
-      if(a.intent){const intent=a.intent;a.intent='';if(intent==='forage'){a.carrying='copper';this._setTask(a,'forage',2,'search');return;}if(intent==='observe'){this._setTask(a,'observe',3,'scan');return;}if(intent==='return'){a.carrying='';this._setTask(a,'offer',1.8,'offer');return;}}
+      if(a.intent){const intent=a.intent;a.intent='';if(intent==='forage'){if(!a.carrying){a.carrying='copper';this._event('found',{resident:a.id,payload:'copper'});}this._setTask(a,'forage',2,'search');return;}if(intent==='observe'){this._setTask(a,'observe',3,'scan');return;}if(intent==='return'){if(a.carrying)this._event('delivered',{resident:a.id,payload:a.carrying});a.carrying='';this._setTask(a,'offer',1.8,'offer');return;}}
+      if(a.returningHome){a.returningHome=false;this._setTask(a,'rest',p.rest+1,'rest');return;}
+      if(['tend','maintain','repair','inspect'].includes(a.task)&&++a.workCycles%3===0&&Math.hypot(a.x-a.homeX,a.y-a.homeY)>6){
+        if(this._target(a,a.homeX,a.homeY)){a.returningHome=true;this._setTask(a,'travel',.7,a.carrying?'carry':'');return;}
+      }
       const player=this._context.player;
       if(player&&a.cooldown<=this.clock&&dist2(a,player)<40**2&&!this.residents.some(b=>b!==a&&b.task==='greet')){a.cooldown=this.clock+14+rnd(a)*9;a.lookX=player.x;a.lookY=player.y;this._setTask(a,'greet',1.1,'wave');return;}
       if(rnd(a)<.2&&this._beginSocial(a))return;
       if(a.profile==='guardian'&&(!node||!node.active)){a.tx=a.x;a.ty=a.y;this._setTask(a,'sleep',4+rnd(a)*3,'sleep');return;}
       if(node&&!near&&a.profile!=='surveyor'&&a.profile!=='scavenger'){
-        const angle=rnd(a)*Math.PI*2;if(this._target(a,node.x+Math.cos(angle)*16,node.y+Math.sin(angle)*16)){a.lookX=node.x;a.lookY=node.y;this._setTask(a,'travel',.7,'');return;}
+        if(this._workTarget(a,node)){a.lookX=node.x;a.lookY=node.y;this._setTask(a,'travel',.7,'');return;}
+        this._setTask(a,'rest',2,'look');return;
       }
       if(a.profile==='surveyor'){
         if(rnd(a)<.65&&this._wander(a)){a.intent='observe';this._setTask(a,'travel',.7);}
@@ -229,7 +263,7 @@
       }
       if(node){a.lookX=node.x;a.lookY=node.y;}
       if(node&&node.active){
-        if(a.profile==='gardener'){a.carrying=rnd(a)<.35?'seed':'';node.care=clamp(node.care+.08,0,1);this._setTask(a,'tend',2.8+rnd(a)*2,'water');}
+        if(a.profile==='gardener'){if(a.carrying==='seed'){this._event('planted',{resident:a.id,node:node.id,payload:'seed'});a.carrying='';}else if(!a.carrying&&rnd(a)<.35)a.carrying='seed';node.care=clamp(node.care+.08,0,1);this._setTask(a,'tend',2.8+rnd(a)*2,'water');}
         else this._setTask(a,p.work,2+rnd(a)*2,p.gesture);
       }else if(a.profile==='gardener')this._setTask(a,'inspect',2.2,'look');
       else if(a.profile==='mechanic')this._setTask(a,'repair',2.4,'repair');
@@ -294,7 +328,7 @@
       const completed=[];
       for(let i=this.signals.length-1;i>=0;i--){const s=this.signals[i];s.progress=Math.min(1,s.progress+dt/s.duration);s.x=s.fromX+(s.toX-s.fromX)*s.progress;s.y=s.fromY+(s.toY-s.fromY)*s.progress;if(s.progress>=1){this.signals.splice(i,1);const n=this.nodeById.get(s.to);if(n){n.signal=1;if(n.active)completed.push([n,s.visited]);}}}
       for(const [n,v]of completed)this._emit(n,v);
-      for(const a of this.residents){if(this.clock>=a.think)this._residentThink(a);if(!a.hidden){if(a.task==='travel')this._move(a,dt);else{a.vx=approach(a.vx,0,dt,12);a.vy=approach(a.vy,0,dt,12);}a.phase+=dt;}}
+      for(const a of this.residents){if(this.clock>=a.think)this._residentThink(a);if(!a.hidden){if(a.task==='travel')this._move(a,dt);else{a.vx=approach(a.vx,0,dt,12);a.vy=approach(a.vy,0,dt,12);}a.phase+=dt;this._routinePose(a);}}
       for(let i=this.interactions.length-1;i>=0;i--){const e=this.interactions[i],a=this.residentById.get(e.from),b=this.residentById.get(e.to);e.progress=clamp((this.clock-e.started)/e.duration,0,1);
         const valid=a&&b&&!a.hidden&&!b.hidden&&a.task==='social'&&b.task==='social'&&a.reactUntil<=this.clock&&b.reactUntil<=this.clock&&dist2(a,b)<30**2;
         if(a&&b){e.fromX=a.x;e.fromY=a.y;e.toX=b.x;e.toY=b.y;e.x=a.x+(b.x-a.x)*e.progress;e.y=a.y+(b.y-a.y)*e.progress;}

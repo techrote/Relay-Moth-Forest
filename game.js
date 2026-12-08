@@ -970,6 +970,8 @@ class Game{
   frameFault(err,where){this.frameErrorCount++;this.lastFrameError=`${where}: ${err?.message||err}`;console.error('Relay Moth Forest frame fault',where,err);this.paused=false;/* Never clear held keys here. Clearing them caused held W/S to remain dead until key-up/key-down after any recovered update error. */const msg=String(err?.message||err);this.updateFaultLog.push({time:Date.now(),room:this.room?.key||null,subsystem:`frame/${where}`,message:msg,stack:String(err?.stack||'').slice(0,1800)});if(this.updateFaultLog.length>48)this.updateFaultLog.splice(0,this.updateFaultLog.length-48);this.showFaultBadge(`${where.toUpperCase()} FAULT`,msg);this.persistFaultDiagnostic()}
   resumeFromInput(){if(this.paused){this.paused=false;const b=$('#pauseBadge');if(b)b.classList.add('hidden');this.toast('PLAY',.8)}}
   sparkPulse(source='manual'){
+    if(this.forestEncounters?.active){this.confirmForestEncounter();return true}
+    if(this.forestEncounters?.finishFinale()){this.showEndingIfNeeded();this.updateUI();return true}
     const now=performance.now(),gap=source==='gamepad'?320:180;if(now-this.lastManualPulse<gap)return false;
     this.lastManualPulse=now;this.pulseSource=source;this.flock.pulse=1;this.pulseLight=1;
     this.updateStep('pulse-objectives',()=>this.checkObjectives('pulse'),{critical:true});
@@ -991,9 +993,11 @@ class Game{
   renderObjectiveHud(pending){
     const hud=$('#objectiveHud');hud.replaceChildren();const living=this.room.spec.pattern==='living_forest';hud.classList.toggle('living',living);
     const current=document.createElement('div');current.className='objectiveCurrent';
-    current.textContent=pending?`${living?'':'OBJECTIVE · '}${pending.hint||this.room.spec.prompt}`:(this.room.spec.next_room==null?'FOREST RESTORED · keep exploring':'OBJECTIVE COMPLETE · find the glowing gate');
+    const local=this.forestContext,finale=this.forestEncounters?.finaleLine();
+    current.textContent=finale||local?.line||(pending?`${living?'':'OBJECTIVE · '}${pending.hint||this.room.spec.prompt}`:(this.room.spec.next_room==null?'FOREST RESTORED · keep exploring':this.room.key==='morning_garden'?'THE MORNING GARDEN IS COMPLETE · the optional forest continuation is through the east hedge gate':'OBJECTIVE COMPLETE · find the glowing gate'));
     hud.append(current);
-    if(pending?.interaction==='pulse'){const help=document.createElement('div');help.className='objectiveControl';help.textContent='Pulse nearby · SPACE / controller A';hud.append(help)}
+    const control=finale?'Watch or keep walking · SPACE / A / ESC skips to the conclusion':local?.control||(pending?.interaction==='pulse'?'Pulse nearby · SPACE / controller A':'');
+    if(control){const help=document.createElement('div');help.className='objectiveControl';help.textContent=control;hud.append(help)}
     const done=this.room.spec.objects.filter(o=>this.state.isDone(o.object_id));
     for(const obj of done.slice(living?-1:-4)){const line=document.createElement('div');line.className='objectiveDone';line.textContent=`${obj.optional?'◇':'✓'} ${this.completionText(obj)}`;if(this.completionHud===this.completionText(obj)&&this.completionHudTimer>0)line.classList.add('latest');hud.append(line)}
     hud.classList.toggle('success',!pending);
@@ -1002,28 +1006,52 @@ class Game{
   rebuildFlock(){this.flock.rebuild(this.x,this.y,this.collectedMothSpecs())}
   buildRobotCatalog(){const out={pip:{id:'pip',variant:'cream',name:'Pip',room:'fern_hollow'}};for(const [roomKey,r] of Object.entries(this.maps.rooms))for(const bot of r.decor_robots||[])if(bot.id)out[bot.id]={...bot,room:roomKey};return out}
   initForest(){
+    this.forestContext=null;this.forestContextKey='';
+    this.forestEncounters=globalThis.RelayForestEncounters?new RelayForestEncounters.System(this.room,this.state,this.storyData.campaign).enter(this.maps.rooms[this.room.key]):null;
+    if(globalThis.RelayForestEncounters)RelayForestEncounters.renderPanel(this);
     if(!globalThis.RelayForestLife){this.forestLife=null;if(this.flock)this.flock.ecology=null;return}
     this.forestLife=new RelayForestLife.System();this.forestLife.restore(this.state.forestMemory);this.forestLife.enter(this.room,this.state,this.maps.rooms[this.room.key]);this.flock.ecology=this.forestLife;
   }
   rememberForest(){if(this.forestLife)this.state.forestMemory=this.forestLife.serialize()}
   refreshForest(){this.rememberForest();this.initForest();this.updateUI()}
   objectiveReady(obj){return this.state.ready(obj)}
+  confirmForestEncounter(){
+    const result=this.forestEncounters?.confirm({x:this.x,y:this.y});if(globalThis.RelayForestEncounters)RelayForestEncounters.renderPanel(this);
+    this.keys.clear();if(!result)return false;
+    this.toast(result.line,4);if(result.restoring)this.checkObjectives('pulse');this.updateUI();return true;
+  }
+  cancelForestEncounter(){const cancelled=this.forestEncounters?.cancel();if(globalThis.RelayForestEncounters)RelayForestEncounters.renderPanel(this);this.keys.clear();this.updateUI();return cancelled}
+  updateForestEncounterContext(){
+    const local=this.forestEncounters?.context({x:this.x,y:this.y})||null,finale=this.forestEncounters?.finaleLine()||'',key=[local?.obj?.object_id,local?.line,local?.control,finale].join('|');
+    if(key===this.forestContextKey)return;this.forestContext=local;this.forestContextKey=key;this.updateUI();
+  }
+  forestEncounterInput(gp){
+    const e=this.forestEncounters;if(!e?.active)return false;
+    if(gp?.just?.has(1)){this.cancelForestEncounter();return true}
+    if(gp?.just?.has(0)){this.confirmForestEncounter();return true}
+    if(gp?.just?.has(12)||gp?.just?.has(14)){e.shift(-1);RelayForestEncounters.renderPanel(this)}
+    if(gp?.just?.has(13)||gp?.just?.has(15)){e.shift(1);RelayForestEncounters.renderPanel(this)}
+    const dpad=[12,13,14,15].some(button=>gp?.held?.has(button)),axis=dpad?0:Math.abs(gp?.x||0)>.55?Math.sign(gp.x):Math.abs(gp?.y||0)>.55?Math.sign(gp.y):0;
+    if(axis&&axis!==this.forestEncounterAxis){e.shift(axis);RelayForestEncounters.renderPanel(this)}this.forestEncounterAxis=axis;
+    return true;
+  }
   showEndingIfNeeded(){
     const campaign=this.storyData.campaign,id=campaign?.completion_object;if(!id||!this.state.isDone(id)||this.state.endings.has(id))return false;
+    if(this.room.key==='forest_heart'&&this.forestEncounters&&!this.forestEncounters.finale?.ready&&this.forestEncounters.beginFinale()){this.updateUI();return false}
     const ending=campaign.ending||{},title=ending.title||'THE FOREST KEEPS SINGING',lines=Array.isArray(ending.lines)?ending.lines:[];
     $('#storyBody').textContent=[title,...lines,'The paths remain open. Return to the places and friends you restored.'].join('\n\n');$('#storyModal').classList.remove('hidden');this.state.endings.add(id);this.rememberForest();this.state.save();return true;
   }
   initMiniRobots(){this.miniGuides?.init(this.room,this.state)}
   updateMiniRobots(dt,now){this.miniGuides?.update(dt,now,this)}
   renderMiniRobots(now){this.miniGuides?.render(this,now)}
-  isModal(){return !!globalThis.rmfEditor?.active||!$('#storyModal').classList.contains('hidden')||!$('#helpModal').classList.contains('hidden')||!$('#graphicsMenu').classList.contains('hidden')||!$('#colourLab').classList.contains('hidden')||!$('#advancedLut').classList.contains('hidden')}
+  isModal(){return !!this.forestEncounters?.active||!!globalThis.rmfEditor?.active||!$('#storyModal').classList.contains('hidden')||!$('#helpModal').classList.contains('hidden')||!$('#graphicsMenu').classList.contains('hidden')||!$('#colourLab').classList.contains('hidden')||!$('#advancedLut').classList.contains('hidden')}
   levelMenuOpen(){return !$('#levelMenu').classList.contains('hidden')}
   showRoomStoryIfNeeded(){if(this.showEndingIfNeeded())return;const k=this.room.key;if(this.state.shown.has(k))return;this.state.shown.add(k);this.state.save();const intro=this.room.spec.intro||[];$('#storyBody').textContent=intro.slice(1).join(' ');$('#storyModal').classList.remove('hidden')}
   dismissStory(){if(!$('#storyModal').classList.contains('hidden'))$('#storyModal').classList.add('hidden')}
   toast(text,d=2.2){const e=$('#toast');e.textContent=text;e.classList.add('show');this.toastTimer=d}
   hdTint(name,elementOverride=null,index=170){const m=this.art.regionMeta(name),element=elementOverride||m.element;if(!element)return[1,1,1];return this.luts.rgb(element,index)}
   roomUnlocked(i){if(!Number.isInteger(i)||i<0||i>=this.storyData.rooms.length)return false;if(i===0)return true;const sp=this.storyData.rooms[i];if(this.state.shown.has(sp.key))return true;return this.roomUnlocked(i-1)&&this.state.roomComplete(this.storyData.rooms[i-1])}
-  updateUI(){const sp=this.room.spec;$('#roomTitle').textContent=`${sp.index+1}/${this.storyData.rooms.length}  ${sp.title}`;$('#roomSubtitle').textContent=sp.subtitle||'';$('#roomLead').textContent=(sp.intro||[])[0]||'';const pending=this.state.pending(sp);this.currentObjective=pending;this.renderObjectiveHud(pending);$('#mothHud').textContent=`✦ ${this.flock.m.length}/${this.totalMoths}`;this.uiDirty=false}
+  updateUI(){const sp=this.room.spec;$('#roomTitle').textContent=`${sp.index+1}/${this.storyData.rooms.length}  ${sp.title}`;$('#roomSubtitle').textContent=sp.subtitle||'';$('#roomLead').textContent=(sp.intro||[])[0]||'';const pending=this.state.pending(sp);this.forestContext=this.forestEncounters?.context({x:this.x,y:this.y})||null;this.currentObjective=this.forestContext&&!this.forestContext.done&&this.forestContext.ready?this.forestContext.obj:pending;this.renderObjectiveHud(pending);$('#mothHud').textContent=`✦ ${this.flock.m.length}/${this.totalMoths}`;this.uiDirty=false}
   bgSignature(){return`${this.room.key}|${this.luts.signature()}|${this.renderer.nativeW}x${this.renderer.nativeH}|${this.painter.colorPolicy}`}
   releaseCurrentStatic(){if(this.currentStatic){releaseCanvasBacking(this.currentStatic);this.currentStatic=null}}
   syncEditorRenderStage(){this.room.bridgeProgress=this.room.key==='tin_stream'?this.room.spec.objects.filter(o=>this.state.isDone(o.object_id)).length:0;this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec)}
@@ -1166,7 +1194,7 @@ class Game{
     $('#gearButton').onclick=()=>toggleMixer();$('#fxButton').onclick=()=>toggleGraphics();$('#levelButton').onclick=()=>toggleLevelMenu();
     document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.add('hidden'));$('#storyModal').addEventListener('pointerdown',()=>this.dismissStory())
   }
-  keyDown(e){const k=e.key.toLowerCase();if(e.repeat&&[' ','f','u','g','l','h','p','f8'].includes(k)){if(k===' '||k==='f8')e.preventDefault();return}if(k==='f11'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();return}if(k==='u'){toggleMixer();return}if(k==='g'){toggleGraphics();return}if(k==='l'){toggleLevelMenu();return}
+  keyDown(e){const k=e.key.toLowerCase();if(e.repeat&&[' ','f','u','g','l','h','p','f8'].includes(k)){if(k===' '||k==='f8')e.preventDefault();return}if(this.forestEncounters?.active){e.preventDefault();if(e.repeat)return;if(['arrowleft','arrowup','a','w'].includes(k)){this.forestEncounters.shift(-1);RelayForestEncounters.renderPanel(this)}else if(['arrowright','arrowdown','d','s'].includes(k)){this.forestEncounters.shift(1);RelayForestEncounters.renderPanel(this)}else if([' ','enter'].includes(k))this.confirmForestEncounter();else if(k==='escape')this.cancelForestEncounter();return}if(k==='escape'&&this.forestEncounters?.finishFinale()){e.preventDefault();this.showEndingIfNeeded();this.updateUI();return}if(k==='f11'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();return}if(k==='u'){toggleMixer();return}if(k==='g'){toggleGraphics();return}if(k==='l'){toggleLevelMenu();return}
     if(this.levelMenuOpen()){if(k==='escape'){toggleLevelMenu();return}const buttons=[...document.querySelectorAll('#levelList .levelEntry:not(:disabled)')];if(['arrowleft','arrowup','arrowright','arrowdown'].includes(k)&&buttons.length){e.preventDefault();let i=Math.max(0,buttons.indexOf(document.activeElement));i=(i+(k==='arrowleft'||k==='arrowup'?-1:1)+buttons.length)%buttons.length;buttons[i].focus();return}if(k==='enter'&&buttons.length){(buttons.includes(document.activeElement)?document.activeElement:buttons[0]).click();return}return}
     /* v3.999 diagnostic basename compatibility marker: relay-moth-runtime-diagnostics-3999.json */
     if(k==='f2'){e.preventDefault();toggleWysiwygEditor();return}if(k==='f3'){e.preventDefault();toggleColourLab();return}if(k==='f4'){e.preventDefault();toggleAdvanced();return}if(k==='f8'){e.preventDefault();exportRaster();return}if(k==='f10'){e.preventDefault();download('relay-moth-runtime-diagnostics-415.json',JSON.stringify(this.diagnostics(),null,2)+'\n');this.toast('Runtime diagnostics saved.',1.4);return}if(k==='f5'){e.preventDefault();reloadLuts();return}if(k==='f6'){e.preventDefault();this.luts.download();return}if(e.ctrlKey&&k==='z'){if(this.luts.undoOne()){refreshEditors();this.bgKey='';this.ensureBackground(true);this.toast('hidden undo',1)}return}
@@ -1183,15 +1211,18 @@ class Game{
     const gp=this.gamepad.poll(performance.now());if(gp.connected){if(gp.id!==this.gamepadLabel){this.gamepadLabel=gp.id;this.toast(`${gp.mapping==='standard'?'XBOX/STANDARD':'GENERIC HID'} · ${gp.id.slice(0,34)}`,1.8)}
       if(this.levelMenuOpen()){const buttons=[...document.querySelectorAll('#levelList .levelEntry:not(:disabled)')];if(gp.just.has(9)){toggleLevelMenu();return[0,0]}if(gp.just.has(0)&&buttons.length){(buttons.includes(document.activeElement)?document.activeElement:buttons[0]).click();return[0,0]}if(buttons.length&&(gp.just.has(12)||gp.just.has(13)||gp.just.has(14)||gp.just.has(15))){let i=Math.max(0,buttons.indexOf(document.activeElement)),delta=(gp.just.has(12)||gp.just.has(14))?-1:1;i=(i+delta+buttons.length)%buttons.length;buttons[i].focus()}return[0,0]}
       if(gp.just.has(0))this.sparkPulse('gamepad');if(gp.just.has(2))this.toast(this.flock.cycle(),1);if(gp.just.has(3)&&$('#lutMixer').classList.contains('hidden'))toggleMixer();if(gp.just.has(9))toggleLevelMenu();if(gp.just.has(8))toggleHelp();this.flock.gather=this.keys.has('c')||gp.gather
-    }else this.flock.gather=this.keys.has('c');if(this.levelMenuOpen())return[0,0];
+    }else this.flock.gather=this.keys.has('c');if(this.levelMenuOpen()||this.isModal())return[0,0];
     // Keyboard owns movement while any movement key is held. Never sum noisy gamepad
     // axes into WASD/arrow input: that was capable of changing the movement vector every frame.
     let x=kx,y=ky;if(keyboardActive)this.inputMode='keyboard';else if(gp.connected&&(Math.abs(gp.x)+Math.abs(gp.y)>.0001)){x=gp.x;y=gp.y;this.inputMode='gamepad'}else{this.inputMode='none';x=0;y=0}
     const d=Math.hypot(x,y);if(keyboardActive&&d>0)return[x/d,y/d];return d>1?[x/d,y/d]:[x,y]
   }
   update(dt,now){
-    if(this.paused||this.isModal()||!$('#lutMixer').classList.contains('hidden'))return;
+    if(this.forestEncounters?.active){this.forestEncounterInput(this.gamepad.poll(performance.now()));return}
+    if(this.isModal()){const gp=this.gamepad.poll(performance.now());if(!$('#storyModal').classList.contains('hidden')&&(gp.just.has(0)||gp.just.has(1)))this.dismissStory();return}
+    if(this.paused||!$('#lutMixer').classList.contains('hidden'))return;
     if(this.pendingRoomTransition){this.pendingRoomTransition.t-=dt;if(this.pendingRoomTransition.t<=0){const p=this.pendingRoomTransition;this.pendingRoomTransition=null;this.enterRoom(p.target,p.entrySide);return}}
+    this.profiler?.guard('simulationStep',dt);
     this.room.bridgeProgress=this.room.key==='tin_stream'?this.room.spec.objects.filter(o=>this.state.isDone(o.object_id)).length:0;
     this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec);
     this.transitionCooldown=Math.max(0,this.transitionCooldown-dt);this.toastTimer=Math.max(0,this.toastTimer-dt);if(this.toastTimer<=0)$('#toast').classList.remove('show');
@@ -1212,7 +1243,10 @@ class Game{
 
     this.updateStep('moth-pickups',()=>this.checkMothPickups(),{critical:true});
     this.updateStep('robot-pickups',()=>this.checkRobotPickups(),{critical:true});
+    this.updateStep('forest-encounters',()=>this.forestEncounters?.update(dt,{x:this.x,y:this.y}),{critical:true});
     this.updateStep('objectives',()=>this.checkObjectives(),{critical:true});
+    this.updateStep('encounter-guidance',()=>this.updateForestEncounterContext());
+    if(this.forestEncounters?.finale?.ready)this.updateStep('forest-conclusion',()=>this.showEndingIfNeeded(),{critical:true});
     this.updateStep('doors',()=>this.checkDoors(),{critical:true});
     this.updateStep('flock',()=>this.flock.update(dt,now/1000,this.x,this.y,this.vx,this.vy,this.particles));
     this.updateStep('followers',()=>{this.followers.sync(this.state,this.x,this.y,this.room,this.art);this.followers.update(dt,now,this.x,this.y,this.room,this.particles,this.fx,this)});
@@ -1234,9 +1268,15 @@ class Game{
       if((obj.interaction==='pulse')!==(trigger==='pulse'))continue;
       const tile=this.room.objects[obj.object_id];if(!tile)continue;const [ox,oy]=this.room.center(tile),radius=clamp(Number(obj.interaction_radius)||18,12,32);
       if(dist(this.x,this.y,ox,oy)>=radius)continue;
+      if(this.forestEncounters&&!this.forestEncounters.allows(obj)){
+        if(trigger==='pulse'&&this.forestEncounters.inspect(obj,{x:this.x,y:this.y})){this.keys.clear();RelayForestEncounters.renderPanel(this);this.updateUI();break}
+        continue;
+      }
       const perf=RelayPerfProbe.begin('objective-complete',{room:this.room.key,objectId:obj.object_id,kind:obj.kind});
       try{
         if(!this.state.complete(obj.object_id))continue;
+        this.forestEncounters?.completed(obj);
+        if(obj.optional&&obj.discovery_response)this.updateStep('forest-discovery',()=>this.forestLife?.noticeDiscovery?.(obj.object_id,ox,oy,obj.discovery_response));
         this.room.bridgeProgress=this.room.key==='tin_stream'?this.room.spec.objects.filter(o=>this.state.isDone(o.object_id)).length:0;
         this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec);
         // Synchronous authority: collision and water before optional celebration.

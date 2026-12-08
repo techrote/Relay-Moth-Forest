@@ -116,3 +116,16 @@ body.wysiwygChromeHidden #editorToolbar,body.wysiwygChromeHidden #editorPalette,
 #objectiveHud .objectiveControl{font-size:.8em;color:#8fcbc2;font-weight:700;letter-spacing:0}
 #objectiveHud.living .objectiveDone{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.83em}
 #objectiveHud.living.success .objectiveDone{white-space:normal}
+
+/* Living Forest inspections are ordinary menus. They never capture world clicks. */
+#forestEncounterPanel {position:absolute;z-index:28;left:50%;bottom:13%;transform:translateX(-50%);width:min(92%,500px);box-sizing:border-box;padding:15px 18px;background:rgba(13,23,30,.97);color:#ebead3;border:1px solid #9baf85;border-radius:10px;box-shadow:0 9px 35px #0008;font-size:clamp(11px,1.15vw,15px);line-height:1.4}
+#forestEncounterPanel.hidden {display:none}
+#forestEncounterTitle {color:#e6cd91;font-weight:700;letter-spacing:.08em}
+#forestEncounterPanel p {margin:8px 0}
+#forestEncounterOptions {display:flex;gap:7px;flex-wrap:wrap}
+#forestEncounterOptions button {flex:1;min-width:120px;padding:9px 8px;border:1px solid #54645e;border-radius:5px;background:#1b3032;color:#d4dfcb;font:inherit;cursor:pointer}
+#forestEncounterOptions button.selected {background:#35564b;color:#fff6c7;border-color:#e6cd91;outline:1px solid #e6cd91}
+#forestEncounterResult {min-height:2.8em;color:#c4d5c7}
+.forestEncounterActions {display:flex;gap:8px;justify-content:flex-end}
+.forestEncounterActions button {font:inherit;color:#e9e2c8;background:#263f3c;border:1px solid #768d75;border-radius:4px;padding:6px 10px;cursor:pointer}
+.forestEncounterHint {margin-top:10px;color:#abbab3;font-size:.82em}
