@@ -6,6 +6,32 @@ This repository is the **original cute exploration game**. The later Steelmoth /
 
 Current milestone: **Pretty Graphics Edition 4.15**.
 
+## Living mechanical forest candidate
+
+The `renaissance/living-mechanical-forest-001` branch continues the original nine
+rooms through **eight authored environments**, from the Lantern Nurseries to the
+Heart of the Forest. Gardeners tend luminous beds, mechanics maintain water
+wheels, lantern carriers attract moths, and sleepy guardians wake beside restored
+machines. Local relay chains, opening plants, working pumps and resident routines
+make restoration visible. The ending leaves every visited path open for exploration.
+
+This is an **Experimental / Draft / HOLD** candidate built on the 4.15 renderer
+and reviewed PR39 authoring corrections. Neither PR39 nor this candidate is
+silently merged. The original nine map payloads and all existing art are preserved.
+
+See the [player guide](docs/LIVING_FOREST_PLAYER_GUIDE.md),
+[campaign and authoring guide](docs/LIVING_FOREST_CAMPAIGN.md),
+[inhabitant contracts](docs/living-forest/INHABITANTS.md), and
+[art and material notes](docs/living-forest/PRESENTATION.md). F2's **Living Forest**
+category authors machinery, residents and habitats through ordinary selection,
+properties, undo/redo, copy/paste and transactional saves. F3/F4 and F8 remain
+available. The Windows evaluation ZIP includes a local Python runtime; a source
+checkout uses the installed Python described below.
+
+Qualification records distinguish deterministic tests, actual browser play and
+hosted software rendering. Physical Windows/Firefox/TITAN RTX acceptance remains
+with the owner.
+
 ![Relay Moth Forest — historical v4.14 Tin Stream screenshot](milestones/v4.14/Relay_Moth_v414_Tin_Stream.png)
 
 ## Quick start

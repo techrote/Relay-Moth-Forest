@@ -24,7 +24,7 @@ LANDSCAPES={
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def esc(value):return html.escape(str(value),quote=True)
-def link(path,out):return quote(os.path.relpath(path,out),safe='/')
+def link(path,out):return quote(os.path.relpath(path,out).replace(os.sep,'/'),safe='/')
 def face(size,bold=False):
  from PIL import ImageFont
  choices=['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf','C:/Windows/Fonts/segoeuib.ttf' if bold else 'C:/Windows/Fonts/segoeui.ttf']

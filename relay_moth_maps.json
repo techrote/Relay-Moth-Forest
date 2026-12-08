@@ -41706,6 +41706,13 @@
           "radius": 18,
           "density": 0.94,
           "seed": 1409624
+        },
+        {
+          "x": 296,
+          "y": 220,
+          "radius": 16,
+          "density": 1.04,
+          "seed": 1411221
         }
       ],
       "foliage_density": 0.92,

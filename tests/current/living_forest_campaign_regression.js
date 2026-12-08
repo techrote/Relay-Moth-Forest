@@ -42,6 +42,7 @@ const ids=new Set(),sprites=new Set();
 for(const sp of story.rooms.slice(9)){
  const r=maps.rooms[sp.key],room=rooms[sp.index],env=r.environment,start=room.spawnFromSide(sp.previous_side,sp.previous_fraction),objs=new Map(sp.objects.map(o=>[o.object_id,o]));
  assert.equal(sp.index,story.rooms.indexOf(sp));assert.equal(sp.previous_room,sp.index-1);assert.equal(env.schema,'relay-moth-environment/v1');assert.equal(r.floor_microtile,4);
+ assert(Array.isArray(r.grass_clumps)&&r.grass_clumps.length>=8,'authored grass clumps missing '+sp.key);for(const g of r.grass_clumps)assert([g.x,g.y,g.radius,g.density,g.seed].every(Number.isFinite)&&g.radius>0&&g.x>=0&&g.x<640&&g.y>=0&&g.y<304,'invalid authored grass '+sp.key);
  assert(env.nodes.length<=24&&env.residents.length<=24&&env.habitats.length<=12);assert.equal(r.moth_pickups.length,3);moths+=r.moth_pickups.length;companions+=r.decor_robots.length;
  let current=start;for(const o of sp.objects){assert(o.hint&&o.complete_line,'meaningful objective text');assert(r.objects[o.object_id],'placement missing');current=walk(room,current,r.objects[o.object_id],o.object_id);walk(room,r.objects[o.object_id],start,o.object_id+' return');returns++;o.optional?optional++:main++}
  for(const p of [...r.moth_pickups,...r.decor_robots]){current=walk(room,current,p.tile,p.id);assert(!ids.has(p.id));ids.add(p.id)}

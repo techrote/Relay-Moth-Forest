@@ -23,3 +23,4 @@ Only six original-lookup small-edit samples completed. At native 1278×718 in Ch
 The temporary host disk and diagnostic journal were then lost. These observations are recorded as an incomplete historical investigation, not retained qualification evidence for the recovered source. The candidate lookup variant was not measured, no optimization was accepted, and no speedup is claimed. Issue #41 remains open for complete independent full-refresh work.
 
 Physical 1920×1080 Windows / Firefox / TITAN RTX qualification remains separate from any hosted software-rendered observation.
+

@@ -19,3 +19,4 @@ The generator creates `assets/forest_sprite_runtime_atlas.png`, `forest_sprite_b
 The first thirty cells are 256×256 in two rows below y3340. The final four narrative props are 192×192 in the last free strip starting at y3872. Before writing, every new rectangle is checked against every preserved region. Images are staged and verified before replacement. Original atlas files are never replaced.
 
 The exact audit compares all 544 legacy region/role/material records, hashes all four original files, compares every pixel outside the new rectangles, checks every new runtime crop against its editable source, rederives each material, verifies equal alpha boundaries, and checks encoded unit normals.
+

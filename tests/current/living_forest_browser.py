@@ -9,6 +9,12 @@ and collision. Captures are rendered frames. All saves use an isolated map copy.
 from pathlib import Path
 import argparse,hashlib,importlib.util,json,os,shutil,subprocess,tempfile,threading,time
 ROOT=Path(__file__).resolve().parents[2]
+CAPTURES={}
+def save_report(path,result):
+ try:path.write_text(json.dumps(result,indent=2)+"\n")
+ except OSError as error:
+  if error.errno!=28:raise
+  print("Evidence write deferred until browser shutdown:",path.name,flush=True)
 DRIVER=r'''()=>{
  const check=(ok,msg)=>{if(!ok)throw Error('Campaign: '+msg)},held=new Set();let now=1000;
  const key=(k,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key:k,bubbles:true}));
@@ -49,11 +55,15 @@ def server_snapshot(root,directory):
  server=mod.BoundedThreadingHTTPServer(('127.0.0.1',0),mod.Handler);threading.Thread(target=server.serve_forever,daemon=True).start();return server
 
 def capture(page,out,name):
- page.evaluate('campaignDriver.render()');page.locator('#frame').screenshot(path=str(out/(name+'.png')),animations='disabled')
+ page.evaluate('campaignDriver.render()');CAPTURES[name+'.png']=page.locator('#frame').screenshot(animations='disabled');print('CAPTURE',name,len(CAPTURES[name+'.png']),flush=True)
+ try:(out/(name+'.png')).write_bytes(CAPTURES[name+'.png'])
+ except OSError as error:
+  if error.errno!=28:raise
 def play(page,out,result):
  page.evaluate(DRIVER);assert page.evaluate('game.state.completed.size===0&&game.room.spec.index===0');result['rooms']=[]
  for index in range(17):
   info=page.evaluate('({index:game.room.spec.index,key:game.room.key,title:game.room.spec.title,objects:game.room.spec.objects.map(o=>({...o,tile:game.room.objects[o.object_id]})),moths:game.room.mothPickups,robots:game.room.decorRobots})');assert info['index']==index,info
+  page.evaluate('()=>{campaignDriver.hold([]);for(let n=0;n<120;n++)campaignDriver.tick()}')
   print('TRAVERSE',index+1,info['key'],flush=True);capture(page,out,f'{index+1:02d}-{info["key"]}-arrival');record={'key':info['key'],'title':info['title'],'before':page.evaluate('campaignDriver.state()'),'objectives':[]}
   def collect():
    for collection,method in [(info['moths'],'hasMoth'),(info['robots'],'hasRobot')]:
@@ -68,10 +78,10 @@ def play(page,out,result):
     assert page.evaluate('id=>game.state.isDone(id)',obj['object_id']),obj
    record['objectives'].append({'id':obj['object_id'],'interaction':obj.get('interaction','visit'),'optional':obj.get('optional',False)})
    if obj['object_id']==page.evaluate('game.storyData.campaign.completion_object'):
-    assert page.locator('#storyModal').is_visible(),'Ending missing';page.screenshot(path=str(out/'ending-dialogue.png'));result['ending_text']=page.locator('#storyBody').inner_text();page.keyboard.press('Enter')
+    assert page.locator('#storyModal').is_visible(),'Ending missing';CAPTURES['ending-dialogue.png']=page.screenshot();result['ending_text']=page.locator('#storyBody').inner_text();page.keyboard.press('Enter')
    collect()
   collect();assert page.evaluate('game.state.roomComplete(game.room.spec)'),info['key'];page.evaluate('()=>{campaignDriver.hold([]);for(let n=0;n<150;n++)campaignDriver.tick()}')
-  capture(page,out,f'{index+1:02d}-{info["key"]}-restored');record['after']=page.evaluate('campaignDriver.state()');result['rooms'].append(record);(out/'campaign-progress.json').write_text(json.dumps(result,indent=2))
+  capture(page,out,f'{index+1:02d}-{info["key"]}-restored');record['after']=page.evaluate('campaignDriver.state()');result['rooms'].append(record);save_report(out/'campaign-progress.json',result)
   if index<16:record['exit']=page.evaluate('campaignDriver.gate()')
  result['traversal']=page.evaluate('campaignDriver.audit');assert len(result['traversal']['transitions'])==16
  assert page.evaluate('game.state.completed.size===game.storyData.rooms.reduce((n,r)=>n+r.objects.length,0)')
@@ -84,6 +94,23 @@ def reopen(page,out,result):
  for key in ['completed','moths','robots','endings','room','forestMemory']:assert before[key]==after[key],'Reopen changed '+key
  assert page.evaluate('game.forestLife.nodes.every(n=>n.active||n.state==="restored")'),'Machines dormant after reopen'
  capture(page,out,'reopened-heart');result['reopen']={'same_progress':True,'same_room_memory':True,'state':page.evaluate('campaignDriver.state()')}
+ # Exercise continued exploration through the actual visited-room menu after
+ # the ending and a browser reload. No room/state assignments bypass the UI.
+ result['revisits']=[]
+ for index in [2,9,16]:
+  page.keyboard.press('l');button=page.locator('#levelList .levelEntry').nth(index)
+  assert button.is_enabled(),'Restored room menu entry is locked'
+  button.click();page.evaluate('campaignDriver.dismiss()')
+  assert page.evaluate('game.room.spec.index')==index
+  target=page.evaluate('game.room.objects[game.room.spec.objects[0].object_id]')
+  page.evaluate('p=>campaignDriver.walk({tile:p})',target)
+  page.evaluate('()=>{for(let n=0;n<120;n++)campaignDriver.tick()}')
+  assert page.evaluate('game.state.roomComplete(game.room.spec)'),'Restoration lost on revisit'
+  assert page.evaluate('game.forestLife.nodes.every(n=>n.active||n.state==="restored")'),'Machine lost restoration on revisit'
+  if index==2:assert page.evaluate('game.room.bridgeProgress===4&&game.room.bridgeBuilt'),'Revisited bridge lost collision authority'
+  state=page.evaluate('campaignDriver.state()');result['revisits'].append(state)
+  capture(page,out,'revisit-'+state['room'])
+ assert page.evaluate('game.state.completed.size')==len(before['completed'])
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--chromium');p.add_argument('--angle',choices=['swiftshader','gl-egl'],default='swiftshader');a=p.parse_args();root=a.root.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
  result={'schema':'relay-moth-browser-campaign/v1','method':__doc__,'started_unix':time.time(),'angle':a.angle,'source_sha256':{f.name:digest(f) for f in root.iterdir() if f.is_file() and f.suffix in {'.js','.json','.css','.html'}}};errors=[]
@@ -101,11 +128,18 @@ def main():
      play(page,out,result);reopen(page,out,result);assert not errors,errors;result['passed']=True
     except BaseException as e:
      result['passed']=False;result['failure']=repr(e)
-     try:result['failure_state']=page.evaluate('window.campaignDriver?.state()');page.screenshot(path=str(out/'failure.png'))
+     try:result['failure_state']=page.evaluate('window.campaignDriver?.state()');CAPTURES['failure.png']=page.screenshot()
      except Exception:pass
      raise
     finally:
-     result['errors']=errors;result['duration_seconds']=time.time()-result['started_unix'];(out/'browser-campaign.json').write_text(json.dumps(result,indent=2)+'\n');browser.close()
+     result['errors']=errors;result['duration_seconds']=time.time()-result['started_unix'];browser.close()
+     for name,data in CAPTURES.items():
+      for attempt in range(20):
+       try:(out/name).write_bytes(data);break
+       except OSError as error:
+        if error.errno!=28 or attempt==19:raise
+        time.sleep(.25)
+     (out/'browser-campaign.json').write_text(json.dumps(result,indent=2)+'\n')
   finally:server.shutdown();server.server_close()
  print('LIVING FOREST BROWSER PASS',len(result['rooms']),result['traversal']['steps'],'steps',flush=True)
 if __name__=='__main__':main()

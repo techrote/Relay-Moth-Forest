@@ -3,10 +3,10 @@
   "qualification": "Production Room simulation; no browser or GPU claim",
   "node": "v24.22.3",
   "sourceHashes": {
-    "game.js": "0963b90b1b2c3a63ae9aa1086b327e5669445c55e1c967ca498a3300bc932974",
-    "forest_life.js": "216b368e17560dfe6e67c610241c5a632707286eea58597e8cd80dc7556deb5a",
+    "game.js": "9f6a5aa3ec2cfe7bf006c195d7c8da1e490125b90d963eb3680952e8c2cb0d24",
+    "forest_life.js": "1bf7893d7b319ee6a838ca0e6284cb175b082e717f54fd073be990714ea2c210",
     "relay_moth_story.json": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
-    "relay_moth_maps.json": "9fb3a147ab88c51e1631cd41d6bfc0492a50d4dee3d6a344e95508ed878eae07"
+    "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385"
   },
   "results": [
     {

@@ -61,3 +61,4 @@ runtime.save(ROOT/hd['image'],compress_level=1)
 bump.save(ROOT/hd['bump_image'],compress_level=1)
 subprocess.run([sys.executable,str(ROOT/'tools'/'generate_material_maps_413.py')],check=True)
 print(f'Rebuilt {len(hd["regions"])} sprites into {size[0]}x{size[1]} runtime colour/bump/specular atlases.')
+

@@ -327,7 +327,7 @@ def authored_campaign():
     for x,y in [(9,6),(14,8),(18,12),(22,13),(26,10),(33,7),(31,13),(34,14)]:g.sprite('forest_copper_reed',x,y,.8)
     for x,y in [(11,6),(26,4),(22,12),(32,8)]:g.sprite('forest_reservoir_lantern',x,y,.65)
     g.sprite('forest_tide_gauge',10,5,.95);g.sprite('forest_tool_stand',32,6,.7)
-    g.meadow([(5,11,20),(11,5,16),(13,8,17),(23,12,17),(27,4,17),(31,7,17),(35,15,18)])
+    g.meadow([(5,11,20),(11,5,16),(13,8,17),(23,12,17),(27,4,17),(31,7,17),(35,15,18),(18,13,16)])
     save(g,s)
 
     g=Garden(KEYS[6],15,('EAST',.68),('NORTH',.5))

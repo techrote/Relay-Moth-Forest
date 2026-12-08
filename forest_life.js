@@ -108,7 +108,7 @@
       const objectives=knownObjectives(state,room,this.catalog);
       for(const raw of list(env.nodes,LIMITS.nodes)){
         if(!raw||!id(raw.id)||this.nodeById.has(raw.id)||!NODE_KINDS.includes(raw.kind)||!tile(raw.tile)){this._diagnostic('Invalid or duplicate environmental node');continue;}
-        const t=tile(raw.tile),objective=id(raw.objective),n={id:raw.id,kind:raw.kind,tile:t,x:t[0]*16+8,y:t[1]*16+8,objective,validObjective:!objective||objectives.has(objective),initialState:enumValue(raw.initial_state,INITIAL_STATES,'dormant'),radius:clamp(finite(raw.radius,48),8,128),sprite:label(raw.sprite,''),scale:clamp(finite(raw.scale,1),.25,3),links:list(raw.links,LIMITS.links).filter(x=>id(x)),requires:[],active:false,level:0,activation:0,signal:0,phase:hash(raw.id)%6283/1000,state:'dormant',activity:0,bloom:0,care:0};
+        const t=tile(raw.tile),objective=id(raw.objective),n={id:raw.id,kind:raw.kind,tile:t,x:t[0]*16+8,y:t[1]*16+8,objective,validObjective:!objective||objectives.has(objective),initialState:enumValue(raw.initial_state,INITIAL_STATES,'dormant'),radius:clamp(finite(raw.radius,48),8,128),sprite:label(raw.sprite,''),scale:clamp(finite(raw.scale,1),.25,4),links:list(raw.links,LIMITS.links).filter(x=>id(x)),requires:[],active:false,level:0,activation:0,signal:0,phase:hash(raw.id)%6283/1000,state:'dormant',activity:0,bloom:0,care:0};
         if(objective&&!n.validObjective)this._diagnostic('Unknown objective '+objective);
         n.active=this._done(n);n.level=n.activation=n.active?1:0;n.state=n.active?'restored':'dormant';
         this.nodes.push(n);this.nodeById.set(n.id,n);
