@@ -28,14 +28,17 @@ POSE=r"""({key,restored,controlled})=>{
  const selected=game.storyData.rooms.slice(0,i+(restored?1:0));
  game.state.completed=new Set(selected.flatMap(r=>r.objects.map(o=>o.object_id)));
  game.state.shown=new Set(game.storyData.rooms.map(r=>r.key));
- game.state.moths=new Set();game.state.robots=new Set(['pip']);game.state.endings=new Set();
+ game.state.moths=new Set();game.state.robots=new Set(['pip']);
+ const conclusion=game.storyData.campaign?.completion_object;
+ // This arranged restored pose is settled postgame; ordinary-input ending tests live in the campaign harness.
+ game.state.endings=new Set(restored&&conclusion&&game.state.completed.has(conclusion)?[conclusion]:[]);
  game.forestLife?.memory?.clear();game.keys.clear();game.rebuildFlock();game.enterRoom(i,null);
  for(const id of ['storyModal','helpModal','graphicsMenu','colourLab','advancedLut','levelMenu','lutMixer'])document.getElementById(id)?.classList.add('hidden');
  game.paused=false;game.pendingRoomTransition=null;game.updateUI();
  if(controlled){for(let n=0;n<120;n++)game.update(1/60,1000+n*1000/60);game.render(3000);game.renderer.gl.finish();}
  if(game.renderer.gl.getError()!==0)throw Error('WebGL error');
  return{room:key,restored,position:[game.x,game.y],simulation:game.forestLife?.time,
-  completed:[...game.state.completed],nodes:game.forestLife?.nodes.map(n=>({id:n.id,active:n.active,activation:n.activation})),
+  completed:[...game.state.completed],endings:[...game.state.endings],nodes:game.forestLife?.nodes.map(n=>({id:n.id,active:n.active,activation:n.activation})),
   presentation:RelayForestPresentation.diagnostics(game.forestLife),errors:game.frameErrorCount||0};
 }"""
 
@@ -69,7 +72,7 @@ def main():
     w,h=map(int,size.split('x'));context=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1)
     page=context.new_page();page.on('pageerror',lambda e:report['errors'].append(str(e)))
     page.add_init_script(SEED+';window.requestAnimationFrame=()=>1;')
-    page.goto(url,wait_until='load',timeout=180000);page.wait_for_function("document.body.dataset.ready==='1'",timeout=180000)
+    page.goto(url,wait_until='load',timeout=180000);page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=180000)
     report.setdefault('environments',{})[size]=page.evaluate(SIZE,[w,h])
     for key in args.rooms:
      for restored in [False,True]:
@@ -84,7 +87,7 @@ def main():
     context=browser.new_context(viewport={'width':640,'height':360},device_scale_factor=1,
       record_video_dir=str(out/'video'),record_video_size={'width':640,'height':360})
     page=context.new_page();page.on('pageerror',lambda e:report['errors'].append(str(e)));page.add_init_script(SEED)
-    page.goto(url,wait_until='load',timeout=180000);page.wait_for_function("document.body.dataset.ready==='1'",timeout=180000)
+    page.goto(url,wait_until='load',timeout=180000);page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=180000)
     environment=page.evaluate(SIZE,[640,360]);pose=page.evaluate(POSE,{'key':args.motion_room,'restored':True,'controlled':False})
     page.evaluate("""()=>{const render=game.render;window.artMotion={started:performance.now(),simulationStart:game.forestLife.time,intervals:[],cpu:[],last:null,frames:0};game.render=function(...a){const t=performance.now(),m=artMotion;try{return render.apply(this,a)}finally{m.frames++;if(m.last!==null&&m.intervals.length<20000)m.intervals.push(t-m.last);if(m.cpu.length<20000)m.cpu.push(performance.now()-t);m.last=t;}};}""")
     end=time.time()+args.motion_seconds
@@ -93,7 +96,12 @@ def main():
     report['motion'].update(environment=environment,fixture=pose,recording='Natural RAF, including actual stalled/repeated display frames; no forced ticks or frame interpolation. Capture overhead is included.')
     video=page.video;context.close();report['motion']['video']=str(Path(video.path()).relative_to(out))
    browser.close()
-  report['passed']=not report['errors'] and all(x['errors']==0 for x in report['captures'])
+  motion_ok=not args.motion_seconds or bool(report['motion'] and report['motion']['errors']==0 and report['motion']['frames']>=2 and report['motion']['intervals'])
+  expected_captures=len(args.sizes)*len(args.rooms)*2
+  report['passed']=not report['errors'] and len(report['captures'])==expected_captures and all(x['errors']==0 for x in report['captures']) and motion_ok
+ except Exception as error:
+  report['failure']={'type':type(error).__name__,'message':str(error)}
+  raise
  finally:
   srv.shutdown();report['duration_seconds']=time.time()-report['started'];(out/'visual-review.json').write_text(json.dumps(report,indent=2)+'\n')
  if not report.get('passed'):raise SystemExit('Visual fixture contains runtime errors')

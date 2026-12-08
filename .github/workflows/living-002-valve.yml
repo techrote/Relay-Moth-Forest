@@ -6,6 +6,7 @@ on:
       - forest_presentation.js
       - tests/current/forest_presentation_regression.js
       - tools/living_forest_valve_occlusion.py
+      - tools/living_forest_visual_review.py
       - .github/workflows/living-002-valve.yml
   workflow_dispatch:
 permissions:
