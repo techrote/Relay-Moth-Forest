@@ -4,7 +4,7 @@ from pathlib import Path,PurePosixPath
 import argparse,hashlib,json,os,socket,subprocess,sys,time,urllib.request,zipfile
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('--extract',type=Path,required=True);p.add_argument('--launch',action='store_true');p.add_argument('--out',type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('--extract',type=Path,required=True);p.add_argument('--launch',action='store_true');p.add_argument('--source-root',type=Path);p.add_argument('--out',type=Path);a=p.parse_args()
  a.archive=a.archive.resolve();a.extract=a.extract.resolve()
  if a.extract.exists():raise RuntimeError('Use a fresh extraction directory')
  with zipfile.ZipFile(a.archive) as z:
@@ -21,7 +21,23 @@ def main():
  assert {x.relative_to(r).as_posix() for x in r.rglob('*') if x.is_file()}==set(expected)|{'EVALUATION-MANIFEST.sha256'}
  meta=json.loads((r/'EVALUATION.json').read_text())
  for n,h in meta['source_sha256'].items():assert expected[n]==h,n
- result={'schema':'relay-moth-package-inspection/v1','source_commit':meta['source_commit'],'archive_sha256':hashlib.sha256(a.archive.read_bytes()).hexdigest(),'files_verified':len(expected),'source_files_verified':len(meta['source_sha256']),'bundled_runtime':meta['bundled_windows_runtime'],'inspection_platform':sys.platform}
+ result={'schema':'relay-moth-package-inspection/v1','source_commit':meta['source_commit'],'source_tree':meta['source_tree'],'archive_sha256':hashlib.sha256(a.archive.read_bytes()).hexdigest(),'archive_bytes':a.archive.stat().st_size,'files_verified':len(expected),'source_files_verified':len(meta['source_sha256']),'bundled_runtime':meta['bundled_windows_runtime'],'inspection_platform':sys.platform}
+ if a.source_root:
+  source=a.source_root.resolve()
+  def git(*args):return subprocess.check_output(['git',*args],cwd=source)
+  assert meta['source_commit']==git('rev-parse','HEAD').decode().strip()
+  assert meta['source_tree']==git('rev-parse','HEAD^{tree}').decode().strip()
+  blobs={}
+  for entry in git('ls-tree','-r','-z','HEAD').split(b'\0'):
+   if not entry:continue
+   header,name=entry.split(b'\t',1);mode,kind,sha=header.decode().split()
+   assert kind=='blob' and mode in {'100644','100755'}
+   blobs[name.decode()]=sha
+  assert set(blobs)==set(meta['source_sha256'])
+  for name,sha in blobs.items():
+   data=(r/name).read_bytes()
+   assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==sha,name
+  result['independent_git_blob_comparisons']=len(blobs)
  if a.launch:
   bundled=meta['bundled_windows_runtime'] and os.name=='nt';exe=str(r/'.runtime/python.exe') if bundled else sys.executable
   result['runtime_used']='bundled CPython' if bundled else 'host Python (PE execution requires Windows)'

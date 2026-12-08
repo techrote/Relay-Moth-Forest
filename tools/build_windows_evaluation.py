@@ -28,33 +28,8 @@ def main():
   for f in sorted(runtime):add('.runtime/'+f.relative_to(root).as_posix(),f.read_bytes())
   meta={'schema':'relay-moth-evaluation/v1','mission':'LIVING-MECHANICAL-FOREST-RENAISSANCE-002','disposition':'Experimental / Draft / HOLD','source_commit':commit,'source_tree':tree,'predecessor_commit':'8c96037297b322bd1bd9798701a6e92b2912920f','source_repository':'https://github.com/techrote/Relay-Moth-Forest','source_sha256':source,'bundled_windows_runtime':bool(runtime),'python_version':platform.python_version() if runtime else None,'build_platform':platform.platform(),'launcher':'0Play.cmd'}
   add('EVALUATION.json',(json.dumps(meta,indent=2)+'\n').encode())
-  add('START-HERE.txt',('''RELAY MOTH FOREST — LIVING MECHANICAL FOREST 002
-Experimental / Draft / HOLD — owner evaluation build
-
-Extract the ENTIRE ZIP to a writable folder. Double-click 0Play.cmd and keep its
-small server window open. Your browser opens the local game. No network service,
-account or development checkout is needed. Close the server window to stop.
-
-The Windows package includes Python. A current WebGL2 browser is required.
-Source-only packages need Python 3 installed. Hosted software-rendering tests do
-not qualify physical Windows/Firefox/TITAN RTX performance.
-
-WASD / arrows: walk. SPACE / controller A: pulse nearby machinery.
-C: gather moths. F: change flock formation. L: visited-room menu.
-F2: map editor. F3/F4: colour and LUT tools. F8: persistent room raster.
-G: graphics. ESC: close panel. Controller movement remains supported.
-
-The original nine rooms continue into eight living forest environments. Progress
-is stored in this browser. Revisit through the room menu; the ending leaves free
-exploration available. Existing original-campaign progress remains compatible.
-
-Editor saves affect this extracted copy and retain timestamped map backups.
-Keep personal maps/backups separately when evaluating another candidate.
-
-Exact source commit: '''+commit+'''
-EVALUATION.json records each source byte. EVALUATION-MANIFEST.sha256 includes the
-portable runtime and all metadata. This build is not merged or owner accepted.
-''').encode())
+  guidance=(R/'docs/living-forest/START_HERE_002.txt').read_text(encoding='utf-8')
+  add('START-HERE.txt',(guidance+'\nExact source commit: '+commit+'\nExact source tree: '+tree+'\n').encode('utf-8'))
   z.writestr(prefix+'EVALUATION-MANIFEST.sha256',''.join(f'{h}  ./{n}\n' for n,h in sorted(entries.items())))
  digest=hashlib.sha256(a.out.read_bytes()).hexdigest();a.out.with_suffix(a.out.suffix+'.sha256').write_text(f'{digest}  {a.out.name}\n')
  print(json.dumps({'archive':str(a.out),'sha256':digest,'commit':commit,'source_files':len(source),'runtime_files':len(runtime),'bytes':a.out.stat().st_size},indent=2))

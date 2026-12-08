@@ -22,7 +22,7 @@
       this.game=game;this.now=now;this.hudVisible=false;this.recording=false;this.recent=new Ring(RECENT_CAP);this.capture=new Ring(RECORD_CAP);
       this.events=[];this.eventCount=0;this.lastRaf=null;this.frame=null;this.startedMs=null;this.stoppedMs=null;this.startedAt=null;
       this.totalSimulationSeconds=0;this.totalFrames=0;this.totalIntervalMs=0;this.recordSimulationSeconds=0;this.recordFrames=0;this.recordIntervalMs=0;
-      this.hidden=false;this.lastHudAt=-Infinity;this.lastIdentity='';
+      this.hidden=typeof document!=='undefined'&&!!document.hidden;this.lastHudAt=-Infinity;this.lastIdentity='';
     }
     get active(){return this.hudVisible||this.recording;}
     syncMeter(){if(this.game.renderer)this.game.renderer.profileWorkEnabled=this.active&&!this.hidden;}
@@ -53,10 +53,13 @@
       if(end-this.lastHudAt>=500){this.lastHudAt=end;this.refreshUI?.();}
     }
     mark(kind,detail={}){if(!this.recording)return;this.events.push({kind,elapsedWallSeconds:Math.max(0,(this.now()-this.startedMs)/1000),detail:clone(detail)});this.eventCount++;if(this.events.length>EVENT_CAP)this.events.shift();}
+    beginRoomEntry(){return this.recording?{at:this.now(),from:this.game.room?.key}:null;}
+    endRoomEntry(measurement){if(measurement&&this.recording)this.mark('room-entry',{from:measurement.from,to:this.game.room?.key,synchronousMs:Math.max(0,this.now()-measurement.at),native:[this.game.renderer?.nativeW,this.game.renderer?.nativeH]});}
+    graphicsChanged(){this.mark('graphics-change',this.scene());}
     scene(){
       const g=this.game,r=g.renderer,gl=r?.gl;let backend=null,gpuTimerAvailable=false;
       if(gl)try{const debug=gl.getExtension('WEBGL_debug_renderer_info');backend={version:gl.getParameter(gl.VERSION),renderer:gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL??gl.RENDERER),vendor:gl.getParameter(debug?.UNMASKED_VENDOR_WEBGL??gl.VENDOR)};gpuTimerAvailable=!!gl.getExtension('EXT_disjoint_timer_query_webgl2');}catch(_){backend={unavailable:true};}
-      return{room:g.room?.key||null,logical:[640,360],native:[r?.nativeW||0,r?.nativeH||0],graphics:{...g.graphics},paused:!!g.paused,backend,
+      return{room:g.room?.key||null,logical:[640,360],native:[r?.nativeW||0,r?.nativeH||0],graphics:{...g.graphics},paused:!!g.paused,modal:typeof g.isModal==='function'?!!g.isModal():null,editor:typeof globalThis!=='undefined'&&!!globalThis.rmfEditor?.active,encounter:!!g.forestEncounters?.active,backend,
         gpuTiming:{extensionAvailable:gpuTimerAvailable,measured:false,reason:'Recorder inserts no completion wait or timestamp query.'},renderer:typeof r?.diagnostics==='function'?r.diagnostics():null,runtimeErrors:g.frameErrorCount||0};
     }
     summary(rows=this.recent.rows()){
@@ -75,6 +78,13 @@
         summary:this.summary(rows),fields:FIELDS.slice(),samples:rows,events:clone(this.events),droppedOldestEvents:Math.max(0,this.eventCount-this.events.length),current:this.scene(),sourceIdentity:null};
     }
     guard(method,...args){try{return this[method](...args);}catch(error){this.frame=null;this.recording=false;this.hudVisible=false;if(this.game.renderer)this.game.renderer.profileWorkEnabled=false;this.failure=String(error?.message||error);return false;}}
+  }
+  function observeRoomEntry(game,p){
+    const enter=game.enterRoom;if(typeof enter!=='function')return;
+    game.enterRoom=function(...args){
+      const measurement=p.guard('beginRoomEntry');
+      try{return enter.apply(this,args);}finally{p.guard('endRoomEntry',measurement);}
+    };
   }
   function attach(game){
     const p=new Recorder(game);if(typeof document==='undefined'||!document.createElement)return p;
@@ -97,9 +107,9 @@
     };
     document.addEventListener('visibilitychange',()=>p.guard('visibility',document.hidden));
     window.addEventListener('keydown',e=>{if(e.key==='F9'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();p.guard('showHud',!p.hudVisible);}});
-    document.querySelector('#graphicsMenu')?.addEventListener('change',()=>p.guard('mark','graphics-change',p.scene()));
-    const enter=game.enterRoom;if(typeof enter==='function')game.enterRoom=function(...args){const start=p.now(),from=this.room?.key;try{return enter.apply(this,args);}finally{p.guard('mark','room-entry',{from,to:this.room?.key,synchronousMs:Math.max(0,p.now()-start),native:[this.renderer?.nativeW,this.renderer?.nativeH]});}};
+    document.querySelector('#graphicsMenu')?.addEventListener('change',()=>p.guard('graphicsChanged'));
+    observeRoomEntry(game,p);
     p.refreshUI();return p;
   }
-  return{Recorder,Ring,stats,attach,SCHEMA,RECENT_CAP,RECORD_CAP,EVENT_CAP,FIELDS};
+  return{Recorder,Ring,stats,attach,observeRoomEntry,SCHEMA,RECENT_CAP,RECORD_CAP,EVENT_CAP,FIELDS};
 });

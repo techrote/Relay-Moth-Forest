@@ -7,6 +7,7 @@ on:
       - 'forest*.js'
       - 'assets/**'
       - tests/current/forest_graphics_profiles_browser.py
+      - tests/current/forest_profiler_browser.py
       - .github/workflows/living-002-frame-work.yml
       - tools/forest_frame_work_diagnostic.py
       - tools/forest_quality_cadence.py
@@ -85,5 +86,30 @@ jobs:
         with:
           name: living-002-quality-cadence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/quality-cadence
+          if-no-files-found: error
+          retention-days: 30
+  local-owner-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source and prepare genuine browser
+        run: |
+          python tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Record and download actual production frames through the ordinary G panel
+        run: python -u tests/current/forest_profiler_browser.py --out "${{ runner.temp }}/owner-timing"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-owner-timing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/owner-timing
           if-no-files-found: error
           retention-days: 30

@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const{Recorder,Ring,stats,RECORD_CAP,EVENT_CAP}=require('../../forest_profiler.js');
+const{Recorder,Ring,stats,observeRoomEntry,RECORD_CAP,EVENT_CAP}=require('../../forest_profiler.js');
 let t=0;const game={room:{key:'quiet_nest'},graphics:{resolutionScale:1},renderer:{nativeW:1920,nativeH:1080,frameWork:{drawCalls:9,submittedVertices:54,uploadBytes:200}}};
 const p=new Recorder(game,()=>t);assert.equal(p.beginFrame(0,.016),false);assert.equal(game.renderer.profileWorkEnabled,undefined);
 p.start();assert.equal(game.renderer.profileWorkEnabled,true);
@@ -15,4 +15,14 @@ const ring=new Ring(3);for(let i=0;i<5;i++)ring.push([i,i*10]);assert.deepEqual(
 p.start();for(let i=0;i<RECORD_CAP+2;i++)frame(i*20,.02,0,0);for(let i=0;i<EVENT_CAP+3;i++)p.mark('bounded',{i});r=p.report();
 assert.equal(r.sampleScope.retained,RECORD_CAP);assert.equal(r.sampleScope.droppedOldest,2);assert.equal(r.totalFrames,RECORD_CAP+2);assert.equal(r.events.length,EVENT_CAP);assert.ok(r.droppedOldestEvents>0);assert.equal(r.samples[0][0],40);assert.equal(stats([1,5,2,3,4]).median,3);
 p.beginFrame(Infinity,.05);assert.equal(p.frame,null);p.broken=()=>{throw Error('injected observer failure');};assert.equal(p.guard('broken'),false);assert.equal(p.active,false);assert.equal(game.renderer.profileWorkEnabled,false);assert.equal(game.room.key,'quiet_nest');assert.equal(JSON.stringify(game.graphics),immutable);
-console.log('FOREST OWNER PROFILER PASS: cadence/CPU/simulation separation, pause/visibility, bounded capture, failure isolation');
+let entered=0;const travel={room:{key:'before'},renderer:{},enterRoom(key){entered++;this.room={key};return 'entered '+key;}};
+let clockThrows=false;const observer=new Recorder(travel,()=>{if(clockThrows)throw Error('injected clock failure');return 10;});
+observeRoomEntry(travel,observer);observer.start();clockThrows=true;
+assert.equal(travel.enterRoom('after'),'entered after');assert.equal(entered,1);assert.equal(travel.room.key,'after');assert.equal(observer.active,false);
+clockThrows=false;observer.start();travel.enterRoom('again');assert.equal(entered,2);assert.equal(observer.report().events.filter(e=>e.kind==='room-entry').length,1);
+const authorityError=new Error('authoritative transition refused');const refusing={room:{key:'old'},renderer:{},enterRoom(){throw authorityError;}};
+const failedObserver=new Recorder(refusing,()=>{throw Error('observer also failed');});failedObserver.recording=true;observeRoomEntry(refusing,failedObserver);
+assert.throws(()=>refusing.enterRoom('new'),e=>e===authorityError);assert.equal(refusing.room.key,'old');
+global.document={hidden:true};const background=new Recorder(game);background.start();assert.equal(background.beginFrame(1,.05),false);assert.equal(game.renderer.profileWorkEnabled,false);delete global.document;
+game.isModal=()=>true;assert.equal(p.scene().modal,true);
+console.log('FOREST OWNER PROFILER PASS: cadence/CPU/simulation separation, pause/visibility, bounded capture, room authority and optional-clock failure isolation');
