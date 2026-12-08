@@ -973,9 +973,13 @@ class Game{
     if(this.forestEncounters?.active){this.confirmForestEncounter();return true}
     if(this.forestEncounters?.finishFinale()){this.showEndingIfNeeded();this.updateUI();return true}
     const now=performance.now(),gap=source==='gamepad'?320:180;if(now-this.lastManualPulse<gap)return false;
-    this.lastManualPulse=now;this.pulseSource=source;this.flock.pulse=1;this.pulseLight=1;
+    this.lastManualPulse=now;this.pulseSource=source;
     this.updateStep('pulse-objectives',()=>this.checkObjectives('pulse'),{critical:true});
-    if(!this.forestEncounters?.active)this.updateStep('forest-pulse',()=>this.forestLife?.pulse(this.x,this.y));
+    // Inspection pauses simulation. Keep the mechanism visible instead of
+    // freezing a full pulse, particles and light over its route controls.
+    if(this.forestEncounters?.active||(this.forestEncounters?.finale&&!this.forestEncounters.finale.ready))return true;
+    this.flock.pulse=1;this.pulseLight=1;
+    this.updateStep('forest-pulse',()=>this.forestLife?.pulse(this.x,this.y));
     this.updateStep('pulse-particles',()=>this.particles.pulse(this.x,this.y));
     this.updateStep('pulse-shader',()=>this.fx.add('pulse',this.x,this.y,null,.82,[1.15,0,0,0]));
     this.updateStep('pulse-water',()=>this.renderer.surfaceFX?.addWaterRipple(this.x,this.y,{radius:92,amplitude:.92,foam:.55,life:1.25}));return true;
@@ -1289,6 +1293,9 @@ class Game{
         this.updateStep('objective-ui',()=>perfMeasure('ui.update.trigger',()=>this.updateUI()),{critical:true});
         this.updateStep('objective-ending',()=>this.showEndingIfNeeded(),{critical:true});
         this.updateStep('objective-celebration',()=>{
+          // The expanded conclusion settles into its authored machinery and
+          // nearby residents. Keep the original Dawn celebration untouched.
+          if(obj.object_id===this.storyData.campaign?.completion_object){this.forestLife?.noticeDiscovery?.(obj.object_id,ox,oy,'seed');return;}
           this.particles.burst(obj.kind,ox,oy,obj.kind==='dawn'?90:obj.kind==='rivet'?70:48);
           let params=null;
           if(obj.kind==='rivet'){

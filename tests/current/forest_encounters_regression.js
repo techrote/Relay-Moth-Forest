@@ -8,7 +8,7 @@ const story=JSON.parse(fs.readFileSync(path.join(root,'relay_moth_story.json')))
 let checks=0;const check=(v,m)=>{assert.ok(v,m);checks++;},eq=(a,b,m)=>{assert.equal(JSON.stringify(a),JSON.stringify(b),m);checks++;};
 function fixture(key){
   const rt=load(root),sp=story.rooms.find(r=>r.key===key),g=Object.create(rt.Game.prototype);
-  Object.assign(g,{storyData:story,maps,state:new rt.StoryState(story),room:new rt.Room(sp.index,sp,maps),x:0,y:0,vx:0,vy:0,keys:new Set(),flock:new rt.Flock(0,0),followers:{units:[]},renderer:{surfaceFX:{addWaterRipple(){}}},particles:{pulse(){},burst(){}},fx:{add(){},objective(){}},lastManualPulse:-9999,updateFaultState:new Map(),updateFaultLog:[],frameErrorCount:0,showFaultBadge(){},persistFaultDiagnostic(){},levelMenuOpen:()=>false});
+  Object.assign(g,{storyData:story,maps,state:new rt.StoryState(story),room:new rt.Room(sp.index,sp,maps),x:0,y:0,vx:0,vy:0,keys:new Set(),flock:new rt.Flock(0,0),followers:{units:[]},renderer:{surfaceFX:{addWaterRipple(){g.pulseEvents.push('water')}}},particles:{pulse(){g.pulseEvents.push('particles')},burst(kind,x,y,count){g.celebrationEvents.push({type:'burst',kind,count})}},fx:{add(kind){if(kind==='pulse')g.pulseEvents.push('shader')},objective(kind){g.celebrationEvents.push({type:'shader',kind})}},pulseEvents:[],celebrationEvents:[],pulseLight:0,lastManualPulse:-9999,updateFaultState:new Map(),updateFaultLog:[],frameErrorCount:0,showFaultBadge(){},persistFaultDiagnostic(){},levelMenuOpen:()=>false});
   g.ui=0;g.updateUI=()=>g.ui++;g.initForest();
   const at=id=>{const obj=sp.objects.find(o=>o.object_id===id);[g.x,g.y]=g.room.center(g.room.objects[id]);return obj;};
   const press=key=>{rt.advance(400);g.keyDown({key,repeat:false,preventDefault(){},ctrlKey:false});};
@@ -22,6 +22,8 @@ for(const [room,id,prerequisite] of [['lantern_nurseries','nursery_water',null],
   check(g.forestEncounters.active?.id===id,'first pulse inspects '+id);check(!g.state.isDone(id),'inspection cannot award restoration');
   eq(rt.storage.get('relayMothForestPretty394'),saved,'inspection writes no persistence');
   check(!g.forestLife.events.some(e=>e.type==='pulse'),'inspection does not emit contradictory default routes');
+  eq(g.pulseEvents,[],'inspection creates no frozen shader, particles or water pulse');
+  eq([g.flock.pulse,g.pulseLight],[0,0],'inspection leaves pulse light and flock relaxation unchanged');
   press('ArrowLeft');check(g.forestEncounters.active.selectedIndex===1,'keyboard choice wraps');eq([g.x,g.y],xy,'choice navigation cannot move player');
   press('Escape');check(!g.forestEncounters.active&&!g.state.isDone(id),'cancel retains journey');
   press(' ');press('Enter');check(!g.state.isDone(id),'harmless route remains reversible');
@@ -55,6 +57,9 @@ for(const [room,id]of [['mycelial_observatory','observatory_sky'],['sleeping_aut
 {
   const {g,at,press,rt}=fixture('forest_heart');g.state.complete('heart_memory');g.state.complete('heart_breath');at('heart_song');press(' ');
   check(g.state.isDone('heart_song'),'Heart commits before presentation');check(!g.state.endings.has('heart_song'),'conclusion stages before summary');
+  eq(g.celebrationEvents,[],'Heart leaves cradle visible instead of inheriting the dawn burst');
+  eq(g.pulseEvents,[],'starting the quiet conclusion does not add a second pulse flash');
+  check(g.forestLife.events.some(e=>e.type==='discovery'&&e.objective==='heart_song'&&e.kind==='seed'),'Heart gives a bounded local seed response');
   const line=g.forestEncounters.finaleLine();for(let n=0;n<40;n++)g.forestEncounters.update(.05,g);
   check(g.forestEncounters.finaleLine()!==line,'Heart recalls different places over time');press('Escape');
   check(g.state.endings.has('heart_song'),'skip acknowledges conclusion');check(rt.elements.get('#storyBody').textContent.includes('THE FOREST KEEPS SINGING'),'ending DOM populated');
@@ -71,5 +76,15 @@ for(const key of ['copperwater_mills','relay_cathedral','forest_heart']){
   check(!broken.allows(sp.objects[0])&&broken.diagnostics.length>0,'unknown schema refuses without granting progress');
   for(let n=0;n<200;n++){g.forestEncounters.inspect(obj,g);g.forestEncounters.shift(1);g.forestEncounters.cancel();}
   check(g.forestEncounters.events.length<=API.LIMITS.events,'retained events bounded');eq(JSON.stringify(maps),raw,'authored maps immutable');
+}
+{
+  const {g,at,press}=fixture('quiet_nest');at('nest_lamp');press(' ');
+  eq(g.pulseEvents,['particles','shader','water'],'ordinary pulse retains all existing visual feedback');
+  eq([g.flock.pulse,g.pulseLight],[1,1],'ordinary pulse retains light and flock response');
+}
+{
+  const {g,at}=fixture('dawn_tree');at('dawn_core');g.checkObjectives();
+  check(g.state.isDone('dawn_core'),'original Dawn objective still completes');
+  eq(g.celebrationEvents,[{type:'burst',kind:'dawn',count:90},{type:'shader',kind:'dawn'}],'original Dawn keeps its established celebration');
 }
 console.log('FOREST ENCOUNTERS REGRESSION PASS '+checks+' checks');
