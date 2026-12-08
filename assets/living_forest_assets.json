@@ -1,6 +1,6 @@
 {
   "schema": "relay-moth-living-art/v1",
-  "edition": "recovery-2026-12-08",
+  "edition": "living-forest-002",
   "original_files": {
     "image": {
       "path": "assets/sprite_runtime_atlas.png",
@@ -42,7 +42,7 @@
       ],
       "scale": 1.35,
       "element": "far_forest",
-      "sha256": "94e6b551321d69fdfed54acf883798b3969029d6b31ed668af9ccea0c84ed1b2"
+      "sha256": "d50306475f2e3aa1cd7f832fd55ffa2265237aed95cb0b4d47f0294f2522e143"
     },
     "forest_lantern_stalk": {
       "source": [
@@ -59,7 +59,7 @@
       ],
       "scale": 1.0,
       "element": "tree_lights",
-      "sha256": "d8c4f5f2542c3604e2682439092907423d410baeabf20af9e4eaa96f8cffebdd"
+      "sha256": "191ef9f3d79ba360644c88c0c0b154a8ceea8c7509a917abdbb9474b6dcf55d8"
     },
     "forest_signal_dish": {
       "source": [
@@ -76,7 +76,7 @@
       ],
       "scale": 1.2,
       "element": "tree_metal",
-      "sha256": "0dcf28c34fc75b4e41f4594f45af832db94f9340ea38832518aafe1197af9d21"
+      "sha256": "fc1ab590727d16d058ff6189b080d6b3979c5071100dff9127f8e9837126554b"
     },
     "forest_relay_tower": {
       "source": [
@@ -93,7 +93,7 @@
       ],
       "scale": 1.25,
       "element": "tree_metal",
-      "sha256": "b4d591b57fd493eef68d395cdf3d65badc094d3e5abf0a982b6ecec517a56b37"
+      "sha256": "2bcfdadf7c097c990e98c41ee838e40d2f900f47630ddaa91b31661c92b54ed7"
     },
     "forest_pump_house": {
       "source": [
@@ -110,7 +110,7 @@
       ],
       "scale": 1.45,
       "element": "tree_metal",
-      "sha256": "d9ec94bc8e674cc50b78eb82724a594ccea3a29a48d64f783061a31e3b7bfab1"
+      "sha256": "b5f927de11446eae0d4042596a7bcb7e7896bd8e87ffd56a88686727037d4971"
     },
     "forest_millwheel": {
       "source": [
@@ -127,7 +127,7 @@
       ],
       "scale": 0.9,
       "element": "tree_metal",
-      "sha256": "d9745e727b6bc430b90696656c4ed9f20985c3a0138e0b8460a11e279e1ef067"
+      "sha256": "2acc19877ccf4ebf22e9ba77468669aa8fc1d48271d210805c68d1bf0fee64c9"
     },
     "forest_sluice": {
       "source": [
@@ -144,7 +144,7 @@
       ],
       "scale": 1.3,
       "element": "tree_metal",
-      "sha256": "d4be115b3a95b632a0c0bfc4923450e88ac79e8a780152134c80010ba2108177"
+      "sha256": "48f4ff191e1475ac9b4a9bc938b6653110b550486637a4b1284a969b1fba2f6a"
     },
     "forest_observatory": {
       "source": [
@@ -161,7 +161,7 @@
       ],
       "scale": 1.45,
       "element": "tree_metal",
-      "sha256": "24c8b7e7b51eaede5ae317b134889cd052eaa7b7e5ed1d026b3377542cdb7084"
+      "sha256": "89b44ee3c4285d84a8ea2a1b209567b974ca7bb8f362890ad3facdce9470d507"
     },
     "forest_mycelial_canopy": {
       "source": [
@@ -178,7 +178,7 @@
       ],
       "scale": 1.3,
       "element": "far_forest",
-      "sha256": "786f5d790e720f6c27849fec048ebfb0406aea63509752d0480f35fa23d50f67"
+      "sha256": "024babe1e0bdbb8a9321d933ca2a7ef5591243ffa77abf8d9a52bc441600c40a"
     },
     "forest_mycelial_bud": {
       "source": [
@@ -195,7 +195,7 @@
       ],
       "scale": 0.55,
       "element": "far_forest",
-      "sha256": "e5eab2195a72228946010655447a87b6b385d6ddf00ee053a851cdc878adf019"
+      "sha256": "4f0ac4c6ea2409823c9d14769c74ddf5fddc24ed4a1b6c6c1cae9269be3a5b47"
     },
     "forest_automaton": {
       "source": [
@@ -212,7 +212,7 @@
       ],
       "scale": 1.6,
       "element": "tree_metal",
-      "sha256": "efadbd86fbe74e15d9f937e0efde5044d767119dae17418c3837659ab644564c"
+      "sha256": "fe7a590819a12b412d21cd68e8ed89f5ffbfb8f3b3614336b30edf4415e21c96"
     },
     "forest_automaton_eye": {
       "source": [
@@ -229,7 +229,7 @@
       ],
       "scale": 1.6,
       "element": "tree_lights",
-      "sha256": "b765083f7a0c5cd630f9d871c441a51bc3ec28b6e9ebb10202bae889c07d307c"
+      "sha256": "d7ea10b8b33b55e4ad9855c0ab6237928fb3972c741aab7bb632120aa5feb022"
     },
     "forest_reservoir_lantern": {
       "source": [
@@ -246,7 +246,7 @@
       ],
       "scale": 0.85,
       "element": "tree_lights",
-      "sha256": "bf2ef1e63623ca47e147557ee01bfcf3ee9df63ef58187a0ded6d67065fe569b"
+      "sha256": "d657389a60219f5ad805fae12a5968c68cf02efc0780c33a41e12230ae8607aa"
     },
     "forest_relay_arch": {
       "source": [
@@ -263,7 +263,7 @@
       ],
       "scale": 1.85,
       "element": "tree_metal",
-      "sha256": "46ac109e608ce3f361bc42c9a2ee9155ba598919e8247de5242df10af31820d9"
+      "sha256": "4f692d4bb2a89c0045bc09f9d0749db33b708491aeca9ca20a1d03a29d232289"
     },
     "forest_heart_cradle": {
       "source": [
@@ -280,7 +280,7 @@
       ],
       "scale": 1.65,
       "element": "tree_metal",
-      "sha256": "fec41e0a6b47fa42acf5e47908e0c877498f77cf0f3c804f46d0a4aa0c026f31"
+      "sha256": "7efd1f7468d284277faeefb9bf3c0c91fe7f39e4dd3ca726448422a8b25c97b5"
     },
     "forest_heart_rotor": {
       "source": [
@@ -314,7 +314,7 @@
       ],
       "scale": 0.8,
       "element": "far_forest",
-      "sha256": "ca16e5342ba7dd632c9a3cc93c6101c631440130911b4af99fd34eed5573d033"
+      "sha256": "0a923175c50f8a16d6cbdc7bc87fb33ea02efbffad9b82c3a1f5c036064c6adf"
     },
     "forest_seed_lantern": {
       "source": [
@@ -331,7 +331,7 @@
       ],
       "scale": 0.5,
       "element": "tree_lights",
-      "sha256": "65c84c6b8f6a3bd059fa35b0231ae7ff0741c24ac59d765c2ebdda0c296c28ef"
+      "sha256": "b424cad19c29e050fb17d91765f8277d0e232201cf185a552db109068be79f51"
     },
     "forest_tool_stand": {
       "source": [
@@ -348,7 +348,7 @@
       ],
       "scale": 0.75,
       "element": "tree_metal",
-      "sha256": "b8a7ecadce60f3ba4e9b5d583d1c955c090ac3981fd4c39fd16440cd6718d3a0"
+      "sha256": "c7549648faf15fd886d250f284c18b0289c2f7570775c9370b124da88996029a"
     },
     "forest_water_channel": {
       "source": [
@@ -365,7 +365,7 @@
       ],
       "scale": 0.95,
       "element": "tree_metal",
-      "sha256": "a782350785bf73b743ad17cf0a8fb673206e9d30642a36bb83ec293170f12c44"
+      "sha256": "4e01bc9d26bf4283404a858ca016520d839510926269162e32de08787c422754"
     },
     "forest_signal_plate": {
       "source": [
@@ -382,7 +382,7 @@
       ],
       "scale": 0.62,
       "element": "tree_metal",
-      "sha256": "7d8a0f242c09d774a17180d85d4dac145af200eb719dc5cdd466d6982086f399"
+      "sha256": "14fe7bbdadffc80169176b3dc2c0d17537f55c00fba450ca5879fe3d2e1e7fc9"
     },
     "forest_clockwork_beetle": {
       "source": [
@@ -399,7 +399,7 @@
       ],
       "scale": 0.35,
       "element": "tree_metal",
-      "sha256": "00f7b26d2b73045f45716f87429f4083bd0ce8246f94afb8eb6a5bffebab342a"
+      "sha256": "0e472c03ffb80783099d3dbfb61a8bf996647f9c09e794d690a7af583e47bb60"
     },
     "forest_sapling": {
       "source": [
@@ -416,7 +416,7 @@
       ],
       "scale": 1.0,
       "element": "far_forest",
-      "sha256": "36e8826edc6aad1c3ff4b62526249c9d30dc340c6fe090757eee4786efd1eda2"
+      "sha256": "e9c3d7ef3e87a0fb8b079348c59e1c4368b71d693ca1169411dac90bb0253a96"
     },
     "forest_watering_can": {
       "source": [
@@ -467,7 +467,7 @@
       ],
       "scale": 0.24,
       "element": "tree_metal",
-      "sha256": "b007b7efb8fea61767cc967f0bb98762ab967823efb906cbc16392ea8dc039d8"
+      "sha256": "4c58e52f01c312eaf63f8cca8efc7a2e64f83c87dbcd1a11c517f3012624ce55"
     },
     "forest_hand_lantern": {
       "source": [
@@ -484,7 +484,7 @@
       ],
       "scale": 0.32,
       "element": "tree_lights",
-      "sha256": "fce7fee45f04dd19049c29afa11826078b4a5373cb20da6cd3fc81170b045dba"
+      "sha256": "c5fa3bd56b6cfaf6f3461651ae484cfed26d5e68b2c587266fe6f4756fa999a9"
     },
     "forest_piston": {
       "source": [
@@ -501,7 +501,7 @@
       ],
       "scale": 0.5,
       "element": "tree_metal",
-      "sha256": "5231a61273ff44f692dd1052109641eff30e323b815fa29639aab23c1b24cad8"
+      "sha256": "65d1eddbac376cbed55e1875284ea62fd2b4fd269616a644d77125fa9e729746"
     },
     "forest_nursery_dormant": {
       "source": [
@@ -518,7 +518,7 @@
       ],
       "scale": 1.35,
       "element": "far_forest",
-      "sha256": "4bcdc6575220d564459c2865c009e3d99cc01d6965f2d839e461d9a31a9e5c45"
+      "sha256": "93b41524bb5078a7879f0115c6fa9ff27a1bf0c981f145a539e6053ca068ffc5"
     },
     "forest_sapling_dormant": {
       "source": [
@@ -535,7 +535,7 @@
       ],
       "scale": 1.0,
       "element": "far_forest",
-      "sha256": "2d2d19a99058039838a3ead756fff45ce024796a32a44d692029acc50e9cd584"
+      "sha256": "efe69ab83c9250adbf682310582bcc6293d4b42bc0970801796d2b96151ead5b"
     },
     "forest_teacups": {
       "source": [
@@ -569,7 +569,7 @@
       ],
       "scale": 0.65,
       "element": "tree_metal",
-      "sha256": "cff32f732fad161979638e8e9f339f3660c79cd49d76e71da9cb81bfa205a057"
+      "sha256": "24d490904d180baad218688552e74c4d1aa4db861072e84c16adfa8db1827f4e"
     },
     "forest_notebook": {
       "source": [
@@ -603,7 +603,7 @@
       ],
       "scale": 0.65,
       "element": "tree_metal",
-      "sha256": "4cab174b293a8f3669cc17f2faaf24149405b31e4dc25ffaeef2e6672aa1e957"
+      "sha256": "3ba3af8e0d2dd562628cb184ac6095c4e66e2847c4a71ccce3a6811f8e2fa383"
     }
   }
 }

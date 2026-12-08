@@ -47,7 +47,7 @@ globalThis.relayMothPerf=RelayPerfProbe;
 function perfMeasure(name,fn){return RelayPerfProbe.measure(name,fn)}
 
 const GRAPHICS_DEFAULTS={
-  maxFPS:60,
+  maxFPS:60,resolutionScale:1,renderQuality:2,
   bloom:true,bloomIntensity:.28,bloomThreshold:.74,
   saturation:1.05,gradeMix:.03,vignette:.065,grain:.0006,exposure:1.00,
   brightness:0.0,contrast:1.0,gamma:1.0,gradeTemperature:0.0,gradeTint:0.0,shadowLift:0.0,highlightGain:0.0,
@@ -556,16 +556,20 @@ class SpriteAtlas{
 
 
 class GLRenderer{
-  constructor(canvas,atlas,hdArt,bumpImg=null,specImg=null,normalImg=null){
+  constructor(canvas,atlas,hdArt,bumpImg=null,specImg=null,normalImg=null,settings=GRAPHICS_DEFAULTS){
     this.c=canvas;this.gl=canvas.getContext('webgl2',{alpha:false,antialias:false,premultipliedAlpha:false,powerPreference:'high-performance'});
-    if(!this.gl)throw new Error('WebGL2 is required for Pretty Graphics Edition 4.15');this.atlas=atlas;this.hdArt=hdArt;this.bumpImg=bumpImg;this.specImg=specImg;this.normalImg=normalImg;this.nativeW=W;this.nativeH=H;this.requestedNativeW=W;this.requestedNativeH=H;this.renderScale=1;this.maxTextureSize=this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE)||8192;this.mainLightPos=[W*.5,H*.5];this.bumpStrength=1.80;this.specularStrength=.55;this.fxIntensity=1;this.init();
+    if(!this.gl)throw new Error('WebGL2 is required for Pretty Graphics Edition 4.15');this.atlas=atlas;this.hdArt=hdArt;this.bumpImg=bumpImg;this.specImg=specImg;this.normalImg=normalImg;this.nativeW=W;this.nativeH=H;this.requestedNativeW=W;this.requestedNativeH=H;this.renderScale=1;this.maxTextureSize=this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE)||8192;this.mainLightPos=[W*.5,H*.5];this.bumpStrength=1.80;this.specularStrength=.55;this.fxIntensity=1;this.profileWorkEnabled=false;this.frameWork=null;this.configureQuality(settings);this.init();
     this.surfaceFX=null;try{if(globalThis.RelaySurfaceFX?.SurfaceFX)this.surfaceFX=new globalThis.RelaySurfaceFX.SurfaceFX(this.gl,{logicalWidth:W,logicalHeight:H,playHeight:PLAY_H,measure:perfMeasure})}catch(e){console.error('SurfaceFX unavailable; 3.99 fallback retained',e)}
     this.foliageFX=null;try{if(globalThis.RelayFoliageFX?.FoliageFX)this.foliageFX=new globalThis.RelayFoliageFX.FoliageFX(this.gl,{logicalWidth:W,logicalHeight:H,manifest:this.hdArt.manifest})}catch(e){console.error('FoliageFX unavailable; subsystem disabled without gameplay impact',e)}
   }
   shader(type,src){const g=this.gl,shader=g.createShader(type);g.shaderSource(shader,src);g.compileShader(shader);if(!g.getShaderParameter(shader,g.COMPILE_STATUS)){const err=g.getShaderInfoLog(shader);g.deleteShader(shader);throw new Error(err)}return shader}
   program(v,f){const g=this.gl,p=g.createProgram();let vs=null,fs=null;try{vs=this.shader(g.VERTEX_SHADER,v);fs=this.shader(g.FRAGMENT_SHADER,f);g.attachShader(p,vs);g.attachShader(p,fs);g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(p));return p}catch(e){g.deleteProgram(p);throw e}finally{if(vs)g.deleteShader(vs);if(fs)g.deleteShader(fs)}}
   setupTex(t,filter=null){const g=this.gl;g.bindTexture(g.TEXTURE_2D,t);const f=filter??g.NEAREST;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,f);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,f);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)}
-  makeTarget(w,h,filter=null){const g=this.gl,tex=g.createTexture();this.setupTex(tex,filter??g.NEAREST);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);const fbo=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw new Error('WebGL framebuffer incomplete');return {tex,fbo,w,h}}
+  makeTarget(w,h,filter=null){
+    const g=this.gl,tex=g.createTexture();let fbo=null;
+    try{this.setupTex(tex,filter??g.NEAREST);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);fbo=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw new Error('WebGL framebuffer incomplete');return {tex,fbo,w,h}}
+    catch(error){if(fbo)g.deleteFramebuffer(fbo);if(tex)g.deleteTexture(tex);throw error}
+  }
   deleteTarget(t){if(!t)return;const g=this.gl;g.deleteTexture(t.tex);g.deleteFramebuffer(t.fbo)}
   init(){const g=this.gl;g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);
     this.quadProg=this.program(`#version 300 es
@@ -671,7 +675,62 @@ class GLRenderer{
     this.hdTex=g.createTexture();this.setupTex(this.hdTex,g.LINEAR);g.bindTexture(g.TEXTURE_2D,this.hdTex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.hdArt.img);this.normalTex=g.createTexture();this.setupTex(this.normalTex,g.LINEAR);if(this.normalImg)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.normalImg);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([128,128,255,255]));this.specTex=g.createTexture();this.setupTex(this.specTex,g.LINEAR);g.bindTexture(g.TEXTURE_2D,this.specTex);if(this.specImg)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.specImg);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([48,48,48,255]));this.waterMaskTex=g.createTexture();this.setupTex(this.waterMaskTex,g.LINEAR);g.bindTexture(g.TEXTURE_2D,this.waterMaskTex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
     this.scene=this.bloomA=this.bloomB=this.light=this.shadowMask=null;this.groundNormal=[];this.groundGlow=[];this.groundHDGrassNormal=[];this.grassFrontNormal=[];this.grassFrontHDNormal=[];this.foregroundHDNormal=[];this.foregroundHDFlat=[];this.mutableNormal=[];this.mutableGlow=[];this.mutableHD=[];this.normal=[];this.glow=[];this.hdNormal=[];this.hdGlow=[];this.hdTintNormal=[];this.hdTintGlow=[];this.topNormal=[];this.topGlow=[];this.resizeToDisplaySize(true);g.bindFramebuffer(g.FRAMEBUFFER,null);g.disable(g.DEPTH_TEST);g.enable(g.BLEND)
   }
-  resizeToDisplaySize(force=false){const r=this.c.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);let rawW=Math.max(2,Math.round(r.width*dpr)),rawH=Math.max(2,Math.round(r.height*dpr));this.requestedNativeW=rawW;this.requestedNativeH=rawH;const pxScale=Math.min(1,Math.sqrt(MAX_FRAMEBUFFER_PIXELS/Math.max(1,rawW*rawH))),texScale=Math.min(1,this.maxTextureSize/rawW,this.maxTextureSize/rawH),scale=Math.min(pxScale,texScale);let w=Math.max(2,Math.floor(rawW*scale)),h=Math.max(2,Math.floor(rawH*scale));this.renderScale=Math.min(1,w/rawW,h/rawH);if(!force&&w===this.nativeW&&h===this.nativeH)return false;this.nativeW=w;this.nativeH=h;this.c.width=w;this.c.height=h;this.deleteTarget(this.scene);this.deleteTarget(this.bloomA);this.deleteTarget(this.bloomB);this.deleteTarget(this.light);this.deleteTarget(this.shadowMask);const g=this.gl;this.scene=this.makeTarget(w,h,g.NEAREST);this.light=this.makeTarget(w,h,g.LINEAR);this.shadowMask=this.makeTarget(Math.max(2,w>>1),Math.max(2,h>>1),g.LINEAR);this.bloomA=this.makeTarget(Math.max(2,w>>1),Math.max(2,h>>1),g.LINEAR);this.bloomB=this.makeTarget(Math.max(2,w>>1),Math.max(2,h>>1),g.LINEAR);return true}
+  configureQuality(settings=GRAPHICS_DEFAULTS){
+    const scale=Number(settings.resolutionScale),quality=Number(settings.renderQuality);
+    this.resolutionScale=Number.isFinite(scale)?clamp(scale,1/3,1):1;
+    this.renderQuality=Number.isFinite(quality)?clamp(Math.round(quality),0,2):2;
+    this.lightResolutionScale=[.25,.5,1][this.renderQuality];
+    this.bloomResolutionScale=this.renderQuality===2?.5:.25;
+  }
+  resizeToDisplaySize(force=false){
+    const rect=this.c.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+    const rawW=Math.max(2,Math.round(rect.width*dpr)),rawH=Math.max(2,Math.round(rect.height*dpr));
+    this.requestedNativeW=rawW;this.requestedNativeH=rawH;
+    const scale=Math.min(this.resolutionScale??1,1,Math.sqrt(MAX_FRAMEBUFFER_PIXELS/Math.max(1,rawW*rawH)),this.maxTextureSize/rawW,this.maxTextureSize/rawH);
+    const w=Math.max(2,Math.floor(rawW*scale)),h=Math.max(2,Math.floor(rawH*scale)),nativeChanged=force||w!==this.nativeW||h!==this.nativeH;
+    const g=this.gl,bw=Math.max(2,Math.floor(w*(this.bloomResolutionScale??.5))),bh=Math.max(2,Math.floor(h*(this.bloomResolutionScale??.5)));
+    const specifications=[['scene',w,h,g.NEAREST],['light',Math.max(2,Math.floor(w*(this.lightResolutionScale??1))),Math.max(2,Math.floor(h*(this.lightResolutionScale??1))),g.LINEAR],['shadowMask',Math.max(2,w>>1),Math.max(2,h>>1),g.LINEAR],['bloomA',bw,bh,g.LINEAR],['bloomB',bw,bh,g.LINEAR]];
+    const replacements=[];
+    try{for(const[key,tw,th,filter]of specifications){const old=this[key];if(force||!old||old.w!==tw||old.h!==th)replacements.push({key,old,next:this.makeTarget(tw,th,filter)});}}
+    catch(error){for(const item of replacements)this.deleteTarget(item.next);g.bindFramebuffer(g.FRAMEBUFFER,null);throw error;}
+    // Commit only after every required target exists. A failed quality/size
+    // change retains all prior target identities and the prior drawing buffer.
+    this.renderScale=Math.min(1,w/rawW,h/rawH);
+    if(nativeChanged){this.nativeW=w;this.nativeH=h;this.c.width=w;this.c.height=h;}
+    for(const item of replacements)this[item.key]=item.next;
+    for(const item of replacements)this.deleteTarget(item.old);
+    // Only scene-size changes invalidate native static colour/material maps.
+    // Changing explicitly labelled effect quality keeps those maps untouched.
+    return nativeChanged;
+  }
+  diagnostics(){
+    const targets=Object.fromEntries(['scene','light','shadowMask','bloomA','bloomB'].map(k=>[k,this[k]?[this[k].w,this[k].h]:null]));
+    return {requested:[this.requestedNativeW,this.requestedNativeH],native:[this.nativeW,this.nativeH],resolutionScale:this.resolutionScale,renderScale:this.renderScale,
+      renderQuality:this.renderQuality,qualityName:['Gentle effects','Balanced effects','Full reference'][this.renderQuality],targets,
+      targetBytes:Object.values(targets).reduce((n,d)=>n+(d?d[0]*d[1]*4:0),0),
+      frameWork:this.frameWork?{...this.frameWork}:null,workScope:'WebGL draw submissions and supplied buffer/texture bytes; not shaded fragments, completed GPU time or scanout'};
+  }
+  updateWorkMeter(){
+    const g=this.gl;
+    if(!this.profileWorkEnabled){
+      if(this._workMeter){for(const [name,old]of Object.entries(this._workMeter)){if(old.own)g[name]=old.fn;else delete g[name];}this._workMeter=null;}
+      this.frameWork=null;return;
+    }
+    this.frameWork={drawCalls:0,submittedVertices:0,uploadBytes:0};
+    if(this._workMeter)return;
+    const renderer=this,names=['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced','bufferData','bufferSubData','texImage2D','texSubImage2D'];
+    this._workMeter=Object.fromEntries(names.map(k=>[k,{fn:g[k],own:Object.hasOwn(g,k)}]));
+    for(const name of names){const old=this._workMeter[name].fn;g[name]=function(...args){
+      const meter=renderer.profileWorkEnabled&&renderer.frameWork;
+      if(meter){
+        if(name.startsWith('draw')){meter.drawCalls++;const count=name.startsWith('drawArrays')?args[2]:args[1];const instances=name.endsWith('Instanced')?args[name.startsWith('drawArrays')?3:4]:1;meter.submittedVertices+=count*instances;}
+        else if(name==='bufferData')meter.uploadBytes+=typeof args[1]==='number'?args[1]:args[1]?.byteLength||0;
+        else if(name==='bufferSubData')meter.uploadBytes+=args[2]?.byteLength||0;
+        else{const src=args[args.length-1];meter.uploadBytes+=src?.byteLength||(src?.width&&src?.height?src.width*src.height*4:0);}
+      }
+      return old.apply(this,args);
+    };}
+  }
   setBackground(canvas,maps=null){
     const g=this.gl,upload=(tex,src,label)=>perfMeasure(label,()=>{g.bindTexture(g.TEXTURE_2D,tex);this.backgroundUploadCalls=(this.backgroundUploadCalls||0)+1;this.backgroundUploadBytes=(this.backgroundUploadBytes||0)+(src?src.width*src.height*4:4);if(src)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]))});
     this.backgroundReady=false;g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
@@ -755,7 +814,7 @@ class GLRenderer{
   }
   renderWater(water,settings){if(!water||!settings.waterFX)return;const material={base:water.baseColor||water.color,foam:water.foamColor||water.color,highlight:water.highlightColor||water.color};if(settings.surfaceFX!==false&&(settings.waterQuality??2)>0&&this.surfaceFX?.renderWater(settings,material,water.time||0,this.bgTex))return;const g=this.gl;g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.useProgram(this.waterProg);this.quadGeometry(this.waterProg);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.waterMaskTex);g.uniform1i(g.getUniformLocation(this.waterProg,'uMask'),0);g.uniform1f(g.getUniformLocation(this.waterProg,'uTime'),water.time||0);g.uniform1f(g.getUniformLocation(this.waterProg,'uStrength'),settings.waterStrength??.7);const c=water.color||water.baseColor;g.uniform3f(g.getUniformLocation(this.waterProg,'uColor'),c[0],c[1],c[2]);g.uniform2f(g.getUniformLocation(this.waterProg,'uLogicalSize'),W,H);g.drawArrays(g.TRIANGLES,0,6)}
   renderGrass(grass,settings){if(!grass||settings.surfaceFX===false||!settings.grassFX||settings.grassFineFX===false)return;this.surfaceFX?.renderGrass(settings,{base:grass.baseColor,tip:grass.tipColor,highlight:grass.highlightColor},grass.time||0,grass.interactions||[])}
-  begin(){this.groundNormal.length=0;this.groundGlow.length=0;this.groundHDGrassNormal.length=0;this.grassFrontNormal.length=0;this.grassFrontHDNormal.length=0;this.foregroundHDNormal.length=0;this.foregroundHDFlat.length=0;this.mutableNormal.length=0;this.mutableGlow.length=0;this.mutableHD.length=0;this.normal.length=0;this.glow.length=0;this.hdNormal.length=0;this.hdGlow.length=0;this.hdTintNormal.length=0;this.hdTintGlow.length=0;this.topNormal.length=0;this.topGlow.length=0}
+  begin(){this.updateWorkMeter();this.groundNormal.length=0;this.groundGlow.length=0;this.groundHDGrassNormal.length=0;this.grassFrontNormal.length=0;this.grassFrontHDNormal.length=0;this.foregroundHDNormal.length=0;this.foregroundHDFlat.length=0;this.mutableNormal.length=0;this.mutableGlow.length=0;this.mutableHD.length=0;this.normal.length=0;this.glow.length=0;this.hdNormal.length=0;this.hdGlow.length=0;this.hdTintNormal.length=0;this.hdTintGlow.length=0;this.topNormal.length=0;this.topGlow.length=0}
   renderShadowOverlay(lights,casters,settings){
     const foliageContact=!!(settings.lighting&&settings.ao&&this.foliageFX?.ready&&this.foliageFX.instanceBuffer?.count);
     if(!(settings.lighting&&(settings.shadows||settings.ao)&&this.shadowMask&&(foliageContact||(casters.length&&lights.length))))return;
@@ -943,7 +1002,7 @@ class GamepadInput{
 class Game{
   constructor(canvas,data,refImg,bumpImg,specImg,normalImg){
     this.canvas=canvas;this.maps=data.maps;this.storyData=data.story;this.sprites=data.sprites;
-    this.luts=new LUTManager(data.luts);this.art=new HDArtSheet(refImg,data.hdAtlas,bumpImg,specImg,normalImg);this.painter=new StaticPainter(this.art,this.luts);this.atlas=new SpriteAtlas(this.sprites);this.renderer=new GLRenderer(canvas,this.atlas,this.art,bumpImg,specImg,normalImg);this.graphics=loadGraphicsSettings();this.effects=new EffectsLibrary(data.effects,this.luts);
+    this.luts=new LUTManager(data.luts);this.art=new HDArtSheet(refImg,data.hdAtlas,bumpImg,specImg,normalImg);this.painter=new StaticPainter(this.art,this.luts);this.atlas=new SpriteAtlas(this.sprites);this.graphics=loadGraphicsSettings();this.renderer=new GLRenderer(canvas,this.atlas,this.art,bumpImg,specImg,normalImg,this.graphics);this.effects=new EffectsLibrary(data.effects,this.luts);
     this.state=new StoryState(this.storyData);this.rooms=this.storyData.rooms.map((sp,i)=>new Room(i,sp,this.maps));this.room=this.rooms[this.state.room];this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec);this.levelMenuIndex=this.state.room;
     this.mothSpecs=new Map();for(const r of Object.values(this.maps.rooms))for(const m of r.moth_pickups||[])this.mothSpecs.set(m.id,m);this.totalMoths=STARTING_MOTHS+this.mothSpecs.size;
     const spawn=this.room.spawnFromSide(this.room.spec.previous_side,this.room.spec.previous_fraction);[this.x,this.y]=this.room.center(spawn);this.vx=this.vy=0;
@@ -953,7 +1012,9 @@ class Game{
     this.miniGuides=new MiniRobotGuides();this.miniGuides.init(this.room,this.state);this.creatures=new WoodlandCreatures();this.creatures.init(this.room);this.fireflies=new FireflyField();this.fireflies.init(this.room);
     this.particles=new ParticleField();this.fx=new ShaderFX(this.effects);this.gamepad=new GamepadInput();this.gamepadLabel='';
     this.keys=new Set();this.mousePath=[];this.mousePathI=0;this.mouseTarget=null;this.mouseControl=false;this.mouseStall=0;this.gatherMouse=false;this.lastManualPulse=-9999;this.pulseSource='';this.pulseLight=0;this.playerSplashClock=0;this.blockedRecoveryTime=0;this.lastKeyboardMoveAt=-9999;this.transitionCooldown=0;this.pendingRoomTransition=null;this.paused=false;this.last=performance.now();this.lastPresented=0;this.fpsSamples=[];this.bgKey='';this.currentStatic=null;this.toastTimer=0;this.uiDirty=true;this.currentObjective=null;this.activeObjectiveMarker=null;this.completionHud='';this.completionHudTimer=0;this.ambientLevel=Number(this.graphics.ambientInitial??.68);this.frameErrorCount=0;this.lastFrameError='';this.contextLost=false;this.recoveryTimer=0;this.updateFaultState=new Map();this.updateFaultLog=[];this.lastFaultBadgeAt=0;this.lastFaultPersistAt=0;window.relayMothDiagnostics=()=>this.diagnostics();this.flock.configure(this.graphics);
-    this.initForest();this.bind();this.bindRendererRecovery();this.updateUI();this.ensureBackground(true);this.showRoomStoryIfNeeded();requestAnimationFrame(t=>this.loop(t))
+    this.initForest();this.bind();this.bindRendererRecovery();this.updateUI();this.ensureBackground(true);this.showRoomStoryIfNeeded();
+    try{this.profiler=globalThis.RelayForestProfiler?.attach(this)||null}catch(e){console.warn('Local timing recorder unavailable',e)}
+    requestAnimationFrame(t=>this.loop(t))
   }
   scheduleContextRecovery(reason='lost'){clearTimeout(this.recoveryTimer);let state={at:0,count:0};try{state=JSON.parse(sessionStorage.getItem('relayMothContextRecovery39951')||'null')||state}catch(_e){}const now=Date.now();state.count=(now-state.at<15000)?state.count+1:1;state.at=now;try{sessionStorage.setItem('relayMothContextRecovery39951',JSON.stringify(state))}catch(_e){}if(state.count>1){this.lastFrameError=`WebGL context ${reason}; automatic reload suppressed after repeated loss`;const badge=$('#runtimeStatus');if(badge){badge.textContent='WEBGL CONTEXT LOST · AUTO-RELOAD SUPPRESSED · PRESS F10 THEN REFRESH';badge.classList.add('show')}return}this.recoveryTimer=setTimeout(()=>location.reload(),2200)}
   bindRendererRecovery(){
@@ -970,10 +1031,12 @@ class Game{
   frameFault(err,where){this.frameErrorCount++;this.lastFrameError=`${where}: ${err?.message||err}`;console.error('Relay Moth Forest frame fault',where,err);this.paused=false;/* Never clear held keys here. Clearing them caused held W/S to remain dead until key-up/key-down after any recovered update error. */const msg=String(err?.message||err);this.updateFaultLog.push({time:Date.now(),room:this.room?.key||null,subsystem:`frame/${where}`,message:msg,stack:String(err?.stack||'').slice(0,1800)});if(this.updateFaultLog.length>48)this.updateFaultLog.splice(0,this.updateFaultLog.length-48);this.showFaultBadge(`${where.toUpperCase()} FAULT`,msg);this.persistFaultDiagnostic()}
   resumeFromInput(){if(this.paused){this.paused=false;const b=$('#pauseBadge');if(b)b.classList.add('hidden');this.toast('PLAY',.8)}}
   sparkPulse(source='manual'){
+    if(this.forestEncounters?.active){this.confirmForestEncounter();return true}
+    if(this.forestEncounters?.finishFinale()){this.showEndingIfNeeded();this.updateUI();return true}
     const now=performance.now(),gap=source==='gamepad'?320:180;if(now-this.lastManualPulse<gap)return false;
     this.lastManualPulse=now;this.pulseSource=source;this.flock.pulse=1;this.pulseLight=1;
     this.updateStep('pulse-objectives',()=>this.checkObjectives('pulse'),{critical:true});
-    this.updateStep('forest-pulse',()=>this.forestLife?.pulse(this.x,this.y));
+    if(!this.forestEncounters?.active)this.updateStep('forest-pulse',()=>this.forestLife?.pulse(this.x,this.y));
     this.updateStep('pulse-particles',()=>this.particles.pulse(this.x,this.y));
     this.updateStep('pulse-shader',()=>this.fx.add('pulse',this.x,this.y,null,.82,[1.15,0,0,0]));
     this.updateStep('pulse-water',()=>this.renderer.surfaceFX?.addWaterRipple(this.x,this.y,{radius:92,amplitude:.92,foam:.55,life:1.25}));return true;
@@ -991,9 +1054,11 @@ class Game{
   renderObjectiveHud(pending){
     const hud=$('#objectiveHud');hud.replaceChildren();const living=this.room.spec.pattern==='living_forest';hud.classList.toggle('living',living);
     const current=document.createElement('div');current.className='objectiveCurrent';
-    current.textContent=pending?`${living?'':'OBJECTIVE · '}${pending.hint||this.room.spec.prompt}`:(this.room.spec.next_room==null?'FOREST RESTORED · keep exploring':'OBJECTIVE COMPLETE · find the glowing gate');
+    const local=this.forestContext,finale=this.forestEncounters?.finaleLine();
+    current.textContent=finale||local?.line||(pending?`${living?'':'OBJECTIVE · '}${pending.hint||this.room.spec.prompt}`:(this.room.spec.next_room==null?'FOREST RESTORED · keep exploring':this.room.key==='morning_garden'?'THE MORNING GARDEN IS COMPLETE · the optional forest continuation is through the east hedge gate':'OBJECTIVE COMPLETE · find the glowing gate'));
     hud.append(current);
-    if(pending?.interaction==='pulse'){const help=document.createElement('div');help.className='objectiveControl';help.textContent='Pulse nearby · SPACE / controller A';hud.append(help)}
+    const control=finale?'Watch or keep walking · SPACE / A / ESC skips to the conclusion':local?.control||(pending?.interaction==='pulse'?'Pulse nearby · SPACE / controller A':'');
+    if(control){const help=document.createElement('div');help.className='objectiveControl';help.textContent=control;hud.append(help)}
     const done=this.room.spec.objects.filter(o=>this.state.isDone(o.object_id));
     for(const obj of done.slice(living?-1:-4)){const line=document.createElement('div');line.className='objectiveDone';line.textContent=`${obj.optional?'◇':'✓'} ${this.completionText(obj)}`;if(this.completionHud===this.completionText(obj)&&this.completionHudTimer>0)line.classList.add('latest');hud.append(line)}
     hud.classList.toggle('success',!pending);
@@ -1002,28 +1067,52 @@ class Game{
   rebuildFlock(){this.flock.rebuild(this.x,this.y,this.collectedMothSpecs())}
   buildRobotCatalog(){const out={pip:{id:'pip',variant:'cream',name:'Pip',room:'fern_hollow'}};for(const [roomKey,r] of Object.entries(this.maps.rooms))for(const bot of r.decor_robots||[])if(bot.id)out[bot.id]={...bot,room:roomKey};return out}
   initForest(){
+    this.forestContext=null;this.forestContextKey='';
+    this.forestEncounters=globalThis.RelayForestEncounters?new RelayForestEncounters.System(this.room,this.state,this.storyData.campaign).enter(this.maps.rooms[this.room.key]):null;
+    if(globalThis.RelayForestEncounters)RelayForestEncounters.renderPanel(this);
     if(!globalThis.RelayForestLife){this.forestLife=null;if(this.flock)this.flock.ecology=null;return}
     this.forestLife=new RelayForestLife.System();this.forestLife.restore(this.state.forestMemory);this.forestLife.enter(this.room,this.state,this.maps.rooms[this.room.key]);this.flock.ecology=this.forestLife;
   }
   rememberForest(){if(this.forestLife)this.state.forestMemory=this.forestLife.serialize()}
   refreshForest(){this.rememberForest();this.initForest();this.updateUI()}
   objectiveReady(obj){return this.state.ready(obj)}
+  confirmForestEncounter(){
+    const result=this.forestEncounters?.confirm({x:this.x,y:this.y});if(globalThis.RelayForestEncounters)RelayForestEncounters.renderPanel(this);
+    this.keys.clear();if(!result)return false;
+    this.toast(result.line,4);if(result.restoring)this.checkObjectives('pulse');this.updateUI();return true;
+  }
+  cancelForestEncounter(){const cancelled=this.forestEncounters?.cancel();if(globalThis.RelayForestEncounters)RelayForestEncounters.renderPanel(this);this.keys.clear();this.updateUI();return cancelled}
+  updateForestEncounterContext(){
+    const local=this.forestEncounters?.context({x:this.x,y:this.y})||null,finale=this.forestEncounters?.finaleLine()||'',key=[local?.obj?.object_id,local?.line,local?.control,finale].join('|');
+    if(key===this.forestContextKey)return;this.forestContext=local;this.forestContextKey=key;this.updateUI();
+  }
+  forestEncounterInput(gp){
+    const e=this.forestEncounters;if(!e?.active)return false;
+    if(gp?.just?.has(1)){this.cancelForestEncounter();return true}
+    if(gp?.just?.has(0)){this.confirmForestEncounter();return true}
+    if(gp?.just?.has(12)||gp?.just?.has(14)){e.shift(-1);RelayForestEncounters.renderPanel(this)}
+    if(gp?.just?.has(13)||gp?.just?.has(15)){e.shift(1);RelayForestEncounters.renderPanel(this)}
+    const dpad=[12,13,14,15].some(button=>gp?.held?.has(button)),axis=dpad?0:Math.abs(gp?.x||0)>.55?Math.sign(gp.x):Math.abs(gp?.y||0)>.55?Math.sign(gp.y):0;
+    if(axis&&axis!==this.forestEncounterAxis){e.shift(axis);RelayForestEncounters.renderPanel(this)}this.forestEncounterAxis=axis;
+    return true;
+  }
   showEndingIfNeeded(){
     const campaign=this.storyData.campaign,id=campaign?.completion_object;if(!id||!this.state.isDone(id)||this.state.endings.has(id))return false;
+    if(this.room.key==='forest_heart'&&this.forestEncounters&&!this.forestEncounters.finale?.ready&&this.forestEncounters.beginFinale()){this.updateUI();return false}
     const ending=campaign.ending||{},title=ending.title||'THE FOREST KEEPS SINGING',lines=Array.isArray(ending.lines)?ending.lines:[];
     $('#storyBody').textContent=[title,...lines,'The paths remain open. Return to the places and friends you restored.'].join('\n\n');$('#storyModal').classList.remove('hidden');this.state.endings.add(id);this.rememberForest();this.state.save();return true;
   }
   initMiniRobots(){this.miniGuides?.init(this.room,this.state)}
   updateMiniRobots(dt,now){this.miniGuides?.update(dt,now,this)}
   renderMiniRobots(now){this.miniGuides?.render(this,now)}
-  isModal(){return !!globalThis.rmfEditor?.active||!$('#storyModal').classList.contains('hidden')||!$('#helpModal').classList.contains('hidden')||!$('#graphicsMenu').classList.contains('hidden')||!$('#colourLab').classList.contains('hidden')||!$('#advancedLut').classList.contains('hidden')}
+  isModal(){return !!this.forestEncounters?.active||!!globalThis.rmfEditor?.active||!$('#storyModal').classList.contains('hidden')||!$('#helpModal').classList.contains('hidden')||!$('#graphicsMenu').classList.contains('hidden')||!$('#colourLab').classList.contains('hidden')||!$('#advancedLut').classList.contains('hidden')}
   levelMenuOpen(){return !$('#levelMenu').classList.contains('hidden')}
   showRoomStoryIfNeeded(){if(this.showEndingIfNeeded())return;const k=this.room.key;if(this.state.shown.has(k))return;this.state.shown.add(k);this.state.save();const intro=this.room.spec.intro||[];$('#storyBody').textContent=intro.slice(1).join(' ');$('#storyModal').classList.remove('hidden')}
   dismissStory(){if(!$('#storyModal').classList.contains('hidden'))$('#storyModal').classList.add('hidden')}
   toast(text,d=2.2){const e=$('#toast');e.textContent=text;e.classList.add('show');this.toastTimer=d}
   hdTint(name,elementOverride=null,index=170){const m=this.art.regionMeta(name),element=elementOverride||m.element;if(!element)return[1,1,1];return this.luts.rgb(element,index)}
   roomUnlocked(i){if(!Number.isInteger(i)||i<0||i>=this.storyData.rooms.length)return false;if(i===0)return true;const sp=this.storyData.rooms[i];if(this.state.shown.has(sp.key))return true;return this.roomUnlocked(i-1)&&this.state.roomComplete(this.storyData.rooms[i-1])}
-  updateUI(){const sp=this.room.spec;$('#roomTitle').textContent=`${sp.index+1}/${this.storyData.rooms.length}  ${sp.title}`;$('#roomSubtitle').textContent=sp.subtitle||'';$('#roomLead').textContent=(sp.intro||[])[0]||'';const pending=this.state.pending(sp);this.currentObjective=pending;this.renderObjectiveHud(pending);$('#mothHud').textContent=`✦ ${this.flock.m.length}/${this.totalMoths}`;this.uiDirty=false}
+  updateUI(){const sp=this.room.spec;$('#roomTitle').textContent=`${sp.index+1}/${this.storyData.rooms.length}  ${sp.title}`;$('#roomSubtitle').textContent=sp.subtitle||'';$('#roomLead').textContent=(sp.intro||[])[0]||'';const pending=this.state.pending(sp);this.forestContext=this.forestEncounters?.context({x:this.x,y:this.y})||null;this.currentObjective=this.forestContext&&!this.forestContext.done&&this.forestContext.ready?this.forestContext.obj:pending;this.renderObjectiveHud(pending);$('#mothHud').textContent=`✦ ${this.flock.m.length}/${this.totalMoths}`;this.uiDirty=false}
   bgSignature(){return`${this.room.key}|${this.luts.signature()}|${this.renderer.nativeW}x${this.renderer.nativeH}|${this.painter.colorPolicy}`}
   releaseCurrentStatic(){if(this.currentStatic){releaseCanvasBacking(this.currentStatic);this.currentStatic=null}}
   syncEditorRenderStage(){this.room.bridgeProgress=this.room.key==='tin_stream'?this.room.spec.objects.filter(o=>this.state.isDone(o.object_id)).length:0;this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec)}
@@ -1166,7 +1255,7 @@ class Game{
     $('#gearButton').onclick=()=>toggleMixer();$('#fxButton').onclick=()=>toggleGraphics();$('#levelButton').onclick=()=>toggleLevelMenu();
     document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.add('hidden'));$('#storyModal').addEventListener('pointerdown',()=>this.dismissStory())
   }
-  keyDown(e){const k=e.key.toLowerCase();if(e.repeat&&[' ','f','u','g','l','h','p','f8'].includes(k)){if(k===' '||k==='f8')e.preventDefault();return}if(k==='f11'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();return}if(k==='u'){toggleMixer();return}if(k==='g'){toggleGraphics();return}if(k==='l'){toggleLevelMenu();return}
+  keyDown(e){const k=e.key.toLowerCase();if(e.repeat&&[' ','f','u','g','l','h','p','f8'].includes(k)){if(k===' '||k==='f8')e.preventDefault();return}if(this.forestEncounters?.active){e.preventDefault();if(e.repeat)return;if(k==='tab'){const buttons=[document.querySelector('#forestEncounterOptions .selected'),$('#forestEncounterConfirm'),$('#forestEncounterCancel')].filter(Boolean);if(buttons.length){let i=buttons.indexOf(document.activeElement);i=(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length;buttons[i].focus()}return}if(['arrowleft','arrowup','a','w'].includes(k)){this.forestEncounters.shift(-1);RelayForestEncounters.renderPanel(this)}else if(['arrowright','arrowdown','d','s'].includes(k)){this.forestEncounters.shift(1);RelayForestEncounters.renderPanel(this)}else if([' ','enter'].includes(k)){if(document.activeElement?.id==='forestEncounterCancel')this.cancelForestEncounter();else this.confirmForestEncounter();}else if(k==='escape')this.cancelForestEncounter();return}if(k==='escape'&&this.forestEncounters?.finishFinale()){e.preventDefault();this.showEndingIfNeeded();this.updateUI();return}if(k==='f11'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();return}if(k==='u'){toggleMixer();return}if(k==='g'){toggleGraphics();return}if(k==='l'){toggleLevelMenu();return}
     if(this.levelMenuOpen()){if(k==='escape'){toggleLevelMenu();return}const buttons=[...document.querySelectorAll('#levelList .levelEntry:not(:disabled)')];if(['arrowleft','arrowup','arrowright','arrowdown'].includes(k)&&buttons.length){e.preventDefault();let i=Math.max(0,buttons.indexOf(document.activeElement));i=(i+(k==='arrowleft'||k==='arrowup'?-1:1)+buttons.length)%buttons.length;buttons[i].focus();return}if(k==='enter'&&buttons.length){(buttons.includes(document.activeElement)?document.activeElement:buttons[0]).click();return}return}
     /* v3.999 diagnostic basename compatibility marker: relay-moth-runtime-diagnostics-3999.json */
     if(k==='f2'){e.preventDefault();toggleWysiwygEditor();return}if(k==='f3'){e.preventDefault();toggleColourLab();return}if(k==='f4'){e.preventDefault();toggleAdvanced();return}if(k==='f8'){e.preventDefault();exportRaster();return}if(k==='f10'){e.preventDefault();download('relay-moth-runtime-diagnostics-415.json',JSON.stringify(this.diagnostics(),null,2)+'\n');this.toast('Runtime diagnostics saved.',1.4);return}if(k==='f5'){e.preventDefault();reloadLuts();return}if(k==='f6'){e.preventDefault();this.luts.download();return}if(e.ctrlKey&&k==='z'){if(this.luts.undoOne()){refreshEditors();this.bgKey='';this.ensureBackground(true);this.toast('hidden undo',1)}return}
@@ -1183,15 +1272,18 @@ class Game{
     const gp=this.gamepad.poll(performance.now());if(gp.connected){if(gp.id!==this.gamepadLabel){this.gamepadLabel=gp.id;this.toast(`${gp.mapping==='standard'?'XBOX/STANDARD':'GENERIC HID'} · ${gp.id.slice(0,34)}`,1.8)}
       if(this.levelMenuOpen()){const buttons=[...document.querySelectorAll('#levelList .levelEntry:not(:disabled)')];if(gp.just.has(9)){toggleLevelMenu();return[0,0]}if(gp.just.has(0)&&buttons.length){(buttons.includes(document.activeElement)?document.activeElement:buttons[0]).click();return[0,0]}if(buttons.length&&(gp.just.has(12)||gp.just.has(13)||gp.just.has(14)||gp.just.has(15))){let i=Math.max(0,buttons.indexOf(document.activeElement)),delta=(gp.just.has(12)||gp.just.has(14))?-1:1;i=(i+delta+buttons.length)%buttons.length;buttons[i].focus()}return[0,0]}
       if(gp.just.has(0))this.sparkPulse('gamepad');if(gp.just.has(2))this.toast(this.flock.cycle(),1);if(gp.just.has(3)&&$('#lutMixer').classList.contains('hidden'))toggleMixer();if(gp.just.has(9))toggleLevelMenu();if(gp.just.has(8))toggleHelp();this.flock.gather=this.keys.has('c')||gp.gather
-    }else this.flock.gather=this.keys.has('c');if(this.levelMenuOpen())return[0,0];
+    }else this.flock.gather=this.keys.has('c');if(this.levelMenuOpen()||this.isModal())return[0,0];
     // Keyboard owns movement while any movement key is held. Never sum noisy gamepad
     // axes into WASD/arrow input: that was capable of changing the movement vector every frame.
     let x=kx,y=ky;if(keyboardActive)this.inputMode='keyboard';else if(gp.connected&&(Math.abs(gp.x)+Math.abs(gp.y)>.0001)){x=gp.x;y=gp.y;this.inputMode='gamepad'}else{this.inputMode='none';x=0;y=0}
     const d=Math.hypot(x,y);if(keyboardActive&&d>0)return[x/d,y/d];return d>1?[x/d,y/d]:[x,y]
   }
   update(dt,now){
-    if(this.paused||this.isModal()||!$('#lutMixer').classList.contains('hidden'))return;
+    if(this.forestEncounters?.active){this.forestEncounterInput(this.gamepad.poll(performance.now()));return}
+    if(this.isModal()){const gp=this.gamepad.poll(performance.now());if(!$('#storyModal').classList.contains('hidden')&&(gp.just.has(0)||gp.just.has(1)))this.dismissStory();return}
+    if(this.paused||!$('#lutMixer').classList.contains('hidden'))return;
     if(this.pendingRoomTransition){this.pendingRoomTransition.t-=dt;if(this.pendingRoomTransition.t<=0){const p=this.pendingRoomTransition;this.pendingRoomTransition=null;this.enterRoom(p.target,p.entrySide);return}}
+    this.profiler?.guard('simulationStep',dt);
     this.room.bridgeProgress=this.room.key==='tin_stream'?this.room.spec.objects.filter(o=>this.state.isDone(o.object_id)).length:0;
     this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec);
     this.transitionCooldown=Math.max(0,this.transitionCooldown-dt);this.toastTimer=Math.max(0,this.toastTimer-dt);if(this.toastTimer<=0)$('#toast').classList.remove('show');
@@ -1212,7 +1304,10 @@ class Game{
 
     this.updateStep('moth-pickups',()=>this.checkMothPickups(),{critical:true});
     this.updateStep('robot-pickups',()=>this.checkRobotPickups(),{critical:true});
+    this.updateStep('forest-encounters',()=>this.forestEncounters?.update(dt,{x:this.x,y:this.y}),{critical:true});
     this.updateStep('objectives',()=>this.checkObjectives(),{critical:true});
+    this.updateStep('encounter-guidance',()=>this.updateForestEncounterContext());
+    if(this.forestEncounters?.finale?.ready)this.updateStep('forest-conclusion',()=>this.showEndingIfNeeded(),{critical:true});
     this.updateStep('doors',()=>this.checkDoors(),{critical:true});
     this.updateStep('flock',()=>this.flock.update(dt,now/1000,this.x,this.y,this.vx,this.vy,this.particles));
     this.updateStep('followers',()=>{this.followers.sync(this.state,this.x,this.y,this.room,this.art);this.followers.update(dt,now,this.x,this.y,this.room,this.particles,this.fx,this)});
@@ -1234,9 +1329,15 @@ class Game{
       if((obj.interaction==='pulse')!==(trigger==='pulse'))continue;
       const tile=this.room.objects[obj.object_id];if(!tile)continue;const [ox,oy]=this.room.center(tile),radius=clamp(Number(obj.interaction_radius)||18,12,32);
       if(dist(this.x,this.y,ox,oy)>=radius)continue;
+      if(this.forestEncounters&&!this.forestEncounters.allows(obj)){
+        if(trigger==='pulse'&&this.forestEncounters.inspect(obj,{x:this.x,y:this.y})){this.keys.clear();RelayForestEncounters.renderPanel(this);this.updateUI();break}
+        continue;
+      }
       const perf=RelayPerfProbe.begin('objective-complete',{room:this.room.key,objectId:obj.object_id,kind:obj.kind});
       try{
         if(!this.state.complete(obj.object_id))continue;
+        this.forestEncounters?.completed(obj);
+        if(obj.optional&&obj.discovery_response)this.updateStep('forest-discovery',()=>this.forestLife?.noticeDiscovery?.(obj.object_id,ox,oy,obj.discovery_response));
         this.room.bridgeProgress=this.room.key==='tin_stream'?this.room.spec.objects.filter(o=>this.state.isDone(o.object_id)).length:0;
         this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec);
         // Synchronous authority: collision and water before optional celebration.
@@ -1305,7 +1406,7 @@ class Game{
   renderFloaterFX(now){this.floaterRendered=0;if(this.graphics.floaterFX===false)return;const q=clamp(Math.round(Number(this.graphics.grassQuality)||0),0,4),clumps=this.room.floaterClumps||[];if(q<=0||!clumps.length)return;const density=clamp(Number(this.graphics.grassDensity??2.65),0,4),strength=clamp(Number(this.graphics.floaterStrength??1),0,3),time=now/1000,maxCount=q===1?110:q===2?220:q===3?380:520;let count=0;for(let ci=0;ci<clumps.length&&count<maxCount;ci++){const c=clumps[ci],cx=Number(c.x??this.room.center(c.tile||[3,3])[0]),cy=Number(c.y??this.room.center(c.tile||[3,3])[1]),radius=clamp(Number(c.radius)||22,8,38),seed=(Number(c.seed)||hash32(this.room.index,ci,9980))>>>0,local=clamp(Number(c.density??1),.4,2.4),n=Math.max(5,Math.round((5+radius*.20)*density*local*(q===1?.52:q===2?.72:q===3?.92:1.12)));for(let i=0;i<n&&count<maxCount;i++){const a=h01(seed,i,21)*TAU,r=Math.sqrt(h01(seed,i,22))*radius,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.78,phase=h01(seed,i,23)*TAU,sway=Math.sin(time*(1.15+this.graphics.grassWindSpeed*.42)+phase+x*.018)*this.graphics.grassWindStrength*strength*1.7,blade=h01(seed,i,24)>.36?'grassTuft':'grassBlade',baseH=(blade==='grassTuft'?6.4:7.4)+(h01(seed,i,25)*4.8),h=baseH*(.90+strength*.20),w=(blade==='grassTuft'?5.8:2.5)*(1+h01(seed,i,26)*.38)*(.92+strength*.14),idx=82+Math.floor(h01(seed,i,27)*92),col=this.luts.rgb('fx_magic',idx),rot=sway*.018+(h01(seed,i,28)-.5)*.12;this.renderer.addGround(blade,x+sway,y-h*.46,w,h,col,clamp(.46+strength*.14,.30,.82),false,rot);if(blade==='grassTuft'&&h01(seed,i,29)>.72){const tip=this.luts.rgb('moth_wings',100+Math.floor(h01(seed,i,30)*90));this.renderer.addGround('grassBlade',x+sway*.72,y-h*.57,w*.30,h*.62,tip,.40,false,rot*.8)}count++}}this.floaterRendered=count}
 
   renderMothPickups(now){const names=this.art.roles.moths||[];for(const m of this.room.mothPickups){if(this.state.hasMoth(m.id))continue;const [x,y]=this.room.center(m.tile),name=names[(m.variant||0)%Math.max(1,names.length)]||'moth_purple',[ow,oh]=this.art.worldSize(name),scale=.36,beat=Math.sin(now*.012+(m.variant||0)*1.7),w=ow*scale*(1+.06*beat),h=oh*scale*(1-.10*beat),wing=this.luts.rgb('moth_wings',m.colour_index??210),spark=this.luts.rgb('moth_spark',(m.colour_index??210)+35),bob=Math.sin(now/480+(m.variant||0))*2.4;this.renderer.add('orb',x,y+bob,w*1.7,h*1.45,spark,.13,true);this.renderer.addHDTint(name,x,y+bob,w,h,.98,false,Math.sin(now/700+(m.variant||0))*.08,wing);for(let i=0;i<3;i++){const a=now/900+i*TAU/3+(m.variant||0);this.renderer.add('spark',x+Math.cos(a)*9,y+bob+Math.sin(a)*6,2,2,spark,.65,true)}}}
-  render(now){if(this.renderer.resizeToDisplaySize()){this.bgKey='';this.ensureBackground(true)}else this.ensureBackground();this.renderer.begin();this.activeObjectiveMarker=null;this.renderMutablePresentation();this.renderFloaterFX(now);if(this.renderer.foliageFX?.ready){this.heroGrassRendered=0;this.heroGrassFront=0}else this.renderHeroGrass(now);this.renderTreesBack();this.renderObjectives(now);this.renderMothPickups(now);if(this.forestLife&&globalThis.RelayForestPresentation)this.updateStep('forest-presentation',()=>RelayForestPresentation.render(this,this.forestLife,now/1000));this.renderMiniRobots(now);this.fireflies.render(this,now);this.creatures?.render(this,now);this.followers.render(this,now);this.flock.render(this,now/1000);this.particles.render(this);this.renderForegroundScenery();const time=now/1000,grade=this.luts.rgb('tree_lights',175).map(v=>.94+v*.12),guide={x:this.x,y:this.y,color:this.luts.rgb('moth_spark',235),time},water={time,color:this.luts.rgb('fx_water',180),baseColor:this.luts.rgb('fx_water',148),foamColor:this.luts.rgb('fx_water',232),highlightColor:this.luts.rgb('fx_water',252)},grass={time,baseColor:this.luts.rgb('far_forest',176),tipColor:this.luts.rgb('far_forest',250),highlightColor:this.luts.rgb('tree_lights',244),interactions:[{x:this.x,y:this.y,radius:24},...this.followers.units.slice(0,3).map(u=>({x:u.x,y:u.y,radius:20}))]},foliage={time,baseColor:this.luts.rgb('far_forest',176),highlightColor:this.luts.rgb('tree_lights',210)},renderSettings={...this.graphics,ambient:this.ambientLevel};this.renderer.end(grade,this.collectLights(),this.collectCasters(),renderSettings,this.fx.list(),guide,water,this.activeObjectiveMarker,grass,foliage)}
+  render(now){this.renderer.configureQuality(this.graphics);if(this.renderer.resizeToDisplaySize()){this.bgKey='';this.ensureBackground(true)}else this.ensureBackground();this.renderer.begin();this.activeObjectiveMarker=null;this.renderMutablePresentation();this.renderFloaterFX(now);if(this.renderer.foliageFX?.ready){this.heroGrassRendered=0;this.heroGrassFront=0}else this.renderHeroGrass(now);this.renderTreesBack();this.renderObjectives(now);this.renderMothPickups(now);if(this.forestLife&&globalThis.RelayForestPresentation)this.updateStep('forest-presentation',()=>RelayForestPresentation.render(this,this.forestLife,now/1000));this.renderMiniRobots(now);this.fireflies.render(this,now);this.creatures?.render(this,now);this.followers.render(this,now);this.flock.render(this,now/1000);this.particles.render(this);this.renderForegroundScenery();const time=now/1000,grade=this.luts.rgb('tree_lights',175).map(v=>.94+v*.12),guide={x:this.x,y:this.y,color:this.luts.rgb('moth_spark',235),time},water={time,color:this.luts.rgb('fx_water',180),baseColor:this.luts.rgb('fx_water',148),foamColor:this.luts.rgb('fx_water',232),highlightColor:this.luts.rgb('fx_water',252)},grass={time,baseColor:this.luts.rgb('far_forest',176),tipColor:this.luts.rgb('far_forest',250),highlightColor:this.luts.rgb('tree_lights',244),interactions:[{x:this.x,y:this.y,radius:24},...this.followers.units.slice(0,3).map(u=>({x:u.x,y:u.y,radius:20}))]},foliage={time,baseColor:this.luts.rgb('far_forest',176),highlightColor:this.luts.rgb('tree_lights',210)},renderSettings={...this.graphics,ambient:this.ambientLevel};this.renderer.end(grade,this.collectLights(),this.collectCasters(),renderSettings,this.fx.list(),guide,water,this.activeObjectiveMarker,grass,foliage)}
   renderObjectives(now){
     const roles=this.art.roles.objective||{};let oi=0;
     for(const obj of this.room.spec.objects){
@@ -1332,8 +1433,11 @@ class Game{
     const cap=clamp(Number(this.graphics.maxFPS)||60,15,240),frameMS=1000/cap;if(this.lastPresented&&t-this.lastPresented<frameMS-.25)return;
     const dt=Math.min(.05,Math.max(0,(t-this.last)/1000));this.last=t;this.lastPresented=t;
     if(this.contextLost)return;
+    this.profiler?.guard('beginFrame',t,dt);
     try{this.update(dt,t)}catch(e){this.frameFault(e,'update')}
+    this.profiler?.guard('updated');
     try{this.render(t)}catch(e){this.frameFault(e,'render')}
+    this.profiler?.guard('endFrame');
     // Display actual presentation cadence, independently of the .05s simulation
     // safeguard above. Average bounded recent wall durations, not reciprocal dt.
     const wallFrameMS=Number.isFinite(this.fpsLastPresented)?t-this.fpsLastPresented:0;this.fpsLastPresented=t;
@@ -1440,7 +1544,7 @@ function buildLevelMenu(){if(!game)return;const box=$('#levelList');box.innerHTM
 
 
 function syncGraphicsMenu(){if(!game)return;for(const el of document.querySelectorAll('[data-gfx]')){const k=el.dataset.gfx;if(el.type==='checkbox')el.checked=!!game.graphics[k];else el.value=game.graphics[k];const out=document.querySelector(`[data-gfx-out="${k}"]`);if(out)out.textContent=typeof game.graphics[k]==='number'?Number(game.graphics[k]).toFixed(k==='grain'?3:2):(game.graphics[k]?'ON':'OFF')}}
-function setupGraphicsMenu(){const syncSurface=(rebuildFoliage=false)=>{game.renderer.surfaceFX?.water?.setQuality(game.graphics.waterQuality??2);game.renderer.surfaceFX?.grass?.rebuild(game.graphics);if(rebuildFoliage)game.renderer.foliageFX?.rebuild(game.graphics)};for(const el of document.querySelectorAll('[data-gfx]')){const apply=()=>{const k=el.dataset.gfx;if(el.type==='checkbox')game.graphics[k]=el.checked;else{let v=Number(el.value);if(!Number.isFinite(v))return;if(el.min!=='')v=Math.max(Number(el.min),v);if(el.max!=='')v=Math.min(Number(el.max),v);game.graphics[k]=v}game.flock?.configure(game.graphics);syncSurface(k==='foliageQuality');saveGraphicsSettings(game.graphics);syncGraphicsMenu()};el.addEventListener('change',apply);el.addEventListener('blur',apply)}$('#resetGraphics').onclick=()=>{game.graphics={...GRAPHICS_DEFAULTS};game.ambientLevel=Number(game.graphics.ambientInitial);game.flock?.configure(game.graphics);syncSurface(true);saveGraphicsSettings(game.graphics);syncGraphicsMenu();game.toast('Graphics defaults restored',1.4)};syncGraphicsMenu()}
+function setupGraphicsMenu(){const syncSurface=(rebuildFoliage=false)=>{game.renderer.surfaceFX?.water?.setQuality(game.graphics.waterQuality??2);game.renderer.surfaceFX?.grass?.rebuild(game.graphics);if(rebuildFoliage)game.renderer.foliageFX?.rebuild(game.graphics)};for(const el of document.querySelectorAll('[data-gfx]')){const apply=()=>{const k=el.dataset.gfx;if(el.type==='checkbox')game.graphics[k]=el.checked;else{let v=Number(el.value);if(!Number.isFinite(v))return;if(typeof el.min==='string'&&el.min!=='')v=Math.max(Number(el.min),v);if(typeof el.max==='string'&&el.max!=='')v=Math.min(Number(el.max),v);game.graphics[k]=v}game.flock?.configure(game.graphics);syncSurface(k==='foliageQuality');saveGraphicsSettings(game.graphics);syncGraphicsMenu()};el.addEventListener('change',apply);el.addEventListener('blur',apply)}$('#resetGraphics').onclick=()=>{game.graphics={...GRAPHICS_DEFAULTS};game.ambientLevel=Number(game.graphics.ambientInitial);game.flock?.configure(game.graphics);syncSurface(true);saveGraphicsSettings(game.graphics);syncGraphicsMenu();game.toast('Graphics defaults restored',1.4)};syncGraphicsMenu()}
 
 function setupEditors(){document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const id of ['lutMixer','graphicsMenu','colourLab','advancedLut','helpModal','levelMenu'])$('#'+id).classList.add('hidden')}if(!$('#lutMixer').classList.contains('hidden')){const chs=game.luts.channels();let active=document.querySelector('.channelRow.active'),idx=active?chs.indexOf(active.dataset.channel):0;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();idx=(idx+(e.key==='ArrowDown'?1:-1)+chs.length)%chs.length;document.querySelectorAll('.channelRow').forEach(x=>x.classList.toggle('active',x.dataset.channel===chs[idx]))}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();game.luts.cycleTheme(chs[idx],e.key==='ArrowRight'?1:-1);game.bgKey='';game.ensureBackground(true);buildMixer();setTimeout(()=>document.querySelector(`[data-channel="${chs[idx]}"]`)?.classList.add('active'),0)}}if(!$('#colourLab').classList.contains('hidden')&&/^[1-5]$/.test(e.key)){colourLabTheme=Number(e.key)-1;refreshColourLab()}});
   $('#generatePalette').onclick=()=>generateChildPalette('normal');$('#orderRandom').onclick=()=>generateChildPalette('order');$('#colourRandom').onclick=()=>generateChildPalette('colour');$('#patternRandom').onclick=()=>generateChildPalette('pattern');$('#colourA').addEventListener('keydown',e=>{if(e.key==='Enter')generateChildPalette('normal')});$('#colourB').addEventListener('keydown',e=>{if(e.key==='Enter')generateChildPalette('normal')});

@@ -1,0 +1,89 @@
+name: Living 002 independent frame work and quality cadence
+on:
+  push:
+    branches: [renaissance/living-mechanical-forest-002]
+    paths:
+      - game.js
+      - 'forest*.js'
+      - 'assets/**'
+      - tests/current/forest_graphics_profiles_browser.py
+      - .github/workflows/living-002-frame-work.yml
+      - tools/forest_frame_work_diagnostic.py
+      - tools/forest_quality_cadence.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-frame-work-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-reference-frame-work:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 8c96037297b322bd1bd9798701a6e92b2912920f
+          path: predecessor
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install genuine pinned browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Authenticate unchanged predecessor source
+        run: |
+          test "$(git -C predecessor rev-parse HEAD)" = "8c96037297b322bd1bd9798701a6e92b2912920f"
+          python predecessor/tools/source_manifest.py --root predecessor --check
+      - name: Attribute full native passes and compare exact corrective alternatives
+        run: python -u candidate/tools/forest_frame_work_diagnostic.py --root predecessor --out "${{ runner.temp }}/frame-work/frame-work.json" --native 640x360 1920x1080 --samples 3
+      - name: Preserve all source and negative findings
+        if: always()
+        run: |
+          git -C predecessor diff --exit-code
+          python predecessor/tools/source_manifest.py --root predecessor --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-frame-work-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/frame-work
+          if-no-files-found: error
+          retention-days: 30
+  production-quality-cadence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install genuine pinned browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify exact candidate source
+        run: python tools/source_manifest.py --check
+      - name: Exercise ordinary graphics controls and recovery
+        run: python -u tests/current/forest_graphics_profiles_browser.py --out "${{ runner.temp }}/quality-cadence/controls"
+      - name: Compare named profiles in one browser and retain natural resource observation
+        run: python -u tools/forest_quality_cadence.py --out "${{ runner.temp }}/quality-cadence/cadence.json" --frames 30 --rounds 2 --soak-seconds 180
+      - name: Verify source remained unchanged
+        if: always()
+        run: python tools/source_manifest.py --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-quality-cadence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quality-cadence
+          if-no-files-found: error
+          retention-days: 30

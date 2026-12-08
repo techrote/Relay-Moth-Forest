@@ -7,7 +7,9 @@ its original quiet ending; its east gate now opens a further journey.
 
 The expansion retains direct keyboard/controller movement, casual recruited
 companions and moth collection. Stand beside a waiting restoration machine and
-press **Space** (controller pulse) when its prerequisites are ready. Some encounters
+press **Space** (controller pulse) when its prerequisites are ready. The Nursery
+water clock and Signal Gardens receiver open a reversible route inspection;
+choose with arrows or D-pad and confirm with Space, Enter or controller A. Some encounters
 finish by approaching and observing. There are no timers, consumable puzzle items,
 combat encounters or required moth counts. **G** graphics controls, **L** level
 selection and the **F2** editor remain available.
@@ -201,3 +203,51 @@ identity allocation, copy/move/delete, exact undo/redo, room changes, property
 editing, caps, serialization and native life reopening. Presentation checks
 compare editor anchors with actual production HD submissions and exercise the
 production overlay. Pixel and browser interaction tests remain separate gates.
+
+## Renaissance 002: directed encounters
+
+Four existing restorations gain richer interaction without changing objective
+IDs, prerequisite meaning or previously completed saves. The water clock selects
+a gentle return loop or the seedbed supply. The ivy receiver selects an old echo
+or the onward transmitter. The telescope focuses through three observation
+stages, and the sleeping automaton notices its visitor before it settles into
+breathing. Inspection is an ordinary menu: arrows/WASD or controller D-pad/stick
+select, Space/Enter/A commits, Escape/B leaves, and mouse buttons do the same.
+Tab stays within the selected route and the set/leave actions. There is no timer,
+consumable cost or punitive route. Physical route cues remain visible with
+cosmetic effects off.
+
+A story objective may carry `encounter` using
+`relay-moth-encounter/v1`. A `selector` declares its local source `node`, a prompt,
+and two or three `options`. Each option supplies a unique local `id`, label,
+result, optional preview, local target node (or null for a local return), and
+explicit `completes` boolean. Exactly one option restores the existing objective.
+An `observe` encounter supplies a source node, two to four staged `lines`, a
+prompt and a `duration` from 0.3 to 2 simulation seconds. It retains approach
+interaction. Node coordinates remain exclusively in map data.
+
+The F2 machinery inspector shows the bound interaction type, source node, routes
+and guidance as read-only story fields. Edit `relay_moth_story.json` to author
+interaction rules; use ordinary F2 map controls to move and arrange machines.
+Copying a visual machine retains its established shared-story binding and does
+not create or rewrite an objective. The validator rejects unknown schemas,
+foreign node destinations, duplicate options and selectors with no restoring
+route. Mandatory dependencies on optional discoveries remain forbidden.
+
+Unfinished selections and observations are bounded room-local state, not new
+save fields. Leaving or reloading resets unfinished presentation; completed
+objectives reconstruct their settled choice from existing completion IDs.
+Progress remains `relay-moth-progress/v2` and inhabitant memory remains
+`relay-moth-life-memory/v1`. No reset or migration of a valid 001 journey is
+needed. Deleting a referenced node surfaces a semantic error; it never moves
+story authority into renderer code.
+
+Optional `discovery_response` values (`seed`, `listen`, `greet`, `chime`, `rest`)
+invite at most two nearby residents to acknowledge a found landmark. They cannot
+create items, transfer ownership, move companions or complete further objectives.
+The Heart's authored `campaign.ending.sequence` lines play after the existing
+final objective commits. Space/A/Escape skips to the conclusion; leaving presents
+it safely on the next entry. An acknowledged 001 ending does not replay.
+
+See [the refinement encounter matrix](living-forest/REFINEMENT_GAMEPLAY.md) for
+the source review and exact qualification boundaries.

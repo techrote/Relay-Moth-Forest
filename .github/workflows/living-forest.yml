@@ -24,7 +24,7 @@ jobs:
         run: python tools/source_manifest.py --check
       - name: Install genuine browser
         run: |
-          python -m pip install playwright Pillow
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
           python -m playwright install --with-deps chromium
       - name: Walk the original and expanded campaign
         run: python -u tests/current/living_forest_browser.py --out "${{ runner.temp }}/living-forest-campaign"
@@ -42,6 +42,31 @@ jobs:
             ${{ runner.temp }}/living-forest-editor
           if-no-files-found: error
           retention-days: 30
+  campaign-optional-free:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify exact source and install genuine browser
+        run: |
+          python tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps chromium
+      - name: Finish both endings without discoveries and reverse independent prerequisite pairs
+        run: python -u tests/current/living_forest_browser.py --optional-free --reverse-pairs --out "${{ runner.temp }}/optional-free"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-optional-free-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/optional-free
+          if-no-files-found: error
+          retention-days: 30
   matched-performance:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -57,7 +82,7 @@ jobs:
         run: python tools/source_manifest.py --check
       - name: Install genuine browser
         run: |
-          python -m pip install playwright
+          python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Compare old and new rooms and observe fifteen minutes of actual frames
         run: python -u tools/living_forest_performance.py --out "${{ runner.temp }}/living-forest-performance/real-raf-profile.json" --native 1920x1080 --frames 120 --soak-seconds 900
@@ -84,7 +109,7 @@ jobs:
         run: python tools/source_manifest.py --check
       - name: Install genuine browser
         run: |
-          python -m pip install playwright
+          python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Investigate palette lookup cost with exact full-texture reference
         run: python -u tools/perf005_palette_lookup_diagnostic.py --out "${{ runner.temp }}/living-forest-perf005/palette-diagnostic.json"
