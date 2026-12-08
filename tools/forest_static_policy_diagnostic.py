@@ -7,7 +7,7 @@ and both frozen builders, then removed. A failed default-policy comparison stays
 explicit in the output; 'diagnosed' does not mean that comparison passed.
 """
 from __future__ import annotations
-import argparse, hashlib, importlib.util, json, subprocess, time
+import argparse, hashlib, importlib.util, json, shutil, subprocess, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +77,8 @@ def main():
     parser.add_argument('--width',type=int,default=997)
     parser.add_argument('--height',type=int,default=563)
     parser.add_argument('--chromium')
+    parser.add_argument('--system-chromium',action='store_true',help='Require the same system Chromium selector as the core native gate')
+    parser.add_argument('--angle',choices=['gl-egl','swiftshader'],default='swiftshader')
     args=parser.parse_args();root=args.root.resolve()
     assert args.width>0 and args.height>0
     frozen=root/'tests/current/static_terrain_browser_415.js'
@@ -103,8 +105,11 @@ def main():
     from playwright.sync_api import sync_playwright
     try:
         with perf.local_server(root)as base,sync_playwright()as pw:
-            launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
-            if args.chromium:launch['executable_path']=args.chromium
+            launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle='+args.angle,'--ozone-platform=headless','--enable-unsafe-swiftshader']}
+            executable=args.chromium or (shutil.which('chromium') if args.system_chromium else None)
+            if args.system_chromium and not executable:raise RuntimeError('Core system Chromium is unavailable on this runner')
+            if executable:launch['executable_path']=executable
+            report['browser_selection']={'executable':executable,'angle':args.angle,'system_required':args.system_chromium}
             browser=pw.chromium.launch(**launch)
             try:
                 page=browser.new_page(viewport={'width':1100,'height':720},device_scale_factor=1)

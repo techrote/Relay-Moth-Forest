@@ -9,6 +9,8 @@ jobs:
   stage-composition:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -24,8 +26,9 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
       - name: Compare cumulative drawing stages without changing acceptance
-        run: python -u tools/forest_static_policy_diagnostic.py --out "${{ runner.temp }}/forest-policy-diagnostic/stages.json"
+        run: python -u tools/forest_static_policy_diagnostic.py --system-chromium --angle gl-egl --out "${{ runner.temp }}/forest-policy-diagnostic/stages.json"
       - name: Retain all measured differences
         if: always()
         uses: actions/upload-artifact@v7
