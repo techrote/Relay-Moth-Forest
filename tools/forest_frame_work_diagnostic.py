@@ -60,8 +60,10 @@ INSTALL=r"""()=>{
  const fenceObservation=async()=>{const start=nativeNow();frozenRender();const submitted=nativeNow(),sync=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(!sync)return{status:'unavailable'};g.flush();let polls=0,result=g.TIMEOUT_EXPIRED;try{while(result===g.TIMEOUT_EXPIRED&&nativeNow()-start<30000){result=g.clientWaitSync(sync,0,0);polls++;if(result===g.TIMEOUT_EXPIRED)await new Promise(r=>setTimeout(r,1));}return{status:result===g.ALREADY_SIGNALED||result===g.CONDITION_SATISFIED?'signaled':result===g.WAIT_FAILED?'wait-failed':'timeout',cpuSubmissionMs:submitted-start,observedSignalMs:nativeNow()-start,polls,scope:'Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout.'};}finally{g.deleteSync(sync);}};
  const read=target=>{g.bindFramebuffer(g.FRAMEBUFFER,target?.fbo||null);const w=target?.w||renderer.nativeW,h=target?.h||renderer.nativeH,b=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,b);g.bindFramebuffer(g.FRAMEBUFFER,null);return b;};
  const diff=(a,b)=>{let bytes=0,max=0;const channelBytes=[0,0,0,0];for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-b[i]);if(d){bytes++;channelBytes[i%4]++;max=Math.max(max,d);}}return{bytes,max,channelBytes,exact:bytes===0};};
+ const select=variant=>{const shaderVariant=variant==='original_control'?'original':variant;if(!programs[shaderVariant]&&shaderVariant!=='bounded_markers')throw Error(variant);renderer.lightProg=programs[shaderVariant]||baseline;names.set(renderer.lightProg,'light.'+(shaderVariant==='bounded_markers'?'original':shaderVariant));renderer.renderGuideFX=shaderVariant==='bounded_markers'?guideBounded:baselineGuide;renderer.renderObjectiveMarker=shaderVariant==='bounded_markers'?markerBounded:baselineMarker;return{variant,lightProgram:shaderVariant==='bounded_markers'?'original':shaderVariant,markersBounded:shaderVariant==='bounded_markers'};};
  let reference=null;
  window.__frameWork={
+  select,
   enter(key,w,h,completed){
    active=false;renderer.lightProg=baseline;
    document.querySelector('#app').style.padding='0';Object.assign(document.querySelector('#frame').style,{width:w+'px',height:h+'px',aspectRatio:'auto',border:'0',boxShadow:'none'});
@@ -82,7 +84,7 @@ INSTALL=r"""()=>{
    if(!programs[shaderVariant]&&shaderVariant!=='bounded_markers')throw Error(variant);
    const lights=withVisualInputs(()=>game.collectLights());
    if(shaderVariant==='saturation'&&lights.some(l=>l.intensity<0||l.color.some(c=>c<0)))throw Error('monotone precondition absent');
-   renderer.lightProg=programs[shaderVariant]||baseline;names.set(renderer.lightProg,'light.'+(shaderVariant==='bounded_markers'?'original':shaderVariant));renderer.renderGuideFX=shaderVariant==='bounded_markers'?guideBounded:baselineGuide;renderer.renderObjectiveMarker=shaderVariant==='bounded_markers'?markerBounded:baselineMarker;
+   select(variant);
    active=!!profile;records=[];const drainStart=nativeNow();g.finish();const start=nativeNow();frozenRender();const submit=nativeNow();g.finish();const finishReturned=nativeNow();active=false;
    const frame=read(null),frameRead=nativeNow(),light=read(renderer.light),lightRead=nativeNow();
    const error=g.getError();if(error!==g.NO_ERROR)throw Error('WebGL error '+error);const validated=nativeNow(),gpuDisjoint=resolveQueries();
