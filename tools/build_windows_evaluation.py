@@ -17,7 +17,7 @@ def main():
   omit={'site-packages','__pycache__','test','tests','ensurepip','idlelib','tkinter','turtledemo'}
   for folder in ['Lib','DLLs']:
    runtime.extend(x for x in (root/folder).rglob('*') if x.is_file() and not any(t in omit for t in x.relative_to(root).parts) and x.suffix not in {'.pyc','.pyo'})
- a.out.parent.mkdir(parents=True,exist_ok=True);entries={};source={};prefix='Relay-Moth-Forest-Living-001/'
+ a.out.parent.mkdir(parents=True,exist_ok=True);entries={};source={};prefix='Relay-Moth-Forest-Living-002/'
  with zipfile.ZipFile(a.out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   def add(name,data):
    assert name not in entries;entries[name]=hashlib.sha256(data).hexdigest();z.writestr(prefix+name,data)
@@ -26,9 +26,9 @@ def main():
    if f.is_symlink() or not f.is_file():raise RuntimeError('Not a regular tracked file: '+n)
    data=f.read_bytes();source[n]=hashlib.sha256(data).hexdigest();add(n,data)
   for f in sorted(runtime):add('.runtime/'+f.relative_to(root).as_posix(),f.read_bytes())
-  meta={'schema':'relay-moth-evaluation/v1','mission':'LIVING-MECHANICAL-FOREST-RENAISSANCE-001','disposition':'Experimental / Draft / HOLD','source_commit':commit,'source_tree':tree,'source_repository':'https://github.com/techrote/Relay-Moth-Forest','source_sha256':source,'bundled_windows_runtime':bool(runtime),'python_version':platform.python_version() if runtime else None,'build_platform':platform.platform(),'launcher':'0Play.cmd'}
+  meta={'schema':'relay-moth-evaluation/v1','mission':'LIVING-MECHANICAL-FOREST-RENAISSANCE-002','disposition':'Experimental / Draft / HOLD','source_commit':commit,'source_tree':tree,'predecessor_commit':'8c96037297b322bd1bd9798701a6e92b2912920f','source_repository':'https://github.com/techrote/Relay-Moth-Forest','source_sha256':source,'bundled_windows_runtime':bool(runtime),'python_version':platform.python_version() if runtime else None,'build_platform':platform.platform(),'launcher':'0Play.cmd'}
   add('EVALUATION.json',(json.dumps(meta,indent=2)+'\n').encode())
-  add('START-HERE.txt',('''RELAY MOTH FOREST — LIVING MECHANICAL FOREST 001
+  add('START-HERE.txt',('''RELAY MOTH FOREST — LIVING MECHANICAL FOREST 002
 Experimental / Draft / HOLD — owner evaluation build
 
 Extract the ENTIRE ZIP to a writable folder. Double-click 0Play.cmd and keep its

@@ -1,5 +1,5 @@
 82eba3bce5735405a4047fd58de9c6f76a964aacbcd947fd06fa9bfa92a170b5  ./.github/workflows/living-forest-assets.yml
-402a59302f841181227b5a55e6b5e9b5b4b0acd556af1ac10857f9206a6c7fc9  ./.github/workflows/living-forest.yml
+05ac2b010c5f029cdad2cbd82686210ec80d65085023b1a1803084ae7f7e8467  ./.github/workflows/living-forest.yml
 3c7994c81a2654319f67a893b9f5a75d2647b621181163c95f8c092de02c81e2  ./.github/workflows/publish-wiki.yml
 72c85f2b350c1c5816b57cc0663ed4ef4c5e45b755f90625b42794571c8687e9  ./.github/workflows/validate.yml
 788f0d2a0ff3966e40152a7594b55b96fe0009831988add5040cbd1631cdf2cd  ./.gitignore
@@ -202,6 +202,7 @@ bcc8fa30e145da57d12b573c1f8d822228ef9bf84950e5ce69f1fd8a722a9779  ./docs/living-
 cd2db268c239632707a7d0919d80b0cd5d2364b1f7938374994d42f03783ac31  ./docs/living-forest/INHABITANTS.md
 ca724824b0389114b59040b7015ceb80d984c72c5997552f461c97931e8a97e6  ./docs/living-forest/PERFORMANCE_REVIEW.md
 9f65b9d9ee9bac1fb627da2724b53a46d0ed8b10dec5a41983a0ec4cac40fefa  ./docs/living-forest/PRESENTATION.md
+52463aed154d926e12820165c61185e163a620982bd6c2e32ecae54578523c78  ./docs/living-forest/RENAISSANCE_002_PROGRESS.md
 f800d40636c5deb0fa66516c9a71210a94c70f5f3034836cd99f91dea7e26588  ./docs/living-forest/STATIC_QUALIFICATION_SCOPE.md
 1011a229966e660bc2462b036cbb0a2227b7c57c1ddfd4db851fae56aea87a58  ./docs/living-forest/VISUAL_REVIEW.md
 ba86f87038482a308043e9b89db329db6b5039e825b7b03b996ea9568d092e51  ./docs/rag/editor-v415/00-implementation-map.md
@@ -359,7 +360,7 @@ cc09b4367a43ad3102ba5f3bb27c6fdf15b60fdab6f0d496c25d828f042ee1a1  ./tools/build_
 73d9458447aa228f463503c83af96b0959c7fd3ac5747938b27b916e6286c768  ./tools/build_living_forest_assets.py
 66c29803f1833e69fb6ede924901543c909e9498102ab8ba5dbbeaa955d7e99e  ./tools/build_v391_assets.py
 93ebff2b7c06f9d8c464bbdaa6032212276b53bd6f7b7b54aba63a8e267b84e2  ./tools/build_v399_assets.py
-2f2d9b35f118678fac1395349ea69f455327b2f0b3c3c0ca9a168e6f97d8cd02  ./tools/build_windows_evaluation.py
+79270b4f08164ef7f58fb62741050758b5e61789ce2b57eaea5a4b295138c040  ./tools/build_windows_evaluation.py
 1f9508288ba91a3eb2726d858744abe8478d999623ad02f9839b205aa624ceb4  ./tools/editor_snapshot_benchmark.js
 075218d3a70ee171afe0282df0400dfc5af802a931410c6a2e9db3fe9c1d30f8  ./tools/generate_material_maps_413.py
 819f15d8b515e4daa2c6f0fbe2a7da9fe4aafdc2f02fe57c4c71727702059b38  ./tools/history/apply_v405_patch.py

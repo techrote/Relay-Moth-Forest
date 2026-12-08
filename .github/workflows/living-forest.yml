@@ -110,14 +110,45 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build exact-source portable evaluator
-        run: python tools/build_windows_evaluation.py --out "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip"
+        run: python tools/build_windows_evaluation.py --out "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-002-Windows.zip"
       - name: Independently extract and launch the bundled runtime
-        run: python tools/verify_evaluation.py "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip" --extract "${{ runner.temp }}/independent evaluation" --launch --out "${{ runner.temp }}/evaluation/windows-package-inspection.json"
+        run: python tools/verify_evaluation.py "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-002-Windows.zip" --extract "${{ runner.temp }}/independent evaluation" --launch --out "${{ runner.temp }}/evaluation/windows-package-inspection.json"
       - name: Publish draft evaluation package
         uses: actions/upload-artifact@v7
         with:
-          name: Relay-Moth-Forest-Living-001-Windows-${{ github.run_id }}-${{ github.run_attempt }}
+          name: Relay-Moth-Forest-Living-002-Windows-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/evaluation
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+  browser-toolchain:
+    if: github.event.action == 'opened'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare the same browser version as the implementation host
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          import hashlib,json,os,pathlib,tarfile
+          from playwright.sync_api import sync_playwright
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'browser-toolchain'
+          out.mkdir()
+          with sync_playwright() as p:
+              executable=pathlib.Path(p.chromium.executable_path)
+              with tarfile.open(out/'chromium.tar.gz','w:gz') as archive:
+                  archive.add(executable.parent,arcname='chromium')
+              metadata={'playwright':'1.62.0','platform':'ubuntu-24.04','executable':'chromium/'+executable.name,'archive_sha256':hashlib.sha256((out/'chromium.tar.gz').read_bytes()).hexdigest()}
+              (out/'browser-toolchain.json').write_text(json.dumps(metadata,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: living-002-browser-toolchain-${{ github.run_id }}
+          path: ${{ runner.temp }}/browser-toolchain
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
