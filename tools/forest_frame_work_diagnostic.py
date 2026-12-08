@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Source-bound completed draw/pass cost and exact light-shader experiments.
+"""Source-bound fixed-input frame/readback cost and exact shader experiments.
 
-Fixed-pose renders are deliberately serialized with gl.finish for attribution.
-They are not natural frame cadence, display scanout, or owner-GPU performance.
+CPU submission, finish-return markers, full in-bounds readback, driver timer
+queries and separately observed asynchronous fences have distinct fields.
+No gl.finish return is called completed frame work. These fixed-pose probes
+are not natural frame cadence, display scanout, or owner-GPU performance.
+Every candidate has an original-to-original exact control; visual time and
+random inputs are fixed while a saved native clock measures real elapsed time.
 Two independently motivated candidates are compared with the original shader:
 monotone saturation (skip additions after all clamped channels are already one),
 and squared distance (avoid sqrt followed by a square). Raw exact framebuffer
@@ -18,7 +22,11 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 INSTALL=r"""()=>{
- const renderer=game.renderer,g=renderer.gl,own=(a,k)=>Object.hasOwn(a,k);
+ const renderer=game.renderer,g=renderer.gl,own=(a,k)=>Object.hasOwn(a,k),nativeNow=performance.now.bind(performance);
+ const fixedTime=12345,originalNowDescriptor=Object.getOwnPropertyDescriptor(performance,'now'),originalDateNow=Date.now,originalRandom=Math.random;
+ const withVisualInputs=fn=>{let seed=0x19ab47cd;Object.defineProperty(performance,'now',{configurable:true,value:()=>fixedTime});Date.now=()=>1700000000000+fixedTime;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};try{return fn();}finally{if(originalNowDescriptor)Object.defineProperty(performance,'now',originalNowDescriptor);else delete performance.now;Date.now=originalDateNow;Math.random=originalRandom;}};
+ const timer=g.getExtension('EXT_disjoint_timer_query_webgl2');
+ const frozenRender=()=>withVisualInputs(()=>game.render(fixedTime));
  const baseline=renderer.lightProg,baselineGuide=renderer.renderGuideFX,baselineMarker=renderer.renderObjectiveMarker,attached=g.getAttachedShaders(baseline);
  const vs=g.getShaderSource(attached.find(s=>g.getShaderParameter(s,g.SHADER_TYPE)===g.VERTEX_SHADER));
  const fs=g.getShaderSource(attached.find(s=>g.getShaderParameter(s,g.SHADER_TYPE)===g.FRAGMENT_SHADER));
@@ -35,17 +43,21 @@ INSTALL=r"""()=>{
  for(const[k,v]of Object.entries(renderer.foliageFX||{}))if(v instanceof WebGLProgram)names.set(v,'foliage.'+k);
  const methods=['useProgram','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced','texImage2D','texSubImage2D','bufferData','bufferSubData'];
  const originals=Object.fromEntries(methods.map(k=>[k,{own:own(g,k),fn:g[k]}]));
- let active=false,current=null,records=[];
+ let active=false,current=null,records=[],queries=[];
  for(const method of methods)g[method]=function(...args){
   if(method==='useProgram'){current=args[0];return originals[method].fn.apply(this,args);}
   if(!active)return originals[method].fn.apply(this,args);
-  const pre=performance.now();g.finish();const start=performance.now();
-  const value=originals[method].fn.apply(this,args);const submit=performance.now();g.finish();const end=performance.now();
-  records.push({method,program:names.get(current)||'unknown',beforeWaitMs:start-pre,cpuSubmitMs:submit-start,completeMs:end-start,
+  const draw=method.startsWith('draw'),query=draw&&timer?g.createQuery():null;
+  if(query)g.beginQuery(timer.TIME_ELAPSED_EXT,query);
+  const start=nativeNow(),value=originals[method].fn.apply(this,args),end=nativeNow();
+  if(query)g.endQuery(timer.TIME_ELAPSED_EXT);
+  const record={method,program:names.get(current)||'unknown',cpuSubmitMs:end-start,gpuElapsedNs:null,gpuTimerStatus:query?'pending':'unavailable',
    vertices:method==='drawArrays'?args[2]:method==='drawArraysInstanced'?args[2]*args[3]:null,
-   uploadBytes:method==='bufferData'?(typeof args[1]==='number'?args[1]:args[1]?.byteLength||0):method==='bufferSubData'?(args[2]?.byteLength||0):null});
-  return value;
+   uploadBytes:method==='bufferData'?(typeof args[1]==='number'?args[1]:args[1]?.byteLength||0):method==='bufferSubData'?(args[2]?.byteLength||0):null};
+  records.push(record);if(query)queries.push({query,record});return value;
  };
+ const resolveQueries=()=>{const disjoint=timer?g.getParameter(timer.GPU_DISJOINT_EXT):null;for(const{query,record}of queries){const available=g.getQueryParameter(query,g.QUERY_RESULT_AVAILABLE);record.gpuTimerStatus=disjoint?'disjoint':available?'available':'not-yet-available';if(!disjoint&&available)record.gpuElapsedNs=g.getQueryParameter(query,g.QUERY_RESULT);g.deleteQuery(query);}queries=[];return disjoint;};
+ const fenceObservation=async()=>{const start=nativeNow();frozenRender();const submitted=nativeNow(),sync=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);if(!sync)return{status:'unavailable'};g.flush();let polls=0,result=g.TIMEOUT_EXPIRED;try{while(result===g.TIMEOUT_EXPIRED&&nativeNow()-start<30000){result=g.clientWaitSync(sync,0,0);polls++;if(result===g.TIMEOUT_EXPIRED)await new Promise(r=>setTimeout(r,1));}return{status:result===g.ALREADY_SIGNALED||result===g.CONDITION_SATISFIED?'signaled':result===g.WAIT_FAILED?'wait-failed':'timeout',cpuSubmissionMs:submitted-start,observedSignalMs:nativeNow()-start,polls,scope:'Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout.'};}finally{g.deleteSync(sync);}};
  const read=target=>{g.bindFramebuffer(g.FRAMEBUFFER,target?.fbo||null);const w=target?.w||renderer.nativeW,h=target?.h||renderer.nativeH,b=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,b);g.bindFramebuffer(g.FRAMEBUFFER,null);return b;};
  const diff=(a,b)=>{let bytes=0,max=0;const channelBytes=[0,0,0,0];for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-b[i]);if(d){bytes++;channelBytes[i%4]++;max=Math.max(max,d);}}return{bytes,max,channelBytes,exact:bytes===0};};
  let reference=null;
@@ -60,22 +72,28 @@ INSTALL=r"""()=>{
    game.ambientLevel=completed?game.graphics.ambientComplete:game.graphics.ambientInitial;
    renderer.resizeToDisplaySize(true);game.bgKey='';game.ensureBackground(true);game.updateUI();
    for(const id of ['storyModal','helpModal','graphicsMenu','colourLab','advancedLut','levelMenu'])document.getElementById(id)?.classList.add('hidden');
-   reference=null;game.render(12345);g.finish();
+   reference=null;frozenRender();read(null);read(renderer.light);
    const ext=g.getExtension('WEBGL_debug_renderer_info');
    return{room:key,completed,native:[renderer.nativeW,renderer.nativeH],graphics:{...game.graphics},ambient:game.ambientLevel,
-    lights:game.collectLights(),driver:{renderer:ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER),version:g.getParameter(g.VERSION)},gpuTimerQuery:!!g.getExtension('EXT_disjoint_timer_query_webgl2')};
+    lights:withVisualInputs(()=>game.collectLights()),fixedVisualTimeMs:fixedTime,driver:{renderer:ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER),version:g.getParameter(g.VERSION)},gpuTimerQuery:!!g.getExtension('EXT_disjoint_timer_query_webgl2')};
   },
-  render(variant,profile){
-   if(!programs[variant]&&variant!=='bounded_markers')throw Error(variant);
-   if(variant==='saturation'&&game.collectLights().some(l=>l.intensity<0||l.color.some(c=>c<0)))throw Error('monotone precondition absent');
-   renderer.lightProg=programs[variant]||baseline;names.set(renderer.lightProg,'light.'+(variant==='bounded_markers'?'original':variant));renderer.renderGuideFX=variant==='bounded_markers'?guideBounded:baselineGuide;renderer.renderObjectiveMarker=variant==='bounded_markers'?markerBounded:baselineMarker;
-   active=!!profile;records=[];g.finish();const start=performance.now();game.render(12345);const submit=performance.now();g.finish();const end=performance.now();active=false;
-   const frame=read(null),light=read(renderer.light);
+  async render(variant,profile){
+   const shaderVariant=variant==='original_control'?'original':variant;
+   if(!programs[shaderVariant]&&shaderVariant!=='bounded_markers')throw Error(variant);
+   const lights=withVisualInputs(()=>game.collectLights());
+   if(shaderVariant==='saturation'&&lights.some(l=>l.intensity<0||l.color.some(c=>c<0)))throw Error('monotone precondition absent');
+   renderer.lightProg=programs[shaderVariant]||baseline;names.set(renderer.lightProg,'light.'+(shaderVariant==='bounded_markers'?'original':shaderVariant));renderer.renderGuideFX=shaderVariant==='bounded_markers'?guideBounded:baselineGuide;renderer.renderObjectiveMarker=shaderVariant==='bounded_markers'?markerBounded:baselineMarker;
+   active=!!profile;records=[];const drainStart=nativeNow();g.finish();const start=nativeNow();frozenRender();const submit=nativeNow();g.finish();const finishReturned=nativeNow();active=false;
+   const frame=read(null),frameRead=nativeNow(),light=read(renderer.light),lightRead=nativeNow();
+   const error=g.getError();if(error!==g.NO_ERROR)throw Error('WebGL error '+error);const validated=nativeNow(),gpuDisjoint=resolveQueries();
    if(variant==='original')reference={frame,light};
    const comparison=reference?{frame:diff(frame,reference.frame),light:diff(light,reference.light)}:null;
-   const error=g.getError();if(error!==g.NO_ERROR)throw Error('WebGL error '+error);
-   return{variant,serialized:!!profile,cpuSubmissionMs:submit-start,completedMs:end-start,draws:records.filter(r=>r.method.startsWith('draw')).length,
-    records:profile?records:null,comparison,static:game.staticRefreshStats,errors:game.frameErrorCount};
+   const fence=profile?await fenceObservation():null;
+   return{variant,profiled:!!profile,priorFinishReturnMs:start-drainStart,cpuSubmissionMs:submit-start,finishReturnMs:finishReturned-start,
+    frameReadbackMs:frameRead-finishReturned,lightReadbackMs:lightRead-frameRead,readbackInclusiveMs:validated-start,
+    readbackBytes:frame.byteLength+light.byteLength,validationMs:validated-lightRead,gpuDisjoint,
+    draws:records.filter(r=>r.method.startsWith('draw')).length,records:profile?records:null,fence,
+    comparison,lights,static:game.staticRefreshStats,errors:game.frameErrorCount};
   },
   restore(){renderer.lightProg=baseline;renderer.renderGuideFX=baselineGuide;renderer.renderObjectiveMarker=baselineMarker;for(const[k,p]of Object.entries(programs))if(k!=='original')g.deleteProgram(p);for(const k of methods){if(originals[k].own)g[k]=originals[k].fn;else delete g[k];}return renderer.lightProg===baseline&&methods.every(k=>g[k]===originals[k].fn);}
  };
@@ -89,7 +107,7 @@ def main():
  p.add_argument('--native',nargs='+',default=['640x360','1920x1080']);p.add_argument('--rooms',nargs='+',default=['quiet_nest','copperwater_mills','forest_heart'])
  a=p.parse_args();root=a.root.resolve();a.out.parent.mkdir(parents=True,exist_ok=True)
  spec=importlib.util.spec_from_file_location('perf',root/'tests/current/state_change_performance_415.py');perf=importlib.util.module_from_spec(spec);spec.loader.exec_module(perf)
- report={'schema':'relay-moth-frame-work/v1','status':'running','method':__doc__,'started_unix':time.time(),
+ report={'schema':'relay-moth-frame-work/v2','status':'running','method':__doc__,'started_unix':time.time(),
   'host':{'platform':platform.platform(),'cpu_count':os.cpu_count(),'github_run_id':os.environ.get('GITHUB_RUN_ID')},
   'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
   'source_dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=root)),
@@ -115,12 +133,14 @@ def main():
        env=page.evaluate('([k,w,h,c])=>__frameWork.enter(k,w,h,c)',[key,w,h,complete]);assert env['native']==[w,h],env
        case={'environment':env,'records':[]};report['cases'].append(case);save()
        for sample in range(a.samples):
-        for variant in ['original','saturation','squared_distance','bounded_markers']:
-         record=page.evaluate('([v,p])=>__frameWork.render(v,p)',[variant,sample==0]);record['sample']=sample+1;case['records'].append(record);save()
-         print(json.dumps({'room':key,'native':[w,h],'complete':complete,'sample':sample+1,'variant':variant,'completedMs':record['completedMs'],'comparison':record['comparison']}),flush=True)
+        for variant in ['original','original_control']+(['saturation','squared_distance','bounded_markers'] if sample%2==0 else ['bounded_markers','squared_distance','saturation']):
+         call_start=time.perf_counter();record=page.evaluate('([v,p])=>__frameWork.render(v,p)',[variant,sample==0]);record['browserRoundTripMs']=(time.perf_counter()-call_start)*1000;record['sample']=sample+1;case['records'].append(record);save()
+         print(json.dumps({'room':key,'native':[w,h],'complete':complete,'sample':sample+1,'variant':variant,'finishReturnMs':record['finishReturnMs'],'readbackInclusiveMs':record['readbackInclusiveMs'],'browserRoundTripMs':record['browserRoundTripMs'],'fence':record['fence'],'comparison':record['comparison']}),flush=True)
        assert not errors,errors
      report['hooks_restored']=page.evaluate('__frameWork.restore()');assert report['hooks_restored'];save()
     finally:browser.close()
+   report['negative_control_exact']=all(r['comparison']['frame']['exact'] and r['comparison']['light']['exact'] for c in report['cases'] for r in c['records'] if r['variant']=='original_control')
+   assert report['negative_control_exact'],'original-to-original control differs; candidate comparisons invalid'
    report['status']='completed';report['candidate_decisions']={v:{'frame_exact':all(r['comparison']['frame']['exact'] for c in report['cases'] for r in c['records'] if r['variant']==v),'light_exact':all(r['comparison']['light']['exact'] for c in report['cases'] for r in c['records'] if r['variant']==v)} for v in ['saturation','squared_distance','bounded_markers']}
  except BaseException as e:report['status']='failed';report['error']=repr(e);raise
  finally:report['finished_unix']=time.time();save()

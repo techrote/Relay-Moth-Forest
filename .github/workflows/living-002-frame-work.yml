@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-002-frame-work-${{ github.ref }}
+  group: living-002-frame-work-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   exact-reference-frame-work:
@@ -38,7 +38,7 @@ jobs:
         run: |
           test "$(git -C predecessor rev-parse HEAD)" = "8c96037297b322bd1bd9798701a6e92b2912920f"
           python predecessor/tools/source_manifest.py --root predecessor --check
-      - name: Attribute full native passes and compare exact corrective alternatives
+      - name: Compare frozen inputs with readback-inclusive cost and unchanged controls
         run: python -u candidate/tools/forest_frame_work_diagnostic.py --root predecessor --out "${{ runner.temp }}/frame-work/frame-work.json" --native 640x360 1920x1080 --samples 3
       - name: Preserve all source and negative findings
         if: always()
