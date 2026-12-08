@@ -4677,7 +4677,7 @@
     "living_forest": {
       "schema": "relay-moth-living-art/v1",
       "sprites": 34,
-      "authoring": "original deterministic pixel illustration; recovered edition, fresh qualification",
+      "authoring": "original deterministic pixel illustration; 002 painted-volume refinement; unchanged material derivation",
       "preservation": "Original four atlases are immutable; legacy texels and regions retained exactly.",
       "source": "assets/sprites_living_forest.png",
       "source_height": "assets/sprites_living_forest_bump.png"
@@ -11172,6 +11172,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.2734375
@@ -11186,6 +11187,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.6953125,
         0.3828125
@@ -11200,6 +11202,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.546875,
         0.1328125
@@ -11214,6 +11217,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.125
@@ -11228,6 +11232,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.53125,
         0.53125
@@ -11241,7 +11246,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_sluice": {
       "channel": "FOREST",
@@ -11252,6 +11258,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.7734375
@@ -11266,6 +11273,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.3046875,
         0.359375
@@ -11280,6 +11288,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.375
@@ -11294,6 +11303,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.375
@@ -11308,6 +11318,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.3671875
@@ -11321,7 +11332,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_reservoir_lantern": {
       "channel": "FOREST",
@@ -11332,6 +11344,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.6953125,
         0.3828125
@@ -11346,6 +11359,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.1640625
@@ -11360,6 +11374,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.6796875
@@ -11373,7 +11388,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_copper_reed": {
       "channel": "FOREST",
@@ -11383,7 +11399,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_seed_lantern": {
       "channel": "FOREST",
@@ -11394,6 +11411,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.5234375
@@ -11407,7 +11425,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_water_channel": {
       "channel": "FOREST",
@@ -11417,7 +11436,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_signal_plate": {
       "channel": "FOREST",
@@ -11427,7 +11447,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_clockwork_beetle": {
       "channel": "FOREST",
@@ -11437,7 +11458,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_sapling": {
       "channel": "FOREST",
@@ -11448,6 +11470,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.640625,
         0.4140625
@@ -11461,7 +11484,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_survey_flag": {
       "channel": "FOREST",
@@ -11471,7 +11495,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_winding_key": {
       "channel": "FOREST",
@@ -11481,7 +11506,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_hand_lantern": {
       "channel": "FOREST",
@@ -11492,6 +11518,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
+      "forest_art_revision": 2,
       "forest_emitter": [
         0.5,
         0.5234375
@@ -11505,7 +11532,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_nursery_dormant": {
       "channel": "FOREST",
@@ -11515,7 +11543,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_sapling_dormant": {
       "channel": "FOREST",
@@ -11525,7 +11554,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_teacups": {
       "channel": "FOREST",
@@ -11535,7 +11565,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_paper_moth": {
       "channel": "FOREST",
@@ -11545,7 +11576,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_notebook": {
       "channel": "FOREST",
@@ -11555,7 +11587,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     },
     "forest_tide_gauge": {
       "channel": "FOREST",
@@ -11565,7 +11598,8 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_art_revision": 2
     }
   },
   "world_scale": 0.18,
