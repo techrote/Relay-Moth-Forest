@@ -57,7 +57,17 @@ occasionally point towards something worth examining.
 
 Some encounters ask you simply to approach and observe. The telescope and the
 sleeping automaton are good places to slow down and read the hint. Pulsing more
-quickly is never necessary.
+quickly is never necessary. The telescope needs a moment to focus; the sleeping
+automaton first notices you, then takes a breath. Walking away does not undo a
+completed restoration or punish you for interrupting an observation.
+
+Two mechanisms now invite a small choice. Pulse beside the **Nursery water clock**
+or the **Signal Gardens receiver** to inspect it. Use arrows or WASD to choose,
+then Space or Enter to set the route. Controller D-pad or left stick chooses,
+A confirms and B leaves; Escape also leaves. The same menu has mouse buttons.
+The holding-pool route and western echo are harmless detours. Their visible
+response remains while you explore that room, and you can inspect again to
+redirect the mechanism. Nothing is consumed, and there is no timed press.
 
 When a room's main work is complete, its onward gate opens. Optional discoveries
 remain available afterwards. The new chapter's bridges and causeways can be
@@ -70,8 +80,8 @@ These notes explain each room's main idea without giving away its little finds.
 
 | Environment | What to look for |
 | --- | --- |
-| **The Lantern Nurseries** | A water clock feeds a sleeping seedbed, which prepares the moth roost. Follow that chain and watch the gardeners return to their plants. Small corners contain evidence of their patient care. |
-| **The Forgotten Signal Gardens** | A listening fork, ivy receiver and transmitter form a relay sequence. The dishes show where to look next. Some older signals are still waiting away from the direct path. |
+| **The Lantern Nurseries** | Inspect the water clock and direct its drip along the long copper pipe to the seedbeds, then wake the flowers and moth roost. Follow that chain and watch the gardeners return to their plants. Small corners contain evidence of their patient care. |
+| **The Forgotten Signal Gardens** | Wake the listening fork, inspect the ivy receiver and choose whether to listen to the western echo or carry its note onward to the eastern transmitter. The dishes show where to look next. Some older signals are still waiting away from the direct path. |
 | **The Copperwater Mills** | Prepare the bank pump and far sluice in either order, then return to the central millwheel. The permanent crossings let you inspect the complete water circuit. Listen around the quieter work areas. |
 | **The Mycelial Observatory** | Wake the living mirror and moon lens, then approach the telescope. The final step is an observation encounter. Smaller instruments reward a closer look beyond the main pool. |
 | **The Sleeping Automata Grove** | Light the night lamp, then walk up to the automaton and let it notice you. Its long-distance greeting is optional. The guardians have left traces of their daily routines nearby. |
@@ -94,6 +104,10 @@ the save belongs to that browser's local game address.
 Press **L** or **Start** to revisit an unlocked room. You can also walk back
 through the gates. Earlier rooms remain available as the chapter opens, so an
 optional discovery can wait until another visit.
+
+The Heart answers in three quiet stages after its final restoration. You can keep
+walking while the earlier places answer, or press Space, controller A or Escape
+to skip to the conclusion. The restoration is saved before this presentation.
 
 The Heart's conclusion leaves the forest open for continued exploration. Your
 companions are free to follow you, and completed restorations remain part of the

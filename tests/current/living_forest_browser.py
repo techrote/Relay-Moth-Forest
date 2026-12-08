@@ -59,40 +59,86 @@ def capture(page,out,name):
  try:(out/(name+'.png')).write_bytes(CAPTURES[name+'.png'])
  except OSError as error:
   if error.errno!=28:raise
-def play(page,out,result):
+def controller_button(page,button):
+ # Declared synthetic standard controller through production navigator polling,
+ # debounce and Game input. Equivalence coverage, not a physical HID claim.
+ page.evaluate('i=>{window.__forestTestPad.buttons[i]={pressed:true,value:1};campaignDriver.tick()}',button)
+ page.wait_for_timeout(70);page.evaluate('campaignDriver.tick()')
+ page.evaluate('i=>{window.__forestTestPad.buttons[i]={pressed:false,value:0};campaignDriver.tick()}',button)
+ page.wait_for_timeout(70);page.evaluate('campaignDriver.tick()')
+
+def play(page,out,result,optional_free=False,reverse_pairs=False):
  page.evaluate(DRIVER);assert page.evaluate('game.state.completed.size===0&&game.room.spec.index===0');result['rooms']=[]
  for index in range(17):
   info=page.evaluate('({index:game.room.spec.index,key:game.room.key,title:game.room.spec.title,objects:game.room.spec.objects.map(o=>({...o,tile:game.room.objects[o.object_id]})),moths:game.room.mothPickups,robots:game.room.decorRobots})');assert info['index']==index,info
   page.evaluate('()=>{campaignDriver.hold([]);for(let n=0;n<120;n++)campaignDriver.tick()}')
   print('TRAVERSE',index+1,info['key'],flush=True);capture(page,out,f'{index+1:02d}-{info["key"]}-arrival');record={'key':info['key'],'title':info['title'],'before':page.evaluate('campaignDriver.state()'),'objectives':[]}
   def collect():
+   if optional_free:return
    for collection,method in [(info['moths'],'hasMoth'),(info['robots'],'hasRobot')]:
     for item in collection:
      if not item.get('id') or page.evaluate('v=>game.state[v.method](v.id)',{'method':method,'id':item['id']}):continue
      if page.evaluate('p=>game.room.findPathClear(game.room.tile(game.x,game.y),p).length>0',item['tile']):page.evaluate('p=>campaignDriver.walk({tile:p})',item['tile'])
   collect()
-  for obj in info['objects']:
+  ordered=[o for o in info['objects'] if not(optional_free and o.get('optional'))]
+  if reverse_pairs and info['key'] in {'copperwater_mills','relay_cathedral','forest_heart'}:ordered[0:2]=reversed(ordered[0:2])
+  for obj in ordered:
    if not page.evaluate('id=>game.state.isDone(id)',obj['object_id']):
     page.evaluate('p=>campaignDriver.walk({tile:p})',obj['tile'])
     if obj.get('interaction')=='pulse':page.wait_for_timeout(190);page.keyboard.press('Space');page.evaluate('campaignDriver.tick()')
+    encounter=obj.get('encounter')
+    if encounter and encounter['kind']=='selector':
+     assert page.evaluate('id=>game.forestEncounters.active?.id===id',obj['object_id']),'inspection did not open'
+     capture(page,out,'inspect-'+obj['object_id'])
+     bounds=page.evaluate('''()=>{const p=document.querySelector('#forestEncounterPanel').getBoundingClientRect(),f=document.querySelector('#frame').getBoundingClientRect(),r=game.forestEncounters.active,nodes=game.forestLife.nodeById,ids=[r.node,...r.config.options.map(o=>o.target).filter(Boolean)];return{panel:{x:p.x,y:p.y,w:p.width,h:p.height},points:ids.map(id=>{const n=nodes.get(id),x=f.x+n.x/640*f.width,y=f.y+n.y/360*f.height;return{id,x,y,covered:x>=p.left&&x<=p.right&&y>=p.top&&y<=p.bottom}})}}''')
+     assert not any(v['covered'] for v in bounds['points']),'inspection covers an essential source/target cue'
+     result.setdefault('inspection_bounds',[]).append(bounds)
+     page.keyboard.press('Tab')
+     assert page.evaluate("document.querySelector('#forestEncounterPanel').contains(document.activeElement)"),'Tab escaped inspection'
+     if not optional_free:
+      page.keyboard.press('Escape');assert not page.evaluate('!!game.forestEncounters.active'),'cancel failed'
+      page.wait_for_timeout(190);page.keyboard.press('Space');page.keyboard.press('Enter')
+      assert not page.evaluate('id=>game.state.isDone(id)',obj['object_id']),'detour incorrectly completed'
+      assert not page.evaluate('!!game.forestEncounters.active'),'detour should return control'
+      capture(page,out,'detour-'+obj['object_id'])
+      page.wait_for_timeout(190);page.keyboard.press('Space')
+     if obj['object_id']=='signal_dish' and not optional_free:
+      page.evaluate('''()=>{window.__forestTestPad={index:0,id:'qualification standard controller',mapping:'standard',connected:true,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]};Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.__forestTestPad]});campaignDriver.tick()}''')
+      controller_button(page,15);controller_button(page,0)
+      page.evaluate('''()=>{delete navigator.getGamepads;delete window.__forestTestPad}''')
+      result['controller_selector']='PASS: synthetic standard navigator input, production debounce/D-pad/A handlers'
+     elif optional_free:
+      page.locator('#forestEncounterOptions button').nth(1).click();page.locator('#forestEncounterConfirm').click()
+     else:page.keyboard.press('ArrowRight');page.keyboard.press('Enter')
+    elif encounter and encounter['kind']=='observe':
+     page.evaluate('()=>{for(let n=0;n<30;n++)campaignDriver.tick()}');capture(page,out,'observe-'+obj['object_id'])
+     page.evaluate('()=>{for(let n=0;n<100;n++)campaignDriver.tick()}')
     assert page.evaluate('id=>game.state.isDone(id)',obj['object_id']),obj
    record['objectives'].append({'id':obj['object_id'],'interaction':obj.get('interaction','visit'),'optional':obj.get('optional',False)})
    if obj['object_id']==page.evaluate('game.storyData.campaign.completion_object'):
+    if optional_free:page.keyboard.press('Escape')
+    else:
+     for stage in range(3):
+      capture(page,out,'heart-answer-'+str(stage));page.evaluate('()=>{for(let n=0;n<120;n++)campaignDriver.tick()}')
     assert page.locator('#storyModal').is_visible(),'Ending missing';CAPTURES['ending-dialogue.png']=page.screenshot();result['ending_text']=page.locator('#storyBody').inner_text();page.keyboard.press('Enter')
    collect()
   collect();assert page.evaluate('game.state.roomComplete(game.room.spec)'),info['key'];page.evaluate('()=>{campaignDriver.hold([]);for(let n=0;n<150;n++)campaignDriver.tick()}')
   capture(page,out,f'{index+1:02d}-{info["key"]}-restored');record['after']=page.evaluate('campaignDriver.state()');result['rooms'].append(record);save_report(out/'campaign-progress.json',result)
   if index<16:record['exit']=page.evaluate('campaignDriver.gate()')
  result['traversal']=page.evaluate('campaignDriver.audit');assert len(result['traversal']['transitions'])==16
- assert page.evaluate('game.state.completed.size===game.storyData.rooms.reduce((n,r)=>n+r.objects.length,0)')
- assert page.evaluate('game.flock.m.length===game.totalMoths'),'Missed moth';assert page.evaluate('game.state.endings.has(game.storyData.campaign.completion_object)')
+ if optional_free:
+  assert page.evaluate('game.state.completed.size===game.storyData.rooms.reduce((n,r)=>n+r.objects.filter(o=>!o.optional).length,0)'),'optional-free route acquired an optional discovery or missed required work'
+ else:
+  assert page.evaluate('game.state.completed.size===game.storyData.rooms.reduce((n,r)=>n+r.objects.length,0)')
+  assert page.evaluate('game.flock.m.length===game.totalMoths'),'Missed moth'
+ assert page.evaluate('game.state.endings.has(game.storyData.campaign.completion_object)')
  result['complete']=page.evaluate('campaignDriver.state()')
 def reopen(page,out,result):
  before=page.evaluate('()=>{game.rememberForest();game.state.save();return JSON.parse(localStorage.getItem("relayMothForestPretty394"))}')
  page.reload(wait_until='load');page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=90000);page.evaluate(DRIVER)
  after=page.evaluate('()=>JSON.parse(localStorage.getItem("relayMothForestPretty394"))')
  for key in ['completed','moths','robots','endings','room','forestMemory']:assert before[key]==after[key],'Reopen changed '+key
- assert page.evaluate('game.forestLife.nodes.every(n=>n.active||n.state==="restored")'),'Machines dormant after reopen'
+ assert page.evaluate('game.forestLife.nodes.every(n=>n.active===(n.objective?game.state.isDone(n.objective):n.initialState==="restored"))'),'Machine state disagrees after reopen'
  capture(page,out,'reopened-heart');result['reopen']={'same_progress':True,'same_room_memory':True,'state':page.evaluate('campaignDriver.state()')}
  # Exercise continued exploration through the actual visited-room menu after
  # the ending and a browser reload. No room/state assignments bypass the UI.
@@ -106,14 +152,14 @@ def reopen(page,out,result):
   page.evaluate('p=>campaignDriver.walk({tile:p})',target)
   page.evaluate('()=>{for(let n=0;n<120;n++)campaignDriver.tick()}')
   assert page.evaluate('game.state.roomComplete(game.room.spec)'),'Restoration lost on revisit'
-  assert page.evaluate('game.forestLife.nodes.every(n=>n.active||n.state==="restored")'),'Machine lost restoration on revisit'
+  assert page.evaluate('game.forestLife.nodes.every(n=>n.active===(n.objective?game.state.isDone(n.objective):n.initialState==="restored"))'),'Machine disagrees with restoration on revisit'
   if index==2:assert page.evaluate('game.room.bridgeProgress===4&&game.room.bridgeBuilt'),'Revisited bridge lost collision authority'
   state=page.evaluate('campaignDriver.state()');result['revisits'].append(state)
   capture(page,out,'revisit-'+state['room'])
  assert page.evaluate('game.state.completed.size')==len(before['completed'])
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--chromium');p.add_argument('--angle',choices=['swiftshader','gl-egl'],default='swiftshader');a=p.parse_args();root=a.root.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
- result={'schema':'relay-moth-browser-campaign/v1','method':__doc__,'started_unix':time.time(),'angle':a.angle,'source_sha256':{f.name:digest(f) for f in root.iterdir() if f.is_file() and f.suffix in {'.js','.json','.css','.html'}}};errors=[]
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--chromium');p.add_argument('--angle',choices=['swiftshader','gl-egl'],default='swiftshader');p.add_argument('--optional-free',action='store_true');p.add_argument('--reverse-pairs',action='store_true');p.add_argument('--viewport',default='960x640');a=p.parse_args();root=a.root.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
+ result={'schema':'relay-moth-browser-campaign/v1','optional_free':a.optional_free,'reverse_pairs':a.reverse_pairs,'viewport':a.viewport,'method':__doc__,'started_unix':time.time(),'angle':a.angle,'source_sha256':{f.name:digest(f) for f in root.iterdir() if f.is_file() and f.suffix in {'.js','.json','.css','.html'}}};errors=[]
  try:result['source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip();result['source_dirty']=bool(subprocess.check_output(['git','status','--porcelain'],cwd=root))
  except (OSError,subprocess.CalledProcessError):result['source_commit']=None
  from playwright.sync_api import sync_playwright
@@ -121,11 +167,11 @@ def main():
   server=server_snapshot(root,Path(tmp))
   try:
    with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=a.chromium,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle='+a.angle,'--enable-unsafe-swiftshader']);page=browser.new_page(viewport={'width':960,'height':640},device_scale_factor=1);page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script('window.__nativeRAF=window.requestAnimationFrame;window.requestAnimationFrame=()=>1;')
+    browser=pw.chromium.launch(executable_path=a.chromium,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle='+a.angle,'--enable-unsafe-swiftshader']);page=browser.new_page(viewport=dict(zip(['width','height'],[int(n) for n in a.viewport.split('x')])),device_scale_factor=1);page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script('window.__nativeRAF=window.requestAnimationFrame;window.requestAnimationFrame=()=>1;')
     try:
      print('BOOT real localhost runtime',flush=True);page.goto(f'http://127.0.0.1:{server.server_address[1]}/index.html',wait_until='load',timeout=90000);page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=90000)
      result['browser']=browser.version;result['renderer']=page.evaluate('()=>{const g=game.renderer.gl,e=g.getExtension("WEBGL_debug_renderer_info");return{version:g.getParameter(g.VERSION),renderer:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)}}')
-     play(page,out,result);reopen(page,out,result);assert not errors,errors;result['passed']=True
+     play(page,out,result,a.optional_free,a.reverse_pairs);reopen(page,out,result);assert not errors,errors;result['passed']=True
     except BaseException as e:
      result['passed']=False;result['failure']=repr(e)
      try:result['failure_state']=page.evaluate('window.campaignDriver?.state()');CAPTURES['failure.png']=page.screenshot()

@@ -93,4 +93,16 @@ function tick(f,seconds,context={player:{x:500,y:250,vx:0,vy:0},followers:[],mot
   tick(f,90);check(f.life.signals.length===0,'branching cyclic signal storm terminates');check(f.life.residents.every(a=>Number.isFinite(a.x)&&Number.isFinite(a.y)),'saturated resident population remains finite');
   const detached=f.life.snapshot();detached.nodes[0].active=false;detached.nodes[0].links.length=0;check(f.life.nodes[0].active&&f.life.nodes[0].links.length>0,'diagnostic snapshot does not mutate runtime');
 }
+{
+  const f=fixture();f.map.environment.residents=f.map.environment.residents.slice(0,1);f.map.environment.residents[0].tile=[6,10];f.life.enter(f.room,f.state,f.map);const a=f.life.residents[0];f.done.add('bed');a.carrying='copper';
+  const stages=new Set(),tasks=new Set();let finitePose=true;
+  for(let n=0;n<7200;n++){f.life.update(1/60,{player:{x:500,y:250,vx:0,vy:0}});stages.add(a.routineStage);tasks.add(a.task);finitePose=finitePose&&Number.isFinite(a.stageElapsed)&&Number.isFinite(a.stageDuration);}
+  check(finitePose,'routine pose stays finite across 7200 updates');
+  check(stages.has('prepare')&&stages.has('work')&&stages.has('settle'),'preparation and recovery actually occur');
+  check(tasks.has('travel')&&tasks.has('rest')&&tasks.has('tend'),'gardener travels, works and rests at home');eq(a.carrying,'copper','gardener never overwrites a received copper item to generate seed');
+  const before=f.life.serialize(),node=f.life.nodeById.get('bed-node');f.life.noticeDiscovery('small-pot',a.x,a.y,'seed');
+  eq(a.carrying,'copper','discovery response preserves ownership');check(a.task==='watch'&&a.lookX===a.x,'discovery has actual bounded resident response');
+  const raw=f.life.serialize();eq(Object.keys(raw.rooms.nursery.residents[0]).sort(),Object.keys(before.rooms.nursery.residents[0]).sort(),'no added persistent routine fields');
+  const target=f.life._workTarget(a,node);check(target&&Math.hypot(a.tx-node.x,a.ty-node.y)<24,'work approach picks local reachable side');
+}
 console.log('forest_life_regression PASS '+checks+' checks');

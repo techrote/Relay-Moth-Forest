@@ -143,12 +143,13 @@
   }
   function renderPanel(game){
     const panel=typeof document==='undefined'?null:document.querySelector('#forestEncounterPanel');if(!panel)return;
-    const system=game.forestEncounters,r=system?.active;panel.classList.toggle('hidden',!r);if(!r)return;
+    const system=game.forestEncounters,r=system?.active,wasOpen=!panel.classList.contains('hidden');panel.classList.toggle('hidden',!r);document.querySelector('#frame')?.classList.toggle('forestInspecting',!!r);if(!r){if(wasOpen)game.canvas?.focus?.({preventScroll:true});return;}
     const get=id=>document.querySelector('#'+id);get('forestEncounterTitle').textContent=r.obj.label;get('forestEncounterPrompt').textContent=r.config.prompt;
     const options=get('forestEncounterOptions');options.replaceChildren();
-    r.config.options.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option.label;b.className=i===r.selectedIndex?'selected':'';b.setAttribute('aria-pressed',String(i===r.selectedIndex));b.onclick=()=>{system.select(i);renderPanel(game);};options.append(b);});
+    r.config.options.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option.label;b.className=i===r.selectedIndex?'selected':'';b.tabIndex=i===r.selectedIndex?0:-1;b.setAttribute('aria-pressed',String(i===r.selectedIndex));b.onclick=()=>{system.select(i);renderPanel(game);};options.append(b);});
     get('forestEncounterResult').textContent=r.config.options[r.selectedIndex].preview||'Choose a route, then set the mechanism. You can inspect it again.';
     get('forestEncounterConfirm').onclick=()=>game.confirmForestEncounter();get('forestEncounterCancel').onclick=()=>game.cancelForestEncounter();
+    options.children[r.selectedIndex]?.focus?.({preventScroll:true});
   }
   return Object.freeze({SCHEMA,LIMITS,System,errors,renderPanel});
 });
