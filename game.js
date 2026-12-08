@@ -1130,7 +1130,33 @@ class Game{
   renderMutableCompletedObjectives(){const roomDone=this.state.roomComplete(this.room.spec),roles=this.art.roles.objective||{};for(const obj of this.room.spec.objects){if(!this.state.isDone(obj.object_id)||this.room.objectFxHidden?.has(obj.object_id)||obj.kind==='pip')continue;if(this.room.spec.pattern==='living_forest'&&globalThis.RelayForestPresentation)continue;const tile=this.room.objects[obj.object_id];if(!tile)continue;const [x,y]=this.room.center(tile),name=roles[obj.kind];if(name){this.mutableSprite(name,x,y+12,{element:'discoveries',alpha:.97});this.mutableGlow(x,y,'discoveries',225,obj.kind==='dawn'?50:26,.26)}if(roomDone)this.mutableGlow(x,y,'discoveries',245,23,.14)}}
   renderMutableGates(){const draw=(side,f,open)=>{if(!side)return;const t=this.room.doorTile(side,f,1),[x,y]=this.room.center(t),[,gh]=this.art.worldSize('gate');if(open){this.mutableGlow(x,y,'tree_lights',238,44,.31);this.mutableSprite('gate',x,y+gh*.42,{alpha:1,element:'blockers',tintStrength:.055})}else{this.mutableSprite('gate',x,y+gh*.42,{alpha:.82,element:'tree_shadow',tintIndex:138,tintStrength:.34});this.mutableGlow(x,y,'blockers',86,20,.10)}};draw(this.room.spec.previous_side,this.room.spec.previous_fraction,true);draw(this.room.spec.next_side,this.room.spec.next_fraction,this.state.roomComplete(this.room.spec))}
   renderMutablePresentation(){this.renderMutablePattern();this.renderMutableProceduralDecor();this.renderMutableEditorDecor();this.renderMutableRobots();this.renderMutableCompletedObjectives();this.renderMutableGates()}
-  foliageInteractionSources(){const out=[],push=(id,type,priority,x,y,vx,vy,w,h,radius,strength=1)=>{w=Math.max(1,Number(w)||1);h=Math.max(1,Number(h)||1);const bottomY=y+h*.5,tileSpan=Math.max(1,Math.round(w/TILE)),footHalfW=Math.max(4.5,w*(type==='player'?.30:.28)),groupedHalfW=Math.min(Math.max(footHalfW,footHalfW+(tileSpan-1)*TILE*.34),Math.max(footHalfW,w*.46)),lowerRise=Math.min(h*.62,Math.max(7,h*(type==='player'?.44:.40)));out.push({id,type,priority,x,y:bottomY,vx:vx||0,vy:vy||0,radius,strength,halfW:groupedHalfW,halfH:lowerRise,spriteW:w,spriteH:h,groupSpan:tileSpan})};push('player','player',100,this.x,this.y,this.vx,this.vy,18,20,23,1.0);const rv=this.art.roles.robot_variants||{};for(let i=0;i<Math.min(3,this.followers.units.length);i++){const u=this.followers.units[i],frames=rv[u.variant]||rv.cream||{},name=frames.idle||'robot_warm',[ow,oh]=this.art.regions[name]?this.art.worldSize(name):[16,18],w=ow*.84,h=oh*.84;push(`follower:${u.id||i}`,'follower',80-i,u.x,u.y,u.vx||0,u.vy||0,w,h,19,.82)}const nearest=(units,type,limit,priority,radius,sizeFn,strength=.62)=>{const a=(units||[]).map((u,i)=>({u,i,d:dist(this.x,this.y,u.x,u.y)})).sort((a,b)=>a.d-b.d).slice(0,limit);for(const q of a){const u=q.u,[w,h]=sizeFn(u);push(`${type}:${u.id||u.kind||q.i}`,type,priority-q.i,u.x,u.y,u.vx||0,u.vy||0,w,h,radius,strength)}};if((this.graphics.foliageQuality??3)>=3){const mr=this.art.roles.mini_robots||{};nearest(this.miniGuides?.units,'mini',1,42,14,u=>{const f=mr[u.variant]||mr.teal||{},n=f.idle;const [ow,oh]=n&&this.art.regions[n]?this.art.worldSize(n):[10,12];return[ow*1.52,oh*1.52]});const cr=this.art.roles.creatures||{};nearest((this.creatures?.units||[]).filter(u=>!['pixie','mushroom_pixie'].includes(u.kind)),'wildlife',1,34,17,u=>{const f=cr[u.kind]||{},n=f.idle,base=n&&this.art.regions[n]?this.art.worldSize(n):[12,12],sc=(u.kind==='pixie'||u.kind==='mushroom_pixie')?1.62:1.755;return[base[0]*sc,base[1]*sc]})}return out.slice(0,8)}
+  foliageInteractionSources(){const out=[],push=(id,type,priority,x,y,vx,vy,w,h,radius,strength=1)=>{w=Math.max(1,Number(w)||1);h=Math.max(1,Number(h)||1);const bottomY=y+h*.5,tileSpan=Math.max(1,Math.round(w/TILE)),footHalfW=Math.max(4.5,w*(type==='player'?.30:.28)),groupedHalfW=Math.min(Math.max(footHalfW,footHalfW+(tileSpan-1)*TILE*.34),Math.max(footHalfW,w*.46)),lowerRise=Math.min(h*.62,Math.max(7,h*(type==='player'?.44:.40)));out.push({id,type,priority,x,y:bottomY,vx:vx||0,vy:vy||0,radius,strength,halfW:groupedHalfW,halfH:lowerRise,spriteW:w,spriteH:h,groupSpan:tileSpan})};push('player','player',100,this.x,this.y,this.vx,this.vy,18,20,23,1.0);const rv=this.art.roles.robot_variants||{};for(let i=0;i<Math.min(3,this.followers.units.length);i++){const u=this.followers.units[i],frames=rv[u.variant]||rv.cream||{},name=frames.idle||'robot_warm',[ow,oh]=this.art.regions[name]?this.art.worldSize(name):[16,18],w=ow*.84,h=oh*.84;push(`follower:${u.id||i}`,'follower',80-i,u.x,u.y,u.vx||0,u.vy||0,w,h,19,.82)}const nearest=(units,type,limit,priority,radius,sizeFn,strength=.62)=>{const a=(units||[]).map((u,i)=>({u,i,d:dist(this.x,this.y,u.x,u.y)})).sort((a,b)=>a.d-b.d).slice(0,limit);for(const q of a){const u=q.u,[w,h]=sizeFn(u);push(`${type}:${u.id||u.kind||q.i}`,type,priority-q.i,u.x,u.y,u.vx||0,u.vy||0,w,h,radius,strength)}};if((this.graphics.foliageQuality??3)>=3){const mr=this.art.roles.mini_robots||{};nearest(this.miniGuides?.units,'mini',1,42,14,u=>{const f=mr[u.variant]||mr.teal||{},n=f.idle;const [ow,oh]=n&&this.art.regions[n]?this.art.worldSize(n):[10,12];return[ow*1.52,oh*1.52]});const cr=this.art.roles.creatures||{};nearest((this.creatures?.units||[]).filter(u=>!['pixie','mushroom_pixie'].includes(u.kind)),'wildlife',1,34,17,u=>{const f=cr[u.kind]||{},n=f.idle,base=n&&this.art.regions[n]?this.art.worldSize(n):[12,12],sc=(u.kind==='pixie'||u.kind==='mushroom_pixie')?1.62:1.755;return[base[0]*sc,base[1]*sc]})}
+    // Residents share presentation's current body frame and .69 scale. Their
+    // lower-edge sources are additive: the original six retain their order,
+    // priority and budgets, including every quality setting below three.
+    if((this.graphics.foliageQuality??3)===3&&Array.isArray(this.forestLife?.residents)){
+      const residents=this.forestLife.residents,selected=[],time=Math.max(0,Number.isFinite(this.forestLife.time)?this.forestLife.time:0);
+      for(let i=0;i<Math.min(24,residents.length);i++){
+        const a=residents[i];
+        if(!a||a.hidden||!Number.isFinite(a.x)||!Number.isFinite(a.y)||Math.abs(a.x)>=4096||Math.abs(a.y)>=4096)continue;
+        const profile=a.profile||a.archetype||'gardener',fallback=profile==='gardener'?'ivy':profile==='mechanic'?'orange':profile==='surveyor'?'headset':profile==='lantern'?'cyan':profile==='scavenger'?'black':'cream';
+        const frames=rv[a.variant||fallback]||rv[fallback]||rv.cream||{},vx=Number.isFinite(a.vx)?a.vx:0,vy=Number.isFinite(a.vy)?a.vy:0,phase=Number.isFinite(a.phase)?a.phase:0,gait=Number.isFinite(a.gait)?a.gait:time*7;
+        const moving=Math.hypot(vx,vy)>.6,blink=((time+phase)%5.9)<.13||a.gesture==='sleep',frame=moving?((Math.floor(gait)&1)?'walk_a':'walk_b'):(blink?'blink':'idle'),name=frames[frame]||frames.idle||'robot_warm';
+        if(typeof name!=='string'||!Object.prototype.hasOwnProperty.call(this.art.regions,name))continue;
+        const wh=this.art.worldSize(name),w=wh?.[0]*.69,h=wh?.[1]*.69;
+        if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1)continue;
+        const bob=moving?Math.sin(gait)*.5:Math.sin(time*.8+phase)*.22,bottom=a.y+8+bob;
+        if(a.x+w*.5<=0||a.x-w*.5>=W||bottom<=0||bottom-h>=PLAY_H)continue;
+        const d=(a.x-this.x)**2+(a.y-this.y)**2;if(!Number.isFinite(d))continue;
+        let at=selected.findIndex(q=>d<q.d);if(at<0)at=selected.length;
+        if(at<2){selected.splice(at,0,{a,i,d,vx,vy,w,h,centerY:bottom-h*.5});if(selected.length>2)selected.pop()}
+      }
+      for(let i=0;i<selected.length&&out.length<8;i++){
+        const q=selected[i],id=typeof q.a.id==='string'&&q.a.id.length>0&&q.a.id.length<=96?q.a.id:q.i;
+        push(`resident:${id}`,'resident',24-i,q.a.x,q.centerY,q.vx,q.vy,q.w,q.h,18,.54);
+      }
+    }
+    return out.slice(0,8)}
   bind(){const c=this.canvas;c.addEventListener('contextmenu',e=>e.preventDefault());
     // v3.98: mouse remains visible and works for DOM menus, but the world canvas
     // intentionally has no pointer movement, pulse, gather, or wheel controls.
@@ -1308,7 +1334,18 @@ class Game{
     if(this.contextLost)return;
     try{this.update(dt,t)}catch(e){this.frameFault(e,'update')}
     try{this.render(t)}catch(e){this.frameFault(e,'render')}
-    this.fpsSamples.push(1/Math.max(dt,.001));if(this.fpsSamples.length>60)this.fpsSamples.shift();if((t|0)%500<Math.max(17,frameMS))$('#fps').textContent=`${Math.round(this.fpsSamples.reduce((a,b)=>a+b,0)/this.fpsSamples.length)} FPS · WEBGL2 · ${this.renderer.nativeW}×${this.renderer.nativeH}${this.frameErrorCount?` · RECOVERED ${this.frameErrorCount}${this.lastFrameError?` · ${this.lastFrameError.split(':')[0]}`:''}`:''}`;RelayPerfProbe.framePresented()
+    // Display actual presentation cadence, independently of the .05s simulation
+    // safeguard above. Average bounded recent wall durations, not reciprocal dt.
+    const wallFrameMS=Number.isFinite(this.fpsLastPresented)?t-this.fpsLastPresented:0;this.fpsLastPresented=t;
+    if(Number.isFinite(wallFrameMS)&&wallFrameMS>0){
+      this.fpsSamples.push(wallFrameMS);let elapsed=this.fpsSamples.reduce((a,b)=>a+b,0);
+      while(this.fpsSamples.length>60||(this.fpsSamples.length>1&&elapsed-this.fpsSamples[0]>=1000))elapsed-=this.fpsSamples.shift();
+      if(!Number.isFinite(this.fpsHudAt)||t-this.fpsHudAt>=500){
+        this.fpsHudAt=t;const fps=1000*this.fpsSamples.length/elapsed;
+        $('#fps').textContent=`${fps<10?fps.toFixed(1):Math.round(fps)} FPS · WEBGL2 · ${this.renderer.nativeW}×${this.renderer.nativeH}${this.frameErrorCount?` · RECOVERED ${this.frameErrorCount}${this.lastFrameError?` · ${this.lastFrameError.split(':')[0]}`:''}`:''}`;
+      }
+    }
+    RelayPerfProbe.framePresented()
   }
 }
 

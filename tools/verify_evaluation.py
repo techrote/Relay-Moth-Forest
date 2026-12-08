@@ -5,6 +5,7 @@ import argparse,hashlib,json,os,socket,subprocess,sys,time,urllib.request,zipfil
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('--extract',type=Path,required=True);p.add_argument('--launch',action='store_true');p.add_argument('--out',type=Path);a=p.parse_args()
+ a.archive=a.archive.resolve();a.extract=a.extract.resolve()
  if a.extract.exists():raise RuntimeError('Use a fresh extraction directory')
  with zipfile.ZipFile(a.archive) as z:
   seen=set()
@@ -27,7 +28,18 @@ def main():
   with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
   log=a.extract/'server-inspection.log'
   with log.open('wb') as out:
-   proc=subprocess.Popen([exe,'-I',str(r/'relay_moth_server.py'),'--no-browser','--port',str(port)],cwd=a.extract,stdout=out,stderr=subprocess.STDOUT)
+   if bundled:
+    # Exercise the delivered double-click launcher from outside its own folder.
+    # Keep only Windows tools on PATH so a host Python cannot mask a broken
+    # bundled-runtime selection. Explicit arguments suppress browser UI in CI.
+    env=os.environ.copy();env['PATH']=str(Path(env.get('SystemRoot','C:\\Windows'))/'System32')
+    env.pop('PYTHONHOME',None);env.pop('PYTHONPATH',None)
+    command=[env.get('COMSPEC','cmd.exe'),'/d','/c','call',str(r/'0Play.cmd'),'--no-browser','--port',str(port)]
+    result['launcher_used']='0Play.cmd with bundled CPython and no host Python on PATH'
+   else:
+    env=None;command=[exe,'-I',str(r/'relay_moth_server.py'),'--no-browser','--port',str(port)]
+    result['launcher_used']='direct server (Windows command launcher requires Windows)'
+   proc=subprocess.Popen(command,cwd=a.extract,env=env,stdout=out,stderr=subprocess.STDOUT)
    try:
     url=f'http://127.0.0.1:{port}/'
     for _ in range(120):
@@ -40,7 +52,12 @@ def main():
     for n in names:assert hashlib.sha256(urllib.request.urlopen(url+n,timeout=20).read()).hexdigest()==expected[n],n
     story=json.loads(urllib.request.urlopen(url+'relay_moth_story.json').read());assert len(story['rooms'])==17 and story['campaign']['completion_object']=='heart_song'
     result.update(launched_from_independent_extraction=True,served_exact_assets=names)
-   finally:proc.terminate();proc.wait(timeout=10)
+   finally:
+    if bundled:
+     # The batch shell owns a child server; stop only this inspection's tree.
+     subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
+    else:proc.terminate()
+    proc.wait(timeout=10)
  result['passed']=True;text=json.dumps(result,indent=2)+'\n'
  if a.out:a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(text)
  print(text)

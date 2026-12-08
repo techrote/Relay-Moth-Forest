@@ -112,7 +112,7 @@ jobs:
       - name: Build exact-source portable evaluator
         run: python tools/build_windows_evaluation.py --out "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip"
       - name: Independently extract and launch the bundled runtime
-        run: python tools/verify_evaluation.py "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip" --extract "${{ runner.temp }}/independent-evaluation" --launch --out "${{ runner.temp }}/evaluation/windows-package-inspection.json"
+        run: python tools/verify_evaluation.py "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-001-Windows.zip" --extract "${{ runner.temp }}/independent evaluation" --launch --out "${{ runner.temp }}/evaluation/windows-package-inspection.json"
       - name: Publish draft evaluation package
         uses: actions/upload-artifact@v7
         with:

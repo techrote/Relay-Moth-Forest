@@ -323,7 +323,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--chromium', default='/tmp/chromium')
+    parser.add_argument('--chromium')
     parser.add_argument('--angle', choices=['swiftshader', 'gl-egl'], default='swiftshader')
     args = parser.parse_args()
     root, out = args.root.resolve(), args.out.resolve()

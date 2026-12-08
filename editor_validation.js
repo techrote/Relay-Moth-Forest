@@ -17,9 +17,21 @@
   }
   function fingerprint(value){return canonical(value)}
   function snapshot(maps){
-    const rooms={};
-    for(const key of Object.keys(maps?.rooms||{}).sort())rooms[key]=fingerprint(maps.rooms[key]);
-    return Object.freeze({project:fingerprint(maps),rooms:Object.freeze(rooms)});
+    // Reuse only room strings freshly computed in this synchronous snapshot.
+    // No identity cache survives the call: direct external edits must still
+    // change the next fingerprint, including edits outside the current room.
+    const rooms={},knownRooms=new WeakMap();
+    for(const key of Object.keys(maps?.rooms||{}).sort()){
+      const room=maps.rooms[key],value=fingerprint(room);rooms[key]=value;
+      if(room!==null&&typeof room==='object')knownRooms.set(room,value);
+    }
+    const project=value=>{
+      if(value===null||typeof value!=='object')return JSON.stringify(value);
+      const known=knownRooms.get(value);if(known!==undefined)return known;
+      if(Array.isArray(value))return '['+value.map(project).join(',')+']';
+      return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+project(value[k])).join(',')+'}';
+    };
+    return Object.freeze({project:project(maps),rooms:Object.freeze(rooms)});
   }
   function dirtyState(maps,baseline,currentRoomKey=null){
     const now=snapshot(maps),dirtyRooms=[];
