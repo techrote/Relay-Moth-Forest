@@ -7,7 +7,7 @@ and both frozen builders, then removed. A failed default-policy comparison stays
 explicit in the output; 'diagnosed' does not mean that comparison passed.
 """
 from __future__ import annotations
-import argparse, hashlib, importlib.util, json, shutil, subprocess, time
+import argparse, hashlib, importlib.util, json, re, shutil, subprocess, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,19 +105,30 @@ def main():
     from playwright.sync_api import sync_playwright
     try:
         with perf.local_server(root)as base,sync_playwright()as pw:
-            launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle='+args.angle,'--ozone-platform=headless','--enable-unsafe-swiftshader']}
+            launch={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--ignore-gpu-blocklist','--use-gl=angle','--use-angle='+args.angle,'--ozone-platform=headless','--enable-unsafe-swiftshader']}
             executable=args.chromium or (shutil.which('chromium') if args.system_chromium else None)
             if args.system_chromium and not executable:raise RuntimeError('Core system Chromium is unavailable on this runner')
             if executable:launch['executable_path']=executable
             report['browser_selection']={'executable':executable,'angle':args.angle,'system_required':args.system_chromium}
             browser=pw.chromium.launch(**launch)
             try:
-                page=browser.new_page(viewport={'width':1100,'height':720},device_scale_factor=1)
+                page=browser.new_page(viewport={'width':960,'height':680},device_scale_factor=1)
                 page.add_init_script('window.requestAnimationFrame=()=>1;')
-                errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+                errors=[];report['errors']=errors
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.on('console',lambda m:errors.append('console: '+m.text) if m.type=='error' else None)
                 page.set_default_timeout(180000)
-                page.goto(base+'/index.html',wait_until='load',timeout=120000)
-                page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=120000)
+                if args.system_chromium:
+                    boot_spec=importlib.util.spec_from_file_location('accepted_native_boot',root/'tests/current/browser_render_regression_414.py')
+                    boot=importlib.util.module_from_spec(boot_spec);boot_spec.loader.exec_module(boot);boot.ROOT=root
+                    html=re.sub(r'<script\b[^>]*>.*?</script>','',(root/'index.html').read_text(),flags=re.S)
+                    html=re.sub(r'<link[^>]*rel="stylesheet"[^>]*>','',html)
+                    report['transport']='Exact accepted core offline boot helper, unchanged source/assets'
+                    boot.boot_offline_runtime(page,html)
+                else:
+                    report['transport']='Actual local HTTP assets'
+                    page.goto(base+'/index.html',wait_until='load',timeout=120000)
+                    page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=120000)
                 report['environment']=page.evaluate(SETUP,[args.room,args.width,args.height]);report['browser']=browser.version
                 assert report['environment']['native']==[args.width,args.height]
                 page.add_script_tag(content=injected);journal()
