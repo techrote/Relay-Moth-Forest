@@ -1,0 +1,54 @@
+name: Living 002 matched corrective experiments
+on:
+  push:
+    branches: [renaissance/living-mechanical-forest-002]
+    paths:
+      - tools/perf005_floor_state_diagnostic.py
+      - tools/forest_frame_work_diagnostic.py
+      - .github/workflows/living-002-diagnostics.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-diagnostics-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  baseline-corrections:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: successor
+      - uses: actions/checkout@v7
+        with:
+          ref: 8c96037297b322bd1bd9798701a6e92b2912920f
+          persist-credentials: false
+          path: predecessor
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install source-matched browser
+        run: |
+          python -m pip install playwright==1.62.0 Pillow
+          python -m playwright install --with-deps chromium
+      - name: Authenticate frozen predecessor
+        working-directory: predecessor
+        run: python tools/source_manifest.py --check
+      - name: Compare full refresh and bounded edits with unchanged row synchronization
+        run: python -u successor/tools/perf005_floor_state_diagnostic.py --root predecessor --out "${{ runner.temp }}/corrective-experiments/floor-state.json" --samples 3 --cpu-throttle 1 4
+      - name: Attribute completed render work and compare two light candidates
+        if: ${{ !cancelled() }}
+        run: python -u successor/tools/forest_frame_work_diagnostic.py --root predecessor --out "${{ runner.temp }}/corrective-experiments/frame-work.json" --native 640x360 1920x1080 --samples 3
+      - name: Verify frozen source after experiments
+        if: ${{ !cancelled() }}
+        working-directory: predecessor
+        run: python tools/source_manifest.py --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-corrective-experiments-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/corrective-experiments
+          if-no-files-found: error
+          retention-days: 30
