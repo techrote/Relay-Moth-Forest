@@ -11171,7 +11171,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.2734375
+      ]
     },
     "forest_lantern_stalk": {
       "channel": "FOREST",
@@ -11181,7 +11185,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.6953125,
+        0.3828125
+      ]
     },
     "forest_signal_dish": {
       "channel": "FOREST",
@@ -11191,7 +11199,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.546875,
+        0.1328125
+      ]
     },
     "forest_relay_tower": {
       "channel": "FOREST",
@@ -11201,7 +11213,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.125
+      ]
     },
     "forest_pump_house": {
       "channel": "FOREST",
@@ -11211,7 +11227,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.53125,
+        0.53125
+      ]
     },
     "forest_millwheel": {
       "channel": "FOREST",
@@ -11231,7 +11251,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.7734375
+      ]
     },
     "forest_observatory": {
       "channel": "FOREST",
@@ -11241,7 +11265,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.3046875,
+        0.359375
+      ]
     },
     "forest_mycelial_canopy": {
       "channel": "FOREST",
@@ -11251,7 +11279,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.375
+      ]
     },
     "forest_mycelial_bud": {
       "channel": "FOREST",
@@ -11261,7 +11293,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.375
+      ]
     },
     "forest_automaton": {
       "channel": "FOREST",
@@ -11271,13 +11307,17 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.3671875
+      ]
     },
     "forest_automaton_eye": {
       "channel": "FOREST",
       "element": "tree_lights",
       "tint_strength": 0.05,
-      "world_scale": 0.3,
+      "world_scale": 1.6,
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
@@ -11291,7 +11331,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.6953125,
+        0.3828125
+      ]
     },
     "forest_relay_arch": {
       "channel": "FOREST",
@@ -11301,7 +11345,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.1640625
+      ]
     },
     "forest_heart_cradle": {
       "channel": "FOREST",
@@ -11311,7 +11359,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.6796875
+      ]
     },
     "forest_heart_rotor": {
       "channel": "FOREST",
@@ -11341,7 +11393,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.5234375
+      ]
     },
     "forest_tool_stand": {
       "channel": "FOREST",
@@ -11391,7 +11447,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.640625,
+        0.4140625
+      ]
     },
     "forest_watering_can": {
       "channel": "FOREST",
@@ -11431,7 +11491,11 @@
       "category": "living_forest",
       "high_resolution": true,
       "source_sheet": "living_forest",
-      "forest_asset_version": 1
+      "forest_asset_version": 1,
+      "forest_emitter": [
+        0.5,
+        0.5234375
+      ]
     },
     "forest_piston": {
       "channel": "FOREST",

@@ -227,9 +227,9 @@
         256,
         256
       ],
-      "scale": 0.3,
+      "scale": 1.6,
       "element": "tree_lights",
-      "sha256": "110259aaf93f3305394f41f147841d68dfabd5778d995ef004b8809fbfc1a993"
+      "sha256": "b765083f7a0c5cd630f9d871c441a51bc3ec28b6e9ebb10202bae889c07d307c"
     },
     "forest_reservoir_lantern": {
       "source": [
