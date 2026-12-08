@@ -1,7 +1,7 @@
 name: Build living forest authored material atlases
 on:
   push:
-    branches: [renaissance/living-mechanical-forest-001]
+    branches: [renaissance/living-002-art-source]
     paths:
       - tools/build_living_forest_assets.py
       - .github/workflows/living-forest-assets.yml

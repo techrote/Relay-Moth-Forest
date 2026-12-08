@@ -138,5 +138,31 @@ test('All eight moods resolve through authoritative semantic effects presets',()
  const presets=effects.forest_atmospheres?.presets;assert.equal(Object.keys(presets).length,8);
  for(const [name,p]of Object.entries(presets)){assert.equal(typeof p.element,'string',name);assert(Number.isFinite(p.index));assert(p.spores<=24);assert(p.mist<=.18);}
 });
+test('Selected encounter route survives all cosmetic disablement and stays out of F8',()=>{
+ const {game,calls}=fixture(),a={...node('relay'),id:'source'},b={...node('relay',1),id:'destination',x:260},l=life([a,b]);
+ game.forestEncounters={visual(id){return id==='source'?{kind:'selector',state:'preview',selectedTarget:'destination'}:null;}};
+ game.graphics.forestAtmosphere=false;game.graphics.forestDetail=0;l.time=2.1;P.render(game,l);
+ const markers=hd(calls).filter(x=>x[0]==='forest_seed_lantern');assert.equal(markers.length,4);assert.equal(P.diagnostics(l).fx,0);
+ for(const m of markers)assert(m[1]>=a.x-30&&m[1]<=b.x+30);
+ const raster=[];P.raster(game,l,{sprite(ctx,name){raster.push(name)}},{});
+ assert(!raster.includes('forest_seed_lantern'),'transient route leaked into persistent raster');
+ const before=JSON.stringify(l);calls.length=0;game.forestEncounters={visual(){return{kind:'selector',state:'preview',selectedTarget:'absent'}}};P.render(game,l);
+ assert.equal(JSON.stringify(l),before,'presentation changed encounter authority');assert(P.diagnostics(l).hd<=224);
+});
+test('Resident prepare/work/settle poses meet continuously and pause holds the tool',()=>{
+ const {game,calls}=fixture(),l=life();l.time=4;
+ const a={profile:'lantern',gesture:'raise_lantern',x:140,y:120,routineStage:'prepare',stageDuration:1,stageElapsed:0};l.residents=[a];
+ function tool(){calls.length=0;P.render(game,l);return hd(calls).find(x=>x[0]==='forest_hand_lantern');}
+ const down=tool();a.stageElapsed=1;const raised=tool();assert.equal(down[2]-raised[2],6);
+ a.routineStage='work';a.stageElapsed=0;assert.deepEqual(tool(),raised);
+ a.routineStage='settle';assert.deepEqual(tool(),raised);a.stageElapsed=1;assert.deepEqual(tool(),down);
+ const held=tool();assert.deepEqual(tool(),held);
+});
+test('Sluice valve reaches a stable restored stop rather than rotating continuously',()=>{
+ const {game,calls}=fixture(),n={...node('sluice'),activation:1,active:true},l=life([n]);
+ function key(){calls.length=0;P.render(game,l);return hd(calls).find(x=>x[0]==='forest_winding_key');}
+ const first=key();for(let i=0;i<120;i++){l.time+=1/30;assert.deepEqual(key(),first);}
+ n.activation=.5;const half=key();assert.notEqual(half[7],first[7]);n.activation=0;const closed=key();assert(half[7]>closed[7]&&half[7]<first[7]);
+});
 console.log('PASS '+passed+' living-forest presentation cases');
 

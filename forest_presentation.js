@@ -1,6 +1,6 @@
 /* Living-forest presentation. Ambient descriptors never own collision/progression.
  * All physical objects use the existing, globally ordered HD material queue.
- * Reauthored recovery edition: source identity and qualification start afresh.
+ * Revision 002: shared physical poses, calm work gestures and essential cues.
  */
 (function (root) {
   'use strict';
@@ -18,6 +18,7 @@
   const finite = Number.isFinite;
   const number = (v,d=0) => finite(Number(v)) ? Number(v) : d;
   const clamp = (v,a,b) => Math.max(a,Math.min(b,number(v,a)));
+  const smooth = v => {const x=clamp(v,0,1);return x*x*(3-2*x);};
   const point = a => a && finite(a.x) && finite(a.y) && Math.abs(a.x)<4096 && Math.abs(a.y)<4096;
   const count = (a,cap) => Array.isArray(a) ? Math.min(a.length,cap) : 0;
   function context(life,now) {
@@ -31,8 +32,10 @@
     for(let i=0;i<count(life.nodes,LIMITS.nodes);i++){
       const n=life.nodes[i];if(!n)continue;
       let a=c.phases.get(n.id);
-      if(!a){if(c.phases.size>=LIMITS.nodes)c.phases.delete(c.phases.keys().next().value);a={angle:number(n.phase),activation:0};c.phases.set(n.id,a);}
-      a.angle=(a.angle+dt*clamp(n.activation??(n.active?1:0),0,1)*.86)%TAU;
+      if(!a){if(c.phases.size>=LIMITS.nodes)c.phases.delete(c.phases.keys().next().value);a={angle:number(n.phase),activation:0,speed:0};c.phases.set(n.id,a);}
+      const target=clamp(n.activation??(n.active?1:0),0,1)*.86;
+      a.speed+=(target-a.speed)*(1-Math.exp(-dt*2.8));
+      a.angle=(a.angle+dt*a.speed)%TAU;
       a.activation=clamp(n.activation,n.active?1:0,1);
     }
     return c;
@@ -101,7 +104,10 @@
           // Eyes live on the original head plate; sleep remains a distinct pose.
           submit('forest_automaton_eye',n.x,base,1,active,nod);
         }
-        if(n.kind==='sluice')submit('forest_winding_key',n.x,base-40*scale,.65,1,phase*.55,true);
+        // A sluice valve turns once towards its restored stop. It does not
+        // churn forever like the pump wheel. Both transitions are reversible.
+        if(n.kind==='sluice')submit('forest_winding_key',n.x,base-40*scale,.65,1,
+          number(n.phase)*.55+smooth(active)*Math.PI*.65,true);
       }
     }
   }
@@ -141,6 +147,28 @@
     };
     drawNodes(game,life,c,d=>hd(d.name,d.x,d.y,d.w,d.h,d.alpha,d.rot,d.flip));
     const mood=atmosphere(game,life),baseColour=rgb(game,mood.element,mood.index);
+    // Inspect/preview cues are physical source-material sprites. They are not
+    // atmosphere particles: reducing detail must never erase a selected route.
+    // Only the encounter module owns the selected node and resulting state.
+    let essential=0;
+    for(let i=0;i<count(life.nodes,LIMITS.nodes)&&essential<8;i++){
+      const n=life.nodes[i];if(!point(n)||n.hidden)continue;
+      const cue=game.forestEncounters?.visual?.(n.id);
+      if(!cue||!['inspect','preview','working'].includes(cue.state))continue;
+      const from=emitter(game,n,time);
+      const marker=cue.kind==='observe'?'forest_paper_moth':'forest_seed_lantern';
+      bottom(marker,from.x,from.y-6,.20,1,Math.sin(time*.65)*.035);essential++;
+      let to=null;
+      for(let j=0;j<count(life.nodes,LIMITS.nodes);j++)if(life.nodes[j]?.id===cue.selectedTarget){to=life.nodes[j];break;}
+      if(!point(to)||to.hidden)continue;
+      const destination=emitter(game,to,time);
+      const travel=(time*.22)%1;
+      for(let j=0;j<3&&essential<8;j++){
+        const q=(travel+j/3)%1;
+        bottom('forest_seed_lantern',from.x+(destination.x-from.x)*q,
+          from.y+(destination.y-from.y)*q-4,.10,.55+.30*Math.sin(q*Math.PI));essential++;
+      }
+    }
     if(cosmetics)for(let i=0;i<count(life.nodes,LIMITS.nodes);i++){
       const n=life.nodes[i];if(!point(n)||n.hidden)continue;
       const a=clamp(n.activation??(n.active?1:0),0,1),s=clamp(n.scale??1,.25,4);
@@ -166,20 +194,33 @@
       const frame=moving?((Math.floor(number(a.gait,time*7))&1)?'walk_a':'walk_b'):(blink?'blink':'idle');
       const name=frames[frame]||frames.idle||'robot_warm';
       const face=number(a.vx)<-.1||(Math.abs(number(a.vx))<=.1&&finite(a.lookX)&&a.lookX<a.x);
-      const bob=moving?Math.sin(number(a.gait,time*7))* .5:Math.sin(time*.8+number(a.phase))*.22;
-      const tilt=a.gesture==='tilt'?.065:a.gesture==='sleep'?.035:Math.sin(time*.7+number(a.phase))*.006;
+      const stage=a.routineStage||'',stageProgress=number(a.stageElapsed)/Math.max(.01,number(a.stageDuration,1));
+      const work=stage==='prepare'?smooth(stageProgress):stage==='settle'?1-smooth(stageProgress):
+        stage==='work'?1:stage?0:1;
+      const gesture=a.gesture==='repair'?'tap':a.gesture==='raise_lantern'?'raise':a.gesture||'';
+      const working=['water','tap','scan','raise','search','wake'].includes(gesture)&&!moving;
+      const cycle=time*(gesture==='tap'?4.2:1.9)+number(a.phase),direction=face?-1:1;
+      const bob=moving?Math.sin(number(a.gait,time*7))*.5:
+        Math.sin(time*.8+number(a.phase))*.22+(gesture==='search'?1.6*work:0);
+      const tilt=gesture==='tilt'?.065:gesture==='sleep'?.035:
+        Math.sin(time*.7+number(a.phase))*.006+(working?direction*work*.022:0);
       bottom(name,a.x,a.y+8+bob,.69,1,tilt,face);
-      const gesture=a.gesture==='repair'?'tap':a.gesture==='raise_lantern'?'raise':a.gesture||'',handX=a.x+(face?-8:8),handY=a.y+2+bob;
+      const handX=a.x+direction*(8+(working?work*.9:0)),handY=a.y+2+bob;
       const tool=a.carrying==='seed'?'forest_seed_lantern':
         a.carrying==='tool'?'forest_winding_key':a.carrying==='copper'?'forest_winding_key':
         a.carrying==='lantern'||profile==='lantern'?'forest_hand_lantern':
         gesture==='water'?'forest_watering_can':gesture==='scan'?'forest_survey_flag':
         gesture==='tap'?'forest_winding_key':null;
-      if(tool)bottom(tool,handX,handY-(gesture==='raise'?6:0),.58,1,
-        gesture==='tap'?Math.sin(time*6)*.3:gesture==='water'?(face?-.35:.35):0,face);
-      if(gesture==='water')for(let j=0;j<3;j++){
+      const lift=gesture==='raise'?6*work:gesture==='scan'?2*work:
+        gesture==='tap'?(.7+.7*Math.sin(cycle))*work:0;
+      const turn=gesture==='tap'?Math.sin(cycle)*.30*work:
+        gesture==='water'?direction*(.35+.035*Math.sin(cycle))*work:
+        gesture==='scan'?Math.sin(time*.6+number(a.phase))*.12*work:
+        ['offer','receive','wave'].includes(gesture)?direction*.15*Math.sin(time*2.1+number(a.phase)):0;
+      if(tool)bottom(tool,handX,handY-lift,.58,1,turn,face);
+      if(gesture==='water'&&work>.05)for(let j=0;j<3;j++){
         const q=(time*.7+j/3)%1;
-        fx('spark',handX+(face?-1:1)*(3+q*7),handY+q*q*9,1.3,1.8,rgb(game,'fx_water',218),(1-q)*.7);
+        fx('spark',handX+direction*(3+q*7),handY+q*q*9,1.3,1.8,rgb(game,'fx_water',218),(1-q)*.7*work);
       }
       if(gesture==='sleep'&&cosmetics){
         const q=(time*.19+number(a.phase))%1;
@@ -298,7 +339,7 @@
     const c=life&&cache.get(life);
     return {cachedNodes:c?.phases.size||0,hd:c?.hd||0,fx:c?.fx||0,time:c?.time??null,limits:LIMITS};
   }
-  const api=Object.freeze({version:1,edition:'recovery-2026-12-08',LIMITS,DEFAULT_SPRITES,
+  const api=Object.freeze({version:1,edition:'living-forest-002',LIMITS,DEFAULT_SPRITES,
     render,raster,lights,casters,nodeBounds,diagnostics});
   root.RelayForestPresentation=api;
   if(typeof module==='object'&&module.exports)module.exports=api;

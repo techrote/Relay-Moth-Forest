@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Original living-forest sprite authoring and coordinate-matched atlas extension.
+"""Living-forest sprite refinement and coordinate-matched atlas extension.
 
 The four original v4.14 atlases are immutable inputs. Only declared empty cells
-below their final occupied row are written. This recovery edition was reauthored
-after the execution host discarded its temporary disk; it does not assert byte
-identity with the earlier, unavailable illustration checkpoint.
+below their final occupied row are written. Revision 002 retains all 34 source
+allocations while refining painted material volume and purposeful detail.
 """
 from __future__ import annotations
 import argparse
@@ -91,6 +90,36 @@ class Pen:
         self.d = ImageDraw.Draw(self.im)
     def line(self, xy, fill="metal", width=2):
         self.d.line(xy, fill=colour(fill), width=width, joint="curve")
+    def paint(self, mask, fill, volume=.18, grain=1.0):
+        """Pigment with a common upper-left key and broad, source-space relief.
+
+        Shape masks, not an atlas post-filter, own each material face. The soft
+        broad light, rubbed patches and short grain strokes all stop at that
+        face's exact boundary. Alpha and neighboring allocations are untouched.
+        """
+        bounds=mask.getbbox()
+        if not bounds:return
+        x0,y0,x1,y1=bounds; h,w=y1-y0,x1-x0
+        yy,xx=np.mgrid[0:h,0:w].astype(float)
+        u=xx/max(1,w-1);v=yy/max(1,h-1)
+        light=1+volume*(.75-1.15*v-.65*u+.42*np.cos((u-.26)*math.pi))
+        # Low-frequency painted variations have continuity; sparse isolated
+        # specks alone made the first edition read like flat vector icons.
+        mottling=(np.sin(xx*.21+yy*.11)+np.sin(xx*.071-yy*.16))*1.45
+        strokes=np.sin(yy*.59+np.sin(xx*.13))*1.2
+        base=np.asarray(Image.new('RGB',(1,1),colour(fill)),dtype=float)[0,0]
+        rgb=np.clip(base[None,None,:]*light[...,None]+(mottling+strokes)[...,None]*grain,0,255)
+        rgb=(np.round(rgb/2)*2).clip(0,255).astype(np.uint8)
+        layer=Image.fromarray(rgb,'RGB').convert('RGBA')
+        self.im.paste(layer,(x0,y0),mask.crop(bounds));self.d=ImageDraw.Draw(self.im)
+    def volume_poly(self, xy, fill='metal', outline='ink', width=2, volume=.24):
+        mask=Image.new('L',self.im.size);ImageDraw.Draw(mask).polygon(xy,fill=255)
+        self.paint(mask,fill,volume)
+        if outline:self.line([*xy,xy[0]],outline,width)
+    def volume_oval(self, xy, fill='metal', outline='ink', width=2, volume=.29):
+        mask=Image.new('L',self.im.size);ImageDraw.Draw(mask).ellipse(xy,fill=255)
+        self.paint(mask,fill,volume)
+        if outline:self.d.ellipse(xy,outline=colour(outline),width=width)
     def poly(self, xy, fill="metal", outline="ink", width=2):
         self.d.polygon(xy, fill=colour(fill))
         if outline: self.line([*xy, xy[0]], outline, width)
@@ -103,17 +132,20 @@ class Pen:
     def plate(self, xy, fill="copper", rivets=True):
         x0,y0,x1,y1=xy
         self.rect((x0,y0+3,x1,y1), "deep")
-        self.rect((x0,y0,x1,y1-3), fill)
+        self.volume_poly([(x0,y0),(x1,y0),(x1,y1-3),(x0,y1-3)],fill,volume=.16)
         self.line([(x0+3,y0+2),(x1-3,y0+2)], "gold", 1)
         self.line([(x0+2,y0+3),(x0+2,y1-6)], "metal", 1)
+        if y1-y0>18 and x1-x0>22:
+            self.line([(x0+4,y1-7),(x1-4,y1-7)],"deep",1)
+            self.line([(x1-3,y0+4),(x1-3,y1-8)],"copper",1)
         if rivets:
             for x,y in [(x0+4,y0+5),(x1-4,y0+5),(x0+4,y1-8),(x1-4,y1-8)]: self.rivet(x,y)
     def rivet(self,x,y):
         self.oval((x-1,y-1,x+2,y+2),"deep",None)
         self.rect((x,y-1,x+1,y),"shine",None)
     def leaf(self,x,y,dx,dy,fill="leaf"):
-        self.poly([(x,y),(x+dx*.25-dy*.22,y+dy*.25+dx*.22),
-                   (x+dx,y+dy),(x+dx*.55+dy*.14,y+dy*.55-dx*.14)],fill,"green",1)
+        self.volume_poly([(x,y),(x+dx*.25-dy*.22,y+dy*.25+dx*.22),
+                   (x+dx,y+dy),(x+dx*.55+dy*.14,y+dy*.55-dx*.14)],fill,"green",1,.20)
         self.line([(x,y),(x+dx*.8,y+dy*.8)],"mint",1)
     def stem(self,x,y,h,lean=0):
         self.line([(x,y),(x+lean*.4,y-h*.5),(x+lean,y-h)],"ink",4)
@@ -123,7 +155,7 @@ class Pen:
     def lantern(self,x,y,size=12,tint="mint"):
         self.line([(x,y-size-8),(x,y-size)],"gold",2)
         self.oval((x-size*.8,y-size,x+size*.8,y+size),"deep")
-        self.oval((x-size*.55,y-size*.74,x+size*.55,y+size*.75),tint,"gold",1)
+        self.volume_oval((x-size*.55,y-size*.74,x+size*.55,y+size*.75),tint,"gold",1,.18)
         self.oval((x-size*.27,y-size*.55,x+size*.1,y+size*.15),"shine",None)
         self.line([(x-size*.7,y-size*.7),(x+size*.7,y-size*.7)],"gold",2)
         self.line([(x-size*.6,y+size*.7),(x+size*.6,y+size*.7)],"copper",2)
@@ -134,15 +166,15 @@ class Pen:
             a=math.tau*i/(teeth*4)
             rr=r if i%4 in (1,2) else r*.88
             pts.append((x+math.cos(a)*rr,y+math.sin(a)*rr))
-        self.poly(pts,"metal")
-        self.oval((x-r*.78,y-r*.78,x+r*.78,y+r*.78),"deep","gold",2)
+        self.volume_poly(pts,"metal",volume=.25)
+        self.volume_oval((x-r*.78,y-r*.78,x+r*.78,y+r*.78),"deep","gold",2,.22)
         for i in range(8):
             a=math.tau*i/8
             self.line([(x+math.cos(a)*r*.2,y+math.sin(a)*r*.2),
                        (x+math.cos(a)*r*.73,y+math.sin(a)*r*.73)],"copper",7)
             self.line([(x+math.cos(a)*r*.2-1,y+math.sin(a)*r*.2-1),
                        (x+math.cos(a)*r*.73-1,y+math.sin(a)*r*.73-1)],"gold",2)
-        self.oval((x-r*.23,y-r*.23,x+r*.23,y+r*.23),"copper","ink",2)
+        self.volume_oval((x-r*.23,y-r*.23,x+r*.23,y+r*.23),"copper","ink",2,.28)
         self.oval((x-3,y-3,x+3,y+3),"shine","deep",1)
     def moss(self,x,y,w,seed=0):
         rng=random.Random(seed)
@@ -164,13 +196,23 @@ def draw_sprite(name,size=256):
     p=Pen(); d=p.d
     if name in ("nursery_bed","nursery_dormant"):
         p.oval((17,90,113,115),"deep","ink")
-        p.poly([(17,90),(111,90),(104,113),(25,113)],"copper")
-        p.oval((17,82,113,104),"gold")
-        p.oval((23,85,107,98),"deep","green")
+        p.volume_poly([(17,90),(111,90),(104,113),(25,113)],"copper")
+        p.volume_oval((17,82,113,104),"gold")
+        p.volume_oval((23,85,107,98),"deep","green")
+        for x in range(30,105,8):
+            p.line([(x,90),(x+3,92)],"copper",1)
+            p.line([(x+1,96),(x+4,95)],"green",1)
+        p.line([(28,106),(100,106)],"deep",1)
+        for x in (43,64,85):p.line([(x,103),(x+1,110)],"metal",1)
         for x,h,lean in [(38,44,-4),(64,62,3),(88,41,6)]:
             p.stem(x,91,h,lean)
-            if name=="nursery_bed": p.lantern(x+lean,91-h,8,"mint" if x!=64 else "shine")
-            else: p.oval((x+lean-3,88-h,x+lean+3,97-h),"green","ink",1)
+            if name=="nursery_bed":
+                for sign in (-1,1):
+                    p.leaf(x+lean,97-h,sign*12,-7,'mint')
+                p.lantern(x+lean,91-h,8,"mint" if x!=64 else "shine")
+            else:
+                p.volume_oval((x+lean-4,87-h,x+lean+4,98-h),"green","ink",1)
+                p.line([(x+lean,89-h),(x+lean+1,96-h)],"leaf",1)
         for x in (30,49,78,97):p.rivet(x,105)
         p.moss(25,98,71,2)
     elif name in ("sapling","sapling_dormant"):
@@ -202,9 +244,11 @@ def draw_sprite(name,size=256):
         p.plate((48,66,82,87),"copper")
         for x in (56,65,74):p.oval((x-2,73,x+2,77),"mint","deep",1)
         if name=="signal_dish":
-            p.poly([(25,29),(43,58),(76,69),(98,42)],"copper")
-            p.poly([(25,28),(59,44),(97,41),(74,21),(43,20)],"metal")
+            p.volume_poly([(25,29),(43,58),(76,69),(98,42)],"copper",volume=.30)
+            p.volume_poly([(25,28),(59,44),(97,41),(74,21),(43,20)],"metal",volume=.32)
             p.line([(30,29),(58,40),(88,39)],"shine",2)
+            p.line([(45,24),(60,40),(75,24)],"copper",1)
+            p.line([(47,53),(72,62),(87,47)],"gold",1)
             p.line([(61,42),(70,18)],"deep",4);p.oval((66,12,75,21),"mint","gold",1)
         else:
             p.line([(64,50),(64,14)],"metal",5)
@@ -216,17 +260,27 @@ def draw_sprite(name,size=256):
         p.moss(35,108,51,4)
     elif name=="pump_house":
         p.plate((20,99,112,117),"deep")
-        p.poly([(35,99),(35,48),(69,25),(102,45),(102,99)],"copper")
-        p.poly([(30,48),(68,19),(107,42),(100,51),(68,30),(36,56)],"deep")
+        p.volume_poly([(35,99),(35,48),(69,25),(102,45),(102,99)],"copper",volume=.27)
+        p.volume_poly([(30,48),(68,19),(107,42),(100,51),(68,30),(36,56)],"deep",volume=.28)
         p.line([(36,45),(68,23),(102,43)],"gold",2)
+        for step in range(3):
+            p.line([(47+step*7,38-step*5),(51+step*7,42-step*5)],"metal",1)
+            p.line([(76+step*7,29+step*4),(74+step*7,34+step*4)],"copper",1)
         p.plate((45,48,92,98),"metal")
-        p.oval((56,56,81,82),"deep","gold",2)
-        p.oval((61,61,76,76),"teal","ink",1)
+        p.volume_oval((56,56,81,82),"deep","gold",2)
+        p.volume_oval((61,61,76,76),"teal","ink",1)
+        for a in (-2.6,-1.9,-1.2,-.5):
+            p.line([(68+math.cos(a)*9,69+math.sin(a)*9),(68+math.cos(a)*7,69+math.sin(a)*7)],"shine",1)
         p.line([(68,68),(73,63)],"shine",2)
+        for y in (85,89,93):p.line([(56,y),(80,y)],"copper",1)
         p.line([(94,94),(112,94),(112,66)],"ink",12)
         p.line([(94,93),(111,93),(111,67)],"copper",8)
         p.line([(96,90),(108,90),(108,68)],"gold",2)
+        for y in (72,83):
+            p.line([(107,y),(115,y)],"deep",3)
+            p.line([(107,y-1),(114,y-1)],"metal",1)
         p.rect((36,84,44,105),"deep")
+        p.line([(24,109),(108,109)],"copper",1)
         p.moss(30,103,70,5)
     elif name=="millwheel":
         p.gear(64,64,52,16)
@@ -241,40 +295,67 @@ def draw_sprite(name,size=256):
         p.plate((24,28,104,41),"copper")
         p.rect((38,44,90,96),"deep")
         for y in range(47,96,11):
-            p.rect((40,y,88,y+7),"copper");p.line([(43,y+1),(85,y+1)],"gold",1)
+            p.volume_poly([(40,y),(88,y),(88,y+7),(40,y+7)],"copper",width=1,volume=.19)
+            p.line([(43,y+1),(85,y+1)],"gold",1)
+            p.rivet(44,y+4);p.rivet(83,y+4)
         p.line([(64,31),(64,13)],"gold",4);p.gear(64,16,12,8)
-        p.poly([(31,101),(98,101),(116,119),(12,119)],"teal")
+        p.volume_poly([(31,101),(98,101),(116,119),(12,119)],"teal",volume=.22)
         for y in (106,113):p.line([(28,y),(99,y)],"water",2)
+        p.moss(20,108,13,31);p.moss(99,108,10,32)
     elif name=="observatory":
         p.plate((29,108,101,117),"deep")
         p.poly([(60,79),(41,108),(48,110),(66,85),(87,109),(94,107),(71,77)],"copper")
-        p.oval((51,66,81,92),"metal","ink",2)
+        p.volume_oval((51,66,81,92),"metal","ink",2)
         p.oval((59,74,73,86),"deep","gold",1)
-        p.poly([(34,58),(42,33),(91,49),(84,77)],"copper")
-        p.poly([(34,57),(42,35),(56,39),(48,64)],"gold")
-        p.poly([(84,47),(99,49),(91,80),(78,73)],"deep")
-        p.oval((32,32,48,60),"teal","gold",3)
+        p.volume_poly([(34,58),(42,33),(91,49),(84,77)],"copper",volume=.35)
+        p.volume_poly([(34,57),(42,35),(56,39),(48,64)],"gold",volume=.28)
+        p.volume_poly([(84,47),(99,49),(91,80),(78,73)],"deep",volume=.24)
+        p.line([(60,42),(53,66)],"deep",3);p.line([(62,43),(55,67)],"metal",2)
+        p.line([(78,48),(71,72)],"deep",3);p.line([(80,49),(73,73)],"gold",2)
+        p.volume_oval((32,32,48,60),"teal","gold",3,.24)
         p.oval((35,36,43,52),"water",None)
+        p.oval((35,37,39,42),"white",None)
         p.line([(55,43),(82,52)],"shine",2)
         p.line([(68,42),(74,25),(87,21)],"metal",3)
         p.oval((83,16,92,25),"violet","gold",1)
         for x,y in [(26,94),(97,94),(20,106)]:p.leaf(x,y,8,-14)
     elif name in ("mycelial_canopy","mycelial_bud"):
         p.oval((39,106,88,119),"deep",None)
-        p.poly([(52,112),(56,68),(70,59),(78,112)],"violet")
-        p.line([(59,105),(61,74)],"lilac",3)
-        p.poly([(15,67),(23,50),(43,31),(65,23),(84,35),(106,57),(113,68),(95,80),(40,83)],"deep")
-        p.poly([(17,65),(29,47),(48,31),(65,26),(85,38),(108,64),(89,72),(42,74)],"violet")
-        p.arc((30,33,99,75),185,340,"lilac",2)
-        for x,y in [(42,48),(64,38),(82,52),(60,62),(96,62)]:p.oval((x-3,y-2,x+3,y+3),"mint",None)
-        for x in range(30,105,13):p.line([(64,75),(x,68)],"rose",1)
+        p.volume_poly([(49,112),(55,79),(54,64),(69,58),(73,81),(80,112)],"violet",volume=.37)
+        p.line([(58,106),(61,88),(60,72)],"lilac",2)
+        p.line([(68,105),(66,84)],"rose",1)
+        if name=='mycelial_canopy':
+            # Rounded asymmetrical lip and layered gills replace the original
+            # triangular cap. The lower skirt carries the volume at game scale.
+            p.volume_oval((12,48,115,83),'deep',volume=.30)
+            for x in range(22,110,6):
+                p.line([(64,80),(x,66)],'rose' if x%3 else 'violet',1)
+            p.volume_poly([(12,63),(19,48),(30,35),(43,28),(58,24),(72,25),(86,32),(98,43),(107,55),(115,65),(105,71),(88,74),(65,76),(40,75),(23,70)],'violet',width=2,volume=.45)
+            p.arc((25,29,104,73),190,301,'lilac',2)
+            p.line([(18,66),(34,71),(60,73),(85,71),(107,66)],'rose',2)
+            marks=[(37,48,5),(59,37,4),(80,44,5),(93,58,3),(62,61,4),(39,63,3)]
+        else:
+            p.volume_oval((32,29,96,83),'violet',volume=.48)
+            p.arc((35,31,92,83),192,278,'lilac',2)
+            p.volume_oval((34,68,94,83),'deep',width=1,volume=.24)
+            for x in range(40,89,6):p.line([(64,80),(x,71)],'rose',1)
+            p.line([(37,69),(51,73),(69,74),(89,69)],'rose',2)
+            marks=[(48,48,4),(66,39,4),(79,55,3),(61,63,3)]
+        for x,y,r in marks:
+            p.volume_oval((x-r,y-r*.6,x+r,y+r*.7),'mint',None,1,.22)
+            p.oval((x-r*.55,y-r*.5,x,y),'white',None)
+        for x,y in [(48,107),(77,109),(39,114)]:
+            p.line([(x,y),(x+5,y-6)],'rose',1)
         p.moss(36,109,52,8)
     elif name=="automaton":
         for x in (19,84):p.plate((x,93,x+27,117),"deep")
-        p.oval((24,53,104,115),"copper","ink",3)
-        p.oval((32,58,96,106),"metal","deep",3)
+        p.volume_oval((24,53,104,115),"copper","ink",3,.36)
+        p.volume_oval((32,58,96,106),"metal","deep",3,.31)
         p.oval((46,76,82,106),"deep","gold",2)
         p.gear(64,90,12,8)
+        for x,y in [(39,73),(89,75),(40,95),(87,97)]:p.rivet(x,y)
+        p.arc((31,58,96,108),33,79,'copper',2)
+        p.line([(38,70),(43,66),(49,65)],'shine',1)
         p.plate((28,27,100,69),"deep")
         p.plate((35,32,94,63),"copper")
         p.plate((41,37,88,58),"shade",False)
@@ -300,14 +381,17 @@ def draw_sprite(name,size=256):
         p.moss(15,107,20,13);p.moss(93,107,21,14)
     elif name=="heart_cradle":
         p.plate((24,104,104,122),"deep")
-        p.oval((31,80,98,119),"copper","gold",3)
-        p.oval((40,77,89,113),"deep","metal",2)
+        p.volume_oval((31,80,98,119),"copper","gold",3,.31)
+        p.volume_oval((40,77,89,113),"deep","metal",2,.24)
         p.lantern(64,87,17,"rose")
         for sign in (-1,1):
             pts=[(64+sign*23,108),(64+sign*39,79),(64+sign*41,47),(64+sign*26,26),(64+sign*8,16)]
             p.line(pts,"ink",12);p.line(pts,"copper",8);p.line([(x-2,y-1)for x,y in pts],"gold",2)
             p.leaf(64+sign*38,57,sign*17,-23,"mint")
             p.leaf(64+sign*29,30,sign*13,-16,"leaf")
+            p.line([(64+sign*33,80),(64+sign*36,65),(64+sign*32,48)],'green',2)
+            for xx,yy in [(64+sign*34,67),(64+sign*25,99)]:p.rivet(xx,yy)
+        p.arc((36,86,93,116),12,161,'metal',1)
         p.moss(34,110,56,15)
     elif name=="heart_rotor":
         p.arc((18,18,110,110),0,360,"ink",11)
@@ -337,12 +421,13 @@ def draw_sprite(name,size=256):
         p.arc((61,80,83,102),0,270,"gold",5)
         for x in (43,64,86):p.rivet(x,39)
     elif name=="water_channel":
-        p.poly([(11,38),(108,56),(119,102),(22,83)],"deep")
-        p.poly([(17,45),(102,62),(112,92),(25,76)],"teal")
+        p.volume_poly([(11,38),(108,56),(119,102),(22,83)],"deep",volume=.22)
+        p.volume_poly([(17,45),(102,62),(112,92),(25,76)],"teal",volume=.28)
         p.line([(13,37),(109,54),(120,98)],"metal",7)
         p.line([(12,39),(107,57),(117,96)],"gold",2)
         p.line([(22,82),(117,101)],"copper",6)
         for y in (60,68,76):p.line([(31,y),(82,y+11)],"water",2)
+        for x,y in [(24,42),(51,47),(80,52),(109,70),(114,87),(41,86),(88,96)]:p.rivet(x,y)
     elif name=="signal_plate":
         p.line([(64,65),(64,116)],"copper",8)
         p.plate((23,24,105,78),"metal")
@@ -488,7 +573,7 @@ def build(root=ROOT, from_sheet=False):
         hd["regions"][name]=item["atlas"]
         meta[name]=dict(channel="FOREST",element=item["element"],tint_strength=.05,
                         world_scale=item["scale"],category="living_forest",high_resolution=True,
-                        source_sheet="living_forest",forest_asset_version=1)
+                        source_sheet="living_forest",forest_asset_version=1,forest_art_revision=2)
         if name[7:] in EMITTERS:meta[name]["forest_emitter"]=EMITTERS[name[7:]]
     roles=hd.setdefault("roles",{})
     roles["living_forest"]=list(spec)
@@ -496,7 +581,7 @@ def build(root=ROOT, from_sheet=False):
     roles["forest_decor"]=[n for n in spec if n not in ("forest_nursery_dormant","forest_sapling_dormant","forest_automaton_eye","forest_piston","forest_heart_rotor")]
     hd.setdefault("notes",{})["living_forest"]={
         "schema":"relay-moth-living-art/v1","sprites":len(spec),
-        "authoring":"original deterministic pixel illustration; recovered edition, fresh qualification",
+        "authoring":"original deterministic pixel illustration; 002 painted-volume refinement; unchanged material derivation",
         "preservation":"Original four atlases are immutable; legacy texels and regions retained exactly.",
         "source":"assets/sprites_living_forest.png","source_height":"assets/sprites_living_forest_bump.png"}
     manifest_path=root/"sprite_sheet_manifest.json"
@@ -507,7 +592,7 @@ def build(root=ROOT, from_sheet=False):
     effect_path=root/"relay_moth_effects.json"
     effects=json.loads(effect_path.read_text(encoding="utf-8"))
     effects["forest_atmospheres"]={"schema":"relay-moth-forest-atmosphere/v1","presets":ATMOSPHERES}
-    contract={"schema":"relay-moth-living-art/v1","edition":"recovery-2026-12-08",
+    contract={"schema":"relay-moth-living-art/v1","edition":"living-forest-002",
       "original_files":{k:{"path":ORIGINALS[k],"sha256":v} for k,v in old_hashes.items()},
       "runtime_files":OUTPUTS,"source":"assets/sprites_living_forest.png",
       "regions":{n:{**v,"sha256":hashlib.sha256(materials[n]["image"].tobytes()).hexdigest()} for n,v in spec.items()}}
