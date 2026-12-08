@@ -32,11 +32,11 @@ successor automatically.
 | Lantern Nurseries | Water clock was an immediate pulse. | Inspect two water routes; recirculation gives a harmless visible local result, while seedbed supply restores the original clock objective. Cancel and redirection consume nothing. |
 | Forgotten Signal Gardens | Ivy receiver was an immediate pulse after the fork. | Face the western echo or eastern transmitter. Selection drives a real node destination; only onward transmission restores the original receiver objective. |
 | Copperwater Mills | Pump and sluice already form an independent pair with a return to the wheel. | Preserve either order and the return; nearby HUD names missing parts. Water-song discovery invites bounded local acknowledgment. |
-| Mycelial Observatory | Telescope completed on arrival without showing a response. | Approach still owns completion; a short focus/constellation/answer sequence makes observation legible. Walking away pauses progress without punishment. |
-| Sleeping Automata Grove | Automaton woke instantly on approach. | Window-eye, recognition and breathing stages precede the same restored state. Guardians receive local discovery responses. |
+| Mycelial Observatory | Telescope completed on arrival without showing a response. | Approach still owns completion; a short wait and changing local observation text make attention legible before the restored optical response. Walking away pauses progress without punishment. |
+| Sleeping Automata Grove | Automaton woke instantly on approach. | Patient observation precedes the same waking state; preparatory wording avoids claiming the eyes open before the node is restored. Guardians receive local discovery responses. |
 | Moonlit Reservoir | Existing causeways and quiet optional shores form a sound route. | Preserve geometry and restoration chain; local prerequisite guidance and drifter acknowledgment improve revisit meaning. |
 | Relay Cathedral | Either bough already wakes first. | Preserve equality; nearby bell guidance names missing boughs and the optional choir receives a local response. |
-| Heart of the Forest | Final pulse immediately replaced the world with the ending panel. | Commit restoration first, then let three callbacks play while the player can walk. Space/A/Escape skips to the same saved conclusion; all paths remain open. |
+| Heart of the Forest | Final pulse immediately replaced the world with the ending panel. | Commit restoration first, then let three callbacks play while the player can walk. Space/A/Escape skips to the same saved conclusion; all paths remain open. A bounded local seed/resident response replaces the inherited dawn burst so the small cradle stays visible. |
 
 The four interaction configurations retain `nursery_water`, `signal_dish`,
 `observatory_sky` and `grove_automaton`. Main pair ordering in Mills, Cathedral
@@ -69,8 +69,12 @@ The original large centered inspection card would cover key machinery at native
 scale. The revised card docks compactly at the bottom. Its browser fixture records
 the actual DOM rectangle and requires every selector source and destination
 anchor to remain outside it. Keyboard Tab stays inside the dialog, focused choices
-are visible, and closing returns focus to the canvas. Final visual acceptance
-still requires inspection of the hosted screenshots.
+are visible, and closing returns focus to the canvas. The source-bound aa11 hosted screenshots were inspected: both cards leave all
+source/target anchors exposed at the recorded 960-pixel display. They also exposed
+a separate frozen pulse over the mechanism. Checkpoint `58cca748` opens an
+inspection before creating light, flock, particle or shader pulse feedback.
+Ordinary pulses retain their existing effects. New 640/1080 natural-RAF review
+remains a separate qualification requirement.
 
 ## Qualification and limits
 
@@ -101,3 +105,47 @@ parent's exact-head qualification table. The source alone cannot establish them.
 The first local full self-test progressed through gameplay/editor checks, then
 its static terrain process was killed by signal 9 during workspace exhaustion.
 The host later restarted. That run is incomplete, not a passing broad gate.
+
+## Hosted campaign receipt and later visual corrections
+
+The complete campaign/editor job for source
+`aa11cffcfe0b4a2e684584a97c408803050dd959`, Actions run
+[48188985019](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48188985019),
+passed. Its independently downloaded campaign wrapper is 50,505,886 bytes with
+SHA-256 `85b7cd66192d2251e989616f3f145002dae1c008e492102ed73fac2a3cbf4fbb`.
+The trace records all 17 rooms, 59 asserted completion IDs, 37 collected moth IDs
+plus two starters (39 in the flock), and 13 recruited robot IDs plus Pip.
+It executed 31,426 collision-checked update/movement steps and 503.488889
+scheduled simulation seconds in 152.473952 wall seconds, rendering 60 captures.
+This deliberately accelerated scheduler establishes route/input correctness,
+not natural-frame cadence. Reopen preserved progression and room memory; Tin
+Stream, Nursery and Heart revisits retained their restored states. No page or
+caught runtime faults were recorded.
+
+The first audit journal observed completions only inside updates, so synchronous
+keyboard/mouse pulse completions were absent from that journal even though each
+objective and the final 59-ID state were asserted. The revised observer records
+after ordinary key/click events and updates, deduplicates IDs, and checks complete
+trace coverage. No input or game authority is changed to repair the journal.
+
+Actual aa11 selector screenshots showed a pulse frozen during the modal, and
+Heart stage zero showed the original dawn shader and 90-particle burst obscuring
+the cradle. These negative captures remain in the source-bound artifact.
+Checkpoint `58cca748d611577091e6d40a85faa244bf9b84c8` removes those specific
+visual causes: inspections create no pulse flash, and the expanded conclusion
+uses the existing local seed response and authored node signals. The original
+Dawn celebration is preserved. Its exact changed game/test bytes passed
+`forest_encounters_regression.js` with **79 checks** on Node 24.22.3. That narrow
+native result does not qualify changed browser pixels or the final integrated
+head; fresh hosted captures and campaign gates are required.
+
+`tests/current/forest_encounter_usability_browser.py` adds a separate normal-RAF
+review of both selectors and both observations at 640×360 and 1920×1080 displays.
+Every case explicitly records its pre-measurement save and nearby-pose fixture.
+All subsequent movement, pause/resume, route choice, cancel/confirm and local
+profiler export use ordinary keyboard/mouse controls; no scheduler, simulation
+step or render call is injected. The 1080 cases switch the two cosmetic Living
+Forest controls off through G while retaining native/full-reference rendering.
+Contact sheets and per-case timing JSON expose actual frames, simulation and wall
+time. This is software-assisted close usability, not fresh traversal, human
+blind play, physical-controller proof or owner acceptance.

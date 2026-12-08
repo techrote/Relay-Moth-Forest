@@ -19,11 +19,14 @@ DRIVER=r'''()=>{
  const check=(ok,msg)=>{if(!ok)throw Error('Campaign: '+msg)},held=new Set();let now=1000;
  const key=(k,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key:k,bubbles:true}));
  const hold=want=>{for(const k of held)if(!want.includes(k)){key(k,false);held.delete(k)}for(const k of want)if(!held.has(k)){key(k,true);held.add(k)}};
- const audit={steps:0,simulationSeconds:0,distance:0,transitions:[],completions:[],renders:0};
- const tick=(dt=1/60)=>{const r=game.room,x=game.x,y=game.y,done=new Set(game.state.completed);now+=dt*1000;game.update(dt,now);audit.steps++;audit.simulationSeconds+=dt;
+ const audit={steps:0,simulationSeconds:0,distance:0,transitions:[],completions:[],renders:0},observedDone=new Set(game.state.completed);
+ const observeProgress=source=>{for(const id of game.state.completed)if(!observedDone.has(id)){observedDone.add(id);audit.completions.push({room:game.room.key,id,time:now,browserWallMs:performance.now(),observedIn:source});}};
+ window.addEventListener('keydown',event=>observeProgress('keyboard:'+event.key));
+ window.addEventListener('click',()=>observeProgress('mouse'));
+ const tick=(dt=1/60)=>{const r=game.room,x=game.x,y=game.y;now+=dt*1000;game.update(dt,now);audit.steps++;audit.simulationSeconds+=dt;
   check(Number.isFinite(game.x)&&Number.isFinite(game.y),'nonfinite player');check(game.room.circleClear(game.x,game.y,PLAYER_COLLISION_R),'collision '+game.room.key);
   if(game.room===r){const d=Math.hypot(game.x-x,game.y-y);check(d<=PLAYER_SPEED*dt+.00001,'movement jumped '+d);audit.distance+=d}else audit.transitions.push({from:r.key,to:game.room.key,time:now});
-  for(const id of game.state.completed)if(!done.has(id))audit.completions.push({room:r.key,id,time:now});check((game.frameErrorCount||0)===0,'runtime fault '+game.lastFrameError);
+  observeProgress('simulation-update');check((game.frameErrorCount||0)===0,'runtime fault '+game.lastFrameError);
  };
  const render=()=>{game.render(now);game.renderer.gl.finish();check(game.renderer.gl.getError()===0,'WebGL error');audit.renders++};
  const dismiss=()=>{if(!document.querySelector('#storyModal').classList.contains('hidden')){key('Enter',true);key('Enter',false)}};
@@ -133,6 +136,7 @@ def play(page,out,result,optional_free=False,reverse_pairs=False):
   assert page.evaluate('game.flock.m.length===game.totalMoths'),'Missed moth'
  assert page.evaluate('game.state.endings.has(game.storyData.campaign.completion_object)')
  result['complete']=page.evaluate('campaignDriver.state()')
+ assert len(result['traversal']['completions'])==len(result['complete']['completed']),'Completion trace omitted a synchronous ordinary-input event'
 def reopen(page,out,result):
  before=page.evaluate('()=>{game.rememberForest();game.state.save();return JSON.parse(localStorage.getItem("relayMothForestPretty394"))}')
  page.reload(wait_until='load');page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=90000);page.evaluate(DRIVER)
