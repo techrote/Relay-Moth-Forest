@@ -1,0 +1,40 @@
+'use strict';
+// Execute the real renderer sizing/settings/meter methods at the GL allocation boundary.
+// Browser pixel, material and natural-cadence qualification is a separate gate.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),source=fs.readFileSync(path.join(root,'game.js'),'utf8');
+const storage=new Map(),context={Math,JSON,Map,Set,Float32Array,Uint8Array,performance:{now:()=>0},window:{devicePixelRatio:1},document:{},
+ localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,String(v))},console};
+vm.createContext(context);vm.runInContext(source.slice(0,source.indexOf('class LUTManager'))+'\n'+source.slice(source.indexOf('class GLRenderer{'),source.indexOf('\nclass ParticleField'))+'\nglobalThis.api={GLRenderer,GRAPHICS_DEFAULTS,loadGraphicsSettings,saveGraphicsSettings};',context);
+const {GLRenderer,GRAPHICS_DEFAULTS,loadGraphicsSettings,saveGraphicsSettings}=context.api;
+assert.equal(GRAPHICS_DEFAULTS.resolutionScale,1);assert.equal(GRAPHICS_DEFAULTS.renderQuality,2);
+storage.set('relayMothGraphics400',JSON.stringify({waterQuality:4,bloom:false,customSavedKey:19}));
+let saved=loadGraphicsSettings();assert.equal(saved.resolutionScale,1);assert.equal(saved.renderQuality,2);assert.equal(saved.waterQuality,4);assert.equal(saved.bloom,false);assert.equal(saved.customSavedKey,19);
+saved.resolutionScale=.5;saved.renderQuality=1;saveGraphicsSettings(saved);assert.equal(loadGraphicsSettings().resolutionScale,.5);assert.equal(loadGraphicsSettings().renderQuality,1);
+let width=1920,height=1080,serial=0,failAfter=Infinity;const deleted=[],allocated=[];
+const r=Object.create(GLRenderer.prototype);r.c={width:640,height:360,getBoundingClientRect:()=>({width,height})};r.nativeW=640;r.nativeH=360;r.maxTextureSize=8192;
+r.gl={NEAREST:1,LINEAR:2,FRAMEBUFFER:3,bindFramebuffer(){}};
+r.makeTarget=function(w,h,filter){if(allocated.length>=failAfter)throw Error('injected allocation failure');const t={w,h,filter,id:++serial};allocated.push(t);return t;};r.deleteTarget=t=>{if(t)deleted.push(t);};
+r.configureQuality(GRAPHICS_DEFAULTS);assert.equal(r.resizeToDisplaySize(),true);assert.equal(r.nativeW,1920);assert.equal(r.nativeH,1080);
+assert.deepEqual([r.light.w,r.light.h,r.bloomA.w,r.bloomA.h,r.shadowMask.w,r.shadowMask.h],[1920,1080,960,540,960,540]);
+const initial=Object.fromEntries(['scene','light','bloomA','bloomB','shadowMask'].map(k=>[k,r[k]]));
+assert.equal(r.resizeToDisplaySize(),false);assert.equal(allocated.length,5);
+r.configureQuality({...GRAPHICS_DEFAULTS,renderQuality:1});assert.equal(r.resizeToDisplaySize(),false,'effect quality must not force a static rebuild');
+assert.equal(r.scene,initial.scene);assert.equal(r.shadowMask,initial.shadowMask);assert.deepEqual([r.light.w,r.light.h,r.bloomA.w,r.bloomA.h],[960,540,480,270]);
+assert.equal(r.nativeW,1920);assert.equal(r.nativeH,1080);
+r.configureQuality({...GRAPHICS_DEFAULTS,resolutionScale:.5,renderQuality:1});assert.equal(r.resizeToDisplaySize(),true);assert.deepEqual([r.nativeW,r.nativeH,r.light.w,r.light.h,r.bloomA.w,r.bloomA.h],[960,540,480,270,240,135]);
+const before=Object.fromEntries(['scene','light','bloomA','bloomB','shadowMask'].map(k=>[k,r[k]])),oldDimensions=[r.nativeW,r.nativeH,r.c.width,r.c.height];
+failAfter=allocated.length+2;r.configureQuality(GRAPHICS_DEFAULTS);assert.throws(()=>r.resizeToDisplaySize(),/injected/);
+for(const k of Object.keys(before))assert.equal(r[k],before[k]);assert.deepEqual([r.nativeW,r.nativeH,r.c.width,r.c.height],oldDimensions);
+assert(allocated.slice(-2).every(t=>deleted.includes(t)),'failed pending targets must be released');assert(Object.values(before).every(t=>!deleted.includes(t)),'live targets survive failure');
+failAfter=Infinity;assert.equal(r.resizeToDisplaySize(),true);assert.deepEqual([r.nativeW,r.nativeH],[1920,1080]);
+r.configureQuality({resolutionScale:NaN,renderQuality:'bad'});assert.equal(r.resolutionScale,1);assert.equal(r.renderQuality,2);
+r.configureQuality({resolutionScale:99,renderQuality:-10});assert.equal(r.resolutionScale,1);assert.equal(r.renderQuality,0);
+width=20000;height=10000;r.configureQuality(GRAPHICS_DEFAULTS);r.resizeToDisplaySize();assert(r.nativeW*r.nativeH<=8294400);assert(r.nativeW<=8192&&r.nativeH<=8192);
+const names=['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced','bufferData','bufferSubData','texImage2D','texSubImage2D'];
+const calls=[];for(const n of names)r.gl[n]=(...args)=>calls.push([n,args]);const originals=Object.fromEntries(names.map(k=>[k,r.gl[k]]));
+r.profileWorkEnabled=false;r.updateWorkMeter();assert.equal(r.frameWork,null);assert.equal(r.gl.drawArrays,originals.drawArrays);
+r.profileWorkEnabled=true;r.updateWorkMeter();r.gl.drawArrays(4,0,6);r.gl.drawElements(4,12,5123,0);r.gl.drawArraysInstanced(4,0,6,5);r.gl.drawElementsInstanced(4,8,5123,0,4);r.gl.bufferData(0,new Float32Array(10),0);r.gl.texImage2D(0,0,0,0,0,{width:10,height:20});
+assert.equal(r.frameWork.drawCalls,4);assert.equal(r.frameWork.submittedVertices,80);assert.equal(r.frameWork.uploadBytes,840);assert.equal(calls.length,6);
+r.updateWorkMeter();assert.equal(r.frameWork.drawCalls,0);r.profileWorkEnabled=false;r.updateWorkMeter();assert(names.every(k=>r.gl[k]===originals[k]));
+console.log('LIVING FOREST GRAPHICS PROFILES PASS: saved preferences, reference target dimensions, independent effect/scene quality, atomic allocation recovery, caps, opt-in truthful work meter.');
