@@ -108,7 +108,7 @@ def main():
      context=browser.new_context(viewport={'width':1920,'height':1080},device_scale_factor=1)
      page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(180000)
      page.add_init_script('window.requestAnimationFrame=()=>0;')
-     page.goto(base+'/index.html',wait_until='load',timeout=120000);page.wait_for_function("document.body.dataset.ready==='1'",timeout=120000)
+     page.goto(base+'/index.html',wait_until='load',timeout=120000);page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=120000)
      installed=page.evaluate(INSTALL);report['shader_sha256']=hashlib.sha256(installed['sourceShaderShaInput'].encode()).hexdigest();report['browser_version']=browser.version
      for key in a.rooms:
       for complete in [False,True]:
