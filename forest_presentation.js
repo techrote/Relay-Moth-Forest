@@ -154,7 +154,7 @@
     for(let i=0;i<count(life.nodes,LIMITS.nodes)&&essential<8;i++){
       const n=life.nodes[i];if(!point(n)||n.hidden)continue;
       const cue=game.forestEncounters?.visual?.(n.id);
-      if(!cue||!['inspect','preview','working'].includes(cue.state))continue;
+      if(!cue||!['inspect','preview','working','observing','waiting'].includes(cue.state))continue;
       const from=emitter(game,n,time);
       const marker=cue.kind==='observe'?'forest_paper_moth':'forest_seed_lantern';
       bottom(marker,from.x,from.y-6,.20,1,Math.sin(time*.65)*.035);essential++;
@@ -262,6 +262,7 @@
     }
     for(let i=0;i<count(life.signals,LIMITS.signals);i++){
       const a=life.signals[i];if(!point(a))continue;
+      if(i<6)bottom('forest_seed_lantern',a.x,a.y-3,.09,.72);
       fx('spark',a.x,a.y-5,2.6,2.6,baseColour,.55);
     }
     for(let i=0;i<count(life.companionActivities,LIMITS.companions);i++){
@@ -344,4 +345,3 @@
   root.RelayForestPresentation=api;
   if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis==='object'?globalThis:this);
-
