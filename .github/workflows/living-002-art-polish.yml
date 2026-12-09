@@ -1,0 +1,86 @@
+name: Living 002 Heart art and composition experiment
+on:
+  push:
+    branches: [renaissance/living-002-art-polish]
+    paths:
+      - tools/build_living_forest_assets.py
+      - tools/living_forest_art_polish_check.js
+      - tools/living_forest_material_contact_sheet.py
+      - tools/living_forest_visual_review.py
+      - relay_moth_maps.json
+      - .github/workflows/living-002-art-polish.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: living-002-art-polish-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  art-and-actual-scenes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned art dependencies and genuine WebGL browser
+        run: |
+          python -m pip install Pillow==13.0.0 numpy==2.3.5 playwright
+          python -m playwright install --with-deps chromium
+      - name: Preserve authenticated first-pass comparison source
+        run: |
+          git worktree add --detach "${{ runner.temp }}/art-before" ce25eba2e8b981c1cf34229350285c3bf1b2c9ad
+          mkdir -p "${{ runner.temp }}/art-polish"
+      - name: Regenerate source-matched assets and exact material resources
+        run: |
+          python tools/build_living_forest_assets.py
+          python tests/current/living_forest_assets_regression.py
+      - name: Bind generated assets to isolated experimental source
+        run: |
+          test "$GITHUB_REF_NAME" = 'renaissance/living-002-art-polish'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/forest_*.png assets/sprites_living_forest*.png assets/living_forest_assets.json hd_remake_atlas.json relay_moth_effects.json sprite_sheet_manifest.json
+          python tools/source_manifest.py --write
+          git add SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build focused Heart relief and source-matched materials'
+            git push origin HEAD:refs/heads/renaissance/living-002-art-polish
+          fi
+          python tools/source_manifest.py --check
+      - name: Verify preserved rooms and ordinary collision approaches
+        run: |
+          node tools/living_forest_art_polish_check.js . "${{ runner.temp }}/art-before" > "${{ runner.temp }}/art-polish/room-authority.json"
+          node tests/current/forest_presentation_regression.js
+          node tests/current/forest_presentation_integration.js
+      - name: Exact before/after source and shipped material contact sheets
+        run: >-
+          python tools/living_forest_material_contact_sheet.py
+          --before-root "${{ runner.temp }}/art-before"
+          --out "${{ runner.temp }}/art-polish/materials" --with-materials
+      - name: Capture actual first-pass Heart and Cathedral
+        run: >-
+          python -u tools/living_forest_visual_review.py
+          --root "${{ runner.temp }}/art-before"
+          --out "${{ runner.temp }}/art-polish/before"
+          --rooms forest_heart relay_cathedral --sizes 640x360 1920x1080
+      - name: Capture actual refined Heart and Cathedral with natural motion
+        run: >-
+          python -u tools/living_forest_visual_review.py
+          --out "${{ runner.temp }}/art-polish/after"
+          --rooms forest_heart relay_cathedral --sizes 640x360 1920x1080
+          --motion-room forest_heart --motion-seconds 20
+      - name: Preserve accepted and rejected evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: living-002-art-polish-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/art-polish
+          if-no-files-found: error
+          retention-days: 30

@@ -129,6 +129,42 @@ class Pen:
         self.d.ellipse(xy, fill=colour(fill), outline=colour(outline) if outline else None, width=width)
     def arc(self, xy, start, end, fill="metal", width=2):
         self.d.arc(xy, start, end, fill=colour(fill), width=width)
+    def curved_band(self, points, fill="copper", width=9):
+        """Paint a rounded structural member, shaded across its real centerline.
+
+        Each face stays inside its own source-space mask. The cross-section,
+        joined copper patches and quiet patina make large beams read as worn
+        volume instead of uniformly coloured polygon outlines.
+        """
+        padded=[points[0],*points,points[-1]];curve=[]
+        for i in range(1,len(padded)-2):
+            a,b,c,d=[np.asarray(q,dtype=float) for q in padded[i-1:i+3]]
+            for t in np.linspace(0,1,7,endpoint=False):
+                q=.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)
+                curve.append(tuple(q))
+        curve.append(points[-1])
+        self.line(curve,"ink",width+4)
+        mask=Image.new('L',self.im.size);md=ImageDraw.Draw(mask)
+        md.line(curve,fill=255,width=width,joint='curve')
+        yy,xx=np.mgrid[0:128,0:128].astype(float)
+        distance=np.full((128,128),1e9);nx=np.zeros_like(xx);ny=np.zeros_like(xx)
+        for (ax,ay),(bx,by) in zip(curve,curve[1:]):
+            dx,dy=bx-ax,by-ay;den=dx*dx+dy*dy
+            if den<1e-8:continue
+            t=np.clip(((xx-ax)*dx+(yy-ay)*dy)/den,0,1)
+            vx,vy=xx-(ax+dx*t),yy-(ay+dy*t);ds=vx*vx+vy*vy;take=ds<distance
+            distance=np.where(take,ds,distance);nx=np.where(take,vx,nx);ny=np.where(take,vy,ny)
+        radius=width*.5;z=np.sqrt(np.clip(1-distance/(radius*radius),0,1))
+        lighting=.72+.45*z-(nx*.48+ny*.62)/radius*.30
+        broad=np.sin(xx*.17+yy*.08)*3.4+np.sin(xx*.069-yy*.13)*4.1
+        brushed=np.sin(xx*.43+yy*.38)*1.8
+        base=np.asarray(Image.new('RGB',(1,1),colour(fill)),dtype=float)[0,0]
+        rgb=base[None,None,:]*lighting[...,None]+(broad+brushed)[...,None]
+        patina=np.clip((np.sin(xx*.12-yy*.16)+np.cos(xx*.25+yy*.095)-.55)*.14,0,.17)
+        green=np.asarray(Image.new('RGB',(1,1),colour('green')),dtype=float)[0,0]
+        rgb=rgb*(1-patina[...,None])+green*patina[...,None]
+        layer=Image.fromarray(np.clip(np.round(rgb),0,255).astype(np.uint8),'RGB').convert('RGBA')
+        self.im.paste(layer,(0,0),mask);self.d=ImageDraw.Draw(self.im)
     def plate(self, xy, fill="copper", rivets=True):
         x0,y0,x1,y1=xy
         self.rect((x0,y0+3,x1,y1), "deep")
@@ -374,8 +410,13 @@ def draw_sprite(name,size=256):
         p.line([(60,54),(65,56),(70,54)],"gold",1)
     elif name=="relay_arch":
         p.plate((9,103,34,120),"deep");p.plate((94,103,119,120),"deep")
-        p.poly([(15,106),(19,43),(36,22),(64,10),(93,25),(111,47),(113,107),(98,107),(96,50),(81,35),(63,27),(45,35),(34,50),(31,107)],"copper")
-        p.line([(22,103),(26,45),(42,28),(64,18),(88,31),(104,49),(105,102)],"gold",3)
+        p.curved_band([(24,106),(25,68),(28,46),(42,29),(64,18),(86,31),(102,49),(105,106)],"metal",12)
+        for x,y in [(25,81),(29,46),(101,49),(104,83)]:
+            p.plate((x-7,y-3,x+7,y+6),"copper",False)
+            p.rivet(x-3,y);p.rivet(x+3,y)
+        p.line([(45,28),(48,31)],"deep",2);p.line([(81,29),(78,32)],"deep",2)
+        for x,y in [(25,94),(33,38),(51,22),(88,36),(104,96)]:
+            p.line([(x-2,y),(x+1,y-1)],"shine",1)
         for x,y in [(26,66),(64,18),(104,66)]:p.lantern(x,y+3,8,"violet" if x==64 else "mint")
         for x,y,dx,dy in [(20,91,-10,-15),(29,42,15,-12),(103,93,15,-22),(93,35,-15,-14)]:p.leaf(x,y,dx,dy)
         p.moss(15,107,20,13);p.moss(93,107,21,14)
@@ -385,21 +426,30 @@ def draw_sprite(name,size=256):
         p.volume_oval((40,77,89,113),"deep","metal",2,.24)
         p.lantern(64,87,17,"rose")
         for sign in (-1,1):
-            pts=[(64+sign*23,108),(64+sign*39,79),(64+sign*41,47),(64+sign*26,26),(64+sign*8,16)]
-            p.line(pts,"ink",12);p.line(pts,"copper",8);p.line([(x-2,y-1)for x,y in pts],"gold",2)
-            p.leaf(64+sign*38,57,sign*17,-23,"mint")
-            p.leaf(64+sign*29,30,sign*13,-16,"leaf")
-            p.line([(64+sign*33,80),(64+sign*36,65),(64+sign*32,48)],'green',2)
-            for xx,yy in [(64+sign*34,67),(64+sign*25,99)]:p.rivet(xx,yy)
-        p.arc((36,86,93,116),12,161,'metal',1)
+            pts=[(64+sign*23,108),(64+sign*36,80),(64+sign*37,57),(64+sign*29,39),(64+sign*13,25+(4 if sign==1 else 0))]
+            p.curved_band(pts,"metal",9)
+            p.leaf(64+sign*36,58,sign*16,-20,"mint")
+            p.leaf(64+sign*25,36,sign*12,-15,"leaf")
+            p.line([(64+sign*30,82),(64+sign*31,67),(64+sign*28,52)],'green',2)
+            p.plate((64+sign*35-5,72,64+sign*35+5,82),'copper',False)
+            for xx,yy in [(64+sign*35,76),(64+sign*25,99)]:p.rivet(xx,yy)
+        for start,end in [(16,65),(78,115),(128,162)]:
+            p.arc((34,84,95,117),start,end,'gold',2)
+            p.arc((39,88,91,118),start,end,'deep',1)
+        p.line([(45,108),(49,111)],'shine',1);p.line([(81,110),(85,107)],'metal',1)
+        p.oval((39,107,49,112),'copper','deep',1);p.oval((41,107,47,109),'shine',None)
+        p.plate((76,110,88,115),'metal',False)
         p.moss(34,110,56,15)
     elif name=="heart_rotor":
-        p.arc((18,18,110,110),0,360,"ink",11)
-        p.arc((18,18,110,110),0,360,"gold",6)
+        ring=[(64+math.cos(a)*46,64+math.sin(a)*46) for a in np.linspace(0,math.tau,33)]
+        p.curved_band(ring,"gold",7)
         p.arc((24,24,104,104),0,360,"copper",2)
+        for start,end in [(201,229),(243,261),(284,301)]:p.arc((19,19,109,109),start,end,'shine',1)
         for i in range(8):
             a=math.tau*i/8;x=64+math.cos(a)*46;y=64+math.sin(a)*46
-            p.oval((x-5,y-5,x+5,y+5),"mint" if i%2 else "violet","deep",2)
+            p.volume_oval((x-5,y-5,x+5,y+5),"mint" if i%2 else "violet","deep",2,.25)
+            p.oval((x-2,y-3,x,y-1),'shine',None)
+            p.line([(64+math.cos(a+.14)*43,64+math.sin(a+.14)*43),(64+math.cos(a+.14)*49,64+math.sin(a+.14)*49)],'copper',1)
         p.line([(64,28),(64,43)],"gold",2);p.line([(64,85),(64,100)],"gold",2)
     elif name=="copper_reed":
         for i,(x,h,lean) in enumerate([(33,52,-8),(51,76,4),(72,62,10),(91,45,9)]):
@@ -573,7 +623,8 @@ def build(root=ROOT, from_sheet=False):
         hd["regions"][name]=item["atlas"]
         meta[name]=dict(channel="FOREST",element=item["element"],tint_strength=.05,
                         world_scale=item["scale"],category="living_forest",high_resolution=True,
-                        source_sheet="living_forest",forest_asset_version=1,forest_art_revision=2)
+                        source_sheet="living_forest",forest_asset_version=1,
+                        forest_art_revision=3 if name in ('forest_relay_arch','forest_heart_cradle','forest_heart_rotor') else 2)
         if name[7:] in EMITTERS:meta[name]["forest_emitter"]=EMITTERS[name[7:]]
     roles=hd.setdefault("roles",{})
     roles["living_forest"]=list(spec)

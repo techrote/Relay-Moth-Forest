@@ -60,16 +60,16 @@ def main():
  hd=json.loads((root/'hd_remake_atlas.json').read_text())
  before_path=before/old['source'];after_path=root/metadata['source']
  sources={'before':{old['source']:digest(before_path)},'after':{metadata['source']:digest(after_path)}}
- images={'001 source':crops(before_path,old['regions'],'source'),'002 source':crops(after_path,regions,'source')}
+ images={'before source':crops(before_path,old['regions'],'source'),'current source':crops(after_path,regions,'source')}
  if a.with_materials:
   for label,key in [('height','bump_image'),('normal','normal_image'),('specular','specular_image')]:
    path=root/metadata['runtime_files'][key];images[label]=crops(path,regions,'atlas');sources['after'][path.relative_to(root).as_posix()]=digest(path)
- labels=['001 source','002 source','nominal size']+(['height','normal','specular'] if a.with_materials else [])
+ labels=['before source','current source','nominal size']+(['height','normal','specular'] if a.with_materials else [])
  report={'schema':'relay-moth-art-contact/v1','scope':__doc__,'before':identity(before),'after':identity(root),'source_sha256':sources,'groups':{},'regions':len(regions),'with_materials':a.with_materials}
  for group,names in GROUPS.items():
   row_h=152;label_w=184;cell=132;top=76
   sheet=Image.new('RGBA',(label_w+len(labels)*cell+12,top+row_h*len(names)+28),(17,25,30,255));d=ImageDraw.Draw(sheet)
-  d.text((12,9),'LIVING FOREST 001 -> 002 / '+group,fill=(218,231,220))
+  d.text((12,9),'LIVING FOREST SOURCE COMPARISON / '+group,fill=(218,231,220))
   d.text((12,26),'Exact resource crops. Unlit art inspection; actual WebGL room captures are separate.',fill=(153,176,183))
   for i,label in enumerate(labels):d.text((label_w+i*cell,52),label,fill=(220,227,193))
   entries=[]
@@ -79,7 +79,7 @@ def main():
    d.text((12,y+27),str(regions[name]['source'][2:])+' source px',fill=(142,166,175))
    m=hd.get('region_meta',{}).get(name,{})
    w,h=hd['regions'][name][2:];scale=hd['world_scale']*m.get('world_scale',1)
-   nominal=images['002 source'][name].resize((max(1,round(w*scale)),max(1,round(h*scale))),Image.Resampling.LANCZOS)
+   nominal=images['current source'][name].resize((max(1,round(w*scale)),max(1,round(h*scale))),Image.Resampling.LANCZOS)
    d.text((12,y+45),f'{w*scale:.1f} x {h*scale:.1f} logical px',fill=(142,166,175))
    for col,label in enumerate(labels):tile(sheet,nominal if label=='nominal size' else images[label][name],label_w+col*cell,y+4,128,128,fit=label!='nominal size')
    nominal.close();entries.append({'id':name,'source':regions[name]['source'],'atlas':regions[name]['atlas'],'nominal_size':[w*scale,h*scale]})
