@@ -70,11 +70,11 @@
       const scale=clamp(n.scale??1,.25,4),base=n.y+10*scale;
       const active=clamp(n.activation??(n.active?1:0),0,1);
       const phase=c?.phases?.get(n.id)?.angle??number(n.phase);
-      const submit=(part,x,bottom,mul=1,alpha=1,rot=0,center=false)=>{
+      const submit=(part,x,bottom,mul=1,alpha=1,rot=0,center=false,sweep=null)=>{
         if(alpha<=.001||!existing(game,part))return;
         const sc=scale*mul,[w,h]=size(game,part,sc);
         emit({name:part,x,y:center?bottom:bottom-h*.5,w,h,scale:sc,
-          alpha,rot,flip:!!n.flip,node:n,part:part===name?'body':part});
+          alpha,rot,flip:!!n.flip,node:n,part:part===name?'body':part,sweep});
       };
       // The shared renderer sorts by the rotated quad's lowest corner. Keep
       // rotary parts entirely behind their housing for every angle, including
@@ -104,10 +104,17 @@
           // Eyes live on the original head plate; sleep remains a distinct pose.
           submit('forest_automaton_eye',n.x,base,1,active,nod);
         }
-        // A sluice valve turns once towards its restored stop. It does not
-        // churn forever like the pump wheel. Both transitions are reversible.
-        if(n.kind==='sluice')submit('forest_winding_key',n.x,base-40*scale,.65,1,
-          number(n.phase)*.55+smooth(active)*Math.PI*.65,true);
+        // The winding shaft belongs at the source-art gear hub (64,16).
+        // Rotate the handle around its actual shaft tip (64,104), not its
+        // transparent quad center. Its travel stays above/left of the housing.
+        if(n.kind==='sluice'&&existing(game,'forest_winding_key')){
+          const mul=1.4,[kw,kh]=size(game,'forest_winding_key',scale*mul);
+          const [,bodyHeight]=size(game,name,scale),pivotY=base-bodyHeight*(1-16/128);
+          const turn=(n.flip?1:-1)*(.15+smooth(active)*1.5),shaft=kh*(104/128-.5);
+          const x=n.x+Math.sin(turn)*shaft,y=pivotY-Math.cos(turn)*shaft;
+          submit('forest_winding_key',x,y,mul,1,turn,true,
+            {x:n.x,y:pivotY,radius:Math.hypot(kw*.5,kh*104/128)});
+        }
       }
     }
   }
@@ -160,7 +167,16 @@
       bottom(marker,from.x,from.y-6,.20,1,Math.sin(time*.65)*.035);essential++;
       let to=null;
       for(let j=0;j<count(life.nodes,LIMITS.nodes);j++)if(life.nodes[j]?.id===cue.selectedTarget){to=life.nodes[j];break;}
-      if(!point(to)||to.hidden)continue;
+      if(!point(to)||to.hidden){
+        // The Nursery's harmless return loop is a real local preview, with
+        // physical droplets even when atmospheric particles are disabled.
+        if(cue.kind==='selector'&&cue.selectedIndex>=0)for(let j=0;j<3&&essential<8;j++){
+          const angle=time*.8+j*TAU/3;
+          bottom('forest_seed_lantern',from.x+Math.cos(angle)*7,from.y+Math.sin(angle)*3+4,.09,.72);
+          essential++;
+        }
+        continue;
+      }
       const destination=emitter(game,to,time);
       const travel=(time*.22)%1;
       for(let j=0;j<3&&essential<8;j++){
@@ -324,14 +340,14 @@
     n.activation=1;n.active=true;
     let b=null;
     drawNodes(game,{nodes:[n],time:0},{time:0,phases:new Map()},d=>{
-      let hw=d.w*.5,hh=d.h*.5;
-      if(['forest_millwheel','forest_heart_rotor','forest_winding_key'].includes(d.name))hw=hh=Math.hypot(hw,hh);
+      let hw=d.w*.5,hh=d.h*.5,cx=d.x,cy=d.y;
+      if(d.sweep){hw=hh=d.sweep.radius;cx=d.sweep.x;cy=d.sweep.y;}
+      else if(['forest_millwheel','forest_heart_rotor','forest_winding_key'].includes(d.name))hw=hh=Math.hypot(hw,hh);
       else if(n.kind==='lamp'||n.kind==='automaton'){
         const w=hw,h=hh;hw=w*Math.cos(.012)+h*Math.sin(.012);hh=h*Math.cos(.012)+w*Math.sin(.012);
       }
-      let cy=d.y;
       if(d.name==='forest_piston'){const travel=2.5*clamp(n.scale??1,.25,4);cy-=Math.sin(number(n.phase))*travel;hh+=travel;}
-      const q={x0:d.x-hw,y0:cy-hh,x1:d.x+hw,y1:cy+hh};
+      const q={x0:cx-hw,y0:cy-hh,x1:cx+hw,y1:cy+hh};
       if(!b)b=q;else{b.x0=Math.min(b.x0,q.x0);b.y0=Math.min(b.y0,q.y0);b.x1=Math.max(b.x1,q.x1);b.y1=Math.max(b.y1,q.y1);}
     });
     return b;

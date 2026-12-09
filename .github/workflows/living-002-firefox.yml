@@ -1,0 +1,43 @@
+name: Living 002 genuine Firefox WebGL2 probe
+on:
+  push:
+    branches: [renaissance/living-002-firefox-check, renaissance/living-mechanical-forest-002]
+    paths:
+      - tests/current/forest_firefox_probe.py
+      - .github/workflows/living-002-firefox.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-firefox-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source and install actual Firefox and Mesa display dependencies
+        run: |
+          python tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps firefox
+          sudo apt-get install -y --no-install-recommends xvfb libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+      - name: Test WebGL2, ordinary controls, profiles, F8 and local timing
+        run: xvfb-run -a python -u tests/current/forest_firefox_probe.py --out "${{ runner.temp }}/firefox-probe"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-firefox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/firefox-probe
+          if-no-files-found: error
+          retention-days: 30

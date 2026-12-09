@@ -4,7 +4,8 @@
 This is a visual fixture, not a gameplay traversal: completion and room selection
 are arranged explicitly. Still poses use controlled scheduling, the production
 update and render methods, and a fixed seed. Video uses ordinary RAF timing and
-records wall time, simulation advancement, completed browser frames and backend.
+records wall time, simulation advancement, render-entry cadence and backend.
+Render calls are not GPU/compositor completion counters.
 It cannot establish physical Windows/GPU or independent human acceptance.
 """
 from __future__ import annotations
@@ -93,7 +94,7 @@ def main():
     end=time.time()+args.motion_seconds
     while time.time()<end:page.wait_for_timeout(min(1000,max(1,int((end-time.time())*1000))))
     report['motion']=page.evaluate("""()=>({...artMotion,wallMs:performance.now()-artMotion.started,simulationEnd:game.forestLife.time,errors:game.frameErrorCount||0,presentation:RelayForestPresentation.diagnostics(game.forestLife)})""")
-    report['motion'].update(environment=environment,fixture=pose,recording='Natural RAF, including actual stalled/repeated display frames; no forced ticks or frame interpolation. Capture overhead is included.')
+    report['motion'].update(environment=environment,fixture=pose,frame_count_kind='Production render invocations reached through natural RAF; not GPU/compositor completions.',recording='Natural RAF render-entry intervals and genuine browser video, including stalls; no forced ticks or frame interpolation. Capture overhead is included.')
     video=page.video;context.close();report['motion']['video']=str(Path(video.path()).relative_to(out))
    browser.close()
   motion_ok=not args.motion_seconds or bool(report['motion'] and report['motion']['errors']==0 and report['motion']['frames']>=2 and report['motion']['intervals'])

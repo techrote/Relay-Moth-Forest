@@ -22,7 +22,8 @@ check the address printed by each launcher before pressing any reset control.
 
 Settings retain `relayMothGraphics400` and existing migration paths. The new
 numeric settings are `resolutionScale` (default 1) and `renderQuality` (default
-2). Missing settings select the reference defaults. The G panel bounds values
+2), plus `referenceRendering` (default false) for the original-render comparison.
+Missing settings retain full resolution and full effect quality. The G panel bounds values
 and retains the older independent controls. The timing recorder is opt-in,
 bounded session state and writes a downloaded JSON file only when requested.
 
@@ -40,13 +41,24 @@ candidate, copy that file and the complete `editor_backups/` folder somewhere
 separate. The evaluator contains a canonical map file; extracting it over an
 edited project could overwrite personal work, so use a new folder.
 
-The 002 integration preserves the canonical 001 map payloads, including all nine
-original rooms. It refines existing assets, story interactions and presentation
-without a destructive map migration. If your map is an edited descendant of
-001, compare it against 001 and the candidate before copying it into a separate
-test copy. Retain your room geometry and placements. Preserve each existing
-persistent ID and its relationships; do not regenerate IDs just because an
-asset's painting or animation changed.
+The 002 integration preserves all nine original room payloads and their objective
+arrays. Two expansion rooms have narrow canonical placement refinements:
+
+- Heart: the cradle is smaller and three existing decorative placements give
+  its approach more space. Objective coordinates, nodes, paths, collision,
+  water and populations retain their meaning and positions.
+- Moonlit Reservoir: `reservoir_tide_marks` moves from tile `[10,5]` to `[9,4]`;
+  its existing gauge decor (`lf-moonlit_reservoir-decor-13`) moves from
+  `[168,95]` to `[152,79]`. This keeps the optional discovery off the shortest
+  required causeway route. Its ID and completion meaning remain unchanged.
+
+The other fifteen room payloads are unchanged. There is no automatic map
+migration. If your map is an edited descendant of 001, compare it against 001
+and the candidate before copying it into a separate test copy. Retain your
+room geometry and placements. Apply the two optional composition corrections
+only where they fit your authored content; keep each existing persistent ID
+and its relationships. Do not regenerate IDs because painting or animation
+changed. A previously collected tide-mark discovery stays collected.
 
 F2 remains the ordinary authoring route for terrain/decor and living placements.
 Its group copy/remap, room-safe undo/redo, inspector transactions, suppression

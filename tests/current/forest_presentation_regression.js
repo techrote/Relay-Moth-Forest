@@ -162,7 +162,30 @@ test('Sluice valve reaches a stable restored stop rather than rotating continuou
  const {game,calls}=fixture(),n={...node('sluice'),activation:1,active:true},l=life([n]);
  function key(){calls.length=0;P.render(game,l);return hd(calls).find(x=>x[0]==='forest_winding_key');}
  const first=key();for(let i=0;i<120;i++){l.time+=1/30;assert.deepEqual(key(),first);}
- n.activation=.5;const half=key();assert.notEqual(half[7],first[7]);n.activation=0;const closed=key();assert(half[7]>closed[7]&&half[7]<first[7]);
+ n.activation=.5;const half=key();assert.notEqual(half[7],first[7]);n.activation=0;const closed=key();assert(half[7]>Math.min(closed[7],first[7])&&half[7]<Math.max(closed[7],first[7]));
+});
+test('Sluice handle shaft stays on its gear hub through restored travel, scale and mirror',()=>{
+ for(const scale of [.25,1,4])for(const flip of [false,true]){
+  const {game,calls}=fixture(),n={...node('sluice'),scale,flip},l=life([n]),b=P.nodeBounds(game,n);
+  for(let i=0;i<=32;i++){
+   n.activation=i/32;l.time+=1/60;calls.length=0;P.render(game,l);
+   const rows=hd(calls),body=rows.find(a=>a[0]==='forest_sluice'),key=rows.find(a=>a[0]==='forest_winding_key');
+   const shaft=key[4]*(104/128-.5),x=key[1]-Math.sin(key[7])*shaft,y=key[2]+Math.cos(key[7])*shaft;
+   assert(Math.abs(x-body[1])<1e-9);assert(Math.abs(y-(body[2]+(16/128-.5)*body[4]))<1e-9);
+   for(const sx of [-1,1])for(const sy of [-1,1]){
+    const xx=key[1]+sx*key[3]*.5*Math.cos(key[7])-sy*key[4]*.5*Math.sin(key[7]);
+    const yy=key[2]+sx*key[3]*.5*Math.sin(key[7])+sy*key[4]*.5*Math.cos(key[7]);
+    assert(xx>=b.x0-1e-8&&xx<=b.x1+1e-8&&yy>=b.y0-1e-8&&yy<=b.y1+1e-8);
+   }
+  }
+ }
+});
+test('A selected local recirculation loop remains visible with atmosphere off',()=>{
+ const {game,calls}=fixture(),n=node('pump'),l=life([n]);game.graphics.forestAtmosphere=false;game.graphics.forestDetail=0;
+ game.forestEncounters={visual(){return{kind:'selector',state:'preview',selectedIndex:0,selectedTarget:null}}};
+ P.render(game,l);const before=hd(calls).filter(a=>a[0]==='forest_seed_lantern');assert.equal(before.length,4);
+ calls.length=0;l.time=.1;P.render(game,l);const after=hd(calls).filter(a=>a[0]==='forest_seed_lantern');assert.equal(after.length,4);
+ assert.notDeepEqual(after.map(a=>a.slice(1,3)),before.map(a=>a.slice(1,3)));assert.equal(P.diagnostics(l).fx,0);
 });
 console.log('PASS '+passed+' living-forest presentation cases');
 
