@@ -1,0 +1,96 @@
+RELAY MOTH FOREST — LIVING MECHANICAL FOREST 002
+Experimental / Draft / HOLD — owner evaluation candidate
+
+START
+
+Extract the ENTIRE ZIP into a new writable folder. Keep your previous 001 folder
+and ZIP. Double-click 0Play.cmd and leave its small server window open. The game
+opens in your browser. The package includes Python; no development checkout,
+account or external runtime service is needed. A current WebGL2 browser is needed.
+Close the server window when finished. If starting fails, read that window,
+check that the ZIP was fully extracted, and retry from the new folder.
+
+WHAT CHANGED
+
+The seventeen-room journey and both endings remain. The continuation now has
+reversible irrigation and signal-routing choices, brief approach-and-observe
+encounters, clearer local prerequisite hints, and a staged, skippable Heart
+response. Residents prepare, work and settle with more purposeful gestures.
+The existing expansion artwork has richer material and silhouette detail.
+G now separates scene resolution from effect quality and includes a local timing
+recorder. The full reference defaults remain available.
+
+CONTINUE AN EXISTING JOURNEY
+
+Use the same browser profile and local address as before. Close the previous
+launcher first: the normal address is http://127.0.0.1:8765/index.html; a busy
+port makes the launcher choose another port, which has separate browser storage.
+If progress appears missing, check the printed address and browser profile
+before resetting anything. No automatic save reset is part of this update.
+
+L opens visited rooms. Return to Morning Garden after its original conclusion
+and follow the east continuation. The original ending remains valid. An existing
+expansion save keeps restored nodes, recruited companions, collected moths and
+discoveries; completed mechanisms do not require the new interaction again.
+A completed Heart save can continue peaceful exploration without replaying the
+conclusion. New selector state is temporary, so leaving or cancelling is safe.
+
+CONTROLS
+
+WASD / arrows: walk. SPACE / controller A: pulse or inspect nearby machinery.
+For a selector, arrows / WASD / D-pad choose; SPACE / ENTER / A confirms;
+ESC / B cancels. Mouse buttons also work. Read the local route/result feedback.
+The Observatory lens and sleeping automaton respond to approaching and observing.
+C: gather moths. F: change flock formation. L: visited-room menu.
+P: pause. G: graphics. F9: local timing HUD. ESC: close a panel.
+F2: map editor. F3/F4: colour and LUT tools. F8: persistent room PNG + sidecar.
+Keyboard and controller movement remain the gameplay authorities.
+
+GRAPHICS AND LOCAL TIMING
+
+Start with 100% scene resolution + Full reference to compare the intended full
+rendering. For an explicit quality/performance tradeoff, try Balanced effects
+first, then 75% or 67% scene resolution if useful. Gentle effects and 50% provide
+a stronger reduction. These options reduce different rendering work; they do
+not represent an equivalent-quality speedup. Objects, routes and clues remain.
+Other SurfaceFX, FoliageFX, lighting, bloom, material, atmosphere and detail
+controls are still available independently. RESET DEFAULTS restores reference
+settings. A reduced resolution changes fine detail; judge it while moving.
+
+For a same-quality comparison, keep resolution and effects unchanged and toggle
+Compare original rendering in G. It selects the retained original light/effect
+work, full-screen water and uncached floor refresh. Record the same route in each mode, then reverse
+the order.
+
+In G, choose START RECORDING, close G, and walk/play normally. Include a room
+entry, a revisit and low-speed controller movement. Reopen G and choose STOP +
+SAVE JSON. The file stays on your computer; no timing data is uploaded. It
+separates actual accepted frame intervals, applied simulation and CPU submission.
+Static-refresh events include their synchronous duration, submitted texture bytes
+and floor-reuse counters. Those events cover the refresh call, not the entire
+editor input event or GPU completion; the frame interval includes the wider pause.
+F9 shows the recent timing window without changing graphics. A 12 ms CPU submit
+value does not establish a 12 ms completed/displayed frame.
+
+SAVES AND PERSONAL MAPS
+
+Keep a separate copy of your edited relay_moth_maps.json and editor_backups/.
+Do not overwrite them with the canonical maps merely to try this evaluator.
+Editor SAVE TO PROJECT writes only this extracted copy and keeps timestamped
+backups. Story/objective IDs belong to story data; ordinary room placements
+belong to map data. Read docs/living-forest/SAVE_AND_CUSTOM_MAPS_002.md before
+combining personal edits with the candidate. Reset controls are destructive and
+remain explicit; an unfamiliar or old save is not a reason to reset.
+
+OWNER EVALUATION
+
+The target still needs physical Windows 11 / Firefox / TITAN RTX evaluation at
+1920x1080. Hosted software rendering does not establish hardware FPS, artistic
+acceptance or independent human first-play quality. Please judge the ordinary
+journey, the machinery responses, the ending, low-speed motion, controller
+response, room entry/revisits, and F2/F8 as well as still images.
+See docs/living-forest/OWNER_EVALUATION_002.md for a practical comparison sheet.
+
+EVALUATION.json binds the exact Git source/tree and all source files.
+EVALUATION-MANIFEST.sha256 also covers the bundled runtime and this guidance.
+This candidate is not merged, released or marked owner accepted.

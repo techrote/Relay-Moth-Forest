@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def material_scale(name: str, meta: dict) -> float:
     n=name.lower(); el=str(meta.get('element','')).lower(); fam=str(meta.get('family','')).lower()
+    if meta.get('forest_asset_version') == 1: return .16 if el == 'far_forest' else .50
     if any(k in n for k in ('swirl','moon','star_wave')): return .06
     if any(k in n for k in ('flower','foliage','grass','fern','moss','bush','leaf','mushroom')) or fam=='foliage': return .14
     if 'tree' in n or meta.get('material')=='wood' or 'stump' in n: return .24
@@ -80,7 +81,7 @@ def build(root: Path=ROOT) -> dict:
         x,y,w,h=regions[name];alpha=crop(name).getchannel('A')
         for dst,full in zip(mats,generated[parent]):
             tile=full.crop((0,sy,w,sy+h));tile.putalpha(alpha);dst.paste(tile,(x,y))
-    hd['normal_image']='assets/sprite_normalmap.png';hd['specular_image']='assets/sprite_specularmap.png'
+    hd.setdefault('normal_image','assets/sprite_normalmap.png');hd.setdefault('specular_image','assets/sprite_specularmap.png')
     hd.setdefault('notes',{})['v414_material_maps']={'regions':len(regions),'method':'deterministic source-art height + source-space normal + unassociated specular','split_parent_inheritance':len(parents)}
     # Never overwrite a working atlas with a half-written PNG if encoding is interrupted.
     with tempfile.TemporaryDirectory(prefix='.material-build-',dir=root) as directory:

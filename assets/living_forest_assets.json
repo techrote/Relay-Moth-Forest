@@ -1,0 +1,609 @@
+{
+  "schema": "relay-moth-living-art/v1",
+  "edition": "living-forest-002",
+  "original_files": {
+    "image": {
+      "path": "assets/sprite_runtime_atlas.png",
+      "sha256": "7c2301d95cc7100ee68fe0cf705266e899e9dba7f1bfe2db3eef4e778d89d37e"
+    },
+    "bump_image": {
+      "path": "assets/sprite_bumpmap.png",
+      "sha256": "81446dddcba3c5f3da1d3577c637774842206158c85487b2517e5d57f705a093"
+    },
+    "normal_image": {
+      "path": "assets/sprite_normalmap.png",
+      "sha256": "9cb54bf77c2ff3a5b391dffe847d43c7b8466e0c752c8fa1332dba3bd4644fb8"
+    },
+    "specular_image": {
+      "path": "assets/sprite_specularmap.png",
+      "sha256": "3fbd19ae8958194bc53ca650b69472cf6bd2ee2027c259c465a0c6e3a106813f"
+    }
+  },
+  "runtime_files": {
+    "image": "assets/forest_sprite_runtime_atlas.png",
+    "bump_image": "assets/forest_sprite_bumpmap.png",
+    "normal_image": "assets/forest_sprite_normalmap.png",
+    "specular_image": "assets/forest_sprite_specularmap.png"
+  },
+  "source": "assets/sprites_living_forest.png",
+  "regions": {
+    "forest_nursery_bed": {
+      "source": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        8,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.35,
+      "element": "far_forest",
+      "sha256": "d50306475f2e3aa1cd7f832fd55ffa2265237aed95cb0b4d47f0294f2522e143"
+    },
+    "forest_lantern_stalk": {
+      "source": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        272,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.0,
+      "element": "tree_lights",
+      "sha256": "191ef9f3d79ba360644c88c0c0b154a8ceea8c7509a917abdbb9474b6dcf55d8"
+    },
+    "forest_signal_dish": {
+      "source": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        536,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.2,
+      "element": "tree_metal",
+      "sha256": "fc1ab590727d16d058ff6189b080d6b3979c5071100dff9127f8e9837126554b"
+    },
+    "forest_relay_tower": {
+      "source": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        800,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.25,
+      "element": "tree_metal",
+      "sha256": "2bcfdadf7c097c990e98c41ee838e40d2f900f47630ddaa91b31661c92b54ed7"
+    },
+    "forest_pump_house": {
+      "source": [
+        1024,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        1064,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.45,
+      "element": "tree_metal",
+      "sha256": "b5f927de11446eae0d4042596a7bcb7e7896bd8e87ffd56a88686727037d4971"
+    },
+    "forest_millwheel": {
+      "source": [
+        1280,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        1328,
+        3340,
+        256,
+        256
+      ],
+      "scale": 0.9,
+      "element": "tree_metal",
+      "sha256": "2acc19877ccf4ebf22e9ba77468669aa8fc1d48271d210805c68d1bf0fee64c9"
+    },
+    "forest_sluice": {
+      "source": [
+        1536,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        1592,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.3,
+      "element": "tree_metal",
+      "sha256": "48f4ff191e1475ac9b4a9bc938b6653110b550486637a4b1284a969b1fba2f6a"
+    },
+    "forest_observatory": {
+      "source": [
+        1792,
+        0,
+        256,
+        256
+      ],
+      "atlas": [
+        1856,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.45,
+      "element": "tree_metal",
+      "sha256": "89b44ee3c4285d84a8ea2a1b209567b974ca7bb8f362890ad3facdce9470d507"
+    },
+    "forest_mycelial_canopy": {
+      "source": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        2120,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.3,
+      "element": "far_forest",
+      "sha256": "024babe1e0bdbb8a9321d933ca2a7ef5591243ffa77abf8d9a52bc441600c40a"
+    },
+    "forest_mycelial_bud": {
+      "source": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        2384,
+        3340,
+        256,
+        256
+      ],
+      "scale": 0.55,
+      "element": "far_forest",
+      "sha256": "4f0ac4c6ea2409823c9d14769c74ddf5fddc24ed4a1b6c6c1cae9269be3a5b47"
+    },
+    "forest_automaton": {
+      "source": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        2648,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.6,
+      "element": "tree_metal",
+      "sha256": "fe7a590819a12b412d21cd68e8ed89f5ffbfb8f3b3614336b30edf4415e21c96"
+    },
+    "forest_automaton_eye": {
+      "source": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        2912,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.6,
+      "element": "tree_lights",
+      "sha256": "d7ea10b8b33b55e4ad9855c0ab6237928fb3972c741aab7bb632120aa5feb022"
+    },
+    "forest_reservoir_lantern": {
+      "source": [
+        1024,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        3176,
+        3340,
+        256,
+        256
+      ],
+      "scale": 0.85,
+      "element": "tree_lights",
+      "sha256": "d657389a60219f5ad805fae12a5968c68cf02efc0780c33a41e12230ae8607aa"
+    },
+    "forest_relay_arch": {
+      "source": [
+        1280,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        3440,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.85,
+      "element": "tree_metal",
+      "sha256": "bd3c20e3bcff4549a6708c688747cfe293343725fb14a995f36002826782a503"
+    },
+    "forest_heart_cradle": {
+      "source": [
+        1536,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        3704,
+        3340,
+        256,
+        256
+      ],
+      "scale": 1.65,
+      "element": "tree_metal",
+      "sha256": "4f5d77036d8ae9077d39d0be20f1f6293e9fd67b37cda7d3c492c6ab78445d49"
+    },
+    "forest_heart_rotor": {
+      "source": [
+        1792,
+        256,
+        256,
+        256
+      ],
+      "atlas": [
+        8,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.8,
+      "element": "tree_metal",
+      "sha256": "d9e65462ff3980eee404eb6a6cfedab47c78ebc94369f383c083e0af7d04dc91"
+    },
+    "forest_copper_reed": {
+      "source": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        272,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.8,
+      "element": "far_forest",
+      "sha256": "0a923175c50f8a16d6cbdc7bc87fb33ea02efbffad9b82c3a1f5c036064c6adf"
+    },
+    "forest_seed_lantern": {
+      "source": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        536,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.5,
+      "element": "tree_lights",
+      "sha256": "b424cad19c29e050fb17d91765f8277d0e232201cf185a552db109068be79f51"
+    },
+    "forest_tool_stand": {
+      "source": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        800,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.75,
+      "element": "tree_metal",
+      "sha256": "c7549648faf15fd886d250f284c18b0289c2f7570775c9370b124da88996029a"
+    },
+    "forest_water_channel": {
+      "source": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        1064,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.95,
+      "element": "tree_metal",
+      "sha256": "4e01bc9d26bf4283404a858ca016520d839510926269162e32de08787c422754"
+    },
+    "forest_signal_plate": {
+      "source": [
+        1024,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        1328,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.62,
+      "element": "tree_metal",
+      "sha256": "14fe7bbdadffc80169176b3dc2c0d17537f55c00fba450ca5879fe3d2e1e7fc9"
+    },
+    "forest_clockwork_beetle": {
+      "source": [
+        1280,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        1592,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.35,
+      "element": "tree_metal",
+      "sha256": "0e472c03ffb80783099d3dbfb61a8bf996647f9c09e794d690a7af583e47bb60"
+    },
+    "forest_sapling": {
+      "source": [
+        1536,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        1856,
+        3604,
+        256,
+        256
+      ],
+      "scale": 1.0,
+      "element": "far_forest",
+      "sha256": "e9c3d7ef3e87a0fb8b079348c59e1c4368b71d693ca1169411dac90bb0253a96"
+    },
+    "forest_watering_can": {
+      "source": [
+        1792,
+        512,
+        256,
+        256
+      ],
+      "atlas": [
+        2120,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.35,
+      "element": "tree_metal",
+      "sha256": "de9b900dbabdfead09a86b4691aa393258cd3da3c2e485de7fa3bc27a2b08327"
+    },
+    "forest_survey_flag": {
+      "source": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "atlas": [
+        2384,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.6,
+      "element": "tree_metal",
+      "sha256": "5e4efe16f5a75ed48d6a6451b0d11ba589e65617b38cc557f58393d582f8bb4c"
+    },
+    "forest_winding_key": {
+      "source": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "atlas": [
+        2648,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.24,
+      "element": "tree_metal",
+      "sha256": "4c58e52f01c312eaf63f8cca8efc7a2e64f83c87dbcd1a11c517f3012624ce55"
+    },
+    "forest_hand_lantern": {
+      "source": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "atlas": [
+        2912,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.32,
+      "element": "tree_lights",
+      "sha256": "c5fa3bd56b6cfaf6f3461651ae484cfed26d5e68b2c587266fe6f4756fa999a9"
+    },
+    "forest_piston": {
+      "source": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "atlas": [
+        3176,
+        3604,
+        256,
+        256
+      ],
+      "scale": 0.5,
+      "element": "tree_metal",
+      "sha256": "65d1eddbac376cbed55e1875284ea62fd2b4fd269616a644d77125fa9e729746"
+    },
+    "forest_nursery_dormant": {
+      "source": [
+        1024,
+        768,
+        256,
+        256
+      ],
+      "atlas": [
+        3440,
+        3604,
+        256,
+        256
+      ],
+      "scale": 1.35,
+      "element": "far_forest",
+      "sha256": "93b41524bb5078a7879f0115c6fa9ff27a1bf0c981f145a539e6053ca068ffc5"
+    },
+    "forest_sapling_dormant": {
+      "source": [
+        1280,
+        768,
+        256,
+        256
+      ],
+      "atlas": [
+        3704,
+        3604,
+        256,
+        256
+      ],
+      "scale": 1.0,
+      "element": "far_forest",
+      "sha256": "efe69ab83c9250adbf682310582bcc6293d4b42bc0970801796d2b96151ead5b"
+    },
+    "forest_teacups": {
+      "source": [
+        1536,
+        768,
+        192,
+        192
+      ],
+      "atlas": [
+        8,
+        3872,
+        192,
+        192
+      ],
+      "scale": 0.65,
+      "element": "tree_metal",
+      "sha256": "ba7ed53ee05e0d26c524f925c6768caa8d256bd120efe86d2d14a773e81b8e7d"
+    },
+    "forest_paper_moth": {
+      "source": [
+        1792,
+        768,
+        192,
+        192
+      ],
+      "atlas": [
+        208,
+        3872,
+        192,
+        192
+      ],
+      "scale": 0.65,
+      "element": "tree_metal",
+      "sha256": "24d490904d180baad218688552e74c4d1aa4db861072e84c16adfa8db1827f4e"
+    },
+    "forest_notebook": {
+      "source": [
+        0,
+        1024,
+        192,
+        192
+      ],
+      "atlas": [
+        408,
+        3872,
+        192,
+        192
+      ],
+      "scale": 0.65,
+      "element": "tree_metal",
+      "sha256": "1e510872dd5dc2c910e8533db9164add59e269a04556d3d5dfe974de60053de4"
+    },
+    "forest_tide_gauge": {
+      "source": [
+        256,
+        1024,
+        192,
+        192
+      ],
+      "atlas": [
+        608,
+        3872,
+        192,
+        192
+      ],
+      "scale": 0.65,
+      "element": "tree_metal",
+      "sha256": "3ba3af8e0d2dd562628cb184ac6095c4e66e2847c4a71ccce3a6811f8e2fa383"
+    }
+  }
+}

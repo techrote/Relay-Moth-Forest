@@ -1,0 +1,55 @@
+name: Living 002 complete-source paired cadence
+on:
+  push:
+    branches: [renaissance/living-002-source-pair, renaissance/living-mechanical-forest-002]
+    paths:
+      - game.js
+      - forest_life.js
+      - forest_presentation.js
+      - assets/forest_sprite_runtime_atlas.png
+      - tools/forest_source_pair_cadence.py
+      - .github/workflows/living-002-source-pair.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-source-pair-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  complete-source-pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 8c96037297b322bd1bd9798701a6e92b2912920f
+          path: predecessor
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify both exact sources and install one genuine browser
+        run: |
+          python candidate/tools/source_manifest.py --check
+          python predecessor/tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Counterbalance complete 001 and 002 runtime at unchanged full native quality
+        run: python -u candidate/tools/forest_source_pair_cadence.py --before predecessor --after candidate --out "${{ runner.temp }}/source-pair/source-pair.json" --frames 40 --rounds 2
+      - name: Verify source checkouts remain unchanged
+        if: always()
+        run: |
+          git -C candidate diff --exit-code
+          git -C predecessor diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-complete-source-pair-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-pair
+          if-no-files-found: error
+          retention-days: 30

@@ -6,6 +6,53 @@ This repository is the **original cute exploration game**. The later Steelmoth /
 
 Current milestone: **Pretty Graphics Edition 4.15**.
 
+## Living mechanical forest refinement candidate
+
+The `renaissance/living-mechanical-forest-002` branch refines the seventeen-room
+journey delivered by [Renaissance 001, PR #42](https://github.com/techrote/Relay-Moth-Forest/pull/42).
+Its eight continuation environments lead from Lantern Nurseries to the Heart of
+the Forest. Reversible irrigation and signal choices, quiet observation, clearer
+local clues, purposeful resident work and a staged Heart response deepen existing
+encounters. Refined painted machinery and fungi, stable valve motion and a smaller
+Heart cradle make the restored world easier to read.
+
+The original Garden conclusion and the Heart conclusion both remain valid;
+visited paths stay open. G offers independent scene resolution/effect quality,
+a retained original-render comparison and a local timing recorder. F9 shows
+recent application frame intervals, simulation advancement and CPU submission.
+Repeated structural refreshes now reuse an exactly matched native floor, with a
+bounded one-entry lifetime and the original uncached builder still available.
+See the [scoped refresh admission](docs/living-forest/FLOOR_REUSE_ADMISSION_002.md)
+for correctness, matched costs and remaining cold-entry limits. Water now uses
+verified conservative draw bounds, including an empty-room skip, while retaining
+the original shader and full-screen comparison. The [water work record](docs/living-forest/WATER_WORK_002.md)
+contains complete-frame comparisons, incremental editor/bridge checks and the
+natural-frame measurements with their adverse tails.
+See [START-HERE](docs/living-forest/START_HERE_002.txt) and the
+[owner evaluation guide](docs/living-forest/OWNER_EVALUATION_002.md).
+
+This is an **Experimental / Draft / HOLD** candidate built on the 4.15 renderer
+and reviewed PR39 authoring corrections already reconciled in 001. Neither PR39
+nor this candidate is silently merged. All nine original map payloads/objective
+arrays and all 544 protected legacy sprite regions remain preserved. The 34
+continuation regions are refined with stable identities. Only the Heart's
+existing decorative composition and the Reservoir's optional tide-gauge placement
+change canonical room content; see the [save/custom-map guide](docs/living-forest/SAVE_AND_CUSTOM_MAPS_002.md)
+before combining those changes with personal maps.
+
+See the [player guide](docs/LIVING_FOREST_PLAYER_GUIDE.md),
+[campaign and authoring guide](docs/LIVING_FOREST_CAMPAIGN.md),
+[inhabitant contracts](docs/living-forest/INHABITANTS.md), and
+[art and material notes](docs/living-forest/PRESENTATION.md). F2's **Living Forest**
+category authors machinery, residents and habitats through ordinary selection,
+properties, undo/redo, copy/paste and transactional saves. F3/F4 and F8 remain
+available. The Windows evaluation ZIP includes a local Python runtime; a source
+checkout uses the installed Python described below.
+
+Qualification records distinguish deterministic tests, actual browser play and
+hosted software rendering. Physical Windows/Firefox/TITAN RTX acceptance remains
+with the owner.
+
 ![Relay Moth Forest — historical v4.14 Tin Stream screenshot](milestones/v4.14/Relay_Moth_v414_Tin_Stream.png)
 
 ## Quick start
@@ -98,6 +145,12 @@ The editor supports:
 In Quiet Nest, SELECT targets the transparent moon/star pattern `nest:swirl`; SHOW SUPPRESSED → SELECT → RESTORE brings it back after suppression. Objectives use OBJECT with HIDE VISUAL / SHOW VISUAL and are not deleted or copied.
 
 See [Editor](docs/EDITOR.md).
+
+**F8** exports a 640×360 room-background PNG and a matching JSON sidecar,
+including persistent decoration and the current objective, robot, gate and bridge
+state. It works while the editor is open and flushes pending edits before capture.
+See [Raster export](docs/RASTER_EXPORT.md) for the included layers and snapshot
+behavior.
 
 ## Data authority
 

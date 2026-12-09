@@ -1,0 +1,83 @@
+name: Living 002 combined art and floor admission
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '*.js'
+      - '*.json'
+      - assets/**
+      - tools/perf005_floor_snapshot_matrix.py
+      - tools/perf005_floor_snapshot_diagnostic.py
+      - tests/current/static_terrain_browser_415.js
+      - .github/workflows/living-002-combined-floor.yml
+  push:
+    branches: [renaissance/living-002-combined-cache-review]
+    paths:
+      - .github/workflows/living-002-combined-floor.yml
+      - tools/perf005_floor_snapshot_diagnostic.py
+      - tools/perf005_floor_snapshot_matrix.py
+      - game.js
+      - relay_moth_maps.json
+      - assets/**
+      - tests/current/static_terrain_browser_415.js
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-combined-floor-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+jobs:
+  frozen-floor-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 640, height: 360}
+          - {width: 997, height: 563}
+          - {width: 1280, height: 720}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 8c96037297b322bd1bd9798701a6e92b2912920f
+          path: predecessor
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+      - name: Record historical system Chromium binary
+        run: /usr/bin/chromium --version
+      - name: Authenticate immutable predecessor
+        run: |
+          test "$(git -C predecessor rev-parse HEAD)" = "8c96037297b322bd1bd9798701a6e92b2912920f"
+          python predecessor/tools/source_manifest.py --root predecessor --check
+      - name: Authenticate original reference on matched Mesa native contract
+        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root predecessor --original-only --angle gl-egl --native-bootstrap --chromium /usr/bin/chromium --expected-browser 158.0.8127.0 --out "${{ runner.temp }}/floor-mesa/original-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
+      - name: Qualify production floor cache with identical browser and backend
+        if: always()
+        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root candidate --production --angle gl-egl --native-bootstrap --chromium /usr/bin/chromium --expected-browser 158.0.8127.0 --out "${{ runner.temp }}/floor-mesa/production-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
+      - name: Preserve original source and oracle
+        if: always()
+        run: |
+          git -C predecessor diff --exit-code
+          python predecessor/tools/source_manifest.py --root predecessor --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-combined-floor-${{ matrix.width }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/floor-mesa
+          if-no-files-found: error
+          retention-days: 30

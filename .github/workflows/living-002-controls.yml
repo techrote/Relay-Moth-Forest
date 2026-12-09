@@ -1,0 +1,77 @@
+name: Living 002 natural movement controls
+on:
+  push:
+    branches: [renaissance/living-002-gameplay-recovered, renaissance/living-mechanical-forest-002]
+    paths:
+      - tests/current/forest_control_browser.py
+      - .github/workflows/living-002-controls.yml
+      - game.js
+      - forest_profiler.js
+      - surfacefx.js
+      - relay_moth_maps.json
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Exact candidate commit; defaults to current main or the declared c939 specialist baseline
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: living-002-natural-controls-${{ github.sha }}-${{ inputs.source_ref }}
+  cancel-in-progress: false
+jobs:
+  natural-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.source_ref || (github.ref_name == 'renaissance/living-002-gameplay-recovered' && 'c939faab082502f5e992563f8d5516b85d4cf92e') || github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify exact candidate and recorder authority
+        run: |
+          python candidate/tools/source_manifest.py --root candidate --check
+          node candidate/tests/current/forest_profiler_regression.js
+          python -m py_compile harness/tests/current/forest_control_browser.py
+      - name: Install genuine browser and software rendering dependencies
+        run: |
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          sudo apt-get install -y --no-install-recommends xvfb libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+      - name: Observe ordinary Chromium movement on untouched RAF
+        if: matrix.browser == 'chromium'
+        run: python -u harness/tests/current/forest_control_browser.py --root candidate --out "${{ runner.temp }}/controls/chromium" --browser chromium
+      - name: Observe ordinary Firefox movement on untouched RAF
+        if: matrix.browser == 'firefox'
+        run: xvfb-run -a python -u harness/tests/current/forest_control_browser.py --root candidate --out "${{ runner.temp }}/controls/firefox" --browser firefox
+      - name: Preserve source identity after the control cohort
+        if: always()
+        run: python candidate/tools/source_manifest.py --root candidate --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-natural-controls-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/controls
+          if-no-files-found: error
+          retention-days: 30

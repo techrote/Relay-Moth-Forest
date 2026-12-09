@@ -1,0 +1,322 @@
+{
+  "schema": "relay-moth-native-life-evidence/v1",
+  "qualification": "Production Room simulation; no browser or GPU claim",
+  "node": "v24.22.3",
+  "sourceHashes": {
+    "game.js": "fc1dac552242f5ec498b2144da42cc34b04d19c8ce6d821fba087a05eddc11c9",
+    "forest_life.js": "1bf7893d7b319ee6a838ca0e6284cb175b082e717f54fd073be990714ea2c210",
+    "relay_moth_story.json": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
+    "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385"
+  },
+  "results": [
+    {
+      "room": "lantern_nurseries",
+      "residents": 3,
+      "wildlife": 2,
+      "moths": 6,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 4,
+      "maxInteractions": 0,
+      "maxStuck": 0,
+      "clearQueries": 8031,
+      "decisions": 874,
+      "tasks": {
+        "resident_thimble": [
+          "rest",
+          "travel",
+          "inspect",
+          "investigate",
+          "tend"
+        ],
+        "resident_bobbin": [
+          "rest",
+          "repair",
+          "investigate",
+          "maintain"
+        ],
+        "resident_wick": [
+          "rest",
+          "illuminate",
+          "travel",
+          "investigate"
+        ]
+      }
+    },
+    {
+      "room": "signal_gardens",
+      "residents": 3,
+      "wildlife": 3,
+      "moths": 5,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 4,
+      "maxInteractions": 0,
+      "maxStuck": 1.2,
+      "clearQueries": 15906,
+      "decisions": 891,
+      "tasks": {
+        "resident_click": [
+          "rest",
+          "travel",
+          "observe",
+          "investigate"
+        ],
+        "resident_echo": [
+          "rest",
+          "travel",
+          "illuminate",
+          "investigate"
+        ],
+        "resident_spool": [
+          "rest",
+          "travel",
+          "forage",
+          "offer",
+          "investigate"
+        ]
+      }
+    },
+    {
+      "room": "copperwater_mills",
+      "residents": 3,
+      "wildlife": 3,
+      "moths": 5,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 3,
+      "maxInteractions": 0,
+      "maxStuck": 1.2,
+      "clearQueries": 9127,
+      "decisions": 879,
+      "tasks": {
+        "resident_ratchet": [
+          "rest",
+          "travel",
+          "repair",
+          "investigate",
+          "maintain"
+        ],
+        "resident_dipper": [
+          "rest",
+          "travel",
+          "inspect",
+          "investigate",
+          "tend"
+        ],
+        "resident_tock": [
+          "rest",
+          "travel",
+          "forage",
+          "offer",
+          "investigate"
+        ]
+      }
+    },
+    {
+      "room": "mycelial_observatory",
+      "residents": 3,
+      "wildlife": 0,
+      "moths": 10,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 4,
+      "maxInteractions": 0,
+      "maxStuck": 0.067,
+      "clearQueries": 6616,
+      "decisions": 880,
+      "tasks": {
+        "resident_parallax": [
+          "rest",
+          "travel",
+          "observe",
+          "investigate"
+        ],
+        "resident_dot": [
+          "rest",
+          "inspect",
+          "investigate",
+          "tend"
+        ],
+        "resident_lumen": [
+          "rest",
+          "illuminate",
+          "travel",
+          "investigate"
+        ]
+      }
+    },
+    {
+      "room": "sleeping_automata",
+      "residents": 4,
+      "wildlife": 3,
+      "moths": 5,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 2,
+      "maxInteractions": 1,
+      "maxStuck": 0,
+      "clearQueries": 10156,
+      "decisions": 1169,
+      "tasks": {
+        "resident_doze": [
+          "rest",
+          "sleep",
+          "investigate",
+          "travel",
+          "guard",
+          "social"
+        ],
+        "resident_snooze": [
+          "rest",
+          "sleep",
+          "investigate",
+          "travel",
+          "guard",
+          "social"
+        ],
+        "resident_patch": [
+          "rest",
+          "travel",
+          "repair",
+          "investigate",
+          "maintain"
+        ],
+        "resident_lull": [
+          "rest",
+          "travel",
+          "illuminate",
+          "investigate"
+        ]
+      }
+    },
+    {
+      "room": "moonlit_reservoir",
+      "residents": 3,
+      "wildlife": 2,
+      "moths": 10,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 3,
+      "maxInteractions": 0,
+      "maxStuck": 0,
+      "clearQueries": 9893,
+      "decisions": 879,
+      "tasks": {
+        "resident_buoy": [
+          "rest",
+          "repair",
+          "investigate",
+          "maintain"
+        ],
+        "resident_reflection": [
+          "rest",
+          "illuminate",
+          "travel",
+          "investigate"
+        ],
+        "resident_reed": [
+          "rest",
+          "observe",
+          "travel",
+          "investigate"
+        ]
+      }
+    },
+    {
+      "room": "relay_cathedral",
+      "residents": 4,
+      "wildlife": 0,
+      "moths": 8,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 5,
+      "maxInteractions": 1,
+      "maxStuck": 0,
+      "clearQueries": 9841,
+      "decisions": 1160,
+      "tasks": {
+        "resident_cant": [
+          "rest",
+          "travel",
+          "illuminate",
+          "investigate"
+        ],
+        "resident_counter": [
+          "rest",
+          "travel",
+          "illuminate",
+          "investigate"
+        ],
+        "resident_keystone": [
+          "rest",
+          "travel",
+          "repair",
+          "investigate",
+          "maintain",
+          "social"
+        ],
+        "resident_little_bell": [
+          "rest",
+          "sleep",
+          "investigate",
+          "travel",
+          "guard",
+          "social"
+        ]
+      }
+    },
+    {
+      "room": "forest_heart",
+      "residents": 4,
+      "wildlife": 4,
+      "moths": 12,
+      "seconds": 120,
+      "groundViolations": 0,
+      "hiddenFrames": 0,
+      "maxSignals": 5,
+      "maxInteractions": 1,
+      "maxStuck": 1.183,
+      "clearQueries": 13180,
+      "decisions": 1191,
+      "tasks": {
+        "resident_mender": [
+          "rest",
+          "travel",
+          "repair",
+          "investigate",
+          "maintain",
+          "social"
+        ],
+        "resident_keeper": [
+          "rest",
+          "travel",
+          "inspect",
+          "investigate",
+          "tend"
+        ],
+        "resident_listener": [
+          "rest",
+          "observe",
+          "travel",
+          "investigate"
+        ],
+        "resident_button": [
+          "rest",
+          "travel",
+          "forage",
+          "offer",
+          "investigate",
+          "social"
+        ]
+      }
+    }
+  ]
+}

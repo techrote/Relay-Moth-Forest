@@ -1,0 +1,51 @@
+'use strict';
+const assert=require('node:assert/strict');
+const{Recorder,Ring,stats,observeRoomEntry,observeStaticRefresh,RECORD_CAP,EVENT_CAP}=require('../../forest_profiler.js');
+let t=0;const game={room:{key:'quiet_nest'},graphics:{resolutionScale:1},renderer:{nativeW:1920,nativeH:1080,frameWork:{drawCalls:9,submittedVertices:54,uploadBytes:200}}};
+const p=new Recorder(game,()=>t);assert.equal(p.beginFrame(0,.016),false);assert.equal(game.renderer.profileWorkEnabled,undefined);
+p.start();assert.equal(game.renderer.profileWorkEnabled,true);
+function frame(raf,applied,update,render){p.beginFrame(raf,.05);p.simulationStep(applied);t+=update;p.updated();t+=render;p.endFrame();}
+frame(100,.016,2,3);frame(1100,.05,4,6);let r=p.report();
+assert.equal(r.summary.frameIntervalMs.median,1000);assert.equal(r.totalSimulationSeconds,.066);assert.equal(r.summary.updateCpuMs.median,3);assert.equal(r.summary.renderSubmissionCpuMs.median,4.5);assert.equal(r.totalFrames,2);assert.equal(r.samples[1][5],9);
+p.beginFrame(1200,.05);t+=2;p.updated();t+=3;p.endFrame();assert.equal(p.report().samples[2][4],0);
+p.visibility(true);assert.equal(p.beginFrame(9999,.05),false);p.visibility(false);frame(15000,.05,1,1);assert.equal(p.report().samples.at(-1)[1],0);assert.equal(p.report().summary.frameIntervalMs.count,2);
+const immutable=JSON.stringify(game.graphics);p.stop();assert.equal(game.renderer.profileWorkEnabled,false);assert.equal(JSON.stringify(game.graphics),immutable);assert.equal(p.beginFrame(15016,.016),false);
+p.showHud(true);assert.equal(game.renderer.profileWorkEnabled,true);p.showHud(false);
+const ring=new Ring(3);for(let i=0;i<5;i++)ring.push([i,i*10]);assert.deepEqual(ring.rows().map(x=>x[0]),[2,3,4]);assert.equal(ring.total,5);
+p.start();for(let i=0;i<RECORD_CAP+2;i++)frame(i*20,.02,0,0);for(let i=0;i<EVENT_CAP+3;i++)p.mark('bounded',{i});r=p.report();
+assert.equal(r.sampleScope.retained,RECORD_CAP);assert.equal(r.sampleScope.droppedOldest,2);assert.equal(r.totalFrames,RECORD_CAP+2);assert.equal(r.events.length,EVENT_CAP);assert.ok(r.droppedOldestEvents>0);assert.equal(r.samples[0][0],40);assert.equal(stats([1,5,2,3,4]).median,3);
+p.beginFrame(Infinity,.05);assert.equal(p.frame,null);p.broken=()=>{throw Error('injected observer failure');};assert.equal(p.guard('broken'),false);assert.equal(p.active,false);assert.equal(game.renderer.profileWorkEnabled,false);assert.equal(game.room.key,'quiet_nest');assert.equal(JSON.stringify(game.graphics),immutable);
+let entered=0;const travel={room:{key:'before'},renderer:{},enterRoom(key){entered++;this.room={key};return 'entered '+key;}};
+let clockThrows=false;const observer=new Recorder(travel,()=>{if(clockThrows)throw Error('injected clock failure');return 10;});
+observeRoomEntry(travel,observer);observer.start();clockThrows=true;
+assert.equal(travel.enterRoom('after'),'entered after');assert.equal(entered,1);assert.equal(travel.room.key,'after');assert.equal(observer.active,false);
+clockThrows=false;observer.start();travel.enterRoom('again');assert.equal(entered,2);assert.equal(observer.report().events.filter(e=>e.kind==='room-entry').length,1);
+const authorityError=new Error('authoritative transition refused');const refusing={room:{key:'old'},renderer:{},enterRoom(){throw authorityError;}};
+const failedObserver=new Recorder(refusing,()=>{throw Error('observer also failed');});failedObserver.recording=true;observeRoomEntry(refusing,failedObserver);
+assert.throws(()=>refusing.enterRoom('new'),e=>e===authorityError);assert.equal(refusing.room.key,'old');
+// Observe the production refresh call without taking event or renderer authority.
+let refreshClock=0,refreshCalls=0,failRefresh=false,failObserver=false;
+const refreshFailure=new Error('original GL validation failed');
+const refreshGame={room:{key:'copperwater_mills'},graphics:{referenceRendering:false},renderer:{nativeW:1280,nativeH:720},
+  refreshEditorStatic(options){assert.equal(this,refreshGame);refreshCalls++;refreshClock+=11;
+    this.staticRefreshStats={mode:'full',reason:failRefresh?'refresh-failed':'forced',uploadCalls:3,uploadBytes:11059200,colorSyncReads:19,readbackPixels:19,floorReplayCells:0,floorSnapshotHits:1,
+      floorSnapshot:{enabled:true,entries:failRefresh?0:1,bytes:failRefresh?0:3686400,maxBytes:33177600}};
+    if(failRefresh)throw refreshFailure;return options;
+  }};
+const refreshObserver=new Recorder(refreshGame,()=>{if(failObserver)throw Error('optional refresh clock failed');return refreshClock;});
+observeStaticRefresh(refreshGame,refreshObserver);
+const options={force:true};assert.equal(refreshGame.refreshEditorStatic(options),options);assert.equal(refreshCalls,1);assert.equal(refreshObserver.events.length,0);
+refreshObserver.start();assert.equal(refreshGame.refreshEditorStatic(options),options);assert.equal(refreshCalls,2);
+let refreshEvent=refreshObserver.events.filter(e=>e.kind==='static-refresh').at(-1);assert.equal(refreshEvent.detail.synchronousMs,11);assert.equal(refreshEvent.detail.completed,true);
+assert.equal(refreshEvent.detail.work.floorSnapshotHits,1);assert.equal(refreshEvent.detail.work.colorSyncReads,19);assert.equal(refreshEvent.detail.retainedFloor.bytes,3686400);
+const measuredState=JSON.stringify(refreshGame.staticRefreshStats);refreshObserver.report();assert.equal(JSON.stringify(refreshGame.staticRefreshStats),measuredState);
+failRefresh=true;assert.throws(()=>refreshGame.refreshEditorStatic(options),e=>e===refreshFailure);assert.equal(refreshCalls,3);
+refreshEvent=refreshObserver.events.filter(e=>e.kind==='static-refresh').at(-1);assert.equal(refreshEvent.detail.completed,false);assert.equal(refreshEvent.detail.reason,'refresh-failed');assert.equal(refreshEvent.detail.retainedFloor.bytes,0);
+failObserver=true;assert.throws(()=>refreshGame.refreshEditorStatic(options),e=>e===refreshFailure);assert.equal(refreshCalls,4);assert.equal(refreshObserver.active,false);
+failRefresh=false;assert.equal(refreshGame.refreshEditorStatic(options),options);assert.equal(refreshCalls,5);
+failObserver=false;refreshObserver.start();refreshObserver.endStaticRefresh=()=>{throw Error('optional end observer failed');};
+assert.equal(refreshGame.refreshEditorStatic(options),options);assert.equal(refreshCalls,6);assert.equal(refreshObserver.active,false);
+assert.equal(refreshGame.graphics.referenceRendering,false);
+global.document={hidden:true};const background=new Recorder(game);background.start();assert.equal(background.beginFrame(1,.05),false);assert.equal(game.renderer.profileWorkEnabled,false);delete global.document;
+game.isModal=()=>true;assert.equal(p.scene().modal,true);
+console.log('FOREST OWNER PROFILER PASS: cadence/CPU/simulation separation, pause/visibility, bounded capture, room/static-refresh authority and optional-clock failure isolation');

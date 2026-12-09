@@ -129,6 +129,9 @@ function fixture(){
   g.art={img:{src:'color.png',width:64,height:64},normalImg:{src:'normal.png',width:64,height:64},specImg:{src:'spec.png',width:64,height:64},regions:{},meta:{},roles:{},worldScale:.18,tintCache:new Map(),normalTransformCache:new Map(),normalTransformGeneration:0,trimTintCache(){}};
   for(const name of ['region','regionMeta','worldSize'])g.art[name]=production.HDArtSheet.prototype[name];
   g.luts={data:{test:['#123456']},elementChannel:new Map([['ground','ground']]),signature:()=> 'unchanged-theme',hex:()=> '#123456'};
+  // Preserve the original primitive/no-retained-floor contract as an explicit
+  // reference control; the separately named cache fixture admits reuse/repair.
+  g.graphics={referenceRendering:true};
   g.painter=new production.StaticPainter(g.art,g.luts);g.updateUI=()=>{g.uiCalls++};
   return g;
 }
@@ -136,6 +139,7 @@ function released(g,from=0){
   for(const canvas of allocations.slice(from))assert(canvas.width===1&&canvas.height===1,'every transient canvas backing must be released');
   assert.strictEqual(g.painter.lastMaterialMaps,null);assert.strictEqual(g.painter.materialNormalCtx,null);assert.strictEqual(g.painter.materialSpecCtx,null);
   assert(!g.currentStatic,'full-size CPU color backing must not be retained');
+  assert.strictEqual(g.painter.floorSnapshotDiagnostics().bytes,0,'reference painter cannot retain a floor snapshot');
   assert.strictEqual(g.renderer.gl.flip,false,'pixel unpack state must be restored');
   assert.strictEqual(g.renderer.gl.skipPixels,0,'pixel unpack column crop must be restored');assert.strictEqual(g.renderer.gl.skipRows,0,'pixel unpack row crop must be restored');
 }

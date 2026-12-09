@@ -1,0 +1,26 @@
+{
+  "schema": "relay-moth-preservation/v1",
+  "donor_commit": "789488e672c9bce6980adb4c856e0d0c264a8abb",
+  "maps": {
+    "quiet_nest": "efb90816b5d855c4912d2cc359a15c1ad9c87b1fde8b62f4256ab4cca93f866f",
+    "lantern_lane": "8ceff6fec15fb2f2b992a6a567258d6f4d77ec1073232c54ee3769ad59bd4ed8",
+    "tin_stream": "4dfefd63eca0a16273dd23dd7978a43e8da3aa7f656f1790d4fc9eea18d2269c",
+    "fern_hollow": "3474be529c250e2dec0ba8374b238008e6d3a2ebbe9bfa15be7067d2b104fc7f",
+    "home_loop": "5dd2a3f26baa6219baad2200104b605e862d464ba300b33afea617eff9cac89f",
+    "whisper_orchard": "016f2cbc43095456446fc2b4fb757a86c43c41f24b8cd3fc07462713388bad3a",
+    "star_battery": "0849bebb394d0213bad2428fc151bfbe9d59bac243350ffc9cbd752f5ffa529f",
+    "dawn_tree": "3db33d38f13ef26253ede7457b25eb443e231eb4566568c812d1593f0a1e8db5",
+    "morning_garden": "b24c007a80bb6565b5dc7c642f3a073caf044001b507e94e398860cb2807ac49"
+  },
+  "story": {
+    "quiet_nest": "74ea9d3fb7627c5fbc1e1f8f62cfab5654e85aed27195430033663ade6110343",
+    "lantern_lane": "c3230088ac37a017cda5b8e074aeb384462c426f00be58ffabaad138ab13c5ab",
+    "tin_stream": "77394c0fb9b73c8d99cb51d9f7cbb42761229cf70d2f4a52bd654950c376ec7c",
+    "fern_hollow": "ebd420b47391a00807499172c5d7f6e33764ea63d4f8021c7155f3f09a0aa5fc",
+    "home_loop": "d0448a959b9bb3dbf24cf04aa9fe659b369d8b3fc2b62bc7f37e1dbbe4e69ab3",
+    "whisper_orchard": "9d2dec4b2f56aef3524f3244b8e7028cf1b774aa0fd801f7d2658ba757c8312b",
+    "star_battery": "bc89a7d1fd428fd151688080f23b81c40ae4972eb4d171a42721d4149625c09c",
+    "dawn_tree": "96f4caaac8f344281417728222ec772caf40df2ba680e6a1eb88fd3559884336",
+    "morning_garden": "e82d7bf83a588815794439b1b176bfcf93fe877036800072d5a72b59b117a670"
+  }
+}

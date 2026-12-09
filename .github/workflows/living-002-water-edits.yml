@@ -1,0 +1,45 @@
+name: Living 002 incremental water coverage qualification
+on:
+  push:
+    branches: [renaissance/living-002-performance-recovered, renaissance/living-mechanical-forest-002]
+    paths:
+      - surfacefx.js
+      - game.js
+      - editor.js
+      - relay_moth_maps.json
+      - tools/forest_water_bounds_edits.py
+      - .github/workflows/living-002-water-edits.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-water-edits-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  incremental-water:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned real browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise actual F2 water changes bridge reset and optional-index failure
+        run: python -u tools/forest_water_bounds_edits.py --out "${{ runner.temp }}/water-edits/edits.json"
+      - name: Preserve all source bytes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-water-edits-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/water-edits
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,288 @@
+{
+  "schema": "relay-moth-combined-map-compatibility/v1",
+  "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+  "scope": "Exact source data compatibility; not browser play or visual acceptance.",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "17 existing room identities and order",
+      "status": "PASS"
+    },
+    {
+      "check": "quiet_nest: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "quiet_nest: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "quiet_nest: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "quiet_nest: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "lantern_lane: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "lantern_lane: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "lantern_lane: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "lantern_lane: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "tin_stream: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "tin_stream: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "tin_stream: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "tin_stream: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "fern_hollow: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "fern_hollow: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "fern_hollow: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "fern_hollow: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "home_loop: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "home_loop: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "home_loop: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "home_loop: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "whisper_orchard: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "whisper_orchard: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "whisper_orchard: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "whisper_orchard: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "star_battery: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "star_battery: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "star_battery: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "star_battery: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "dawn_tree: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "dawn_tree: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "dawn_tree: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "dawn_tree: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "morning_garden: raw room value bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "morning_garden: decoded room payload",
+      "status": "PASS"
+    },
+    {
+      "check": "morning_garden: raw objective array bytes",
+      "status": "PASS"
+    },
+    {
+      "check": "morning_garden: decoded objective array",
+      "status": "PASS"
+    },
+    {
+      "check": "Reservoir: only optional gauge object and matching decor move",
+      "status": "PASS"
+    },
+    {
+      "check": "Heart: only cradle scale and three existing decor transforms",
+      "status": "PASS"
+    },
+    {
+      "check": "Isolated gameplay map: exact baseline bytes except Reservoir",
+      "status": "PASS"
+    },
+    {
+      "check": "Isolated art map: exact baseline bytes except Heart",
+      "status": "PASS"
+    },
+    {
+      "check": "Combined full file: exact baseline bytes plus two authenticated room values",
+      "status": "PASS"
+    },
+    {
+      "check": "Combined decoded file: gameplay map plus qualified Heart only",
+      "status": "PASS"
+    },
+    {
+      "check": "quiet_nest: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "lantern_lane: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "tin_stream: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "fern_hollow: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "home_loop: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "whisper_orchard: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "star_battery: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "dawn_tree: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "morning_garden: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "lantern_nurseries: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "signal_gardens: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "copperwater_mills: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "mycelial_observatory: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "sleeping_automata: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "moonlit_reservoir: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "relay_cathedral: exact raw room bytes versus gameplay checkpoint",
+      "status": "PASS"
+    }
+  ],
+  "check_count": 59,
+  "original_room_count": 9,
+  "only_changed_rooms": [
+    "moonlit_reservoir",
+    "forest_heart"
+  ],
+  "sources": {
+    "baseline-maps": {
+      "path": "/workspace/scratch/c0f388b074a9/relay-moth-forest/relay_moth_maps.json",
+      "sha256": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
+      "git_blob": "a96af9a00da773ae76ebe42fd7fe51cf8d073f89",
+      "bytes": 843858
+    },
+    "gameplay-maps": {
+      "path": "/dev/shm/rmf002-art-evidence/gameplay-366d-maps.json",
+      "sha256": "e93e133dd273c02122a3809890a62bc996cf25175ed0741e345bc7854a87231e",
+      "git_blob": "db662a4763137ce4d932c70229d6c18bb31058bd",
+      "bytes": 843857
+    },
+    "art-maps": {
+      "path": "/dev/shm/rmf002-art-evidence/art-f557-maps.json",
+      "sha256": "1c40f41121d11471f49d611c8a8a5417f814fc9a9c687b2c1158e4d402384595",
+      "git_blob": "f328aa43b0f206a7988c8dc828f7deb76780f75e",
+      "bytes": 843860
+    },
+    "combined-maps": {
+      "path": "/tmp/rmf002-integrated-check/relay_moth_maps.json",
+      "sha256": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+      "git_blob": "a017c474a5378626e12cad94e3943f947b37246b",
+      "bytes": 843859
+    },
+    "baseline-story": {
+      "path": "/workspace/scratch/c0f388b074a9/relay-moth-forest/relay_moth_story.json",
+      "sha256": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
+      "git_blob": "d8920aeea6a731bc3d26b5cae7c62528b335e45b",
+      "bytes": 37208
+    },
+    "combined-story": {
+      "path": "/tmp/rmf002-integrated-check/relay_moth_story.json",
+      "sha256": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+      "git_blob": "8dc70992d477f86bfcdb53f514953e0b5385b173",
+      "bytes": 41783
+    }
+  }
+}

@@ -5,7 +5,7 @@ from PIL import Image, ImageStat
 ROOT=Path(__file__).resolve().parents[2]
 hd=json.loads((ROOT/'hd_remake_atlas.json').read_text())
 assert hd['schema']=='relay-moth-hd-atlas/v4.14'
-assert hd.get('specular_image')=='assets/sprite_specularmap.png'
+assert hd.get('specular_image') in {'assets/sprite_specularmap.png','assets/forest_sprite_specularmap.png'}
 color=Image.open(ROOT/hd['image']).convert('RGBA'); bump=Image.open(ROOT/hd['bump_image']).convert('RGBA'); spec=Image.open(ROOT/hd['specular_image']).convert('RGBA')
 assert color.size==bump.size==spec.size==tuple(hd['source_size'])
 roles=hd['roles']; names=set()

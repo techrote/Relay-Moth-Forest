@@ -1,0 +1,64 @@
+name: Living 002 owner refresh observer
+on:
+  push:
+    branches: [renaissance/living-002-owner-refresh]
+    paths:
+      - forest_profiler.js
+      - tests/current/forest_profiler_regression.js
+      - tests/current/forest_profiler_browser.py
+      - .github/workflows/living-002-owner-refresh.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-owner-refresh-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  owner-refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify source and observer authority
+        run: |
+          python tools/source_manifest.py --check
+          node tests/current/forest_profiler_regression.js
+          python -m py_compile tests/current/forest_profiler_browser.py
+      - name: Install genuine browser and Mesa dependencies
+        run: |
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          sudo apt-get install -y --no-install-recommends xvfb libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+      - name: Ordinary Chromium timing and resolution round trip
+        if: matrix.browser == 'chromium'
+        run: python -u tests/current/forest_profiler_browser.py --out "${{ runner.temp }}/owner-refresh/chromium"
+      - name: Ordinary Firefox controls, export and timing round trip
+        if: matrix.browser == 'firefox'
+        run: xvfb-run -a python -u tests/current/forest_firefox_probe.py --out "${{ runner.temp }}/owner-refresh/firefox"
+      - name: Verify source remains unchanged
+        if: always()
+        run: python tools/source_manifest.py --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-owner-refresh-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/owner-refresh
+          if-no-files-found: error
+          retention-days: 30

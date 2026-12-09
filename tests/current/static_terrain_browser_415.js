@@ -9,14 +9,39 @@
   const textureKeys=['bgTex','bgNormalTex','bgSpecTex'];
   const check=(ok,label)=>{if(!ok)throw Error('PERF-004 '+label)};
   const release=c=>{if(c){c.width=1;c.height=1}};
+  // Appearance preservation is tied to the actual shipped room identities,
+  // never a mutable story count or room order. The campaign preservation test
+  // independently checks these nine original map payloads against PR #39.
+  const HISTORICAL_ROOM_KEYS=Object.freeze(['quiet_nest','lantern_lane','tin_stream','fern_hollow','home_loop','whisper_orchard','star_battery','dawn_tree','morning_garden']);
+  const EXPANSION_ROOM_KEYS=Object.freeze(['lantern_nurseries','signal_gardens','copperwater_mills','mycelial_observatory','sleeping_automata','moonlit_reservoir','relay_cathedral','forest_heart']);
+  const compatibilityCohort=key=>HISTORICAL_ROOM_KEYS.includes(key)?'historical':EXPANSION_ROOM_KEYS.includes(key)?'expansion':null;
+  function assertCompatibilityRooms(keys){
+    for(const key of keys)check(compatibilityCohort(key),'unknown room identity in default-context qualification: '+key);
+    const expected=[...HISTORICAL_ROOM_KEYS,...EXPANSION_ROOM_KEYS];
+    check(keys.length===expected.length&&new Set(keys).size===keys.length&&expected.every(key=>keys.includes(key)),
+      'default-context qualification requires the fixed nine historical and eight expansion room identities');
+  }
+  function defaultPolicyQualification(entry){
+    const cohort=compatibilityCohort(entry?.room),samples=[entry?.defaultCompatibility,entry?.coldDefaultCompatibility];
+    const complete=samples.every(sample=>typeof sample?.qualified==='boolean'&&Number.isFinite(sample?.textures?.color?.max)&&
+      Array.isArray(sample?.textures?.color?.channelBytes)&&sample.textures.color.channelBytes.length===4&&
+      Array.isArray(sample?.textures?.color?.channelMax)&&sample.textures.color.channelMax.length===4);
+    const alphaMaterialExact=complete&&samples.every(sample=>sample.textures.color.channelBytes[3]===0&&
+      sample.textures.normal?.bytes===0&&sample.textures.specular?.bytes===0);
+    const withinHistoricalRgbBound=complete&&samples.every(sample=>sample.textures.color.channelMax.slice(0,3).every(delta=>delta<=1));
+    return{cohort:cohort||'unknown',rgbBoundEnforced:cohort==='historical',rgbQuantizationLimit:cohort==='historical'?1:null,
+      rgbDiagnosticOnly:cohort==='expansion',alphaMaterialExact,withinHistoricalRgbBound,
+      accepted:!!cohort&&alphaMaterialExact&&(cohort==='expansion'||withinHistoricalRgbBound&&samples.every(sample=>sample.qualified))};
+  }
+  const defaultPolicyRejected=entry=>!defaultPolicyQualification(entry).accepted;
   let normalBaseline=null,parityMatrix=null;
 
   class StaticParityFailure extends Error{
     constructor(message,diagnostic){super('PERF-004 '+message);this.name='StaticParityFailure';this.diagnostic=diagnostic}
   }
 
-  function collectedParity(label,mode,before,work,beforeSnapshot=null){
-    try{return{textures:parity(label,before,work.subUploads,beforeSnapshot),failure:null}}
+  function collectedParity(label,mode,before,work,beforeSnapshot=null,referenceBuilder=null){
+    try{return{textures:parity(label,before,work.subUploads,beforeSnapshot,referenceBuilder),failure:null}}
     catch(error){
       // Only exact texture/exterior mismatches may continue. Context errors,
       // broken authority, work gates and unrelated exceptions remain fatal.
@@ -80,7 +105,7 @@
     }catch(error){
       if(!collection.report.completed){collection.report.aborted=true;collection.report.abortError=String(error)}
       if(!collection.firstDiagnostic){
-        const legacyDefaultPolicyRejected=(collection.result?.legacyCompatibility||[]).filter(entry=>entry.defaultCompatibility?.qualified===false||entry.coldDefaultCompatibility?.qualified===false);
+        const legacyDefaultPolicyRejected=(collection.result?.legacyCompatibility||[]).filter(defaultPolicyRejected);
         root.__staticRasterDiagnostics={kind:'matrix-aborted',matrix:collection.report,...(legacyDefaultPolicyRejected.length?{legacyDefaultPolicyRejected}:{})};
       }
       root.__staticRasterDiagnostics.matrixResult=collection.result;
@@ -858,8 +883,8 @@
     return results;
   }
 
-  function parity(label,before=null,uploads=[],beforeSnapshot=null){
-    const actual=capture(),expected=reference(),result={};let firstFailure=null;
+  function parity(label,before=null,uploads=[],beforeSnapshot=null,referenceBuilder=null){
+    const actual=capture(),expected=reference(referenceBuilder),result={};let firstFailure=null;
     for(let c=0;c<channels.length;c++){
       const diff=differences(actual.maps[c],expected[c],actual.width);result[channels[c]]=diff;
       if(diff.bytes&&!firstFailure)firstFailure=label+' '+channels[c]+' full GPU texture differs: '+JSON.stringify(diff);
@@ -1107,7 +1132,7 @@
     }else if(mode==='noop')check(work.fullBuilds===0&&work.patchBuilds===0&&work.fullUploads.length===0&&work.subUploads.length===0&&work.diagnostics.colorSyncAttempts===0&&work.diagnostics.colorSyncReads===0&&work.diagnostics.readbackPixels===0,label+' unchanged authority did rendering work');
     else check(work.fullBuilds>=1&&channels.every(c=>work.fullUploads.some(u=>u.channel===c)),label+' full fallback did not repair all maps');
     if(options.authority!==false)authority(label);
-    const {textures,failure}=collectedParity(label,mode,before,work,beforeSnapshot);
+    const {textures,failure}=collectedParity(label,mode,before,work,beforeSnapshot,options.referenceBuilder||null);
     if(mode==='patch'){
       work.materialContentsUnchanged=textures.normal.changedOutside===0&&textures.specular.changedOutside===0;
       if(!failure)check(work.materialContentsUnchanged,label+' modified material texture bytes');
@@ -1117,7 +1142,7 @@
     // no subupload footprint; its three complete textures are checked above.
     if(options.materials&&mode==='patch')check(textures.normal.coveredAlphaPixels>0&&textures.specular.coveredAlphaPixels>0,label+' did not actually overlap material pixels');
     const water=options.water!==false&&root.auditWater?root.auditWater.parity(label):null;
-    return completeParityCase({label,...work,textures,water:water?{mode:water.mode,maskMismatch:water.maskMismatch,fieldMismatch:water.fieldMismatch,fieldGpuMismatch:water.fieldGpuMismatch,legacyGpuMismatch:water.legacyGpuMismatch}:null},mode,failure);
+    return completeParityCase({label,...work,textures,...(options.referenceBuilder?{referenceBasis:'independently synchronized frozen full renderer'}:{}),water:water?{mode:water.mode,maskMismatch:water.maskMismatch,fieldMismatch:water.fieldMismatch,fieldGpuMismatch:water.fieldGpuMismatch,legacyGpuMismatch:water.legacyGpuMismatch}:null},mode,failure);
   }
 
   function setNative(width,height){
@@ -1195,6 +1220,8 @@
 
   function legacyCompatibility(sourceMaps){
     const out=[];
+    assertCompatibilityRooms(Object.keys(sourceMaps.rooms||{}));
+    assertCompatibilityRooms(game.storyData.rooms.map(spec=>spec.key));
     const qualify=(qualification,actual,expected)=>{
       const textures={};
       for(let c=0;c<channels.length;c++){
@@ -1217,7 +1244,8 @@
         const coldCurrent=reference(null,{freshCaches:true}),coldLegacy=reference(legacyPolicyBuild,{freshCaches:true});
         const coldIndependentTextures=qualify('cold independent sources under selected color policy',{width,height,maps:coldCurrent},coldLegacy);
         const coldDefaultCompatibility=legacyDefaultDifferences({width,height,maps:coldCurrent},reference(legacyFullBuild,{freshCaches:true}),'cold original default '+game.room.key+' '+width+'x'+height,true);
-        out.push({room:game.room.key,native:[width,height],colorPolicy:StaticPainter.COLOR_POLICY,textures,coldIndependentTextures,defaultCompatibility,coldDefaultCompatibility,normalSources:assertNormalSources('legacy compatibility references')});
+        const entry={room:game.room.key,native:[width,height],colorPolicy:StaticPainter.COLOR_POLICY,textures,coldIndependentTextures,defaultCompatibility,coldDefaultCompatibility,normalSources:assertNormalSources('legacy compatibility references')};
+        entry.defaultPolicyQualification=defaultPolicyQualification(entry);out.push(entry);
       }
     }
     return out;
@@ -1336,6 +1364,33 @@
     return out;
   }
 
+  function expansionNaturalCases(sourceMaps){
+    const width=997,height=563,roomKey='lantern_nurseries',e=rmfEditor;
+    if(e.transaction)e.cancelTransaction();e.clearPendingInvalidation();e.resetPointerState();
+    game.maps=structuredClone(sourceMaps);game.state.completed=new Set(['pip']);game.graphics={...game.graphics,waterQuality:3};
+    game.rooms=game.storyData.rooms.map((spec,index)=>new Room(index,spec,game.maps));e.history=new Map();setNative(width,height);
+    const index=game.storyData.rooms.findIndex(spec=>spec.key===roomKey);check(index>=0,'fractional Nursery fixture is missing');
+    captureNormalBaseline(()=>game.enterRoom(index,null));document.querySelector('#storyModal')?.classList.add('hidden');e.toggle(true);
+    // These are the actual cells behind the matched-backend default-policy
+    // discriminator, not relocated/retinted scenery. Readback Y is bottom-up.
+    const probes=[{tile:[1,8],pixel:[44,352],before:'path',kind:'water'},{tile:[5,5],pixel:[133,423],before:'ground',kind:'path'}];
+    const original=JSON.stringify(e.rawRoom()),cases=[];
+    for(const probe of probes){
+      const [x,y]=probe.tile,key=x+','+y,room=game.room;
+      check(!room.border.has(key)&&!room.walls.has(key)&&!room.water.has(key)&&!room.bridgeCells.has(key)&&
+        !room.blockerStyles[key]&&!room.decorExclusions.has(key)&&!room.largeTrees.some(tree=>tree.tile?.[0]===x&&tree.tile?.[1]===y),
+        'fractional Nursery target has acquired a non-floor dependency '+key);
+      check(room.paths.has(key)===(probe.before==='path'),'fractional Nursery authored floor changed at '+key);
+      const label=roomKey+' '+width+'x'+height+' '+probe.before+' to '+probe.kind+' at '+key;
+      const options={referenceBuilder:legacyPolicyBuild};
+      cases.push({...probe,...measured(label,()=>transaction('living forest '+label,()=>paint(probe.kind,x,y)),'patch',options)});
+      cases.push({...probe,undo:true,...measured(label+' undo',()=>check(e.undoOne(),'fractional Nursery edit had no undo'),'patch',options)});
+      check(JSON.stringify(e.rawRoom())===original,'fractional Nursery undo changed source room data');
+    }
+    return[{room:roomKey,native:[width,height],referenceBasis:'independently synchronized frozen full renderer',
+      diagnosticPixelCoordinates:'WebGL bottom-left',cases}];
+  }
+
   function fallbackCases(sourceMaps){
     setup(640,360,sourceMaps);const e=rmfEditor,out=[];
     const full=(label,mutate,reason=null)=>{const entry=measured(label,()=>{mutate();invalidation()},'full');if(reason)check(entry.diagnostics.reason===reason,label+' used incidental fallback '+entry.diagnostics.reason);out.push(entry)};
@@ -1442,13 +1497,23 @@
       rectOwn:Object.prototype.hasOwnProperty.call(r.c,'getBoundingClientRect'),rect:r.c.getBoundingClientRect,choice:e.choice};
     const sourceMaps=structuredClone(root.__json?.['relay_moth_maps.json']||saved.maps);
     try{
-      const result={oracle:'clean full StaticPainter composition with production source canvases; all color/normal/specular GPU bytes; exact equality',colorPolicy:StaticPainter.COLOR_POLICY,nativeCrop:nativeCropCases(),legacyPolicyNegativeControls:legacyPolicyNegativeControls(),legacyCompatibility:legacyCompatibility(sourceMaps),negativeControls:negativeControls(sourceMaps),native:[],naturalRooms:[],fallbacks:[],recovery:[],liveOwnership:[]};
+      // Preserve the original primitive/no-retained-floor contract and every
+      // historical work limit. The separately named native floor matrix
+      // qualifies the cache's additional ownership and capture budget.
+      game.graphics={...game.graphics,referenceRendering:true};
+      game.painter.setFloorSnapshotEnabled?.(false);
+      const result={floorControl:'original-primitives-no-retained-floor',oracle:'clean full StaticPainter composition with production source canvases; all color/normal/specular GPU bytes; exact equality',colorPolicy:StaticPainter.COLOR_POLICY,
+        defaultCompatibilityScope:{schema:'relay-static-default-scope/v1',historicalRooms:[...HISTORICAL_ROOM_KEYS],expansionRooms:[...EXPANSION_ROOM_KEYS],historicalRgbQuantizationLimit:1,expansionRgbDiagnosticOnly:true,alphaAndMaterialsExactForAllRooms:true},
+        nativeCrop:nativeCropCases(),legacyPolicyNegativeControls:legacyPolicyNegativeControls(),legacyCompatibility:legacyCompatibility(sourceMaps),negativeControls:negativeControls(sourceMaps),native:[],naturalRooms:[],fallbacks:[],recovery:[],liveOwnership:[],expansionNaturalRooms:[]};
       return collectParityMatrix(()=>{
         for(const [width,height] of [[640,360],[997,563],[1280,720]])result.native.push(eligibleCases(width,height,sourceMaps));
         result.naturalRooms=naturalCases(sourceMaps);
         result.fallbacks=fallbackCases(sourceMaps);result.recovery=recoveryCases(sourceMaps);result.liveOwnership=ownershipCases(sourceMaps);
-        const legacyRejected=result.legacyCompatibility.filter(entry=>!entry.defaultCompatibility.qualified||!entry.coldDefaultCompatibility.qualified);
+        result.expansionNaturalRooms=expansionNaturalCases(sourceMaps);
+        result.expansionDefaultRgbDiagnostics=result.legacyCompatibility.filter(entry=>compatibilityCohort(entry.room)==='expansion'&&!defaultPolicyQualification(entry).withinHistoricalRgbBound);
+        const legacyRejected=result.legacyCompatibility.filter(defaultPolicyRejected);
         if(legacyRejected.length){root.__staticRasterDiagnostics={...(root.__staticRasterDiagnostics||{}),legacyDefaultPolicyRejected:legacyRejected};check(false,'selected color policy exceeded its explicit default-legacy compatibility bound in '+legacyRejected.length+' room/size cases')}
+        check((game.painter.floorSnapshotDiagnostics?.().bytes||0)===0,'original reference retained a floor snapshot');
         return result;
       },result);
     }finally{
@@ -1460,5 +1525,5 @@
     }
   }
 
-  root.auditStaticTerrain={run,nativeCropCases,legacyCompatibility,negativeControls,eligibleCases,naturalCases,fallbackCases,recoveryCases,ownershipCases,capture,parity,instrument};
+  root.auditStaticTerrain={run,nativeCropCases,legacyCompatibility,negativeControls,eligibleCases,naturalCases,expansionNaturalCases,fallbackCases,recoveryCases,ownershipCases,capture,parity,instrument};
 })(globalThis);

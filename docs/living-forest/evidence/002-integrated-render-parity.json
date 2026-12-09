@@ -1,0 +1,1947 @@
+{
+  "schema": "relay-moth-production-render-work/v1",
+  "status": "passed",
+  "source_commit": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+  "source_dirty": false,
+  "source_sha256": {
+    "surfacefx.js": "0e85b1c93d9b451ab1faf83e9698eaa390f4aa58dd1f1bae241fe6fe4b9e116e",
+    "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+    "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+    "game.js": "e360ea4640833440d413a47ccd0d2579d841ac48fc24c85f22d7231f16d781a5",
+    "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+    "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+    "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+    "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+    "forest_profiler.js": "82e0ea3d1b119a84eaeb328317f5488bbc14fd045bc42ae85b1c7aecf32d6f81",
+    "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+    "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+    "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+    "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+    "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+    "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+    "index.html": "9ca89149e56ebf3c65739fa03450c829339c7abd68285983d3120872f2587efa",
+    "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+    "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a"
+  },
+  "harness_sha256": "bab8fc5318bc0b463f6482363b86fed611b04c710b7793cf17db4cdc53fc2df8",
+  "browser_version": "151.0.7922.34",
+  "ordinaryReferenceControl": true,
+  "hooks_restored": true,
+  "errors": [],
+  "artifact": {
+    "run": 48195182736,
+    "id": 16235325646,
+    "bytes": 44449,
+    "sha256": "001ca875acba117f27c8db264f0fd7e9ea32c6b5a70b84383077f4503c47fa43",
+    "fileBytes": 1521008,
+    "fileSHA256": "fbd22ab19ae1ef865ec6016951994b4ccac3dd89b9c45b1918d3555e01b9b2ee"
+  },
+  "case_count": 68,
+  "all_exact": true,
+  "cases": [
+    {
+      "room": "quiet_nest",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 264.3000000000029
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102.60000000000582
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 78.59999999999127
+        }
+      ]
+    },
+    {
+      "room": "quiet_nest",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 143.6999999999971
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 99.69999999999709
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 80.5
+        }
+      ]
+    },
+    {
+      "room": "lantern_lane",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 127.09999999999127
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 107.59999999999127
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 92.30000000000291
+        }
+      ]
+    },
+    {
+      "room": "lantern_lane",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 124.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102.89999999999418
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 85.69999999999709
+        }
+      ]
+    },
+    {
+      "room": "tin_stream",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 150.8000000000029
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 108
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 90.79999999998836
+        }
+      ]
+    },
+    {
+      "room": "tin_stream",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 132.1999999999971
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 103.39999999999418
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 86.10000000000582
+        }
+      ]
+    },
+    {
+      "room": "fern_hollow",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 137.59999999997672
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 112.60000000000582
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 89.30000000001746
+        }
+      ]
+    },
+    {
+      "room": "fern_hollow",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 126.10000000000582
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 106
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 84.10000000000582
+        }
+      ]
+    },
+    {
+      "room": "home_loop",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 127.80000000001746
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 113.09999999997672
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 81.5
+        }
+      ]
+    },
+    {
+      "room": "home_loop",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 130.09999999997672
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 108.79999999998836
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 90.40000000002328
+        }
+      ]
+    },
+    {
+      "room": "whisper_orchard",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 128.39999999999418
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 108.10000000000582
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 86.5
+        }
+      ]
+    },
+    {
+      "room": "whisper_orchard",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 126.29999999998836
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 84.70000000001164
+        }
+      ]
+    },
+    {
+      "room": "star_battery",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 133.10000000000582
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 117.10000000000582
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 88.10000000000582
+        }
+      ]
+    },
+    {
+      "room": "star_battery",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 117.40000000002328
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 109.89999999999418
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 83.20000000001164
+        }
+      ]
+    },
+    {
+      "room": "dawn_tree",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 131.89999999999418
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 112.20000000001164
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 81.5
+        }
+      ]
+    },
+    {
+      "room": "dawn_tree",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 125.89999999999418
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 104.39999999999418
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 85.80000000001746
+        }
+      ]
+    },
+    {
+      "room": "morning_garden",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 129.90000000002328
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 109
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 99
+        }
+      ]
+    },
+    {
+      "room": "morning_garden",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 116
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 109.60000000000582
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 83.5
+        }
+      ]
+    },
+    {
+      "room": "lantern_nurseries",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 133.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 87.19999999998254
+        }
+      ]
+    },
+    {
+      "room": "lantern_nurseries",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 136.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 108.39999999996508
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 82.10000000003492
+        }
+      ]
+    },
+    {
+      "room": "signal_gardens",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 131.10000000003492
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 103.10000000003492
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 85.70000000001164
+        }
+      ]
+    },
+    {
+      "room": "signal_gardens",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 133.79999999998836
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 112.09999999997672
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 74.19999999995343
+        }
+      ]
+    },
+    {
+      "room": "copperwater_mills",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 130.30000000004657
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102.29999999998836
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 86
+        }
+      ]
+    },
+    {
+      "room": "copperwater_mills",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 125.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 104.30000000004657
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 82.69999999995343
+        }
+      ]
+    },
+    {
+      "room": "mycelial_observatory",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 126.39999999996508
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 106.5
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 86.40000000002328
+        }
+      ]
+    },
+    {
+      "room": "mycelial_observatory",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 128.70000000001164
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 110.19999999995343
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 74.10000000003492
+        }
+      ]
+    },
+    {
+      "room": "sleeping_automata",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 128.29999999998836
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102.79999999998836
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 86.39999999996508
+        }
+      ]
+    },
+    {
+      "room": "sleeping_automata",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 133.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 103.59999999997672
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 83.40000000002328
+        }
+      ]
+    },
+    {
+      "room": "moonlit_reservoir",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 123.70000000001164
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 102.89999999996508
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 84.70000000001164
+        }
+      ]
+    },
+    {
+      "room": "moonlit_reservoir",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 129.79999999998836
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 105.79999999998836
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 82
+        }
+      ]
+    },
+    {
+      "room": "relay_cathedral",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 127
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 103.89999999996508
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 85.90000000002328
+        }
+      ]
+    },
+    {
+      "room": "relay_cathedral",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 129.29999999998836
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 109
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 85.70000000001164
+        }
+      ]
+    },
+    {
+      "room": "forest_heart",
+      "native": [
+        640,
+        360
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 124.09999999997672
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 104.29999999998836
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 83.90000000002328
+        }
+      ]
+    },
+    {
+      "room": "forest_heart",
+      "native": [
+        640,
+        360
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 129.19999999995343
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 105.5
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 78.19999999995343
+        }
+      ]
+    },
+    {
+      "room": "quiet_nest",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 878.3999999999651
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 825.0999999999767
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 620.6000000000349
+        }
+      ]
+    },
+    {
+      "room": "quiet_nest",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 819.3000000000466
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 773.5
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 639
+        }
+      ]
+    },
+    {
+      "room": "lantern_lane",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 916.7000000000116
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 865.2000000000116
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 695.7000000000116
+        }
+      ]
+    },
+    {
+      "room": "lantern_lane",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 878.5999999999767
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 834
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 681.8000000000466
+        }
+      ]
+    },
+    {
+      "room": "tin_stream",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 903.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 866.1999999999534
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 702.8999999999651
+        }
+      ]
+    },
+    {
+      "room": "tin_stream",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 867.8000000000466
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 817.0999999999767
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 645.2000000000116
+        }
+      ]
+    },
+    {
+      "room": "fern_hollow",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 930.7000000000116
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 918.3999999999651
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 693.5999999999767
+        }
+      ]
+    },
+    {
+      "room": "fern_hollow",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 877.1000000000349
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 878.7000000000116
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 647.7999999999884
+        }
+      ]
+    },
+    {
+      "room": "home_loop",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 976.5999999999767
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 937.7999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 622.7000000000698
+        }
+      ]
+    },
+    {
+      "room": "home_loop",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 934.1999999999534
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 897.0999999999767
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 737.0999999999767
+        }
+      ]
+    },
+    {
+      "room": "whisper_orchard",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 913
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 870.0999999999767
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 685.5
+        }
+      ]
+    },
+    {
+      "room": "whisper_orchard",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 870.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 821.5999999999767
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 674.8000000000466
+        }
+      ]
+    },
+    {
+      "room": "star_battery",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 965
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 922.7999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 699.5999999999767
+        }
+      ]
+    },
+    {
+      "room": "star_battery",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 917.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 867.2999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 660.7000000000698
+        }
+      ]
+    },
+    {
+      "room": "dawn_tree",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 935.5999999999767
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 916.5
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 635.9000000000233
+        }
+      ]
+    },
+    {
+      "room": "dawn_tree",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 889
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 850.6999999999534
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 677.9000000000233
+        }
+      ]
+    },
+    {
+      "room": "morning_garden",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 927.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 888.8000000000466
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 809.4000000000233
+        }
+      ]
+    },
+    {
+      "room": "morning_garden",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 944.6999999999534
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 904.4000000000233
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 672.0999999999767
+        }
+      ]
+    },
+    {
+      "room": "lantern_nurseries",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 900.1999999999534
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 864.8000000000466
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 713.8999999999069
+        }
+      ]
+    },
+    {
+      "room": "lantern_nurseries",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 917.8999999999069
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 891
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 666.9000000000233
+        }
+      ]
+    },
+    {
+      "room": "signal_gardens",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 872.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 849.4000000000233
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 663.9000000000233
+        }
+      ]
+    },
+    {
+      "room": "signal_gardens",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 907.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 889.5999999999767
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 584
+        }
+      ]
+    },
+    {
+      "room": "copperwater_mills",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 875.0999999999767
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 849.7999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 715.4000000000233
+        }
+      ]
+    },
+    {
+      "room": "copperwater_mills",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 889.8000000000466
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 881.2999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 667.3000000000466
+        }
+      ]
+    },
+    {
+      "room": "mycelial_observatory",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 884.5999999999767
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 858.7999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 682.3000000000466
+        }
+      ]
+    },
+    {
+      "room": "mycelial_observatory",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 912.7999999999302
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 895.5
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 611.0999999999767
+        }
+      ]
+    },
+    {
+      "room": "sleeping_automata",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 873.5
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 856
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 713.1999999999534
+        }
+      ]
+    },
+    {
+      "room": "sleeping_automata",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 890
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 857.4000000000233
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 675
+        }
+      ]
+    },
+    {
+      "room": "moonlit_reservoir",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 857
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 848.1999999999534
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 695.6999999999534
+        }
+      ]
+    },
+    {
+      "room": "moonlit_reservoir",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 898.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 888.3000000000466
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 633.5999999999767
+        }
+      ]
+    },
+    {
+      "room": "relay_cathedral",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 881.3000000000466
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 866.7999999999302
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 718.7000000000698
+        }
+      ]
+    },
+    {
+      "room": "relay_cathedral",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 910.9000000000233
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 901.4000000000233
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 659.7000000000698
+        }
+      ]
+    },
+    {
+      "room": "forest_heart",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 867.3999999999069
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 842
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 663.5999999999767
+        }
+      ]
+    },
+    {
+      "room": "forest_heart",
+      "native": [
+        1920,
+        1080
+      ],
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 902.6999999999534
+        },
+        {
+          "mode": "reference-control",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 884.3999999999069
+        },
+        {
+          "mode": "optimized",
+          "frameExact": true,
+          "lightExact": true,
+          "readbackMs": 614.5999999999767
+        }
+      ]
+    }
+  ]
+}

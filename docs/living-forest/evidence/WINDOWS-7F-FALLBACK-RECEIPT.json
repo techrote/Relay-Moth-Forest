@@ -1,0 +1,386 @@
+{
+  "schema": "relay-moth-independent-windows-fallback-review/v1",
+  "status": "PASS",
+  "disposition": "Experimental / Draft / HOLD. Recoverable 7f fallback evaluator only. No qualification is transferred to a later runtime or floor-cache candidate.",
+  "source_commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+  "source_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+  "execution": {
+    "reviewer": "Specialist A gameplay, independent of parent packaging implementation",
+    "actions_run": 48196761684,
+    "package_job": {
+      "id": 147938467426,
+      "status": "PASS"
+    },
+    "independent_windows_job": {
+      "id": 147939754062,
+      "status": "PASS"
+    },
+    "scope": "Actual artifacts downloaded and hashed independently; fresh local extraction and complete manifest/Git-blob comparison executed; source-bound Windows launcher/browser/editor receipts inspected; supplemental extracted Linux loopback serving executed."
+  },
+  "artifacts": {
+    "evaluator_wrapper": {
+      "id": 16232678774,
+      "name": "Relay-Moth-Forest-Living-002-Windows-48196761684-1",
+      "bytes": 279430157,
+      "sha256": "296f8be2fcf176cdaa8a81222a297fc388377d3f6ff0a41a799d6512a2b05fe1",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16232678774",
+      "members": [
+        "Relay-Moth-Forest-Living-002-Windows.zip",
+        "Relay-Moth-Forest-Living-002-Windows.zip.sha256",
+        "windows-package-inspection.json"
+      ],
+      "crc_pass": true
+    },
+    "evaluator_inner": {
+      "name": "Relay-Moth-Forest-Living-002-Windows.zip",
+      "bytes": 279428520,
+      "sha256": "73c149fafd068cb60181e748abb4a4342c709b4b162c096348e66dff3bcdc732",
+      "agrees_with_wrapper_sidecar_and_both_windows_inspections": true
+    },
+    "independent_windows_evidence": {
+      "id": 16232978716,
+      "name": "living-002-independent-windows-48196761684-1",
+      "bytes": 91490390,
+      "sha256": "7ac88cc77b0b664170153337b4c5d87c29ffa997ba3943ea6df4c84a34e9e115",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16232978716"
+    }
+  },
+  "inventory": {
+    "status": "PASS",
+    "source_commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+    "source_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+    "wrapper_bytes": 279430157,
+    "wrapper_sha256": "296f8be2fcf176cdaa8a81222a297fc388377d3f6ff0a41a799d6512a2b05fe1",
+    "wrapper_members": 3,
+    "wrapper_crc_passed": true,
+    "inner_name": "Relay-Moth-Forest-Living-002-Windows.zip",
+    "inner_bytes": 279428520,
+    "inner_sha256": "73c149fafd068cb60181e748abb4a4342c709b4b162c096348e66dff3bcdc732",
+    "extraction_path_has_spaces": true,
+    "inner_total_files": 1106,
+    "manifest_files_verified": 1105,
+    "git_source_blobs_verified": 445,
+    "bundled_runtime_files": 658,
+    "bundled_runtime_bytes": 60927854,
+    "uncompressed_bytes": 307275047,
+    "python_version": "3.12.10",
+    "build_platform": "Windows-2022Server-10.0.20348-SP0",
+    "essential_files_present": [
+      "0Play.cmd",
+      "relay_moth_server.py",
+      "index.html",
+      "game.js",
+      "forest_encounters.js",
+      "forest_life.js",
+      "forest_presentation.js",
+      "forest_editor.js",
+      "forest_profiler.js",
+      "relay_moth_maps.json",
+      "relay_moth_story.json",
+      "hd_remake_atlas.json",
+      "START-HERE.txt",
+      "EVALUATION.json",
+      ".runtime/python.exe"
+    ],
+    "material_files_present": {
+      "image": "assets/forest_sprite_runtime_atlas.png",
+      "normal_image": "assets/forest_sprite_normalmap.png",
+      "specular_image": "assets/forest_sprite_specularmap.png"
+    },
+    "manifest_sha256": "72b21a35e58a566b5e088bbe54b9212e9ab8779767acda317ad8d4d036fe9b44",
+    "evaluation_json_sha256": "e43864daac17015205ba212d09dd90d7a02aa2aa4c7d19035420772779574fe5",
+    "file_set_exact": true,
+    "unsafe_or_case_fold_duplicate_paths": false,
+    "source_set_exact": true,
+    "verification": "Every manifest file was size/SHA-256 checked after extraction. All 445 source-file paths exactly matched the nontruncated recursive Git tree; every source file was also verified against its canonical Git blob SHA-1. The only unmanifested archive file is EVALUATION-MANIFEST.json itself.",
+    "complete_inventory_location": "EVALUATION-MANIFEST.json in the authenticated inner ZIP",
+    "independent_local_report_sha256": "1edb91e51a1f5fa546a2bc5c6fc229cb5e5250ed07e5cc9ccd9c032cc6abc946"
+  },
+  "windows_receipt": {
+    "source_commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+    "source_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+    "browser": "158.0.4370.45",
+    "normal_browser_webgl2": true,
+    "path_has_spaces": true,
+    "launcher": "0Play.cmd normal browser path, bundled CPython, PATH contains only Windows System32",
+    "browser_configuration": "CI-selected installed Edge, isolated profile, headless ANGLE SwiftShader",
+    "all_editor_checks_passed": true,
+    "save": {
+      "endpoint": "/__editor/save_maps",
+      "reply": {
+        "ok": true,
+        "file": "relay_moth_maps.json",
+        "backup": "relay_moth_maps-20261209-003727-4wgkzpqq.json"
+      },
+      "backup_sha256": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+      "previous_map_sha256": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+      "saved_map_sha256": "e99dea9f927edef3f72003363d57e513d9b341e1ba9a193b293382f49c7d41df",
+      "exact_backup": true
+    },
+    "reopen": {
+      "room": "quiet_nest",
+      "project_dirty": false,
+      "room_dirty": false,
+      "errors": 0
+    },
+    "raster": {
+      "files": {
+        "quiet_nest-pretty39952-static.png": "5c589e17469d760de511e4ea02c1a334625039fd35ae497899e82eaff98b2d50",
+        "quiet_nest-pretty39952-static.json": "cacfb500bfc2b05926856ba8087ac426567ef708f68f7c819b690593a210d86f"
+      },
+      "dimensions": [
+        640,
+        360
+      ],
+      "sidecar": {
+        "schema": "relay-moth-raster/v3.9952",
+        "resolution": [
+          640,
+          360
+        ],
+        "room": "quiet_nest",
+        "completed": [],
+        "recruited_robots": [],
+        "channels": {
+          "WORLD": "Moonlit Copper",
+          "BLOCKERS": "Moonlit Copper",
+          "FOREST": "Moonlit Copper",
+          "MOTHS": "Berry Starlight",
+          "SPARKLES": "Sunrise Tin",
+          "STORY": "Mint Circuit",
+          "EFFECTS": "Berry Starlight",
+          "INTERFACE": "Winter Relay"
+        },
+        "exported_layers": [
+          "static_room",
+          "generated_decor",
+          "editor_decor",
+          "unrecruited_robots",
+          "completed_objectives",
+          "gate_state",
+          "bridge_and_pattern_state",
+          "persistent_forest_machinery"
+        ],
+        "live_layer": [
+          "water_effects",
+          "fine_grass",
+          "foliage",
+          "spark_cursor",
+          "relay_moths",
+          "followers",
+          "ambient_actors",
+          "foreground_scenery",
+          "uncompleted_objectives",
+          "completion_particles",
+          "UI/dialogue",
+          "lighting_and_postprocessing"
+        ]
+      }
+    },
+    "profiler": {
+      "schema": "relay-moth-profiler-browser/v1",
+      "passed": true,
+      "packaged": true,
+      "source_commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+      "source_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+      "wall_seconds": 21.375,
+      "recorded_frames": 56,
+      "recorded_simulation_seconds": 1.5812550000000019,
+      "recorded_wall_seconds": 18.163474999999977,
+      "download": "relay-moth-local-timing-2026-12-09T00-36-45-473Z.json",
+      "download_sha256": "7ac912a2498c839359b7c90631f3c6ac7f45945aafc7efe456f364dd9f38ae83",
+      "checks": [
+        "ordinary G start and JSON download",
+        "modal and paused frames have zero simulation",
+        "applied simulation remains clamped",
+        "F9 HUD uses real frames",
+        "graphics and progression unchanged",
+        "optional GL meter returns to disabled",
+        "no page or caught runtime faults"
+      ],
+      "measurement_scope": "Production RAF; no claim of GPU completion, display scanout or owner hardware performance."
+    },
+    "monitored_game_context_external_requests": [],
+    "runtime_errors": [],
+    "windows_browser_wall_seconds": 140.813,
+    "editor_check_records": 114,
+    "editor_unique_check_names": 102,
+    "operating_system": "Windows Server 2022 hosted CI",
+    "opened_url": "http://127.0.0.1:65000/index.html",
+    "normal_browser_scope": "Unmodified 0Play.cmd invoked Python webbrowser.open through the bundled runtime. CI selected installed Edge using the supported BROWSER environment variable, an isolated profile and headless ANGLE SwiftShader. This establishes the normal launcher path, not the owner's default browser or physical hardware.",
+    "python_version": "3.12.10",
+    "host_python_on_path": false,
+    "source_and_runtime_bytes_inspected": true,
+    "byte_exact_http_assets": 10,
+    "browser_errors": 0,
+    "visual_inspection": [
+      "Viewed the actual reopened F2 inspector: the saved resident and machine relationship is exposed with clean state.",
+      "Viewed the actual downloaded 640x360 F8 PNG: the two authored persistent machines are present; transient actors and the editor inspector are absent."
+    ],
+    "original_receipt": {
+      "path": "windows-browser/windows-browser.json",
+      "bytes": 864583,
+      "sha256": "d75a7389fdc457589c8764f2323d4d0b2a1851028397d2378a74d75c796ef0e9"
+    },
+    "original_package_inspection": {
+      "path": "independent-inspection.json",
+      "bytes": 995,
+      "sha256": "89665866372dae0b0bd5fe77b8d6c0b9f71995f481c3fd38604b6b4773a2d291"
+    },
+    "original_download_receipt": {
+      "path": "independent-download/download-receipt.json",
+      "bytes": 770,
+      "sha256": "9d3ecb3480f8046d881843133cab3a5f3edccfce6f83b4ae7a9aa566baabd116"
+    }
+  },
+  "supplemental_linux": {
+    "status": "PASS",
+    "scope": "Actual extracted loopback server execution using host Python 3.12.16 from outside the package. Seven served assets were byte-exact. The Windows PE runtime and 0Play.cmd were not executed locally.",
+    "runtime_used": "host Python 3.12.16",
+    "served_exact_assets": [
+      {
+        "name": "index.html",
+        "bytes": 21386,
+        "sha256": "9ca89149e56ebf3c65739fa03450c829339c7abd68285983d3120872f2587efa"
+      },
+      {
+        "name": "game.js",
+        "bytes": 250129,
+        "sha256": "e360ea4640833440d413a47ccd0d2579d841ac48fc24c85f22d7231f16d781a5"
+      },
+      {
+        "name": "forest_encounters.js",
+        "bytes": 12788,
+        "sha256": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed"
+      },
+      {
+        "name": "forest_life.js",
+        "bytes": 32291,
+        "sha256": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e"
+      },
+      {
+        "name": "forest_presentation.js",
+        "bytes": 20126,
+        "sha256": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3"
+      },
+      {
+        "name": "relay_moth_maps.json",
+        "bytes": 843859,
+        "sha256": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a"
+      },
+      {
+        "name": "relay_moth_story.json",
+        "bytes": 41783,
+        "sha256": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8"
+      }
+    ],
+    "normal_windows_launcher_executed_locally": false
+  },
+  "limitations": [
+    "This package contains source 7f only; any subsequent runtime/cache change requires a rebuilt package and fresh exact-source inspection.",
+    "Windows execution used hosted Server 2022, Edge and software WebGL2. Windows 11 / Firefox / TITAN RTX owner testing remains NOT RUN.",
+    "The normal browser path was opened first; subsequent controlled timing and editor workflows used a fresh browser context on the same extracted package.",
+    "The no-external-request observation covers the instrumented game/editor HTTP(S) context, not browser background services.",
+    "Profiler frame and simulation records are observations, not GPU completion, displayed hardware FPS or an independent human first-play assessment.",
+    "Other 7f workflow jobs were not needed to infer package integrity; the overall workflow was still running at this review."
+  ],
+  "exact_source_journeys": {
+    "schema": "relay-moth-independent-7f-journey-review/v1",
+    "status": "PASS",
+    "source_commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+    "source_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+    "scheduling": "Accelerated/controlled scheduler with production keyboard handlers and collision-checked Game.update. No position, completed ID, pickup or unlock injection. Not natural-frame or human first-play evidence.",
+    "runs": [
+      {
+        "mode": "campaign",
+        "report_bytes": 681034,
+        "report_sha256": "3139965cc3b4244eeeab45f8f0d8d06f8692fcc105fdd87591c2b37d3c3fae00",
+        "rooms": 17,
+        "completed_ids": 59,
+        "unique_journal_events": 59,
+        "steps": 31426,
+        "scheduled_simulation_seconds": 503.4888888887711,
+        "renders": 60,
+        "wall_seconds": 152.21965289115906,
+        "moth_pickup_ids": 37,
+        "flock": 39,
+        "robot_ids": 13,
+        "endings_acknowledged": [
+          "heart_song"
+        ],
+        "source_inputs_byte_exact_to_evaluator": 24,
+        "reversed_prerequisite_journal_indices": {},
+        "reopen_progress_equal": true,
+        "reopen_room_memory_equal": true,
+        "revisits_zero_errors": true,
+        "controller": "PASS: synthetic standard navigator input, production debounce/D-pad/A handlers",
+        "browser": "151.0.7922.34",
+        "renderer": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      },
+      {
+        "mode": "optional",
+        "report_bytes": 629823,
+        "report_sha256": "14cb812ea722de4e96b42879690d7e6a45d94f75b01aa875f6061ad3fd806912",
+        "rooms": 17,
+        "completed_ids": 42,
+        "unique_journal_events": 42,
+        "steps": 17529,
+        "scheduled_simulation_seconds": 282.583333333408,
+        "renders": 55,
+        "wall_seconds": 131.314222574234,
+        "moth_pickup_ids": 16,
+        "flock": 18,
+        "robot_ids": 9,
+        "endings_acknowledged": [
+          "heart_song"
+        ],
+        "source_inputs_byte_exact_to_evaluator": 24,
+        "reversed_prerequisite_journal_indices": {
+          "mill_sluice -> mill_prime": [
+            25,
+            26
+          ],
+          "cathedral_east -> cathedral_west": [
+            36,
+            37
+          ],
+          "heart_memory -> heart_breath": [
+            39,
+            40
+          ]
+        },
+        "reopen_progress_equal": true,
+        "reopen_room_memory_equal": true,
+        "revisits_zero_errors": true,
+        "controller": null,
+        "browser": "151.0.7922.34",
+        "renderer": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "mode": "campaign",
+        "id": 16236051349,
+        "bytes": 50396041,
+        "sha256": "88bae66509d9f3c1eb8ec64b6a712326f8e9836fbdf30ff8b2d3cddeffc23062",
+        "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16236051349"
+      },
+      {
+        "mode": "optional",
+        "id": 16234679098,
+        "bytes": 32517756,
+        "sha256": "dd7cce468739781feef7f5dd0e7e9edd8ce9b66c58283a78231e90f787d966f8",
+        "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16234679098"
+      }
+    ],
+    "actions_run": 48196761684,
+    "campaign_job": 147938467419,
+    "optional_free_job": 147938467321
+  }
+}

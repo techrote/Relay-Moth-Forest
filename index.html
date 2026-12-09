@@ -9,7 +9,7 @@
 <body>
 <div id="app">
   <div id="frame">
-    <canvas id="game" width="640" height="360" aria-label="Relay Moth Forest game canvas"></canvas>
+    <canvas id="game" tabindex="0" width="640" height="360" aria-label="Relay Moth Forest game canvas"></canvas>
     <canvas id="editorOverlay" width="640" height="360" aria-label="WYSIWYG editor interaction overlay"></canvas>
     <div id="wysiwygEditor" class="hidden">
       <div id="editorToolbar">
@@ -52,6 +52,7 @@
           <button data-editor-category="wildlife">WILDLIFE</button>
           <button data-editor-category="mini">MINI ROBOTS</button>
           <button data-editor-category="ambient">AMBIENT</button>
+          <button data-editor-category="forest">LIVING FOREST</button>
         </div>
         <input id="editorPaletteSearch" placeholder="filter palette…" autocomplete="off">
         <div id="editorPaletteGrid"></div>
@@ -71,6 +72,14 @@
       <div id="roomSubtitle"></div>
       <div id="roomLead"></div>
     </div>
+    <section id="forestEncounterPanel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="forestEncounterTitle">
+      <div id="forestEncounterTitle"></div>
+      <p id="forestEncounterPrompt"></p>
+      <div id="forestEncounterOptions"></div>
+      <p id="forestEncounterResult" aria-live="polite"></p>
+      <div class="forestEncounterActions"><button id="forestEncounterConfirm">SET ROUTE</button><button id="forestEncounterCancel">LEAVE FOR NOW</button></div>
+      <div class="forestEncounterHint">arrows / D-pad: choose · Space / Enter / A: set · Escape / B: leave</div>
+    </section>
     <div id="objectiveHud"></div>
     <div id="mothHud">✦ 2</div>
     <button id="levelButton" title="Level select / save controls">☰</button>
@@ -126,6 +135,10 @@
     <section>
       <h3>DISPLAY + POST</h3>
       <label>Max framerate <input type="number" min="15" max="240" step="1" data-gfx="maxFPS"></label>
+      <label>Scene resolution <select data-gfx="resolutionScale"><option value="1">100% · native reference</option><option value="0.75">75%</option><option value="0.6666666666666666">67%</option><option value="0.5">50%</option><option value="0.3333333333333333">33% · 640×360 at 1080p</option></select></label>
+      <label>Effect quality <select data-gfx="renderQuality"><option value="2">Full reference</option><option value="1">Balanced effects</option><option value="0">Gentle effects</option></select></label>
+      <label class="toggleRow" title="Use the original light loop, full-screen water/effects and uncached floor refresh for matching performance tests; image quality is unchanged.">Compare original rendering <input type="checkbox" data-gfx="referenceRendering"></label>
+      <p class="smallNote">Scene resolution and effect quality are independent. Balanced and Gentle soften light and bloom detail; every object and clue remains visible. Full reference retains native lighting and the original bloom targets.</p>
       <label class="toggleRow">Bloom <input type="checkbox" data-gfx="bloom"></label>
       <label>Bloom strength <input type="number" min="0" max="1.5" step="0.01" data-gfx="bloomIntensity"></label>
       <label>Bloom threshold <input type="number" min="0.2" max="1.1" step="0.01" data-gfx="bloomThreshold"></label>
@@ -219,6 +232,12 @@
       <label>Orbit chaos <input type="number" min="0" max="2" step="0.05" data-gfx="mothChaos"></label>
       <div class="settingsNote">Values are editable directly. Ambient light fades from INITIAL to COMPLETE after the room's final objective. Press B during play to force the complete-light state globally.</div>
     </section>
+    <section>
+      <h3>LIVING FOREST</h3>
+      <label class="toggleRow">Spores and glimmers <input type="checkbox" data-gfx="forestAtmosphere"></label>
+      <label>Forest detail <input type="number" min="0" max="3" step="1" data-gfx="forestDetail"></label>
+      <div class="settingsNote">Detail controls ambient accents. Machines and inhabitants remain visible at every setting.</div>
+    </section>
   </div>
   <div class="settingsFooter"><button id="resetGraphics">RESET DEFAULTS</button><button data-close="graphicsMenu">CLOSE</button></div>
 </div>
@@ -269,9 +288,15 @@
 <script src="foliagefx.js"></script>
 <script src="procedural_decor.js"></script>
 <script src="static_terrain.js"></script>
+<script src="forest_life.js"></script>
+<script src="forest_encounters.js"></script>
+<script src="forest_presentation.js"></script>
+<script src="forest_profiler.js"></script>
+<script src="forest_validation.js"></script>
 <script src="editor_identity.js"></script>
 <script src="editor_validation.js"></script>
 <script src="editor.js"></script>
+<script src="forest_editor.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

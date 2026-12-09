@@ -2,10 +2,11 @@
 
 (function(root,factory){
   const identity=(typeof module!=='undefined'&&module.exports)?require('./editor_identity.js'):root.RelayEditorIdentity;
-  const api=factory(identity);
+  const forest=(typeof module!=='undefined'&&module.exports)?require('./forest_validation.js'):root.RelayForestValidation;
+  const api=factory(identity,forest);
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.RelayEditorValidation=api;
-})(typeof globalThis!=='undefined'?globalThis:window,function(Identity){
+})(typeof globalThis!=='undefined'?globalThis:window,function(Identity,Forest){
   const GRID_W=40,GRID_H=19,TILE=16;
   const SEVERITY_ORDER={error:0,warning:1};
 
@@ -16,9 +17,21 @@
   }
   function fingerprint(value){return canonical(value)}
   function snapshot(maps){
-    const rooms={};
-    for(const key of Object.keys(maps?.rooms||{}).sort())rooms[key]=fingerprint(maps.rooms[key]);
-    return Object.freeze({project:fingerprint(maps),rooms:Object.freeze(rooms)});
+    // Reuse only room strings freshly computed in this synchronous snapshot.
+    // No identity cache survives the call: direct external edits must still
+    // change the next fingerprint, including edits outside the current room.
+    const rooms={},knownRooms=new WeakMap();
+    for(const key of Object.keys(maps?.rooms||{}).sort()){
+      const room=maps.rooms[key],value=fingerprint(room);rooms[key]=value;
+      if(room!==null&&typeof room==='object')knownRooms.set(room,value);
+    }
+    const project=value=>{
+      if(value===null||typeof value!=='object')return JSON.stringify(value);
+      const known=knownRooms.get(value);if(known!==undefined)return known;
+      if(Array.isArray(value))return '['+value.map(project).join(',')+']';
+      return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+project(value[k])).join(',')+'}';
+    };
+    return Object.freeze({project:project(maps),rooms:Object.freeze(rooms)});
   }
   function dirtyState(maps,baseline,currentRoomKey=null){
     const now=snapshot(maps),dirtyRooms=[];
@@ -85,9 +98,17 @@
     const regionExists=name=>!!(name&&regions&&Object.prototype.hasOwnProperty.call(regions,name));
     const emit=(severity,code,roomKey,message,ref)=>diagnostics.push(diag(severity,code,roomKey,message,ref));
 
+    // Check every authored map room, including rooms absent from the story.
+    // Runtime normalization is a rendering safeguard, not a source rewrite.
+    for(const [roomKey,room] of Object.entries(rooms))if(room&&Object.prototype.hasOwnProperty.call(room,'floor_microtile')){
+      const value=room.floor_microtile;
+      if(typeof value!=='number'||!Number.isFinite(value)||value<3||value>16)
+        emit('error','INVALID_FLOOR_MICROTILE',roomKey,'Floor microtile must be a finite number from 3 through 16.',{type:'room',id:roomKey,field:'floor_microtile'});
+    }
+
     // Reuse the E415-04 identity authority rather than growing a second ID scanner.
     const idReport=Identity?.scan?Identity.scan(maps):null;
-    const dupCodes={moth:'DUPLICATE_MOTH_ID',robot:'DUPLICATE_ROBOT_ID',wildlife:'DUPLICATE_WILDLIFE_ID',mini:'DUPLICATE_MINI_ID'};
+    const dupCodes={moth:'DUPLICATE_MOTH_ID',robot:'DUPLICATE_ROBOT_ID',wildlife:'DUPLICATE_WILDLIFE_ID',mini:'DUPLICATE_MINI_ID',machine:'DUPLICATE_MACHINE_ID',resident:'DUPLICATE_RESIDENT_ID',habitat:'DUPLICATE_HABITAT_ID'};
     if(idReport)for(const type of Object.keys(dupCodes)){
       for(const d of idReport.duplicates?.[type]||[]){
         const roomsList=[...new Set(d.items.map(x=>x.roomKey))].sort();
@@ -186,6 +207,7 @@
     if(baselineMaps?.rooms?.tin_stream&&rooms.tin_stream&&structuralSignature(baselineMaps.rooms.tin_stream)!==structuralSignature(rooms.tin_stream))
       emit('warning','TIN_STREAM_BRIDGE_GEOMETRY_CHANGED','tin_stream','Tin Stream bridge structural geometry differs from the loaded baseline.',{type:'bridge',id:'tin_stream'});
 
+    if(Forest)diagnostics.push(...Forest.validate(maps,story,meta));
     return orderDiagnostics(diagnostics,roomOrder);
   }
 

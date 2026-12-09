@@ -1,0 +1,232 @@
+name: Living forest campaign and Windows evaluation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-forest-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+jobs:
+  campaign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source identity
+        run: python tools/source_manifest.py --check
+      - name: Install genuine browser
+        run: |
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps chromium
+      - name: Walk the original and expanded campaign
+        run: python -u tests/current/living_forest_browser.py --out "${{ runner.temp }}/living-forest-campaign"
+      - name: Assemble the actual gameplay room atlas
+        run: python tools/build_forest_room_atlas.py "${{ runner.temp }}/living-forest-campaign/browser-campaign.json" --output "${{ runner.temp }}/living-forest-campaign/atlas"
+      - name: Author, save, reopen and raster-export living objects
+        run: python -u tests/current/living_forest_editor_browser.py --out "${{ runner.temp }}/living-forest-editor"
+      - name: Retain real browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: living-forest-campaign-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/living-forest-campaign
+            ${{ runner.temp }}/living-forest-editor
+          if-no-files-found: error
+          retention-days: 30
+  campaign-optional-free:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify exact source and install genuine browser
+        run: |
+          python tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps chromium
+      - name: Finish both endings without discoveries and reverse independent prerequisite pairs
+        run: python -u tests/current/living_forest_browser.py --optional-free --reverse-pairs --out "${{ runner.temp }}/optional-free"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-optional-free-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/optional-free
+          if-no-files-found: error
+          retention-days: 30
+  matched-performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source identity
+        run: python tools/source_manifest.py --check
+      - name: Install genuine browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Compare old and new rooms and observe fifteen minutes of actual frames
+        run: python -u tools/living_forest_performance.py --out "${{ runner.temp }}/living-forest-performance/real-raf-profile.json" --native 1920x1080 --frames 120 --soak-seconds 900
+      - name: Retain matched settings, frame tails and resource evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: living-forest-performance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/living-forest-performance
+          if-no-files-found: error
+          retention-days: 30
+  perf005-investigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify source identity
+        run: python tools/source_manifest.py --check
+      - name: Install genuine browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Investigate palette lookup cost with exact full-texture reference
+        run: python -u tools/perf005_palette_lookup_diagnostic.py --out "${{ runner.temp }}/living-forest-perf005/palette-diagnostic.json"
+      - name: Retain independent reference and timing journal
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: living-forest-perf005-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/living-forest-perf005
+          if-no-files-found: error
+          retention-days: 30
+  windows-evaluation:
+    outputs:
+      artifact-id: ${{ steps.package-artifact.outputs.artifact-id }}
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build exact-source portable evaluator
+        run: python tools/build_windows_evaluation.py --out "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-002-Windows.zip"
+      - name: Independently extract and launch the bundled runtime
+        run: python tools/verify_evaluation.py "${{ runner.temp }}/evaluation/Relay-Moth-Forest-Living-002-Windows.zip" --extract "${{ runner.temp }}/independent evaluation" --launch --source-root . --out "${{ runner.temp }}/evaluation/windows-package-inspection.json"
+      - name: Publish draft evaluation package
+        id: package-artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Relay-Moth-Forest-Living-002-Windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evaluation
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  windows-independent-download:
+    needs: windows-evaluation
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install independent browser inspection tools
+        run: python -m pip install playwright==1.62.0 Pillow==13.0.0
+      - name: Download the actual uploaded wrapper on a separate Windows runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/download_evaluation_artifact.py
+          --repo "${{ github.repository }}"
+          --artifact-id "${{ needs.windows-evaluation.outputs.artifact-id }}"
+          --run-id "${{ github.run_id }}"
+          --out "${{ runner.temp }}/independent-download"
+      - name: Inspect every byte against both package inventory and Git blobs
+        run: >-
+          python tools/verify_evaluation.py
+          "${{ runner.temp }}/independent-download/uploaded-files/Relay-Moth-Forest-Living-002-Windows.zip"
+          --extract "${{ runner.temp }}/downloaded evaluator with spaces"
+          --source-root . --launch
+          --out "${{ runner.temp }}/independent-inspection.json"
+      - name: Exercise normal browser launch, local timing and saved editor/F8 workflows
+        run: >-
+          python -u tools/verify_windows_browser.py
+          --package "${{ runner.temp }}/downloaded evaluator with spaces/Relay-Moth-Forest-Living-002"
+          --out "${{ runner.temp }}/windows-browser"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-independent-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/independent-download/download-receipt.json
+            ${{ runner.temp }}/independent-inspection.json
+            ${{ runner.temp }}/windows-browser
+          if-no-files-found: error
+          retention-days: 30
+  browser-toolchain:
+    if: github.event.action == 'opened'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare the same browser version as the implementation host
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          import hashlib,json,os,pathlib,tarfile
+          from playwright.sync_api import sync_playwright
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'browser-toolchain'
+          out.mkdir()
+          with sync_playwright() as p:
+              executable=pathlib.Path(p.chromium.executable_path)
+              with tarfile.open(out/'chromium.tar.gz','w:gz') as archive:
+                  archive.add(executable.parent,arcname='chromium')
+              metadata={'playwright':'1.62.0','platform':'ubuntu-24.04','executable':'chromium/'+executable.name,'archive_sha256':hashlib.sha256((out/'chromium.tar.gz').read_bytes()).hexdigest()}
+              (out/'browser-toolchain.json').write_text(json.dumps(metadata,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: living-002-browser-toolchain-${{ github.run_id }}
+          path: ${{ runner.temp }}/browser-toolchain
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,853 @@
+{
+  "schema": "relay-moth-parent-integrated-qualification/v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "main_source": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+  "main_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+  "runtime_source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+  "runtime_equality": "Specialist B independently established all 80 runtime/content blob identities from75d to7f; receipt committed separately.",
+  "artifact_inspection": "Parent downloaded actual wrappers, checked metadata size and SHA256, tested ZIP CRC and parsed actual reports. Files are source-bound hosted results, not owner hardware acceptance.",
+  "artifacts": [
+    {
+      "scope": "core",
+      "run": 48196761694,
+      "job": 147938466607,
+      "artifact": 16236051102,
+      "bytes": 4947189,
+      "sha256": "0e462099d9df4400d351f736ffea0418e7c6768e44196a0cf335378d6f8e62b2",
+      "report_sha256": "0c388d9621820d1a57e9ef13407d5427a70d322d1f034f74e5e9bbc9b6108292"
+    },
+    {
+      "scope": "complete-source-pair",
+      "run": 48196752585,
+      "job": 147938433028,
+      "artifact": 16235087773,
+      "bytes": 18472,
+      "sha256": "3fa32c3fca36debb62cffb19f11ace980d791a7a54307fd1c776039196154c3f",
+      "report_sha256": "e615f98c50f07f312656be3a05be91e79691d864f8a65ca9a9f9f2dbefd659a1"
+    },
+    {
+      "scope": "firefox-controls",
+      "run": 48197738049,
+      "job": 147941832196,
+      "artifact": 16234453725,
+      "bytes": 1435201,
+      "sha256": "9621b9f384b871f8c4229ea4662e57bb32023bd2244005d8e4740411831596c0",
+      "report_sha256": "ceceaaa7a87a9d50b94cca47c9d33757033f9919a660acb3c99f1b446011733f"
+    },
+    {
+      "scope": "firefox-exact-rendering",
+      "run": 48197738049,
+      "job": 147941831469,
+      "artifact": 16232704871,
+      "bytes": 39074,
+      "sha256": "a344fd2d258129d5c13d60f2a2dea66ece7e51981855db7c2f356051762fbdc9",
+      "report_sha256": "91a644a57b5d637a4ac68cd288795c955654cf72adfe5f52b00ee7ad8b64d584"
+    },
+    {
+      "scope": "900-second-natural-resource",
+      "run": 48195188823,
+      "job": 147932996239,
+      "artifact": 16236255343,
+      "bytes": 19969711,
+      "sha256": "72873d90dd872c11b6528ad23513bf9ca0a0db5940003c3939e9a268c2cf4989",
+      "report_sha256": "c085d1235c628544eb07108c52c39a56528c54929b953f1df15eb0bef301c204"
+    }
+  ],
+  "core": {
+    "status": "PASS",
+    "browser": "158.0.8127.0",
+    "driver": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Mesa)",
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+    },
+    "full_python_self_test": "PASS",
+    "native_gate_status": {
+      "static_terrain": "passed",
+      "raster_export_415": "passed"
+    },
+    "matrix_cases": 116,
+    "room_size_entries": 51,
+    "selected_policy_texture_comparisons": 306,
+    "legacy_original_rgb_bound": 1,
+    "expansion_old_default_diagnostics": [
+      {
+        "room": "lantern_nurseries",
+        "native": [
+          997,
+          563
+        ],
+        "colorPolicy": "canvas2d-row-sync-v1",
+        "textures": {
+          "color": {
+            "bytes": 0,
+            "pixels": 0,
+            "max": 0,
+            "examples": []
+          },
+          "normal": {
+            "bytes": 0,
+            "pixels": 0,
+            "max": 0,
+            "examples": []
+          },
+          "specular": {
+            "bytes": 0,
+            "pixels": 0,
+            "max": 0,
+            "examples": []
+          }
+        },
+        "coldIndependentTextures": {
+          "color": {
+            "bytes": 0,
+            "pixels": 0,
+            "max": 0,
+            "examples": []
+          },
+          "normal": {
+            "bytes": 0,
+            "pixels": 0,
+            "max": 0,
+            "examples": []
+          },
+          "specular": {
+            "bytes": 0,
+            "pixels": 0,
+            "max": 0,
+            "examples": []
+          }
+        },
+        "defaultCompatibility": {
+          "basis": "original default-context frozen full renderer",
+          "policy": "canvas2d-row-sync-v1",
+          "rgbQuantizationLimit": 1,
+          "qualified": false,
+          "textures": {
+            "color": {
+              "bytes": 4,
+              "pixels": 2,
+              "max": 3,
+              "examples": [
+                {
+                  "x": 44,
+                  "y": 352,
+                  "actual": [
+                    68,
+                    60,
+                    67,
+                    255
+                  ],
+                  "expected": [
+                    71,
+                    62,
+                    68,
+                    255
+                  ]
+                },
+                {
+                  "x": 133,
+                  "y": 423,
+                  "actual": [
+                    7,
+                    40,
+                    40,
+                    255
+                  ],
+                  "expected": [
+                    7,
+                    40,
+                    41,
+                    255
+                  ]
+                }
+              ],
+              "channelOrder": [
+                "R",
+                "G",
+                "B",
+                "A"
+              ],
+              "channelBytes": [
+                1,
+                1,
+                2,
+                0
+              ],
+              "channelMax": [
+                3,
+                2,
+                1,
+                0
+              ]
+            },
+            "normal": {
+              "bytes": 0,
+              "pixels": 0,
+              "max": 0,
+              "examples": []
+            },
+            "specular": {
+              "bytes": 0,
+              "pixels": 0,
+              "max": 0,
+              "examples": []
+            }
+          }
+        },
+        "coldDefaultCompatibility": {
+          "basis": "original default-context frozen full renderer",
+          "policy": "canvas2d-row-sync-v1",
+          "rgbQuantizationLimit": 1,
+          "qualified": false,
+          "textures": {
+            "color": {
+              "bytes": 4,
+              "pixels": 2,
+              "max": 3,
+              "examples": [
+                {
+                  "x": 44,
+                  "y": 352,
+                  "actual": [
+                    68,
+                    60,
+                    67,
+                    255
+                  ],
+                  "expected": [
+                    71,
+                    62,
+                    68,
+                    255
+                  ]
+                },
+                {
+                  "x": 133,
+                  "y": 423,
+                  "actual": [
+                    7,
+                    40,
+                    40,
+                    255
+                  ],
+                  "expected": [
+                    7,
+                    40,
+                    41,
+                    255
+                  ]
+                }
+              ],
+              "channelOrder": [
+                "R",
+                "G",
+                "B",
+                "A"
+              ],
+              "channelBytes": [
+                1,
+                1,
+                2,
+                0
+              ],
+              "channelMax": [
+                3,
+                2,
+                1,
+                0
+              ]
+            },
+            "normal": {
+              "bytes": 0,
+              "pixels": 0,
+              "max": 0,
+              "examples": []
+            },
+            "specular": {
+              "bytes": 0,
+              "pixels": 0,
+              "max": 0,
+              "examples": []
+            }
+          }
+        },
+        "normalSources": {
+          "uniqueSources": 36,
+          "baselineCalls": 133,
+          "baselinePeakCacheSize": 96,
+          "cacheSize": 96,
+          "stable": true
+        },
+        "defaultPolicyQualification": {
+          "cohort": "expansion",
+          "rgbBoundEnforced": false,
+          "rgbQuantizationLimit": null,
+          "rgbDiagnosticOnly": true,
+          "alphaMaterialExact": true,
+          "withinHistoricalRgbBound": false,
+          "accepted": true
+        }
+      }
+    ],
+    "runtime_errors": []
+  },
+  "source_pair": {
+    "status": "passed",
+    "browser": "151.0.7922.34",
+    "sources": {
+      "001": {
+        "commit": "8c96037297b322bd1bd9798701a6e92b2912920f",
+        "tree": "9abdcfa941c663b25a163fcb4dac339695d4cbd1",
+        "dirty": false
+      },
+      "002": {
+        "commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+        "tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+        "dirty": false
+      }
+    },
+    "method": "Paired complete-source natural-RAF comparison of Renaissance 001 and 002.\n\nThis is a renderer fixture with explicitly completed story/moth/companion state,\nnot ordinary-input campaign evidence. Both exact sources run in the same browser\nprocess and environment, one active page at a time, at native 1920x1080 with full\neffect quality. Order is reversed for the second pair. The existing simulation\nclamp and natural animation scheduler are untouched. No synchronous GPU finish\nor readback is inserted in a timed cohort.\n",
+    "timing_scope": "Natural-RAF production render-entry intervals, CPU update/submission, wall and simulation advancement. These are not measured display scanout or GPU-completion timestamps.",
+    "entry_scope": "Observed synchronous enterRoom duration and first subsequent render-submission marker include the preceding live workload; neither is a forced GPU-completion or displayed-frame measurement.",
+    "tail_limit": "Approximately 39 intervals per 40-frame cohort; raw samples and ranges retained. p99 is descriptive and has weak support at this sample size.",
+    "pairs": [
+      {
+        "round": 1,
+        "room": "quiet_nest",
+        "001": {
+          "count": 39,
+          "median": 771.6000000000058,
+          "p95": 1546.910000000018,
+          "p99": 2026.8240000000105,
+          "maximum": 2317.600000000006,
+          "minimum": 13.699999999982538
+        },
+        "002": {
+          "count": 39,
+          "median": 654.9000000000233,
+          "p95": 1394.9399999999907,
+          "p99": 1412.9760000000044,
+          "maximum": 1420.5,
+          "minimum": 31.899999999965075
+        },
+        "medianChangePercent": -15.124416796265116
+      },
+      {
+        "round": 1,
+        "room": "copperwater_mills",
+        "001": {
+          "count": 39,
+          "median": 796.7000000000116,
+          "p95": 1605.1300000000047,
+          "p99": 1610.1740000000013,
+          "maximum": 1613.1000000000058,
+          "minimum": 38.20000000001164
+        },
+        "002": {
+          "count": 39,
+          "median": 721.2000000000116,
+          "p95": 1469.3600000000386,
+          "p99": 1471.635999999994,
+          "maximum": 1472.7000000000116,
+          "minimum": 13.700000000011642
+        },
+        "medianChangePercent": -9.476590937617535
+      },
+      {
+        "round": 1,
+        "room": "forest_heart",
+        "001": {
+          "count": 39,
+          "median": 796.0,
+          "p95": 1603.379999999999,
+          "p99": 1609.65200000001,
+          "maximum": 1611.4000000000233,
+          "minimum": 26.900000000023283
+        },
+        "002": {
+          "count": 39,
+          "median": 666.7000000000116,
+          "p95": 1401.6600000000267,
+          "p99": 1413.5820000000112,
+          "maximum": 1417.8000000000466,
+          "minimum": 26.600000000034925
+        },
+        "medianChangePercent": -16.24371859296336
+      },
+      {
+        "round": 2,
+        "room": "quiet_nest",
+        "001": {
+          "count": 39,
+          "median": 762.5999999999767,
+          "p95": 1541.2600000000325,
+          "p99": 1560.88399999995,
+          "maximum": 1562.0999999999767,
+          "minimum": 18.800000000046566
+        },
+        "002": {
+          "count": 39,
+          "median": 675.3999999999651,
+          "p95": 1384.810000000021,
+          "p99": 1750.3419999999842,
+          "maximum": 1966.5999999999767,
+          "minimum": 24.79999999998836
+        },
+        "medianChangePercent": -11.43456595856469
+      },
+      {
+        "round": 2,
+        "room": "copperwater_mills",
+        "001": {
+          "count": 39,
+          "median": 795.8000000000466,
+          "p95": 1600.4300000000744,
+          "p99": 1604.1439999999502,
+          "maximum": 1604.5999999999767,
+          "minimum": 55.300000000046566
+        },
+        "002": {
+          "count": 39,
+          "median": 721.8000000000466,
+          "p95": 1522.7400000000262,
+          "p99": 2062.4460000000026,
+          "maximum": 2132.0999999999767,
+          "minimum": 23.900000000023283
+        },
+        "medianChangePercent": -9.298818798692599
+      },
+      {
+        "round": 2,
+        "room": "forest_heart",
+        "001": {
+          "count": 39,
+          "median": 807.4000000000233,
+          "p95": 1607.9800000000164,
+          "p99": 1609.0099999999534,
+          "maximum": 1609.1999999999534,
+          "minimum": 11.5
+        },
+        "002": {
+          "count": 40,
+          "median": 670.5499999999884,
+          "p95": 1388.1000000000233,
+          "p99": 1687.9329999999804,
+          "maximum": 1877.1999999999534,
+          "minimum": 22
+        },
+        "medianChangePercent": -16.949467426310505
+      }
+    ],
+    "entries": [
+      {
+        "round": 1,
+        "source": "001",
+        "room": "quiet_nest",
+        "entry": {
+          "room": "quiet_nest",
+          "syncMs": 5783.599999999977,
+          "firstRenderSubmissionMs": 5804.299999999988
+        }
+      },
+      {
+        "round": 1,
+        "source": "001",
+        "room": "copperwater_mills",
+        "entry": {
+          "room": "copperwater_mills",
+          "syncMs": 16327,
+          "firstRenderSubmissionMs": 16345.399999999994
+        }
+      },
+      {
+        "round": 1,
+        "source": "001",
+        "room": "forest_heart",
+        "entry": {
+          "room": "forest_heart",
+          "syncMs": 14533.5,
+          "firstRenderSubmissionMs": 14549.599999999977
+        }
+      },
+      {
+        "round": 1,
+        "source": "002",
+        "room": "quiet_nest",
+        "entry": {
+          "room": "quiet_nest",
+          "syncMs": 5505.700000000012,
+          "firstRenderSubmissionMs": 5521.5
+        }
+      },
+      {
+        "round": 1,
+        "source": "002",
+        "room": "copperwater_mills",
+        "entry": {
+          "room": "copperwater_mills",
+          "syncMs": 12808.700000000012,
+          "firstRenderSubmissionMs": 12822.299999999988
+        }
+      },
+      {
+        "round": 1,
+        "source": "002",
+        "room": "forest_heart",
+        "entry": {
+          "room": "forest_heart",
+          "syncMs": 14073.299999999988,
+          "firstRenderSubmissionMs": 14096.899999999965
+        }
+      },
+      {
+        "round": 2,
+        "source": "002",
+        "room": "quiet_nest",
+        "entry": {
+          "room": "quiet_nest",
+          "syncMs": 5574.599999999977,
+          "firstRenderSubmissionMs": 5583.599999999977
+        }
+      },
+      {
+        "round": 2,
+        "source": "002",
+        "room": "copperwater_mills",
+        "entry": {
+          "room": "copperwater_mills",
+          "syncMs": 12487.5,
+          "firstRenderSubmissionMs": 12510.099999999977
+        }
+      },
+      {
+        "round": 2,
+        "source": "002",
+        "room": "forest_heart",
+        "entry": {
+          "room": "forest_heart",
+          "syncMs": 15129.099999999977,
+          "firstRenderSubmissionMs": 15146.20000000007
+        }
+      },
+      {
+        "round": 2,
+        "source": "001",
+        "room": "quiet_nest",
+        "entry": {
+          "room": "quiet_nest",
+          "syncMs": 5789.600000000093,
+          "firstRenderSubmissionMs": 5802.5
+        }
+      },
+      {
+        "round": 2,
+        "source": "001",
+        "room": "copperwater_mills",
+        "entry": {
+          "room": "copperwater_mills",
+          "syncMs": 14560.5,
+          "firstRenderSubmissionMs": 14573.900000000023
+        }
+      },
+      {
+        "round": 2,
+        "source": "001",
+        "room": "forest_heart",
+        "entry": {
+          "room": "forest_heart",
+          "syncMs": 15177.5,
+          "firstRenderSubmissionMs": 15193
+        }
+      }
+    ],
+    "errors": [],
+    "interpretation": "All six medians and p95 improve in this matched software cohort; all three reverse-order maxima worsen. This does not qualify robust tails, physical FPS or scanout. Content/art differences are part of this complete-source comparison."
+  },
+  "firefox": {
+    "status": "PASS",
+    "source": "dfe5f48789a13f897c1cf0419adb95c0fb32e754",
+    "tree": "8d7c470ed27217abba764d5d1d8ff6fc24f192c0",
+    "runtime_hashes_verified_against_main_manifest": 24,
+    "nonruntime_changes_from7f": [
+      ".github/workflows/living-002-firefox.yml",
+      "SHA256SUMS.txt",
+      "tests/current/forest_firefox_probe.py",
+      "tests/current/forest_render_work_browser.py"
+    ],
+    "browser": "153.0",
+    "backend": {
+      "available": true,
+      "version": "WebGL 2.0",
+      "renderer": "llvmpipe, or similar",
+      "vendor": "Mesa"
+    },
+    "checks": [
+      {
+        "name": "ordinary keyboard movement",
+        "before": {
+          "x": 136,
+          "y": 152,
+          "completed": []
+        },
+        "after": {
+          "x": 183.59488000000016,
+          "y": 152,
+          "completed": [],
+          "clear": true
+        }
+      },
+      {
+        "name": "G profile and F2 palette; F8 remains640x360 at50% live resolution",
+        "downloads": {
+          "quiet_nest-pretty39952-static.png": "f9395784889efe1d3db664ba1394e7b93b71d9080df07585f74a6400ce4d50a6",
+          "quiet_nest-pretty39952-static.json": "d266afe9e22e4052277ad85b79ff5e23cfb6cc0dc912b1dcf8caff3af805755d"
+        }
+      }
+    ],
+    "raster_export": {
+      "room": "quiet_nest",
+      "pixels": [
+        640,
+        360
+      ],
+      "persistent_nodes": 0,
+      "exported_layers": [
+        "static_room",
+        "generated_decor",
+        "editor_decor",
+        "unrecruited_robots",
+        "completed_objectives",
+        "gate_state",
+        "bridge_and_pattern_state"
+      ],
+      "live_layer": [
+        "water_effects",
+        "fine_grass",
+        "foliage",
+        "spark_cursor",
+        "relay_moths",
+        "followers",
+        "ambient_actors",
+        "foreground_scenery",
+        "uncompleted_objectives",
+        "completion_particles",
+        "UI/dialogue",
+        "lighting_and_postprocessing"
+      ]
+    },
+    "local_timing": {
+      "passed": true,
+      "recorded_frames": 62,
+      "recorded_simulation_seconds": 0.6772999999999997,
+      "recorded_wall_seconds": 1.297,
+      "download_sha256": "8d191996322821f85d739f8b8c6b8c6e2f6ca01e8a17e67b241e97160a56240b",
+      "checks": [
+        "ordinary G start and JSON download",
+        "modal and paused frames have zero simulation",
+        "applied simulation remains clamped",
+        "F9 HUD uses real frames",
+        "graphics and progression unchanged",
+        "optional GL meter returns to disabled",
+        "no page or caught runtime faults"
+      ],
+      "measurement_scope": "Production RAF; no claim of GPU completion, display scanout or owner hardware performance."
+    },
+    "render_cases": 68,
+    "render_hooks_restored": true,
+    "errors": [],
+    "external_requests": [],
+    "scope": "Hosted Firefox153/Mesa controls and exact original/optimized frame/light outputs. No full Firefox floor texture matrix or physical TITAN qualification."
+  },
+  "natural_resource": {
+    "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+    "status": "passed",
+    "environment": {
+      "logical": [
+        640,
+        360
+      ],
+      "viewport": [
+        1920,
+        1080
+      ],
+      "native": [
+        1920,
+        1080
+      ],
+      "graphics": {
+        "maxFPS": 60,
+        "resolutionScale": 1,
+        "renderQuality": 2,
+        "referenceRendering": false,
+        "bloom": true,
+        "bloomIntensity": 0.28,
+        "bloomThreshold": 0.74,
+        "saturation": 1.05,
+        "gradeMix": 0.03,
+        "vignette": 0.065,
+        "grain": 0.0006,
+        "exposure": 1,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "gradeTemperature": 0,
+        "gradeTint": 0,
+        "shadowLift": 0,
+        "highlightGain": 0,
+        "lighting": true,
+        "ambientInitial": 0.68,
+        "ambientComplete": 0.94,
+        "forceCompleteLight": false,
+        "emissive": 1,
+        "lightRadius": 1.78,
+        "shadows": true,
+        "shadowStrength": 0.2,
+        "shadowLength": 0.92,
+        "shadowSoftness": 1.05,
+        "shadowWidthRobots": 0.96,
+        "shadowWidthLargeDecor": 1.12,
+        "shadowWidthSmallDecor": 0.8,
+        "ao": true,
+        "aoStrength": 0.16,
+        "bump": true,
+        "bumpStrength": 1.15,
+        "specular": 0.28,
+        "waterFX": true,
+        "waterStrength": 1.05,
+        "magicFX": true,
+        "fxIntensity": 0.92,
+        "portalFX": true,
+        "surfaceFX": true,
+        "waterQuality": 3,
+        "waterWaveScale": 1,
+        "waterWaveSpeed": 0.9,
+        "shoreFoamStrength": 1.08,
+        "waterRippleStrength": 1.18,
+        "waterRippleBudget": 10,
+        "waterNormalStrength": 1.34,
+        "waterDetailStrength": 1.12,
+        "waterHighlightStrength": 1.42,
+        "waterEdgeStrength": 1.18,
+        "waterRefractionStrength": 1.05,
+        "grassFX": true,
+        "grassFineFX": false,
+        "grassQuality": 3,
+        "grassDensity": 2.15,
+        "grassWindStrength": 0.82,
+        "grassWindSpeed": 0.82,
+        "grassPushStrength": 0.95,
+        "grassHeroStrength": 1,
+        "foliageFX": true,
+        "foliageQuality": 3,
+        "foliageWindStrength": 0.78,
+        "foliageWindSpeed": 0.82,
+        "foliageInteractionStrength": 1,
+        "foliageShadingStrength": 0.9,
+        "foliageBendAmount": 1,
+        "foliageShowRoots": false,
+        "foliageShowInteractionRadii": false,
+        "foliageFreezeWind": false,
+        "foliageCategoryView": false,
+        "floaterFX": false,
+        "floaterStrength": 1,
+        "mothOrbitSpeed": 1,
+        "mothOrbitDistance": 1,
+        "mothChaos": 0.55,
+        "forestAtmosphere": true,
+        "forestDetail": 2
+      },
+      "followers": 14,
+      "collectedMoths": 39,
+      "driver": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "maxTextureSize": 8192
+      },
+      "browserVersion": "151.0.7922.34"
+    },
+    "wall_seconds": 900.1019999999999,
+    "frames": 2408,
+    "updates": 2408,
+    "simulation_advanced_seconds": 116.58189999999489,
+    "summary": {
+      "frameIntervalMs": {
+        "count": 2407,
+        "median": 364.5999999999767,
+        "p95": 728.7700000000186,
+        "p99": 1035.2899999999306,
+        "maximum": 2113.100000000093,
+        "minimum": 6.5
+      },
+      "renderSubmissionCpuMs": {
+        "count": 2408,
+        "median": 6.900000000023283,
+        "p95": 11.29999999993015,
+        "p99": 13.100000000084984,
+        "maximum": 21.900000000023283,
+        "minimum": 3.300000000046566
+      },
+      "gameUpdateCpuMs": {
+        "count": 2408,
+        "median": 0.6000000000931323,
+        "p95": 1.2000000000698492,
+        "p99": 1.599999999976717,
+        "maximum": 4.300000000046566,
+        "minimum": 0.2999999999301508
+      },
+      "ecologyUpdateCpuMs": {
+        "count": 2408,
+        "median": 0.0,
+        "p95": 0.10000000009313226,
+        "p99": 0.2000000000698492,
+        "maximum": 2.199999999953434,
+        "minimum": 0
+      }
+    },
+    "gl_counts": {
+      "createTexture": 0,
+      "deleteTexture": 0,
+      "createBuffer": 0,
+      "deleteBuffer": 0
+    },
+    "static_builds": 0,
+    "renderer_errors": 0,
+    "heap_min": 9441356,
+    "heap_max": 42802656,
+    "heap_end": 31318576,
+    "sample_windows": 90,
+    "cache_end": {
+      "tints": 77,
+      "normalTransforms": 57
+    },
+    "scope": "Bounded resources during slow software rendering. Simulation advance is much less than wall time. This is not smoothness and is not compared absolutely with a different predecessor runner."
+  },
+  "preserved_failures": [
+    {
+      "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+      "run": 48195188918,
+      "scope": "core",
+      "status": "FAIL",
+      "cause": "Obsolete Heart fault fixture still targeted removed burst path; b3 test-only repair injects the actual seed response and preserves original Dawn negative controls. Historical run remains failed."
+    },
+    {
+      "run": 48195182721,
+      "scope": "Firefox smoke",
+      "status": "FAIL",
+      "cause": "Fixture incorrectly demanded persistent-machinery export layer in Quiet Nest, which has zero authored nodes. Corrected conditional matches existing F8 contract; genuine movement/profile/export steps had executed. Fresh dfe run passes."
+    },
+    {
+      "scope": "initial Firefox smoke",
+      "status": "FAIL",
+      "cause": "Initial fixture expected320x180 despite decorative frame border. Corrected fixture explicitly fixes640x360 before testing50percent. It is not a production resolution change."
+    },
+    {
+      "scope": "75d visual run48195188795",
+      "status": "CANCELLED",
+      "cause": "Evidence-only next-head push cancelled the motion phase; 7f replacement completed. Retained stills do not retroactively pass the cancelled job."
+    }
+  ],
+  "not_admitted": "Separate floor snapshot and water shader candidates have no authority from these results."
+}
+

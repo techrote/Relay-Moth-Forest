@@ -7,6 +7,7 @@ Requires Playwright + Chromium. Run separately: python ... --out <evidence-dir>.
 """
 from __future__ import annotations
 import argparse, base64, json, re, shutil, sys, time
+from contextlib import contextmanager
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 SETUP=r'''window.requestAnimationFrame=()=>1;
@@ -149,55 +150,123 @@ WATER_FAULT_CASE=r'''()=>{
     e.clearPendingInvalidation();game.maps.rooms.tin_stream=structuredClone(__waterTinOriginal);game.rooms[idx]=new Room(idx,spec,game.maps);
     for(const o of spec.objects)game.state.completed.delete(o.object_id);
     game.graphics.waterQuality=2;game.enterRoom(idx,null);document.querySelector('#storyModal').classList.add('hidden');
-    const before=a.snapshot(),objective=spec.objects[0],expected=new Error('expected PERF-003 '+fault),burst=game.particles.burst,add=game.fx.add;
+    const before=a.snapshot(),objective=spec.objects[0],expected=new Error('expected PERF-003 '+fault),burst=game.particles.burst,add=game.fx.add,note=game.noteUpdateFault,log=console.error;
     [game.x,game.y]=game.room.center(game.room.objects[objective.object_id]);
     if(fault==='first-particle-burst')game.particles.burst=()=>{throw expected};
     else game.fx.add=function(kind,...args){if(kind===(fault==='objective-effect'?'objective_generic':'bridge_build'))throw expected;return add.call(this,kind,...args)};
-    let caught=null;
+    let caught=null,reported=null,expectedLogs=0;
+    game.noteUpdateFault=function(name,error,critical){if(name==='objective-celebration'&&error===expected)reported=error;return note.call(this,name,error,critical)};
+    console.error=function(...args){if(args[0]==='Relay Moth Forest update fault [objective-celebration]'&&args[1]===expected){expectedLogs++;return}return log.apply(this,args)};
     try{game.checkObjectives()}catch(error){caught=error}
-    finally{game.particles.burst=burst;game.fx.add=add}
-    a.check(caught===expected,fault+' injection did not reach the intended optional effect');
+    finally{game.particles.burst=burst;game.fx.add=add;game.noteUpdateFault=note;console.error=log}
+    a.check(caught===null&&reported===expected&&expectedLogs===1,fault+' injection was not isolated and reported by the intended optional effect');
+    a.check(game.updateFaultState.get('objective-celebration')?.last===expected.message,fault+' exact decorative fault diagnostic missing');
     a.check(game.state.isDone(objective.object_id)&&game.room.bridgeProgress===1,fault+' lost committed objective progress');
     for(const tile of game.room.bridgeSegments[0])a.check(game.room.bridgeOpen(tile.join(','))&&!game.room.blocked(tile),fault+' bridge collision did not commit');
-    // Assert immediately after the throw: no subsequent update or retry may be
+    // Assert immediately after the isolated fault: no subsequent update or retry may be
     // needed to reconcile the authoritative collision mask and either texture.
     a.authority(fault);const pixels=a.bounded(fault+' committed water before effects',before);
     const after=a.snapshot(),signature=game.renderer.surfaceFX.water.signature;
     game.checkObjectives();
     a.check(game.room.bridgeProgress===1&&game.renderer.surfaceFX.water.signature===signature,fault+' retry changed accepted progress');
     a.check(game.renderer.surfaceFX.water.rebuilds===after.field&&(game.renderer.waterMaskFullUploads||0)===after.legacy,fault+' retry rebuilt completed objective water');
-    results.push({fault,expectedErrorCaught:true,coherentBeforeNextUpdate:true,pixels});
+    results.push({fault,expectedErrorCaught:false,expectedErrorReported:true,isolated:true,coherentBeforeNextUpdate:true,pixels});
   }
   return results;
 }'''
 
+
+def boot_offline_runtime(page, html):
+    """Boot an independent production runtime with the existing asset transport."""
+    page.set_content(html);page.add_style_tag(content=(ROOT/'style.css').read_text())
+    page.evaluate('(d)=>{window.__json=d;window.__assets={}}',{f.name:json.loads(f.read_text()) for f in ROOT.glob('*.json')})
+    meta=json.loads((ROOT/'hd_remake_atlas.json').read_text())
+    page.evaluate("()=>{const i=document.createElement('input');i.id='auditAsset';i.type='file';i.style.display='none';document.body.appendChild(i)}")
+    for key in ('image','specular_image','normal_image'):
+        name=meta[key];page.locator('#auditAsset').set_input_files(str(ROOT/name))
+        page.evaluate('(name)=>{window.__assets[name]=URL.createObjectURL(document.querySelector("#auditAsset").files[0])}',name)
+    page.add_script_tag(content=SETUP)
+    living=bool(json.loads((ROOT/'relay_moth_story.json').read_text()).get('campaign'))
+    modules=['surfacefx.js','sprite_material.js','foliagefx.js','procedural_decor.js','static_terrain.js']
+    if living:modules+=['forest_life.js','forest_presentation.js','forest_validation.js']
+    modules+=['editor_identity.js','editor_validation.js','editor.js']
+    if living:modules+=['forest_editor.js']
+    modules+=['game.js']
+    for name in modules:
+        source=(ROOT/name).read_text()
+        if name=='game.js':source=source.replace('img.src=url','img.src=window.__assets[url]||url')
+        page.add_script_tag(content=source)
+    page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=60000)
+
+
+def run_final_native_gates(page, export_page_factory, export_check, result, out=None, runtime_errors=None):
+    """Collect both strict gates before failing; never reuse a failed renderer."""
+    failures=[];statuses={}
+    result['native_gate_status']=statuses;result['native_gate_failures']=failures
+    diagnostic_names={'static_terrain':'static_raster_failure.json','raster_export_415':'raster_export_failure.json'}
+    if out:out.mkdir(parents=True,exist_ok=True)
+
+    def failure(name, stage, error, target):
+        statuses[name]='failed'
+        entry={'gate':name,'stage':stage,'type':type(error).__name__,'error':str(error)}
+        failures.append(entry)
+        if out:
+            if target is not None:
+                try:
+                    diagnostic=target.evaluate('window.__staticRasterDiagnostics||null')
+                    if diagnostic:
+                        filename=diagnostic_names[name]
+                        (out/filename).write_text(json.dumps(diagnostic,indent=2))
+                        entry['diagnostic']=filename
+                except Exception as diagnostic_error:
+                    # A broken/closed context must not hide the original gate
+                    # failure or prevent the other independent runtime from booting.
+                    entry['diagnostic_error']=str(diagnostic_error)
+            try:
+                (out/(name+'_errors.json')).write_text(json.dumps([item for item in failures if item['gate']==name],indent=2))
+            except Exception as artifact_error:
+                entry['artifact_error']=str(artifact_error)
+
+    def collect(name, target, check):
+        try:
+            result[name]=check()
+            statuses[name]='passed'
+        except Exception as error:
+            failure(name,'fixture',error,target)
+
+    print('NATIVE WEBGL bounded static color/material textures',flush=True)
+    collect('static_terrain',page,lambda:page.evaluate('()=>auditStaticTerrain.run()'))
+    print('NATIVE WEBGL raster export snapshots, cache pressure and immediate terrain parity (isolated runtime)',flush=True)
+    export_page=None
+    try:
+        with export_page_factory() as export_page:
+            collect('raster_export_415',export_page,lambda:export_check(export_page))
+    except Exception as error:
+        failure('raster_export_415','isolated runtime setup/teardown',error,export_page)
+    result['runtime_errors']=list(runtime_errors or [])
+    if out:(out/'browser_results.json').write_text(json.dumps(result,indent=2))
+    if failures or result['runtime_errors']:
+        messages=[item['gate']+' ['+item['stage']+']: '+item['error'] for item in failures]
+        if result['runtime_errors']:messages.append('Runtime errors: '+json.dumps(result['runtime_errors']))
+        raise AssertionError('NATIVE BROWSER GATES FAILED:\n'+'\n\n'.join(messages))
+
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path);ap.add_argument('--chromium');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path);ap.add_argument('--chromium');ap.add_argument('--angle',choices=['gl-egl','swiftshader'],default='gl-egl');args=ap.parse_args()
     from playwright.sync_api import sync_playwright
+    from raster_export_browser_415 import run_raster_export_checks
     if args.out:args.out.mkdir(parents=True,exist_ok=True)
     html=re.sub(r'<script\b[^>]*>.*?</script>','',(ROOT/'index.html').read_text(),flags=re.S)
     html=re.sub(r'<link[^>]*rel="stylesheet"[^>]*>','',html)
     with sync_playwright() as p:
         executable=args.chromium or shutil.which('chromium')
         flags=['--no-sandbox','--disable-dev-shm-usage','--ignore-gpu-blocklist']
-        if sys.platform.startswith('linux'):flags+=['--use-gl=angle','--use-angle=gl-egl','--ozone-platform=headless']
+        if sys.platform.startswith('linux'):flags+=['--use-gl=angle','--use-angle='+args.angle,'--ozone-platform=headless','--enable-unsafe-swiftshader']
         browser=p.chromium.launch(executable_path=executable,headless=True,args=flags)
         page=browser.new_page(viewport={'width':960,'height':680});logs=[]
         page.on('pageerror',lambda e:logs.append(str(e)))
         page.on('console',lambda m:logs.append(m.type+': '+m.text) if m.type=='error' else None)
-        page.set_content(html);page.add_style_tag(content=(ROOT/'style.css').read_text())
-        page.evaluate('(d)=>{window.__json=d;window.__assets={}}',{f.name:json.loads(f.read_text()) for f in ROOT.glob('*.json')})
-        meta=json.loads((ROOT/'hd_remake_atlas.json').read_text())
-        page.evaluate("()=>{const i=document.createElement('input');i.id='auditAsset';i.type='file';i.style.display='none';document.body.appendChild(i)}")
-        for key in ('image','specular_image','normal_image'):
-            name=meta[key];page.locator('#auditAsset').set_input_files(str(ROOT/name))
-            page.evaluate('(name)=>{window.__assets[name]=URL.createObjectURL(document.querySelector("#auditAsset").files[0])}',name)
-        page.add_script_tag(content=SETUP)
-        for name in ('surfacefx.js','sprite_material.js','foliagefx.js','procedural_decor.js','static_terrain.js','editor_identity.js','editor_validation.js','editor.js','game.js'):
-            source=(ROOT/name).read_text()
-            if name=='game.js':source=source.replace('img.src=url','img.src=window.__assets[url]||url')
-            page.add_script_tag(content=source)
-        page.wait_for_function("document.body.dataset.ready==='1'",timeout=60000)
+        boot_offline_runtime(page,html)
         result={'rooms':[],'native_webgl':True,'asset_transport':'offline injected, normal renderer',
             'browserVersion':browser.version,'userAgent':page.evaluate('navigator.userAgent')}
         result['driver']=page.evaluate("(()=>{const g=game.renderer.gl,d=g.getExtension('WEBGL_debug_renderer_info');return {version:g.getParameter(g.VERSION),vendor:d?g.getParameter(d.UNMASKED_VENDOR_WEBGL):g.getParameter(g.VENDOR),renderer:d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)}})()")
@@ -323,19 +392,24 @@ def main():
         result['waterfield_fallbacks']=page.evaluate(WATER_FALLBACK_CASE)
         result['waterfield_optional_effect_faults']=page.evaluate(WATER_FAULT_CASE)
         page.add_script_tag(content=(ROOT/'tests/current/static_terrain_browser_415.js').read_text())
-        print('NATIVE WEBGL bounded static color/material textures',flush=True)
-        try:
-            result['static_terrain']=page.evaluate('()=>auditStaticTerrain.run()')
-        except Exception:
-            if args.out:
-                try:
-                    diagnostic=page.evaluate('window.__staticRasterDiagnostics||null')
-                    if diagnostic:(args.out/'static_raster_failure.json').write_text(json.dumps(diagnostic,indent=2))
-                except Exception:
-                    pass  # Preserve the original native assertion/driver error.
-            raise
-        result['runtime_errors']=logs;assert not logs,logs
-        if args.out:(args.out/'browser_results.json').write_text(json.dumps(result,indent=2))
-        print('NATIVE BROWSER WEBGL2 PASS: nine rooms, material/quality toggles, same-count invalidation, v4.15 right-click/inspector/cycle/recovery/dirty interactions, ghost geometry, UI input and q1-q4 bounded-water GPU/collision/history/fallback parity; '+result['driver']['renderer'],flush=True)
+        @contextmanager
+        def export_runtime():
+            # Static failure diagnostics and their cleanup may alter caches or
+            # leave a damaged GL context. Boot the same production sources in a
+            # new context; do not warm, retry or relocate the export test cases.
+            context=browser.new_context(viewport={'width':1280,'height':800})
+            try:
+                export_page=context.new_page()
+                export_page.on('pageerror',lambda e:logs.append('export runtime: '+str(e)))
+                export_page.on('console',lambda m:logs.append('export runtime '+m.type+': '+m.text) if m.type=='error' else None)
+                boot_offline_runtime(export_page,html)
+                export_page.add_script_tag(content=(ROOT/'tests/current/static_terrain_browser_415.js').read_text())
+                result['raster_export_runtime']=export_page.evaluate("(()=>{const g=game.renderer.gl,d=g.getExtension('WEBGL_debug_renderer_info');return {isolatedContext:true,initialRoom:game.room.key,native:[game.renderer.nativeW,game.renderer.nativeH],userAgent:navigator.userAgent,driver:{version:g.getParameter(g.VERSION),vendor:d?g.getParameter(d.UNMASKED_VENDOR_WEBGL):g.getParameter(g.VENDOR),renderer:d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)}}})()")
+                result['raster_export_runtime']['browserVersion']=browser.version
+                yield export_page
+            finally:
+                context.close()
+        run_final_native_gates(page,export_runtime,run_raster_export_checks,result,args.out,logs)
+        print('NATIVE BROWSER WEBGL2 PASS: nine rooms, material/quality toggles, same-count invalidation, v4.15 right-click/inspector/cycle/recovery/dirty interactions, ghost geometry, UI input, q1-q4 bounded-water GPU/collision/history/fallback parity, bounded static textures and raster export/cache-pressure terrain parity; '+result['driver']['renderer'],flush=True)
         browser.close()
 if __name__=='__main__':main()
