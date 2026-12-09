@@ -199,6 +199,7 @@ cbd92abbb7691e44ac1c01e6f91326eab856c4c2665fcd8c0feb7ced63be07ce  ./docs/LIVING_
 2b3c383c01e21132af64d28da1b47e204efae952bcaafbff46b03cbcd9eb471e  ./docs/RENDERING.md
 73ed377786e928798e5b1596abc36fbd27bd2e744b0b177250ccbcb5d0fd22c6  ./docs/SURFACE_AND_FOLIAGE.md
 bf6c8be114efef7e3dd5193db55a767a460f618ffb7e31a2715a98d639427145  ./docs/TESTING.md
+798c1a7ba7bc5de74fc2b0a61665c684e1edeb75fedbe61c8de1b08e8c4edb21  ./docs/living-forest/ART_REFINEMENT_002.md
 bcc8fa30e145da57d12b573c1f8d822228ef9bf84950e5ce69f1fd8a722a9779  ./docs/living-forest/ASSET_RECOVERY.md
 cd2db268c239632707a7d0919d80b0cd5d2364b1f7938374994d42f03783ac31  ./docs/living-forest/INHABITANTS.md
 ca724824b0389114b59040b7015ceb80d984c72c5997552f461c97931e8a97e6  ./docs/living-forest/PERFORMANCE_REVIEW.md
@@ -219,8 +220,8 @@ b1fe36a53af73352ee8643513b7ea9e34002a9503d38f98864409a9a13fc4a06  ./docs/rag/edi
 5be56f435484186cd08324db01251d55f7302f26e258360e2c8f5af232c24c37  ./docs/rag/editor-v415/README.md
 8a7468b4f40f7243f57958734355046aee332c562ad882ae62e53a7dca48bd58  ./docs/validation/living-forest-001/MISSION.md
 0511365b6d86b243e1b4f078286e7c84b33fd4492d1875316af0e927a2650921  ./docs/validation/living-forest-001/campaign_life_evidence.json
-40fead47834102962161b1b4f1e7fa90c7537765ce83a4063be3814e648d3c4f  ./docs/validation/living-forest-002/ART_VISUAL_RECEIPTS.json
-8b032fb7b25a433253473cd911d4dfcdc03d5fa35ef0265f154d54f48bd0f911  ./docs/validation/living-forest-002/ART_VISUAL_REVIEW.md
+b759d2be846ed311485682fe3f31cf286efe16e1643c05cded3fb8fb7739f5bc  ./docs/validation/living-forest-002/ART_VISUAL_RECEIPTS.json
+0e38e5be68f0bfb0c038ea15bb593b952a461e7023e9fb2dd15b44de4e8e88f3  ./docs/validation/living-forest-002/ART_VISUAL_REVIEW.md
 1855d4b37da077cdabd1e6c0008042d0c91174ebb9f291ce1ebacbc86212a996  ./docs/validation/performance/PERF-001A.md
 4207abd8abf46d8577c6c41fc9123f69a7f5453a9c600a8a239d817e87c661df  ./docs/validation/performance/PERF-002.md
 f4d46b34b36eed30cd094fa8c2749583cb34d220013300a8e1cf089780370055  ./docs/validation/performance/PERF-003-local-after.json

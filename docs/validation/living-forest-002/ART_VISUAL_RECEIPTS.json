@@ -149,11 +149,11 @@
       "scope": "Superseded full-room attempt; not a pass."
     }
   ],
-  "pending_focused_art": {
+  "focused_art": {
     "source": "912dfd0091628a2d4bc2d00de992af4065311bd1",
     "tree": "c308b2bb7904c9558705944920e5d458b30f643c",
     "run": 48192001269,
-    "status": "PENDING",
+    "status": "PASS for isolated source/material/native/visual gates; adoption recommended, parent integrated qualification separate",
     "changed_regions": [
       "forest_relay_arch",
       "forest_heart_cradle",
@@ -162,6 +162,67 @@
     "unchanged_source_regions": 31,
     "unchanged_room_payloads": 16,
     "native_collision_checked_steps": 1760,
-    "scope": "Generator and Heart composition candidate. Actual generated-material and paired-scene qualification pending at this receipt."
+    "scope": "Exact generated legacy/material preservation, actual production collision/selection checks, arranged before/after WebGL poses and natural-RAF video; not ordinary-control traversal or human/hardware acceptance.",
+    "generated_source": "f557f0f655753ed6c4ae69cadd5c5904af3e7fee",
+    "generated_tree": "ec0458525d343afc0b99ef4012483cec6b4df2e7",
+    "before_source": "ce25eba2e8b981c1cf34229350285c3bf1b2c9ad",
+    "before_tree": "efdd59e42d9519f6a8339d7875b1a263e6fb4069",
+    "artifact": 16232445904,
+    "wrapper_bytes": 24957002,
+    "wrapper_sha256": "6f14ea5bc626fbda744b62fca41c2032c00cfd266b130239a78bdbdc2c5a7141",
+    "independent_download": true,
+    "sha256_verified": true,
+    "inventory_entries": 24,
+    "captures_per_source": 8,
+    "rooms": [
+      "forest_heart",
+      "relay_cathedral"
+    ],
+    "sizes": [
+      [
+        640,
+        360
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "browser": "Chrome 159.0.8154.6",
+    "backend": "ANGLE Vulkan SwiftShader Subzero",
+    "generated_legacy_region_gate": 544,
+    "generated_exact_material_regions": 34,
+    "material_contact_regions": 34,
+    "source_dirty": false,
+    "runtime_errors": 0,
+    "source_files_total_bytes": 57334275,
+    "source_files_growth_over_first_pass_bytes": 29515,
+    "recommendation": "Adopt three-region structural relief and Heart composition; preserve the qualified valve presentation and gameplay specialist's separate Reservoir map fields during parent integration.",
+    "visual_findings": [
+      "The smaller cradle remains near its unchanged interaction anchor.",
+      "Moving the decorative arch off-axis opens the center approach and removes the stacked monument.",
+      "Fitted joints and rounded copper faces read more clearly beside the painted trees.",
+      "Cathedral geometry is unchanged and gains the refined source art.",
+      "No rotor/housing order swap was seen in 16 inspected recorded poses; the production bounds/pose tests cover all angles."
+    ],
+    "motion": {
+      "room": "forest_heart",
+      "size": [
+        640,
+        360
+      ],
+      "wall_ms": 20015.75,
+      "simulation_seconds": 8.683279999999996,
+      "render_invocations": 189,
+      "interval_median_ms": 103.22000000000116,
+      "interval_p95_ms": 194.83500000002095,
+      "interval_max_ms": 322.72000000000116,
+      "runtime_errors": 0,
+      "counter_scope": "Natural-RAF render-entry cadence, not GPU/compositor completion or physical displayed FPS."
+    },
+    "artifact_links": {
+      "run": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48192001269",
+      "artifact": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48192001269/artifacts/16232445904"
+    }
   }
 }
