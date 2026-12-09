@@ -1,0 +1,948 @@
+{
+  "schema": "relay-moth-production-work-cadence-receipt/v1",
+  "artifact": {
+    "id": 16233789928,
+    "bytes": 4380847,
+    "sha256": "bc7cabe46b42ebf693c98ab89dcbbd603bf68360bce479aa13c2502c6be3cf15"
+  },
+  "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+  "source_dirty": false,
+  "game_sha256": "e360ea4640833440d413a47ccd0d2579d841ac48fc24c85f22d7231f16d781a5",
+  "browser": "151.0.7922.34",
+  "driver": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "maxTextureSize": 8192
+  },
+  "status": "passed",
+  "profiles": {
+    "reference-native": {
+      "renderQuality": 2,
+      "resolutionScale": 1,
+      "referenceRendering": true
+    },
+    "optimized-native": {
+      "renderQuality": 2,
+      "resolutionScale": 1,
+      "referenceRendering": false
+    }
+  },
+  "cases": [
+    {
+      "round": 1,
+      "profile": "reference-native",
+      "room": "quiet_nest",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 775.1999999999825,
+          "p95": 1557.410000000021,
+          "p99": 1582.443999999989,
+          "maximum": 1586.6999999999825,
+          "minimum": 28.70000000001164
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 10.699999999982538,
+          "p95": 14.225000000005814,
+          "p99": 17.94200000001292,
+          "maximum": 18.800000000017462,
+          "minimum": 4.7999999999883585
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.9000000000087311,
+          "p95": 1.6200000000055286,
+          "p99": 2.6099999999999994,
+          "maximum": 3,
+          "minimum": 0.7000000000116415
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0,
+          "p95": 0.10000000000582077,
+          "p99": 0.3440000000022699,
+          "maximum": 0.5,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 33.125,
+      "simulationSeconds": 1.9668000000000012,
+      "warmup": {
+        "frames": 32,
+        "elapsedMs": 8040
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 1,
+      "profile": "reference-native",
+      "room": "copperwater_mills",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 803.1000000000058,
+          "p95": 1609.9200000000128,
+          "p99": 1615.0000000000052,
+          "maximum": 1616.8999999999942,
+          "minimum": 11.5
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 10.44999999999709,
+          "p95": 13.569999999999705,
+          "p99": 15.022000000001281,
+          "maximum": 15.10000000000582,
+          "minimum": 4.7999999999883585
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 1,
+          "p95": 3.5249999999999986,
+          "p99": 4.061000000003551,
+          "maximum": 4.100000000005821,
+          "minimum": 0.5999999999767169
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0.10000000000582077,
+          "p95": 0.29999999998981364,
+          "p99": 0.3610000000032596,
+          "maximum": 0.39999999999417923,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 32.60429999999999,
+      "simulationSeconds": 1.9333000000000011,
+      "warmup": {
+        "frames": 31,
+        "elapsedMs": 8019.899999999994
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 1,
+      "profile": "reference-native",
+      "room": "forest_heart",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 808.8000000000175,
+          "p95": 1614.2200000000244,
+          "p99": 1996.266000000026,
+          "maximum": 2225.9000000000233,
+          "minimum": 25
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 10.449999999982538,
+          "p95": 14.299999999991268,
+          "p99": 14.970999999996856,
+          "maximum": 15.399999999965075,
+          "minimum": 4.2000000000116415
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.8000000000029104,
+          "p95": 1.914999999967403,
+          "p99": 2.6880000000045396,
+          "maximum": 3,
+          "minimum": 0.5999999999767169
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0.09999999997671694,
+          "p95": 0.20000000001164153,
+          "p99": 0.2609999999974388,
+          "maximum": 0.29999999998835847,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 34.43110000000001,
+      "simulationSeconds": 1.9667000000000097,
+      "warmup": {
+        "frames": 32,
+        "elapsedMs": 8039.899999999994
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 1,
+      "profile": "optimized-native",
+      "room": "quiet_nest",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 661.6000000000349,
+          "p95": 1391.0899999999965,
+          "p99": 1402.5379999999795,
+          "maximum": 1406.2999999999884,
+          "minimum": 26
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 8.300000000017462,
+          "p95": 13.300000000011636,
+          "p99": 15.565999999997437,
+          "maximum": 15.799999999988358,
+          "minimum": 4.2000000000116415
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.7999999999883585,
+          "p95": 1.1049999999755526,
+          "p99": 1.1999999999889406,
+          "maximum": 1.2000000000116415,
+          "minimum": 0.5999999999767169
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0,
+          "p95": 0.09999999997962732,
+          "p99": 0.1000000000349246,
+          "maximum": 0.1000000000349246,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 26.092200000000012,
+      "simulationSeconds": 1.983399999999992,
+      "warmup": {
+        "frames": 31,
+        "elapsedMs": 8070.900000000023
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 1,
+      "profile": "optimized-native",
+      "room": "copperwater_mills",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 40,
+          "median": 705.8000000000466,
+          "p95": 1470.320000000042,
+          "p99": 1475.3360000000102,
+          "maximum": 1478.3000000000466,
+          "minimum": 36.09999999997672
+        },
+        "renderSubmissionCpuMs": {
+          "count": 41,
+          "median": 9.199999999953434,
+          "p95": 13.70000000006985,
+          "p99": 14.819999999948777,
+          "maximum": 15.29999999993015,
+          "minimum": 4.099999999976717
+        },
+        "gameUpdateCpuMs": {
+          "count": 41,
+          "median": 0.8000000000465661,
+          "p95": 1,
+          "p99": 1.0599999999860303,
+          "maximum": 1.099999999976717,
+          "minimum": 0.5999999999767169
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 41,
+          "median": 0.09999999997671694,
+          "p95": 0.19999999995343387,
+          "p99": 0.2000000000698492,
+          "maximum": 0.2000000000698492,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 29.426099999999977,
+      "simulationSeconds": 2.0166999999999513,
+      "warmup": {
+        "frames": 31,
+        "elapsedMs": 8040.100000000006
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 41,
+      "updates": 41,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 1,
+      "profile": "optimized-native",
+      "room": "forest_heart",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 645.5,
+          "p95": 1385.1,
+          "p99": 1390.03,
+          "maximum": 1392.5,
+          "minimum": 6.400000000023283
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 8.449999999953434,
+          "p95": 13.144999999977879,
+          "p99": 14.243999999943188,
+          "maximum": 14.399999999906868,
+          "minimum": 4.099999999976717
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.7000000000698492,
+          "p95": 1.5049999999988355,
+          "p99": 1.599999999976717,
+          "maximum": 1.599999999976717,
+          "minimum": 0.40000000002328306
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0,
+          "p95": 0.19999999995343387,
+          "p99": 0.19999999995343387,
+          "maximum": 0.19999999995343387,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 25.975599999999975,
+      "simulationSeconds": 1.9499999999999984,
+      "warmup": {
+        "frames": 32,
+        "elapsedMs": 8034.5
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 2,
+      "profile": "optimized-native",
+      "room": "quiet_nest",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 675.2000000000698,
+          "p95": 1374.8300000000163,
+          "p99": 1450.4799999999532,
+          "maximum": 1486.1999999999534,
+          "minimum": 12.199999999953434
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 8,
+          "p95": 14.15499999997555,
+          "p99": 15.566000000010245,
+          "maximum": 15.800000000046566,
+          "minimum": 3.900000000023283
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.8000000000465661,
+          "p95": 1.1099999999802088,
+          "p99": 1.3000000000465661,
+          "maximum": 1.3000000000465661,
+          "minimum": 0.5
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0,
+          "p95": 0.0999999999825377,
+          "p99": 0.10000000009313226,
+          "maximum": 0.10000000009313226,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 27.196,
+      "simulationSeconds": 1.8999000000000796,
+      "warmup": {
+        "frames": 33,
+        "elapsedMs": 8066.300000000047
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 2,
+      "profile": "optimized-native",
+      "room": "copperwater_mills",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 720.9000000000233,
+          "p95": 1457.2299999999814,
+          "p99": 1463.1739999999945,
+          "maximum": 1466.0999999999767,
+          "minimum": 9.800000000046566
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 8.15000000008149,
+          "p95": 11.249999999953431,
+          "p99": 13.05400000003865,
+          "maximum": 13.600000000093132,
+          "minimum": 3.799999999930151
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.7000000000698492,
+          "p95": 0.9050000000221187,
+          "p99": 1.1219999999715946,
+          "maximum": 1.1999999999534339,
+          "minimum": 0.5
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0.09999999997671694,
+          "p95": 0.10000000009313226,
+          "p99": 0.10000000009313226,
+          "maximum": 0.10000000009313226,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 28.906099999999977,
+      "simulationSeconds": 1.9168000000000454,
+      "warmup": {
+        "frames": 31,
+        "elapsedMs": 8036.400000000023
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 2,
+      "profile": "optimized-native",
+      "room": "forest_heart",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 654.4000000000233,
+          "p95": 1393.2699999999952,
+          "p99": 1811.8180000000384,
+          "maximum": 2064.100000000093,
+          "minimum": 28.199999999953434
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 7.649999999965075,
+          "p95": 13.425000000023282,
+          "p99": 16.461999999994877,
+          "maximum": 18.099999999976717,
+          "minimum": 3.799999999930151
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.7000000000698492,
+          "p95": 1.5049999999988355,
+          "p99": 1.6000000000477304,
+          "maximum": 1.6000000000931323,
+          "minimum": 0.5
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0.09999999997671694,
+          "p95": 0.10500000008614704,
+          "p99": 0.19999999995343387,
+          "maximum": 0.19999999995343387,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 26.802,
+      "simulationSeconds": 1.9500999999999746,
+      "warmup": {
+        "frames": 32,
+        "elapsedMs": 8029.199999999953
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 2,
+      "profile": "reference-native",
+      "room": "quiet_nest",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 768,
+          "p95": 1528.3000000000814,
+          "p99": 1556.7960000000053,
+          "maximum": 1570.4000000000233,
+          "minimum": 51.5
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 7.900000000023283,
+          "p95": 13.410000000020954,
+          "p99": 14.45399999999092,
+          "maximum": 15,
+          "minimum": 4
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.7999999999883585,
+          "p95": 0.9050000000221187,
+          "p99": 1.0610000000568105,
+          "maximum": 1.1000000000931323,
+          "minimum": 0.5999999999767169
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0,
+          "p95": 0.09999999997671694,
+          "p99": 0.10000000004773027,
+          "maximum": 0.10000000009313226,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 33.31159999999998,
+      "simulationSeconds": 1.9999999999999976,
+      "warmup": {
+        "frames": 33,
+        "elapsedMs": 8035
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 2,
+      "profile": "reference-native",
+      "room": "copperwater_mills",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 794.9000000000233,
+          "p95": 1590.889999999979,
+          "p99": 1605.44,
+          "maximum": 1610,
+          "minimum": 23.300000000046566
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 9.599999999976717,
+          "p95": 13.11999999997788,
+          "p99": 13.988000000028405,
+          "maximum": 14.300000000046566,
+          "minimum": 4.300000000046566
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.8000000000465661,
+          "p95": 1.2249999999592531,
+          "p99": 3.0419999999704292,
+          "maximum": 3.8999999999068677,
+          "minimum": 0.5999999999767169
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0.09999999997671694,
+          "p95": 0.19999999995925463,
+          "p99": 0.2000000000698492,
+          "maximum": 0.2000000000698492,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 30.5315,
+      "simulationSeconds": 1.9500999999998592,
+      "warmup": {
+        "frames": 31,
+        "elapsedMs": 8036.399999999907
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    },
+    {
+      "round": 2,
+      "profile": "reference-native",
+      "room": "forest_heart",
+      "summary": {
+        "frameIntervalMs": {
+          "count": 39,
+          "median": 788.5999999999767,
+          "p95": 1588.5199999999954,
+          "p99": 1593.5720000000113,
+          "maximum": 1593.8000000000466,
+          "minimum": 10.400000000023283
+        },
+        "renderSubmissionCpuMs": {
+          "count": 40,
+          "median": 8.299999999988358,
+          "p95": 12.430000000022117,
+          "p99": 13.975999999985797,
+          "maximum": 14.599999999976717,
+          "minimum": 3.8999999999068677
+        },
+        "gameUpdateCpuMs": {
+          "count": 40,
+          "median": 0.7000000000698492,
+          "p95": 1.5049999999988355,
+          "p99": 1.599999999976717,
+          "maximum": 1.599999999976717,
+          "minimum": 0.40000000002328306
+        },
+        "ecologyUpdateCpuMs": {
+          "count": 40,
+          "median": 0.09999999997671694,
+          "p95": 0.10500000008614704,
+          "p99": 0.19999999995343387,
+          "maximum": 0.19999999995343387,
+          "minimum": 0
+        }
+      },
+      "wallSeconds": 30.91889999999991,
+      "simulationSeconds": 1.7837000000001857,
+      "warmup": {
+        "frames": 31,
+        "elapsedMs": 8025.199999999953
+      },
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "rendererErrors": 0,
+      "frames": 40,
+      "updates": 40,
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      }
+    }
+  ],
+  "soak": {
+    "elapsedWallSeconds": 180.06990000000002,
+    "simulationAdvancedSeconds": 21.816100000000034,
+    "summary": {
+      "frameIntervalMs": {
+        "count": 451,
+        "median": 363.5,
+        "p95": 734.6000000000349,
+        "p99": 1390.6500000000233,
+        "maximum": 1830.6999999999534,
+        "minimum": 10.599999999976717
+      },
+      "renderSubmissionCpuMs": {
+        "count": 452,
+        "median": 6.900000000023283,
+        "p95": 11.980000000004653,
+        "p99": 14.296000000047501,
+        "maximum": 17.900000000023283,
+        "minimum": 3.599999999976717
+      },
+      "gameUpdateCpuMs": {
+        "count": 452,
+        "median": 0.7000000000698492,
+        "p95": 1.3999999999068677,
+        "p99": 2,
+        "maximum": 4.299999999930151,
+        "minimum": 0.30000000004656613
+      },
+      "ecologyUpdateCpuMs": {
+        "count": 452,
+        "median": 0.09999999997671694,
+        "p95": 0.19999999995343387,
+        "p99": 0.2000000000698492,
+        "maximum": 1.099999999976717,
+        "minimum": 0
+      }
+    },
+    "record": {
+      "room": "forest_heart",
+      "frames": 452,
+      "updates": 452,
+      "elapsedMs": 180069.90000000002,
+      "simulationTime": 22.466000000000058,
+      "staticBuilds": 0,
+      "glCounts": {
+        "createTexture": 0,
+        "deleteTexture": 0,
+        "createBuffer": 0,
+        "deleteBuffer": 0
+      },
+      "droppedSamples": {
+        "render": 0,
+        "update": 0,
+        "ecology": 0
+      },
+      "retainedProbeSamples": [
+        0,
+        0,
+        0
+      ],
+      "rendererErrors": 0,
+      "presentation": {
+        "cachedNodes": 4,
+        "hd": 26,
+        "fx": 28,
+        "time": 22.466000000000058,
+        "limits": {
+          "nodes": 24,
+          "residents": 24,
+          "wildlife": 24,
+          "moths": 48,
+          "signals": 48,
+          "companions": 16,
+          "interactions": 8,
+          "lights": 6,
+          "casters": 12,
+          "hd": 224,
+          "fx": 112
+        }
+      },
+      "population": {
+        "followers": 14,
+        "collectedMoths": 39,
+        "residents": 4,
+        "wildlife": 4,
+        "moths": 12
+      },
+      "cache": {
+        "tints": 77,
+        "normalTransforms": 57
+      },
+      "retainedCurrentStatic": false,
+      "retainedMaterialMaps": false,
+      "native": [
+        1920,
+        1080
+      ],
+      "texturesUnchanged": true
+    },
+    "afterMemory": {
+      "JSHeapUsedSize": 17184492,
+      "JSHeapTotalSize": 75075584,
+      "Nodes": 1661,
+      "Documents": 1,
+      "Frames": 1,
+      "TaskDuration": 199.298562,
+      "ScriptDuration": 16.594442
+    },
+    "heap": {
+      "samples": 20,
+      "windows": 18,
+      "minimum": 11852888,
+      "maximum": 45124584,
+      "end": 17184492
+    }
+  },
+  "errors": [],
+  "inventory": [
+    {
+      "name": "work-reference-native-heart.png",
+      "bytes": 2178991,
+      "sha256": "e9bf373a67f4cc587a3e703e01032e6cde9b4144527cc2ed08432fe0fe83f3f4"
+    },
+    {
+      "name": "work-optimized-native-heart.png",
+      "bytes": 2172613,
+      "sha256": "c5130f4398dbf3cfc0b22f1d6c86accca5e0a73b015a004a454209140e5fdd2f"
+    },
+    {
+      "name": "production-cadence.json",
+      "bytes": 322879,
+      "sha256": "3ead39e535bb4e68b30815ce620ed96fd2202f4534f6490ab095d03085f4376c"
+    }
+  ],
+  "artifactElapsedWallSeconds": 869.4370813369751
+}

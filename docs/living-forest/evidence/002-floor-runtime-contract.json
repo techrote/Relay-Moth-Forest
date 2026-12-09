@@ -1,0 +1,47 @@
+{
+  "artifact": {
+    "id": 16235325100,
+    "bytes": 3756,
+    "sha256": "88524769f46f5ef54a00d35e45482a65acd00a4c73139eddd930d19ca5ec313f",
+    "run": 48197832168
+  },
+  "receipt": {
+    "schema": "relay-moth-floor-reference-runtime/v1",
+    "source": "e1fc0519121b1785b60729dca74d8e69ce38c2ef",
+    "node": "v24.22.3",
+    "tests": [
+      {
+        "name": "static_terrain_runtime_regression_415.js",
+        "exit": 0,
+        "wall_seconds": 30.15576027200001
+      },
+      {
+        "name": "static_terrain_regression_415.js",
+        "exit": 0,
+        "wall_seconds": 1.348859417999961
+      },
+      {
+        "name": "editor_invalidation_regression_415.js",
+        "exit": 0,
+        "wall_seconds": 0.04087995399999045
+      },
+      {
+        "name": "static_matrix_orchestration_415.js",
+        "exit": 0,
+        "wall_seconds": 0.10847941899999114
+      },
+      {
+        "name": "forest_floor_snapshot_regression.js",
+        "exit": 0,
+        "wall_seconds": 0.8573244199999976
+      }
+    ]
+  },
+  "logs": {
+    "editor_invalidation_regression_415.js.log": "EDITOR INVALIDATION REGRESSION 4.15 PASS\n  scoped subsystem refresh, same-count signatures, frame coalescing and synchronous flush boundaries validated\n",
+    "forest_floor_snapshot_regression.js.log": "Production floor snapshot: keys, bounded ownership, live overlays, nineteen row reads, capture fallback, fresh-copy repair, failed-work accounting and explicit GL failure PASS\n",
+    "static_matrix_orchestration_415.js.log": "PASS exact byte oracle accepts a complete clean collection\nPASS two mismatches stay fatal after independent repairs and later passing cases\nPASS unintended exterior writes remain failures even when whole textures match the reference\nPASS direct parity and explicit collection wrapper still throw outside collecting mode\nPASS the actual three-channel corruption controls execute outside collection and reject corruption\nPASS a direct setup parity failure still stops an active collection without interception\nPASS a WebGL error aborts immediately even if pixels also mismatch\nPASS an unrelated reference exception is never classified as a pixel mismatch\nPASS a later structural abort preserves the first diagnostic and partially completed original result\nPASS the real measured-work gate remains fatal before pixel collection\nPASS normal-source mutation by a reference aborts before repair can replace its baseline\nPASS a failed full repair stops the matrix without erasing its original failed outcome\nPASS repair requires all three channels and unchanged authoritative references\nPASS repair revalidates normal source identity after its own full reference\nPASS a legitimate missing-normal-source full case repairs without inventing a source baseline\nPASS run keeps original negative controls strict, then visits every matrix group despite pixel failures\nPASS a collected old-default policy violation remains fatal after all matrix groups pass\nPASS historical qualification uses fixed identities and rejects missing duplicate or unknown rooms\nPASS new-room RGB diagnostics retain raw historical-bound failures without failing exact composition\nPASS new-room alpha and material differences remain fatal in warm and cold default references\nPASS unknown or incomplete compatibility evidence cannot pass the final matrix gate\nPASS a new-room frozen selected-policy mismatch remains fatal despite diagnostic-only default RGB\nPASS targeted Nursery native-case orchestration edits both implicated cells and undoes with the independent oracle\nStatic native matrix orchestration PASS (23 scenarios; synthetic byte/control-flow checks, not native raster evidence).\n",
+    "static_terrain_regression_415.js.log": "STATIC TERRAIN PLANNER REGRESSION PERF-004 PASS\n  authoritative classifications / invalidation checks: 57832\n  native single-cell geometry cases: 6080 ; production floor primitive footprints: 9120\n  default-budget geometry outcomes: 5320 patches / 760 full fallbacks\n  exact same-count moves, undo/redo, live-state noops, all static dependencies, identities, budgets and malformed/stale authority\n  original 640x360 local / fractional / 2x / integer-anisotropic / over-cap 4x floor envelopes, guarded redraw and native target crops\n  1MiB local / 4MiB native peak, 8MiB cumulative allocation, separate attempted/allocation counts, clipped edges and unchanged redraw budgets\n  bounded color-only bytes/calls, unchanged material authority, complete three-map full-build accounting\n  explicit bounded color-policy tokens, immutable capture and full invalidation independent of source caches/material dependencies\n  complete overlay geometry, nonrecursive guards, recomputed floor inputs, immutable plans and unchanged work/capacity limits\n",
+    "static_terrain_runtime_regression_415.js.log": "STATIC TERRAIN RUNTIME REGRESSION PERF-004 PASS\n  production Game / StaticPainter / GLRenderer scenarios: 189\n  color-only guarded-raster uploads, preserved material handles/bytes, full material-dependency refreshes, asymmetric flipped crops and exact scratch/raster accounting\n  coherent snapshot/revision commits, unpack restoration, upload / GL error / context-loss repair, failed repair invalidation, allocation/raster cleanup, zero retained scratch\n  every target other than 640x360 uses bounded native clips and accepted full floor/atlas command traces, including 2x and anisotropic integer scales\n  original-size local scratch, 4 MiB native peak / 8 MiB cumulative limits, early integer/fractional capacity fallbacks, and release before each next allocation\n  dry whole-primitive bounds agree with actual atlas quads/circles/rounded pixels across all rooms, anchors, flips, rotations and imported footer scales; no source/cache/LUT/material mutations\n  explicit-false color policy; separate observed one-pixel row synchronization counts/time, discarded pixels, policy-only full invalidation without cache clears, failed read/repair accounting and cleanup\n"
+  }
+}
