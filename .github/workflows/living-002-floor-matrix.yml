@@ -6,6 +6,8 @@ on:
       - .github/workflows/living-002-floor-matrix.yml
       - tools/perf005_floor_snapshot_diagnostic.py
       - tools/perf005_floor_snapshot_matrix.py
+      - game.js
+      - tests/current/forest_floor_snapshot_regression.js
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,8 +47,14 @@ jobs:
         run: |
           test "$(git -C predecessor rev-parse HEAD)" = "8c96037297b322bd1bd9798701a6e92b2912920f"
           python predecessor/tools/source_manifest.py --root predecessor --check
-      - name: Compare native floor reuse with frozen selected and old-default policies
-        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root predecessor --out "${{ runner.temp }}/floor-matrix/matrix-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
+      - name: Validate production cache ownership and failure repair
+        run: node candidate/tests/current/forest_floor_snapshot_regression.js
+      - name: Preserve uncached fractional-size predecessor control
+        if: matrix.width == 997
+        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root predecessor --out "${{ runner.temp }}/floor-matrix/predecessor-control-997.json" --width 997 --height 563 --rooms 0
+      - name: Compare production floor reuse with frozen selected and old-default policies
+        if: always()
+        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root candidate --production --out "${{ runner.temp }}/floor-matrix/matrix-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
       - name: Preserve original source and oracle
         if: always()
         run: |

@@ -65,7 +65,12 @@ const owner={painter:p,art:{},room,state:{},syncEditorRenderStage(){},releaseCur
  nativeW:2,nativeH:2,gl:{isContextLost:()=>false},setBackground(){throw Error('injected GL upload failure');}
 }};
 assert.throws(()=>refreshEditorStatic.call(owner,{force:true}),/injected GL upload failure/);
-assert.equal(p.floorSnapshotDiagnostics().bytes,0);assert.equal(owner.renderer.backgroundReady,false);assert.equal(owner.staticTerrainSnapshot,null);allReleased();
+assert.equal(p.floorSnapshotDiagnostics().bytes,0);assert.equal(owner.renderer.backgroundReady,false);assert.equal(owner.staticTerrainSnapshot,null);assert.equal(owner.staticRefreshStats.floorSnapshot.entries,0);assert.equal(owner.staticRefreshStats.floorSnapshot.bytes,0);allReleased();
+owner.graphics={referenceRendering:true};owner.renderer.setBackground=()=>{};owner.editorBackgroundKey=()=> 'test-key';owner.updateUI=()=>{};
+refreshEditorStatic.call(owner,{force:true});assert.equal(p.floorSnapshotEnabled,false);assert.equal(p.floorSnapshotDiagnostics().bytes,0);assert.equal(owner.staticRefreshStats.floorReplayCells,760);
+owner.graphics.referenceRendering=false;refreshEditorStatic.call(owner,{force:true});assert.equal(owner.staticRefreshStats.floorSnapshotMisses,1);assert.equal(owner.staticRefreshStats.readbackPixels,23);
+refreshEditorStatic.call(owner,{force:true});assert.equal(owner.staticRefreshStats.floorReplayCells,0);assert.equal(owner.staticRefreshStats.floorSnapshotHits,1);assert.equal(owner.staticRefreshStats.readbackPixels,19);
+owner.renderer.backgroundReady=true;owner.renderer.backgroundRevision=1;owner.staticBackgroundRevision=1;owner.staticTerrainContext=()=>({});globalThis.RelayStaticTerrain={capture:()=>({valid:true}),plan:()=>({kind:'noop'})};refreshEditorStatic.call(owner);assert.equal(owner.staticRefreshStats.mode,'noop');assert.equal(owner.staticRefreshStats.floorSnapshot.bytes,16);assert.equal(owner.staticRefreshStats.floorReplayCells,0);delete globalThis.RelayStaticTerrain;
 render(p);p.setFloorSnapshotEnabled(false);assert.equal(p.floorSnapshotDiagnostics().bytes,0);a=render(p);assert.equal(a.w.mode,'reference');assert.equal(a.w.tileCalls,760);assert.equal(a.w.captureAttempts,0);
 const standalone=new StaticPainter({},luts);assert.equal(standalone.floorSnapshotEnabled,false);assert.equal(standalone.floorSnapshotDiagnostics().entries,0);
 const original=newPainter(false),enabled=newPainter(true);render(enabled);render(original);assert.equal(original.floorSnapshotDiagnostics().bytes,0);assert.equal(enabled.floorSnapshotDiagnostics().bytes,16);
