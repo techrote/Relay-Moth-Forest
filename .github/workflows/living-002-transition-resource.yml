@@ -1,0 +1,48 @@
+name: Living 002 natural transition resource review
+on:
+  push:
+    branches: [renaissance/living-002-transition-review, renaissance/living-mechanical-forest-002]
+    paths:
+      - game.js
+      - 'forest*.js'
+      - surfacefx.js
+      - foliagefx.js
+      - relay_moth_maps.json
+      - 'assets/**'
+      - tools/forest_transition_resource.py
+      - .github/workflows/living-002-transition-resource.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-transition-resource-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  natural-room-profile-editor-revisits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify exact source and prepare genuine browser
+        run: |
+          python tools/source_manifest.py --check
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise natural room entries, profile changes and F2 openings
+        run: python -u tools/forest_transition_resource.py --out "${{ runner.temp }}/transition-resource/transition-resource.json" --seconds 180 --cycles 3
+      - name: Preserve unchanged source
+        if: always()
+        run: python tools/source_manifest.py --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-transition-resource-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/transition-resource
+          if-no-files-found: error
+          retention-days: 30

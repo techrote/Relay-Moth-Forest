@@ -200,3 +200,36 @@ python tools/forest_quality_cadence.py --out evidence/quality-cadence.json --fra
 For immutable-source experiments, use an authenticated #42 checkout as `--root` and the successor tool path. The workflows pin the browser version and retain source manifests and partial failure journals.
 
 For a physical owner comparison, use the ordinary G panel to select scene resolution and effects independently, then use the owner timing recorder to export local JSON after the same route, including quiet walking, low-speed movement, a room entry, a revisit and an editor round trip. Compare Full/native and one chosen practical profile at the same display resolution and browser. Retain the renderer identity, settings, source identity, actual frame intervals, applied simulation advancement and CPU submission separately. No source-code editing, external runtime service or local-machine access by this mission is required.
+
+
+## Production water work admission
+
+The successor integrates the independently reviewed production water bounds from
+`2b66da728f0c848f01f178bce899e6eeec3bf343`, after the separate incremental fixture
+`3387ed0083766f7318fe8777d2f32a7f2ac11544` passed all 48 states. The original water
+shader, native targets, quality settings, material equations and full-screen quad
+remain available through G's original-render comparison. Empty masks need no
+water draw; a nonempty mask uses a conservatively padded native scissor. A failed
+optional index falls back to the original full draw. Current wet-mask authority,
+bridge/reset semantics and bounded shore updates remain unchanged.
+
+The combined Game integration is one call-site addition: actual native width and
+height are passed to SurfaceFX. The remaining runtime change is confined to
+`surfacefx.js`. The index owns only bounded row/column counts and cached geometry;
+it acquires no extra source canvas or texture and adds no readback. Incremental
+updates maintain the index from the existing changed cells. Original incoming
+GL scissor/depth/stencil state selects the retained original draw. Its own scissor
+is disabled in `finally`, including injected enable/scissor/draw failures.
+
+See [WATER_WORK_002.md](WATER_WORK_002.md) and the independently downloaded
+[art/performance review](../validation/living-forest-002/INDEPENDENT_RENDER_REVIEW.md)
+for 204 fixed-scene cases, the 48 editor/bridge/failure states, all artifact hashes,
+two-order natural intervals, and the worse forward Heart maximum. Those specialist
+measurements do not substitute for final combined-source CI. The new production
+and incremental workflows run against the exact integrated branch head, as do
+its existing Chromium/Firefox parity, journey, visual and package gates.
+
+The natural transition fixture additionally uses ordinary L/G/F2 controls after
+an explicitly seeded completed renderer fixture. It reports room/profile revisits,
+resource ownership, accepted frames and applied simulation separately from wall
+time. It does not claim an ordinary-input campaign traversal or physical smoothness.

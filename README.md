@@ -23,7 +23,11 @@ recent application frame intervals, simulation advancement and CPU submission.
 Repeated structural refreshes now reuse an exactly matched native floor, with a
 bounded one-entry lifetime and the original uncached builder still available.
 See the [scoped refresh admission](docs/living-forest/FLOOR_REUSE_ADMISSION_002.md)
-for correctness, matched costs and remaining cold-entry limits.
+for correctness, matched costs and remaining cold-entry limits. Water now uses
+verified conservative draw bounds, including an empty-room skip, while retaining
+the original shader and full-screen comparison. The [water work record](docs/living-forest/WATER_WORK_002.md)
+contains complete-frame comparisons, incremental editor/bridge checks and the
+natural-frame measurements with their adverse tails.
 See [START-HERE](docs/living-forest/START_HERE_002.txt) and the
 [owner evaluation guide](docs/living-forest/OWNER_EVALUATION_002.md).
 

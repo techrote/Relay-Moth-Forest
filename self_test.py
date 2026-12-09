@@ -221,6 +221,7 @@ def main():
     subprocess.run(['python',str(ROOT/'tests'/'current'/'living_forest_assets_regression.py')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'surfacefx_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'waterfield_bounded_regression_415.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_water_bounds_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'static_terrain_regression_415.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'static_terrain_runtime_regression_415.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_floor_snapshot_regression.js')],check=True)

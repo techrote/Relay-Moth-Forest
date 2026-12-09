@@ -142,3 +142,36 @@ The earlier missing-Pillow isolated Firefox workflow remains FAIL; its replaceme
 changes no runtime bytes. Main's next checkpoint incorporates these coherent
 changes and retains 7f as a separately verified portable fallback. Water bounding
 remains under independent incremental-edit and natural-cadence qualification.
+
+
+## Water admission and final combined qualification
+
+Production water candidate `2b66da728f0c848f01f178bce899e6eeec3bf343` is admitted
+after 204 exact fixed-scene cases and the 48 actual incremental terrain/bridge/
+reset/failure states at `3387ed0083766f7318fe8777d2f32a7f2ac11544`. Parent and art
+specialist independently downloaded and hashed the incremental artifact, and
+parent executed the production bounds/state/failure regression. The current
+artwork, gameplay, map refinements and owner recorder remain intact. Full-screen
+water remains the explicit original-render comparison. The unit gate joins
+`self_test.py`; exact production and incremental browser gates now run on the
+combined branch. The detailed source bindings and adverse timing tail are in
+`WATER_WORK_002.md` and the updated independent review.
+
+The preceding integrated cache checkpoint `a056ecd7845471f0fe69998507ccb0c8ae226d2f`
+passed full source/runtime validation, the 51-entry cache matrix, both campaign
+paths, actual visual/motion captures and Chromium/Firefox checks. Its Windows
+package build, byte inventory and independent extraction/launcher check passed.
+The separate Edge browser inspection failed while connecting over CDP, before
+any game exercise; preserve run 48205582877/job 147968881077 and artifact
+16238216457 (80,296,404 bytes, SHA-256
+`114fa74445b4351aaeacaf4533cd46c436e6f9581ba7f0499980a882248db102`). This is not a
+passed browser qualification. GitHub refused an immediate job retry while the
+same run's natural soak remained active. A fresh final-source package and browser
+inspection are required; the independently verified 7f evaluator remains a
+separate fallback, never relabelled.
+
+New natural transition/resource and low-speed input cohorts are qualification
+work, not additional authoritative gameplay systems. Final exact-head results,
+source/tree and package identity are recorded in Draft PR #43 and its linked
+artifacts. No merge, Ready transition, release, issue closure or physical/human
+acceptance is implied by this checkpoint.
