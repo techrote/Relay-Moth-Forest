@@ -1,0 +1,56 @@
+{
+  "method": "Parent independently downloaded the actual uploaded wrapper, streamed every checksum, compared every source byte with independently retrieved Git tree blobs, and extracted the verified inner ZIP.",
+  "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+  "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+  "wrapper_artifact": 16241030465,
+  "wrapper_bytes": 279608923,
+  "wrapper_sha256": "8a2757a87df81e16892263d3cb151ff21e23142642234f71d0ad41dff482af8e",
+  "inner_zip_bytes": 279607286,
+  "inner_zip_sha256": "b0e23e06aee173b490cc292c7a9739b2c6edade9f1cd53916730b3006c58121e",
+  "files_verified": 1143,
+  "source_blobs_verified": 483,
+  "bundled_runtime": true,
+  "extracted_file_count": 1144,
+  "uncompressed_bytes": 308021192,
+  "windows_python_files": 658,
+  "windows_python_bytes": 60927854,
+  "extracted_package": "/dev/shm/rmf002-owner-final/independent evaluator with spaces/Relay-Moth-Forest-Living-002",
+  "status": "PASS",
+  "local_extracted_serving": {
+    "status": "PASS",
+    "scope": "Host Linux Python runs the extracted production loopback server from outside its directory; no Windows PE or desktop-browser execution claim.",
+    "served_exact_assets": [
+      "index.html",
+      "game.js",
+      "surfacefx.js",
+      "forest_encounters.js",
+      "forest_life.js",
+      "forest_presentation.js",
+      "forest_editor.js",
+      "relay_moth_maps.json",
+      "relay_moth_story.json",
+      "assets/forest_sprite_runtime_atlas.png",
+      "assets/forest_sprite_normalmap.png",
+      "assets/forest_sprite_specularmap.png"
+    ],
+    "path_has_spaces": true,
+    "port": 33479
+  },
+  "schema": "relay-moth-parent-final-package-review/v1",
+  "reviewed_at_utc": "2026-12-09T02:13:16Z",
+  "final_package_url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/artifacts/16241030465",
+  "hosted_windows": {
+    "run_id": 48210449045,
+    "job_id": 147985341438,
+    "evidence_artifact": 16241505079,
+    "status": "PASS",
+    "scope": "Windows Server 2022, installed Edge, bundled Python, System32-only PATH, path with spaces; not physical Windows 11/Firefox/TITAN RTX."
+  },
+  "hosted_linux": {
+    "run_id": 48211059379,
+    "job_id": 147987090343,
+    "evidence_artifact": 16240351928,
+    "status": "PASS",
+    "scope": "Independent uploaded ZIP download, complete Git/inventory verification, extraction and production loopback server with hosted Linux Python."
+  }
+}

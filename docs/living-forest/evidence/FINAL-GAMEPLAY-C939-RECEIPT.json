@@ -1,0 +1,1578 @@
+{
+  "schema": "relay-moth-final-gameplay-independent-receipt/v1",
+  "source_commit": "c939faab082502f5e992563f8d5516b85d4cf92e",
+  "source_tree": "65f479ae6a14da64c0d8bbf000e26d961e9afe2f",
+  "canonical_manifest_sha256": "ad3b9b296fe79a9181342f275ab31803d9cf739656d8ad981f8ef0f914ae76b6",
+  "canonical_story_sha256": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+  "journeys_run": 48208391480,
+  "controls_run": 48208973911,
+  "controls_harness_commit": "81db57623f51d49a6a776a935e5d23210b2a7ef4",
+  "journeys": [
+    {
+      "kind": "campaign",
+      "status": "PASS",
+      "wrapper": {
+        "kind": "campaign",
+        "artifact": 16240385283,
+        "bytes": 50416060,
+        "sha256": "66b404c0d5f7f4b436830a71e9f17645d5af3db2072218eb255c5e62e010022f",
+        "report_path": "living-forest-campaign/browser-campaign.json",
+        "report_bytes": 681522,
+        "report_sha256": "29680220557a59236526f95d5bab288ea4b4db1cc109d897041437dbe64a7fe9",
+        "keys": [
+          "schema",
+          "optional_free",
+          "reverse_pairs",
+          "viewport",
+          "method",
+          "started_unix",
+          "angle",
+          "source_sha256",
+          "source_commit",
+          "source_dirty",
+          "browser",
+          "renderer",
+          "rooms",
+          "inspection_bounds",
+          "controller_selector",
+          "ending_text",
+          "traversal",
+          "complete",
+          "reopen",
+          "revisits",
+          "passed",
+          "errors",
+          "duration_seconds"
+        ]
+      },
+      "source_hash_count": 24,
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+        "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+        "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3"
+      },
+      "room_count": 17,
+      "completed_ids": [
+        "nest_lamp",
+        "lane_a",
+        "lane_b",
+        "lane_c",
+        "rivet_a",
+        "rivet_b",
+        "rivet_d",
+        "rivet_c",
+        "pip",
+        "pip_home",
+        "bell_a",
+        "bell_b",
+        "bell_c",
+        "star_c",
+        "star_a",
+        "star_b",
+        "star_d",
+        "star_e",
+        "dawn_core",
+        "nursery_paper_wings",
+        "nursery_water",
+        "nursery_bloom",
+        "nursery_roost",
+        "nursery_smallest_pot",
+        "signal_cups",
+        "signal_fork",
+        "signal_dish",
+        "signal_tower",
+        "signal_old_hello",
+        "mill_measuring_cup",
+        "mill_prime",
+        "mill_sluice",
+        "mill_wheel",
+        "mill_water_song",
+        "observatory_first_drawing",
+        "observatory_leaf_moon",
+        "observatory_spores",
+        "observatory_lens",
+        "observatory_sky",
+        "grove_sleep_schedule",
+        "grove_teacup",
+        "grove_nightlamp",
+        "grove_automaton",
+        "grove_greeting",
+        "reservoir_tide_marks",
+        "reservoir_drifter",
+        "reservoir_sluice",
+        "reservoir_lamp",
+        "reservoir_post",
+        "cathedral_last_builder",
+        "cathedral_west",
+        "cathedral_east",
+        "cathedral_bell",
+        "cathedral_small_choir",
+        "heart_first_seed",
+        "heart_spare_seat",
+        "heart_breath",
+        "heart_memory",
+        "heart_song"
+      ],
+      "journal_ids": [
+        "nest_lamp",
+        "lane_a",
+        "lane_b",
+        "lane_c",
+        "rivet_a",
+        "rivet_b",
+        "rivet_d",
+        "rivet_c",
+        "pip",
+        "pip_home",
+        "bell_a",
+        "bell_b",
+        "bell_c",
+        "star_c",
+        "star_a",
+        "star_b",
+        "star_d",
+        "star_e",
+        "dawn_core",
+        "nursery_paper_wings",
+        "nursery_water",
+        "nursery_bloom",
+        "nursery_roost",
+        "nursery_smallest_pot",
+        "signal_cups",
+        "signal_fork",
+        "signal_dish",
+        "signal_tower",
+        "signal_old_hello",
+        "mill_measuring_cup",
+        "mill_prime",
+        "mill_sluice",
+        "mill_wheel",
+        "mill_water_song",
+        "observatory_first_drawing",
+        "observatory_leaf_moon",
+        "observatory_spores",
+        "observatory_lens",
+        "observatory_sky",
+        "grove_sleep_schedule",
+        "grove_teacup",
+        "grove_nightlamp",
+        "grove_automaton",
+        "grove_greeting",
+        "reservoir_tide_marks",
+        "reservoir_drifter",
+        "reservoir_sluice",
+        "reservoir_lamp",
+        "reservoir_post",
+        "cathedral_last_builder",
+        "cathedral_west",
+        "cathedral_east",
+        "cathedral_bell",
+        "cathedral_small_choir",
+        "heart_first_seed",
+        "heart_spare_seat",
+        "heart_breath",
+        "heart_memory",
+        "heart_song"
+      ],
+      "journal_unique_count": 59,
+      "pair_order_indices": {
+        "mill_prime / mill_sluice": [
+          30,
+          31
+        ],
+        "cathedral_west / cathedral_east": [
+          50,
+          51
+        ],
+        "heart_breath / heart_memory": [
+          56,
+          57
+        ]
+      },
+      "optional_free": false,
+      "reverse_pairs": false,
+      "movement_steps": 31426,
+      "simulation_seconds": 503.4888888887711,
+      "renders": 60,
+      "measured_wall_seconds": 116.54479002952576,
+      "distance_pixels": 29358.400000013116,
+      "flock": 39,
+      "collected_moth_ids": 37,
+      "robot_ids": 13,
+      "acknowledged_endings": [
+        "heart_song"
+      ],
+      "reopen_progress_equal": true,
+      "reopen_room_memory_equal": true,
+      "revisits": [
+        {
+          "room": "tin_stream",
+          "errors": 0
+        },
+        {
+          "room": "lantern_nurseries",
+          "errors": 0
+        },
+        {
+          "room": "forest_heart",
+          "errors": 0
+        }
+      ],
+      "inspection_bounds": [
+        {
+          "panel": {
+            "x": 29.734375,
+            "y": 476.625,
+            "w": 900.515625,
+            "h": 107
+          },
+          "points": [
+            {
+              "id": "nursery-clock",
+              "x": 228,
+              "y": 350,
+              "covered": false
+            },
+            {
+              "id": "nursery-bed",
+              "x": 564,
+              "y": 230,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "panel": {
+            "x": 29.734375,
+            "y": 476.625,
+            "w": 900.515625,
+            "h": 107
+          },
+          "points": [
+            {
+              "id": "signal-dish",
+              "x": 540,
+              "y": 205.99999999999997,
+              "covered": false
+            },
+            {
+              "id": "signal-echo",
+              "x": 84,
+              "y": 158,
+              "covered": false
+            },
+            {
+              "id": "signal-tower",
+              "x": 804,
+              "y": 182,
+              "covered": false
+            }
+          ]
+        }
+      ],
+      "controller_selector": "PASS: synthetic standard navigator input, production debounce/D-pad/A handlers",
+      "browser": "151.0.7922.34",
+      "renderer": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "method": "Walk the entire campaign in real localhost Chromium/WebGL2.\n\nProduction keyboard handlers and Game.update move the player; no position,\ncompleted objective, collection or unlocked-room values are injected. Only the\nanimation scheduler is controlled. Every step checks continuous displacement\nand collision. Captures are rendered frames. All saves use an isolated map copy.\n",
+      "errors": []
+    },
+    {
+      "kind": "optional",
+      "status": "PASS",
+      "wrapper": {
+        "kind": "optional",
+        "artifact": 16240380164,
+        "bytes": 32521932,
+        "sha256": "216897d51daab805344eba49b5109aef00293cb564f8666b0ee5e6b07edc7b4c",
+        "report_path": "browser-campaign.json",
+        "report_bytes": 630156,
+        "report_sha256": "23b3d3856d050b94a7fb73c4dd97396d03cdbd55f2339b80751103cc53f97307",
+        "keys": [
+          "schema",
+          "optional_free",
+          "reverse_pairs",
+          "viewport",
+          "method",
+          "started_unix",
+          "angle",
+          "source_sha256",
+          "source_commit",
+          "source_dirty",
+          "browser",
+          "renderer",
+          "rooms",
+          "inspection_bounds",
+          "ending_text",
+          "traversal",
+          "complete",
+          "reopen",
+          "revisits",
+          "passed",
+          "errors",
+          "duration_seconds"
+        ]
+      },
+      "source_hash_count": 24,
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+        "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+        "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3"
+      },
+      "room_count": 17,
+      "completed_ids": [
+        "nest_lamp",
+        "lane_a",
+        "lane_b",
+        "lane_c",
+        "rivet_a",
+        "rivet_b",
+        "rivet_d",
+        "rivet_c",
+        "pip",
+        "pip_home",
+        "bell_a",
+        "bell_b",
+        "bell_c",
+        "star_a",
+        "star_b",
+        "star_c",
+        "star_d",
+        "star_e",
+        "dawn_core",
+        "nursery_water",
+        "nursery_bloom",
+        "nursery_roost",
+        "signal_fork",
+        "signal_dish",
+        "signal_tower",
+        "mill_sluice",
+        "mill_prime",
+        "mill_wheel",
+        "observatory_spores",
+        "observatory_lens",
+        "observatory_sky",
+        "grove_nightlamp",
+        "grove_automaton",
+        "reservoir_sluice",
+        "reservoir_lamp",
+        "reservoir_post",
+        "cathedral_east",
+        "cathedral_west",
+        "cathedral_bell",
+        "heart_memory",
+        "heart_breath",
+        "heart_song"
+      ],
+      "journal_ids": [
+        "nest_lamp",
+        "lane_a",
+        "lane_b",
+        "lane_c",
+        "rivet_a",
+        "rivet_b",
+        "rivet_d",
+        "rivet_c",
+        "pip",
+        "pip_home",
+        "bell_a",
+        "bell_b",
+        "bell_c",
+        "star_a",
+        "star_b",
+        "star_c",
+        "star_d",
+        "star_e",
+        "dawn_core",
+        "nursery_water",
+        "nursery_bloom",
+        "nursery_roost",
+        "signal_fork",
+        "signal_dish",
+        "signal_tower",
+        "mill_sluice",
+        "mill_prime",
+        "mill_wheel",
+        "observatory_spores",
+        "observatory_lens",
+        "observatory_sky",
+        "grove_nightlamp",
+        "grove_automaton",
+        "reservoir_sluice",
+        "reservoir_lamp",
+        "reservoir_post",
+        "cathedral_east",
+        "cathedral_west",
+        "cathedral_bell",
+        "heart_memory",
+        "heart_breath",
+        "heart_song"
+      ],
+      "journal_unique_count": 42,
+      "pair_order_indices": {
+        "mill_prime / mill_sluice": [
+          26,
+          25
+        ],
+        "cathedral_west / cathedral_east": [
+          37,
+          36
+        ],
+        "heart_breath / heart_memory": [
+          40,
+          39
+        ]
+      },
+      "optional_free": true,
+      "reverse_pairs": true,
+      "movement_steps": 17529,
+      "simulation_seconds": 282.583333333408,
+      "renders": 55,
+      "measured_wall_seconds": 97.25283718109131,
+      "distance_pixels": 13952.40000000274,
+      "flock": 18,
+      "collected_moth_ids": 16,
+      "robot_ids": 9,
+      "acknowledged_endings": [
+        "heart_song"
+      ],
+      "reopen_progress_equal": true,
+      "reopen_room_memory_equal": true,
+      "revisits": [
+        {
+          "room": "tin_stream",
+          "errors": 0
+        },
+        {
+          "room": "lantern_nurseries",
+          "errors": 0
+        },
+        {
+          "room": "forest_heart",
+          "errors": 0
+        }
+      ],
+      "inspection_bounds": [
+        {
+          "panel": {
+            "x": 29.734375,
+            "y": 476.625,
+            "w": 900.515625,
+            "h": 107
+          },
+          "points": [
+            {
+              "id": "nursery-clock",
+              "x": 228,
+              "y": 350,
+              "covered": false
+            },
+            {
+              "id": "nursery-bed",
+              "x": 564,
+              "y": 230,
+              "covered": false
+            }
+          ]
+        },
+        {
+          "panel": {
+            "x": 29.734375,
+            "y": 476.625,
+            "w": 900.515625,
+            "h": 107
+          },
+          "points": [
+            {
+              "id": "signal-dish",
+              "x": 540,
+              "y": 205.99999999999997,
+              "covered": false
+            },
+            {
+              "id": "signal-echo",
+              "x": 84,
+              "y": 158,
+              "covered": false
+            },
+            {
+              "id": "signal-tower",
+              "x": 804,
+              "y": 182,
+              "covered": false
+            }
+          ]
+        }
+      ],
+      "controller_selector": null,
+      "browser": "151.0.7922.34",
+      "renderer": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "method": "Walk the entire campaign in real localhost Chromium/WebGL2.\n\nProduction keyboard handlers and Game.update move the player; no position,\ncompleted objective, collection or unlocked-room values are injected. Only the\nanimation scheduler is controlled. Every step checks continuous displacement\nand collision. Captures are rendered frames. All saves use an isolated map copy.\n",
+      "errors": []
+    }
+  ],
+  "controls": [
+    {
+      "browser": "chromium",
+      "status": "PASS",
+      "wrapper": {
+        "browser": "chromium",
+        "artifact": 16238858200,
+        "bytes": 1438145,
+        "sha256": "36bed2174b35e16ddba489dadf57efe516da3a16fb3bdde243f273b9919d4e18",
+        "members": [
+          {
+            "path": "chromium/controls-collision.png",
+            "bytes": 465507,
+            "sha256": "3a173ac31f59b97cf1a3873542e0a3d2393a8e1c811ccef991d66daa7da35528"
+          },
+          {
+            "path": "chromium/controls-start.png",
+            "bytes": 463388,
+            "sha256": "638f4bb774b3f8febe8a24c7883aeec576b00f2f7555dfbe7c110158715400d3"
+          },
+          {
+            "path": "chromium/controls-slow-end.png",
+            "bytes": 470983,
+            "sha256": "3eed2783ae4d9925d35b984024426483f81421d5e909126f449d4650d5786b41"
+          },
+          {
+            "path": "chromium/consecutive-positions.csv",
+            "bytes": 57202,
+            "sha256": "ac1e3928625a8cf0a16b9092d1659da36084552c04761c9c934a3204ecf4e381"
+          },
+          {
+            "path": "chromium/natural-controls.json",
+            "bytes": 338733,
+            "sha256": "80c238fd2f841c54093f2c9a236c9231e973e28900fe15ca1069eb65421a7800"
+          },
+          {
+            "path": "chromium/relay-moth-local-timing-2026-12-09T01-58-17-031Z.json",
+            "bytes": 87420,
+            "sha256": "bdad5afedb68d064148a1129f9a93a44e1d2da1da399715d5c7e835245fe6086"
+          }
+        ]
+      },
+      "source_hash_count": 24,
+      "source_sha256": {
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+        "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+        "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+        "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+        "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+        "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+        "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+        "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+        "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+        "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+      },
+      "harness_sha256": "b4f96aeebfa55631a42727c7af463dd344a28f39d296b3ef1d46066fd22b8894",
+      "browser_version": "151.0.7922.34",
+      "backend": {
+        "available": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "initial_pose": {
+        "kind": "declared initial pose before recording only",
+        "room": "quiet_nest",
+        "before": [
+          136,
+          152
+        ],
+        "after": [
+          40,
+          154
+        ],
+        "x": 40,
+        "y": 154,
+        "direction": [
+          0,
+          1
+        ],
+        "forwardClearApprox": 120,
+        "backwardClearAtLeast": 60,
+        "firstBlocked": [
+          40,
+          274
+        ],
+        "candidateCount": 322,
+        "collisionRadius": 2.4,
+        "playerSpeed": 72,
+        "noProgressionInjected": true,
+        "interactionAvoidanceRadii": [
+          23,
+          22
+        ]
+      },
+      "native": [
+        640,
+        360
+      ],
+      "graphics_profile": {
+        "renderQuality": 2,
+        "resolutionScale": 1,
+        "referenceRendering": false
+      },
+      "summary": {
+        "sample_count": 416,
+        "visible_consecutive_samples": 415,
+        "low_analog": {
+          "raw_axis": 0.224,
+          "post_deadzone_axis": 0.029999999999999992,
+          "expected_pixels_per_simulation_second": 2.1599999999999993,
+          "samples": 61,
+          "subpixel_steps": 61,
+          "max_displacement_error_pixels": 1.4092893518835581e-14,
+          "per_frame_displacement_pixels": {
+            "count": 61,
+            "min": 0.03585599999999545,
+            "median": 0.07192799999998556,
+            "p95": 0.10800000000000409,
+            "p99": 0.10800000000000409,
+            "max": 0.10800000000000409
+          },
+          "natural_frame_interval_ms": {
+            "count": 61,
+            "min": 16.599999999998545,
+            "median": 33.29999999999927,
+            "p95": 66.69999999999891,
+            "p99": 66.70000000000073,
+            "max": 66.70000000000073
+          },
+          "applied_simulation_seconds": 1.9331999999999974
+        },
+        "frame_interval_ms": {
+          "count": 415,
+          "min": 16.5,
+          "median": 33.29999999999927,
+          "p95": 66.70000000000073,
+          "p99": 97.58999999999986,
+          "max": 650
+        },
+        "owner_observed_simulation_seconds": 12.14880000000001,
+        "checks": [
+          "consecutive subpixel analog steps match the production deadzone and clamped simulation",
+          "full analog and keyboard speed match",
+          "held keyboard owns direction despite a perpendicular gamepad axis",
+          "P pause and ordinary keyboard resume",
+          "focus-loss handler clears held keys and recovery has no stale movement",
+          "ordinary held-key collision approach remains clear and settles without oscillation; reverse movement recovers",
+          "no story, collection, recruitment or graphics state mutation"
+        ],
+        "scope": "640x360 native functional natural-RAF cohort with a read-only per-frame observer; not hardware smoothness or displayed FPS."
+      },
+      "independent_full_speed_checks": {
+        "analog_full": {
+          "samples": 10,
+          "max_model_error_pixels": 6.394884621840902e-14
+        },
+        "keyboard_full": {
+          "samples": 8,
+          "max_model_error_pixels": 6.394884621840902e-14
+        },
+        "keyboard_priority": {
+          "samples": 7,
+          "max_model_error_pixels": 6.394884621840902e-14
+        },
+        "pause_resume": {
+          "samples": 6,
+          "max_model_error_pixels": 1.0658141036401503e-13
+        },
+        "focus_recovery_move": {
+          "samples": 9,
+          "max_model_error_pixels": 6.394884621840902e-14
+        },
+        "collision_reverse": {
+          "samples": 8,
+          "max_model_error_pixels": 2.5579538487363607e-13
+        }
+      },
+      "independent_low_speed_model_error": 1.4106771306643395e-14,
+      "focus": {
+        "mechanism": "declared synthetic window blur fallback; physical/browser focus transfer NOT VERIFIED",
+        "at_blur": {
+          "x": 40,
+          "y": 191.95083999999986,
+          "keys": []
+        },
+        "while_away": {
+          "x": 40,
+          "y": 191.95083999999986,
+          "keys": []
+        },
+        "after_return": {
+          "x": 40,
+          "y": 191.95083999999986,
+          "keys": []
+        },
+        "keys_cleared": true,
+        "stationary_while_away": true,
+        "stationary_after_return": true
+      },
+      "collision": {
+        "x": 40,
+        "y": 273.55563999999833,
+        "clear": true,
+        "onePixelForwardClear": false
+      },
+      "owner_timing": {
+        "file": "relay-moth-local-timing-2026-12-09T01-58-17-031Z.json",
+        "sha256": "bdad5afedb68d064148a1129f9a93a44e1d2da1da399715d5c7e835245fe6086",
+        "frames": 426,
+        "simulation_seconds": 12.398700000000012,
+        "wall_seconds": 14.534,
+        "includes_setup_and_stop_menu_frames": true
+      },
+      "observation_wall_ms": 14108.299999999988,
+      "total_fixture_wall_seconds": 30.46511136999999,
+      "raw_csv_equality": true,
+      "settings_and_progress_unchanged": true,
+      "errors": [],
+      "external_requests": []
+    },
+    {
+      "browser": "firefox",
+      "status": "PASS",
+      "wrapper": {
+        "browser": "firefox",
+        "artifact": 16238878154,
+        "bytes": 1612750,
+        "sha256": "11699951ca22869fc586fe8eaaf26088bf43d2a14201ecc13ed12e9dd985b725",
+        "members": [
+          {
+            "path": "firefox/consecutive-positions.csv",
+            "bytes": 51940,
+            "sha256": "8d56fe46cbfd5eb2201328fb6d784f31cf6b61eedc43d2b8391e9b226bde8c41"
+          },
+          {
+            "path": "firefox/controls-slow-end.png",
+            "bytes": 531845,
+            "sha256": "79270d43e25cd14c1e250b07e4faff3e5b768d9ad9c4cc2bda832110fa8e33a2"
+          },
+          {
+            "path": "firefox/controls-collision.png",
+            "bytes": 527444,
+            "sha256": "cf62270f0e4accec2ac57c910877f7712ba364fea094b11e67a150aed039220c"
+          },
+          {
+            "path": "firefox/controls-start.png",
+            "bytes": 521275,
+            "sha256": "f1636707e29bbadc74affeba4912d6f16d4f78c83c00ba111caefa366c326c5e"
+          },
+          {
+            "path": "firefox/natural-controls.json",
+            "bytes": 323859,
+            "sha256": "a7a060b36e0cf8b5b488b3bfbf26ba75c71c43314e74b1ead7cb151788de93f8"
+          },
+          {
+            "path": "firefox/relay-moth-local-timing-2026-12-09T01-57-44-919Z.json",
+            "bytes": 74796,
+            "sha256": "48c0a6cb3bca1ba65178b02a65be4c517f304da0f33140a776eb14f7a344b7d4"
+          }
+        ]
+      },
+      "source_hash_count": 24,
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+        "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+        "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+        "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+        "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+        "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+        "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+        "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+        "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+        "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+      },
+      "harness_sha256": "b4f96aeebfa55631a42727c7af463dd344a28f39d296b3ef1d46066fd22b8894",
+      "browser_version": "153.0",
+      "backend": {
+        "available": true,
+        "version": "WebGL 2.0",
+        "renderer": "llvmpipe, or similar"
+      },
+      "initial_pose": {
+        "kind": "declared initial pose before recording only",
+        "room": "quiet_nest",
+        "before": [
+          136,
+          152
+        ],
+        "after": [
+          40,
+          154
+        ],
+        "x": 40,
+        "y": 154,
+        "direction": [
+          0,
+          1
+        ],
+        "forwardClearApprox": 120,
+        "backwardClearAtLeast": 60,
+        "firstBlocked": [
+          40,
+          274
+        ],
+        "candidateCount": 322,
+        "collisionRadius": 2.4,
+        "playerSpeed": 72,
+        "noProgressionInjected": true,
+        "interactionAvoidanceRadii": [
+          23,
+          22
+        ]
+      },
+      "native": [
+        640,
+        360
+      ],
+      "graphics_profile": {
+        "renderQuality": 2,
+        "resolutionScale": 1,
+        "referenceRendering": false
+      },
+      "summary": {
+        "sample_count": 398,
+        "visible_consecutive_samples": 397,
+        "low_analog": {
+          "raw_axis": 0.224,
+          "post_deadzone_axis": 0.029999999999999992,
+          "expected_pixels_per_simulation_second": 2.1599999999999993,
+          "samples": 64,
+          "subpixel_steps": 64,
+          "max_displacement_error_pixels": 1.2045919817182948e-14,
+          "per_frame_displacement_pixels": {
+            "count": 64,
+            "min": 0.03676319999999578,
+            "median": 0.036892800000003945,
+            "p95": 0.0717119999999909,
+            "p99": 0.07179840000000581,
+            "max": 0.07179840000000581
+          },
+          "natural_frame_interval_ms": {
+            "count": 64,
+            "min": 17.019999999999527,
+            "median": 17.079999999999927,
+            "p95": 33.19999999999982,
+            "p99": 33.240000000000116,
+            "max": 33.24000000000069
+          },
+          "applied_simulation_seconds": 1.2542800000000023
+        },
+        "frame_interval_ms": {
+          "count": 397,
+          "min": 16.44000000000051,
+          "median": 17.079999999999927,
+          "p95": 33.20000000000073,
+          "p99": 33.364000000000566,
+          "max": 50.779999999998836
+        },
+        "owner_observed_simulation_seconds": 7.439900000000012,
+        "checks": [
+          "consecutive subpixel analog steps match the production deadzone and clamped simulation",
+          "full analog and keyboard speed match",
+          "held keyboard owns direction despite a perpendicular gamepad axis",
+          "P pause and ordinary keyboard resume",
+          "focus-loss handler clears held keys and recovery has no stale movement",
+          "ordinary held-key collision approach remains clear and settles without oscillation; reverse movement recovers",
+          "no story, collection, recruitment or graphics state mutation"
+        ],
+        "scope": "640x360 native functional natural-RAF cohort with a read-only per-frame observer; not hardware smoothness or displayed FPS."
+      },
+      "independent_full_speed_checks": {
+        "analog_full": {
+          "samples": 8,
+          "max_model_error_pixels": 3.197442310920451e-14
+        },
+        "keyboard_full": {
+          "samples": 7,
+          "max_model_error_pixels": 6.394884621840902e-14
+        },
+        "keyboard_priority": {
+          "samples": 9,
+          "max_model_error_pixels": 4.263256414560601e-14
+        },
+        "pause_resume": {
+          "samples": 8,
+          "max_model_error_pixels": 4.263256414560601e-14
+        },
+        "focus_recovery_move": {
+          "samples": 7,
+          "max_model_error_pixels": 6.394884621840902e-14
+        },
+        "collision_reverse": {
+          "samples": 9,
+          "max_model_error_pixels": 1.7053025658242404e-13
+        }
+      },
+      "independent_low_speed_model_error": 1.201816424156732e-14,
+      "focus": {
+        "mechanism": "declared synthetic window blur fallback; physical/browser focus transfer NOT VERIFIED",
+        "at_blur": {
+          "x": 40,
+          "y": 221.44018239999974,
+          "keys": []
+        },
+        "while_away": {
+          "x": 40,
+          "y": 221.44018239999974,
+          "keys": []
+        },
+        "after_return": {
+          "x": 40,
+          "y": 221.44018239999974,
+          "keys": []
+        },
+        "keys_cleared": true,
+        "stationary_while_away": true,
+        "stationary_after_return": true
+      },
+      "collision": {
+        "x": 40,
+        "y": 273.53986239999983,
+        "clear": true,
+        "onePixelForwardClear": false
+      },
+      "owner_timing": {
+        "file": "relay-moth-local-timing-2026-12-09T01-57-44-919Z.json",
+        "sha256": "48c0a6cb3bca1ba65178b02a65be4c517f304da0f33140a776eb14f7a344b7d4",
+        "frames": 414,
+        "simulation_seconds": 7.659880000000013,
+        "wall_seconds": 8.2,
+        "includes_setup_and_stop_menu_frames": true
+      },
+      "observation_wall_ms": 7846,
+      "total_fixture_wall_seconds": 19.066889638999996,
+      "raw_csv_equality": true,
+      "settings_and_progress_unchanged": true,
+      "errors": [],
+      "external_requests": []
+    }
+  ],
+  "independent_verification": [
+    "Downloaded every listed wrapper independently and checked byte length, SHA-256 and ZIP CRC.",
+    "Compared all recorded source inputs with the exact c939 manifest retrieved from GitHub.",
+    "Checked every completion and journal ID against canonical story sets, both prerequisite orders, saves and three revisits.",
+    "Recomputed movement deltas, clamped-simulation speed agreement and stage assertions from every raw control sample; matched the exported CSV cell values.",
+    "Rehashed owner timing exports and checked their raw counters."
+  ],
+  "limits": [
+    "Campaign scheduling is deliberately controlled and accelerated; its wall time is not natural-frame cadence.",
+    "Natural control runs use one declared collision-checked initial pose and software standard-gamepad state; no pose changes during measured movement.",
+    "Both focus tests required explicitly reported synthetic blur fallback: production blur-handler recovery passes, actual browser/physical window-focus transfer is NOT VERIFIED.",
+    "Native control cohort is 640x360 on hosted software rendering, not owner Windows11/TITAN RTX, physical controller, displayed hardware FPS or human artistic acceptance.",
+    "Screenshots are outside the measured slow/full input phases but other capture/setup overhead remains included in whole-fixture wall time."
+  ],
+  "preserved_failures": [
+    {
+      "run": 48208249955,
+      "status": "FAIL",
+      "scope": "Fixture setup before measured movement; roomHeader intercepted canvas[15,15].",
+      "chromium_job": 147977557204,
+      "artifact": 16239836231,
+      "bytes": 475667,
+      "sha256": "57df5c4346c07d7d6d556f89f578f46a6c9c8bb72c8ca8ef76518c86288803fc"
+    },
+    {
+      "run": 48208385799,
+      "status": "FAIL",
+      "scope": "Original control fixture on exact c939; no natural movement pass claimed.",
+      "chromium_job": 147978024473,
+      "firefox_job": 147978024036
+    }
+  ],
+  "harness_repair": {
+    "commit": "81db57623f51d49a6a776a935e5d23210b2a7ef4",
+    "runtime_changed": false,
+    "changes": [
+      "Focus existing canvas tabindex instead of intercepted top-left click.",
+      "Set observer phase before dispatching held keyboard events."
+    ]
+  },
+  "visual_review": {
+    "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+    "actual_captures": [
+      "inspect-nursery_water.png",
+      "heart-answer-0.png",
+      "17-forest_heart-restored.png",
+      "15-moonlit_reservoir-restored.png",
+      "chromium/controls-slow-end.png",
+      "firefox/controls-collision.png"
+    ],
+    "finding": "Nursery source/targets remain visible around the dock; Heart cradle and approach remain readable through the restrained response; Reservoir gauge remains a deliberate side-bank visit. Sampled frames do not establish smoothness."
+  },
+  "recorder_review": {
+    "source": "bbee33dee96256bcfb55a6e06a9c2955e0d27694",
+    "profiler_git_blob": "298a206abc82e3d90455d93fa557786928f03c2a",
+    "regression_git_blob": "0532032fd72a7b59d589ccf8d3da1d68ef5bce55",
+    "actual_node_regression": "PASS",
+    "authority": "Original call exactly once with preserved receiver, arguments, result and original exception; observer begin/end clock faults isolated.",
+    "scope": "Synchronous refreshEditorStatic call, distinct from whole input event and GPU completion.",
+    "settings": "Browser fixture restores exact prior resolution selection and disables optional work counting at stop.",
+    "finding": "No authority, recovery, scope or settings-restoration blocker found."
+  },
+  "fresh_review_head_controls": {
+    "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+    "run": 48210437517,
+    "jobs": {
+      "chromium": 147984970566,
+      "firefox": 147984971190
+    },
+    "independently_downloaded": true,
+    "all_24_recorded_source_inputs_equal_c939": true,
+    "controls": [
+      {
+        "browser": "chromium",
+        "status": "PASS",
+        "wrapper": {
+          "browser": "chromium",
+          "artifact": 16238599600,
+          "bytes": 1439792,
+          "sha256": "efa01d6afcf356f4c30c8f7b5fa8b7f92ec1a8288d3f9e53a7b12c0a51094983",
+          "members": [
+            {
+              "path": "chromium/controls-slow-end.png",
+              "bytes": 471120,
+              "sha256": "e97f2d08b366616da792ec5dc00d70a8c28d4dc060d895c10668007a3a21dc97"
+            },
+            {
+              "path": "chromium/controls-start.png",
+              "bytes": 463907,
+              "sha256": "1a5a4307f03777eddd48b9beadba1212765a999c557f58d880e66045ccb29e04"
+            },
+            {
+              "path": "chromium/consecutive-positions.csv",
+              "bytes": 56823,
+              "sha256": "d46581b10f060b1f17521b92aa19e8f696cbe9d06399bd43f48a858332baddf5"
+            },
+            {
+              "path": "chromium/controls-collision.png",
+              "bytes": 466251,
+              "sha256": "cc0b5acd930998b3743ec5250ec8aa9fabb7b128a3489490449a4c63c5fe5439"
+            },
+            {
+              "path": "chromium/relay-moth-local-timing-2026-12-09T02-09-13-235Z.json",
+              "bytes": 86875,
+              "sha256": "d4ef0f9aed8ac85d36bcd4d58caebdf292f70a1ac159b0a9c72817b524b5d72f"
+            },
+            {
+              "path": "chromium/natural-controls.json",
+              "bytes": 337669,
+              "sha256": "e2287bd93ed73de373830780d20fae266a30c08d19c3bde63de42af81667a0a3"
+            }
+          ]
+        },
+        "source_hash_count": 24,
+        "source_sha256": {
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+        },
+        "harness_sha256": "b4f96aeebfa55631a42727c7af463dd344a28f39d296b3ef1d46066fd22b8894",
+        "browser_version": "151.0.7922.34",
+        "backend": {
+          "available": true,
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "initial_pose": {
+          "kind": "declared initial pose before recording only",
+          "room": "quiet_nest",
+          "before": [
+            136,
+            152
+          ],
+          "after": [
+            40,
+            154
+          ],
+          "x": 40,
+          "y": 154,
+          "direction": [
+            0,
+            1
+          ],
+          "forwardClearApprox": 120,
+          "backwardClearAtLeast": 60,
+          "firstBlocked": [
+            40,
+            274
+          ],
+          "candidateCount": 322,
+          "collisionRadius": 2.4,
+          "playerSpeed": 72,
+          "noProgressionInjected": true,
+          "interactionAvoidanceRadii": [
+            23,
+            22
+          ]
+        },
+        "native": [
+          640,
+          360
+        ],
+        "graphics_profile": {
+          "renderQuality": 2,
+          "resolutionScale": 1,
+          "referenceRendering": false
+        },
+        "summary": {
+          "sample_count": 415,
+          "visible_consecutive_samples": 414,
+          "low_analog": {
+            "raw_axis": 0.224,
+            "post_deadzone_axis": 0.029999999999999992,
+            "expected_pixels_per_simulation_second": 2.1599999999999993,
+            "samples": 62,
+            "subpixel_steps": 62,
+            "max_displacement_error_pixels": 1.4092893518835581e-14,
+            "per_frame_displacement_pixels": {
+              "count": 62,
+              "min": 0.03585599999999545,
+              "median": 0.10778400000000943,
+              "p95": 0.10800000000000409,
+              "p99": 0.10800000000000409,
+              "max": 0.10800000000000409
+            },
+            "natural_frame_interval_ms": {
+              "count": 62,
+              "min": 16.599999999998545,
+              "median": 49.899999999999636,
+              "p95": 83.29999999999927,
+              "p99": 89.87399999999978,
+              "max": 100
+            },
+            "applied_simulation_seconds": 2.499699999999995
+          },
+          "frame_interval_ms": {
+            "count": 414,
+            "min": 16.599999999998545,
+            "median": 33.29999999999927,
+            "p95": 66.69999999999773,
+            "p99": 99.9870000000002,
+            "max": 699.9000000000015
+          },
+          "owner_observed_simulation_seconds": 12.782500000000002,
+          "checks": [
+            "consecutive subpixel analog steps match the production deadzone and clamped simulation",
+            "full analog and keyboard speed match",
+            "held keyboard owns direction despite a perpendicular gamepad axis",
+            "P pause and ordinary keyboard resume",
+            "focus-loss handler clears held keys and recovery has no stale movement",
+            "ordinary held-key collision approach remains clear and settles without oscillation; reverse movement recovers",
+            "no story, collection, recruitment or graphics state mutation"
+          ],
+          "scope": "640x360 native functional natural-RAF cohort with a read-only per-frame observer; not hardware smoothness or displayed FPS."
+        },
+        "independent_full_speed_checks": {
+          "analog_full": {
+            "samples": 9,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "keyboard_full": {
+            "samples": 9,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "keyboard_priority": {
+            "samples": 6,
+            "max_model_error_pixels": 1.0658141036401503e-13
+          },
+          "pause_resume": {
+            "samples": 7,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "focus_recovery_move": {
+            "samples": 10,
+            "max_model_error_pixels": 4.263256414560601e-14
+          },
+          "collision_reverse": {
+            "samples": 7,
+            "max_model_error_pixels": 2.1316282072803006e-13
+          }
+        },
+        "independent_low_speed_model_error": 1.4106771306643395e-14,
+        "focus": {
+          "mechanism": "declared synthetic window blur fallback; physical/browser focus transfer NOT VERIFIED",
+          "at_blur": {
+            "x": 40,
+            "y": 201.64160799999945,
+            "keys": []
+          },
+          "while_away": {
+            "x": 40,
+            "y": 201.64160799999945,
+            "keys": []
+          },
+          "after_return": {
+            "x": 40,
+            "y": 201.64160799999945,
+            "keys": []
+          },
+          "keys_cleared": true,
+          "stationary_while_away": true,
+          "stationary_after_return": true
+        },
+        "collision": {
+          "x": 40,
+          "y": 273.634407999998,
+          "clear": true,
+          "onePixelForwardClear": false
+        },
+        "owner_timing": {
+          "file": "relay-moth-local-timing-2026-12-09T02-09-13-235Z.json",
+          "sha256": "d4ef0f9aed8ac85d36bcd4d58caebdf292f70a1ac159b0a9c72817b524b5d72f",
+          "frames": 424,
+          "simulation_seconds": 13.049200000000003,
+          "wall_seconds": 15.379200000000012,
+          "includes_setup_and_stop_menu_frames": true
+        },
+        "observation_wall_ms": 14916.200000000012,
+        "total_fixture_wall_seconds": 32.40879949700002,
+        "raw_csv_equality": true,
+        "settings_and_progress_unchanged": true,
+        "errors": [],
+        "external_requests": []
+      },
+      {
+        "browser": "firefox",
+        "status": "PASS",
+        "wrapper": {
+          "browser": "firefox",
+          "artifact": 16239299880,
+          "bytes": 1611896,
+          "sha256": "3a84f98c895e30156f7cd9a7628468a41aceb1cb0593e4f8a7d670b876cd2be0",
+          "members": [
+            {
+              "path": "firefox/consecutive-positions.csv",
+              "bytes": 51290,
+              "sha256": "ed6711eff70b2f3b4f1852cea71c10e6972cbdc6a663479bfb158a121bd25694"
+            },
+            {
+              "path": "firefox/controls-collision.png",
+              "bytes": 527111,
+              "sha256": "b5ab52b901ab86028c8702cda9c2314928419278b77292f8a2b2f0c2ed909062"
+            },
+            {
+              "path": "firefox/controls-slow-end.png",
+              "bytes": 531344,
+              "sha256": "4a883abdff3a78be035719debcdb7f2502c27326a2e31d466b85eba00f57ab40"
+            },
+            {
+              "path": "firefox/controls-start.png",
+              "bytes": 521284,
+              "sha256": "db1462d3197a92e07db104386fb114f73cf883739efe1b9e596da286924742c7"
+            },
+            {
+              "path": "firefox/natural-controls.json",
+              "bytes": 319380,
+              "sha256": "8e31f4554d1aacbd66cbe589d32d8e456ccb310b151f17d0bf27c60fe0f8b067"
+            },
+            {
+              "path": "firefox/relay-moth-local-timing-2026-12-09T02-08-33-107Z.json",
+              "bytes": 73287,
+              "sha256": "b750e7e1d9345e99e6c947314d0c874b7b6dd004ece1bc3907fdb007dcfe3526"
+            }
+          ]
+        },
+        "source_hash_count": 24,
+        "source_sha256": {
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+        },
+        "harness_sha256": "b4f96aeebfa55631a42727c7af463dd344a28f39d296b3ef1d46066fd22b8894",
+        "browser_version": "153.0",
+        "backend": {
+          "available": true,
+          "version": "WebGL 2.0",
+          "renderer": "llvmpipe, or similar"
+        },
+        "initial_pose": {
+          "kind": "declared initial pose before recording only",
+          "room": "quiet_nest",
+          "before": [
+            136,
+            152
+          ],
+          "after": [
+            40,
+            154
+          ],
+          "x": 40,
+          "y": 154,
+          "direction": [
+            0,
+            1
+          ],
+          "forwardClearApprox": 120,
+          "backwardClearAtLeast": 60,
+          "firstBlocked": [
+            40,
+            274
+          ],
+          "candidateCount": 322,
+          "collisionRadius": 2.4,
+          "playerSpeed": 72,
+          "noProgressionInjected": true,
+          "interactionAvoidanceRadii": [
+            23,
+            22
+          ]
+        },
+        "native": [
+          640,
+          360
+        ],
+        "graphics_profile": {
+          "renderQuality": 2,
+          "resolutionScale": 1,
+          "referenceRendering": false
+        },
+        "summary": {
+          "sample_count": 392,
+          "visible_consecutive_samples": 391,
+          "low_analog": {
+            "raw_axis": 0.224,
+            "post_deadzone_axis": 0.029999999999999992,
+            "expected_pixels_per_simulation_second": 2.1599999999999993,
+            "samples": 65,
+            "subpixel_steps": 65,
+            "max_displacement_error_pixels": 1.3225531780847177e-14,
+            "per_frame_displacement_pixels": {
+              "count": 65,
+              "min": 0.03676319999999578,
+              "median": 0.036892800000003945,
+              "p95": 0.07170335999999225,
+              "p99": 0.07184505599999852,
+              "max": 0.07192799999998556
+            },
+            "natural_frame_interval_ms": {
+              "count": 65,
+              "min": 17.019999999999527,
+              "median": 17.079999999999927,
+              "p95": 33.19599999999991,
+              "p99": 33.26160000000018,
+              "max": 33.29999999999927
+            },
+            "applied_simulation_seconds": 1.2716400000000012
+          },
+          "frame_interval_ms": {
+            "count": 391,
+            "min": 16.9399999999996,
+            "median": 17.079999999999927,
+            "p95": 33.220000000000255,
+            "p99": 33.302000000001044,
+            "max": 33.840000000000146
+          },
+          "owner_observed_simulation_seconds": 7.322160000000014,
+          "checks": [
+            "consecutive subpixel analog steps match the production deadzone and clamped simulation",
+            "full analog and keyboard speed match",
+            "held keyboard owns direction despite a perpendicular gamepad axis",
+            "P pause and ordinary keyboard resume",
+            "focus-loss handler clears held keys and recovery has no stale movement",
+            "ordinary held-key collision approach remains clear and settles without oscillation; reverse movement recovers",
+            "no story, collection, recruitment or graphics state mutation"
+          ],
+          "scope": "640x360 native functional natural-RAF cohort with a read-only per-frame observer; not hardware smoothness or displayed FPS."
+        },
+        "independent_full_speed_checks": {
+          "analog_full": {
+            "samples": 8,
+            "max_model_error_pixels": 3.197442310920451e-14
+          },
+          "keyboard_full": {
+            "samples": 9,
+            "max_model_error_pixels": 3.197442310920451e-14
+          },
+          "keyboard_priority": {
+            "samples": 7,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "pause_resume": {
+            "samples": 8,
+            "max_model_error_pixels": 3.197442310920451e-14
+          },
+          "focus_recovery_move": {
+            "samples": 7,
+            "max_model_error_pixels": 2.1316282072803006e-14
+          },
+          "collision_reverse": {
+            "samples": 7,
+            "max_model_error_pixels": 1.4921397450962104e-13
+          }
+        },
+        "independent_low_speed_model_error": 1.3211653993039363e-14,
+        "focus": {
+          "mechanism": "declared synthetic window blur fallback; physical/browser focus transfer NOT VERIFIED",
+          "at_blur": {
+            "x": 40,
+            "y": 210.52643680000043,
+            "keys": []
+          },
+          "while_away": {
+            "x": 40,
+            "y": 210.52643680000043,
+            "keys": []
+          },
+          "after_return": {
+            "x": 40,
+            "y": 210.52643680000043,
+            "keys": []
+          },
+          "keys_cleared": true,
+          "stationary_while_away": true,
+          "stationary_after_return": true
+        },
+        "collision": {
+          "x": 40,
+          "y": 273.5945968000003,
+          "clear": true,
+          "onePixelForwardClear": false
+        },
+        "owner_timing": {
+          "file": "relay-moth-local-timing-2026-12-09T02-08-33-107Z.json",
+          "sha256": "b750e7e1d9345e99e6c947314d0c874b7b6dd004ece1bc3907fdb007dcfe3526",
+          "frames": 403,
+          "simulation_seconds": 7.508000000000016,
+          "wall_seconds": 7.953,
+          "includes_setup_and_stop_menu_frames": true
+        },
+        "observation_wall_ms": 7712,
+        "total_fixture_wall_seconds": 15.522182367000028,
+        "raw_csv_equality": true,
+        "settings_and_progress_unchanged": true,
+        "errors": [],
+        "external_requests": []
+      }
+    ],
+    "canonical_git_changed_paths_from_c939": [
+      ".github/workflows/living-002-controls.yml",
+      "SHA256SUMS.txt",
+      "docs/living-forest/RENAISSANCE_002_PROGRESS.md",
+      "tests/current/forest_control_browser.py",
+      "tools/forest_water_bounds_cadence.py"
+    ],
+    "production_runtime_and_assets_unchanged": true
+  }
+}

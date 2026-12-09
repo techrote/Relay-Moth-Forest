@@ -1,0 +1,1007 @@
+{
+  "schema": "relay-moth-windows-371-independent-review/v1",
+  "status": "PASS",
+  "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+  "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+  "workflow_run": 48210449045,
+  "windows_build_job": 147985008150,
+  "independent_windows_job": 147985341438,
+  "inspected_evidence_wrapper": {
+    "artifact_id": 16241505079,
+    "bytes": 91464386,
+    "sha256": "b471faee7091a773b83307de78f2a5c2166a4f1d1f59b276f91da0910e75fd3e",
+    "zip_crc": "PASS",
+    "entries": 854,
+    "independently_downloaded": true
+  },
+  "download_receipt": {
+    "schema": "relay-moth-artifact-download/v1",
+    "artifact_id": 16241030465,
+    "run_id": 48210449045,
+    "artifact_name": "Relay-Moth-Forest-Living-002-Windows-48210449045-1",
+    "wrapper_bytes": 279608923,
+    "wrapper_sha256": "8a2757a87df81e16892263d3cb151ff21e23142642234f71d0ad41dff482af8e",
+    "inner_zip": "D:\\a\\_temp\\independent-download\\uploaded-files\\Relay-Moth-Forest-Living-002-Windows.zip",
+    "inner_bytes": 279607286,
+    "inner_sha256": "b0e23e06aee173b490cc292c7a9739b2c6edade9f1cd53916730b3006c58121e",
+    "wrapper_members": [
+      "Relay-Moth-Forest-Living-002-Windows.zip",
+      "Relay-Moth-Forest-Living-002-Windows.zip.sha256",
+      "windows-package-inspection.json"
+    ],
+    "wrapper_crc_passed": true,
+    "independent_download": true
+  },
+  "package_inspection_receipt": {
+    "schema": "relay-moth-package-inspection/v1",
+    "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+    "archive_sha256": "b0e23e06aee173b490cc292c7a9739b2c6edade9f1cd53916730b3006c58121e",
+    "archive_bytes": 279607286,
+    "files_verified": 1143,
+    "source_files_verified": 483,
+    "bundled_runtime": true,
+    "inspection_platform": "win32",
+    "independent_git_blob_comparisons": 483,
+    "runtime_used": "bundled CPython",
+    "launcher_used": "0Play.cmd with bundled CPython and no host Python on PATH",
+    "launched_from_independent_extraction": true,
+    "served_exact_assets": [
+      "index.html",
+      "game.js",
+      "forest_life.js",
+      "forest_presentation.js",
+      "forest_editor.js",
+      "relay_moth_maps.json",
+      "relay_moth_story.json",
+      "assets/forest_sprite_runtime_atlas.png",
+      "assets/forest_sprite_normalmap.png",
+      "assets/forest_sprite_specularmap.png"
+    ],
+    "passed": true
+  },
+  "member_hashes": [
+    {
+      "path": "independent-download/download-receipt.json",
+      "bytes": 770,
+      "sha256": "eaf635427d154c0ff918b7584eb365b72c45cd181dca028e03454cb3a3e93ff8"
+    },
+    {
+      "path": "independent-inspection.json",
+      "bytes": 995,
+      "sha256": "e36659c140aa39be13ab969f07a2615290894af82a3949038794581384d27365"
+    },
+    {
+      "path": "windows-browser/windows-browser.json",
+      "bytes": 867352,
+      "sha256": "115f861b8bf949ae50600826f12397cd862f24aa0f6a092c652d6168b6f1b5d3"
+    },
+    {
+      "path": "windows-browser/timing/profiler-browser.json",
+      "bytes": 7746,
+      "sha256": "4d2e355efe038c3821d17ca0837e805915eb050175adbdb290adf39e73eeb434"
+    },
+    {
+      "path": "windows-browser/timing/relay-moth-local-timing-2026-12-09T02-09-35-672Z.json",
+      "bytes": 50406,
+      "sha256": "73e351782bcefc55c47f15029354559299fe03eed81788f1146bf597329bf4e7"
+    },
+    {
+      "path": "windows-browser/editor/quiet_nest-pretty39952-static.png",
+      "bytes": 300413,
+      "sha256": "5c589e17469d760de511e4ea02c1a334625039fd35ae497899e82eaff98b2d50"
+    },
+    {
+      "path": "windows-browser/editor/quiet_nest-pretty39952-static.json",
+      "bytes": 949,
+      "sha256": "cacfb500bfc2b05926856ba8087ac426567ef708f68f7c819b690593a210d86f"
+    },
+    {
+      "path": "windows-browser/editor/09-reopened-inspector.png",
+      "bytes": 1027005,
+      "sha256": "0d70374298194190978d486fcc2350638a80adb06116538b33146a0dd97151a4"
+    },
+    {
+      "path": "windows-browser/timing/timing-hud.png",
+      "bytes": 1247775,
+      "sha256": "86d2aecf2e967c4f3d489378e9c5066c1ac5c4360305214921b3d15d3d5726a4"
+    }
+  ],
+  "browser": {
+    "passed": true,
+    "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+    "package_path": "D:\\a\\_temp\\downloaded evaluator with spaces\\Relay-Moth-Forest-Living-002",
+    "path_has_spaces": true,
+    "launcher": "0Play.cmd normal browser path, bundled CPython, PATH contains only Windows System32",
+    "browser_configuration": "CI-selected installed Edge, isolated profile, headless ANGLE SwiftShader",
+    "runtime_external_requests": [],
+    "errors": [],
+    "normal_browser_url": "http://127.0.0.1:58262/index.html",
+    "normal_browser_webgl2": true,
+    "browser_version": "158.0.4370.45",
+    "wall_seconds": 156.063
+  },
+  "editor": {
+    "passed_check_records": 114,
+    "unique_check_names": 102,
+    "checks": [
+      {
+        "name": "Fresh game opens Quiet Nest",
+        "passed": true
+      },
+      {
+        "name": "Fresh game has no injected progression",
+        "passed": true
+      },
+      {
+        "name": "F2 opens the actual editor",
+        "passed": true
+      },
+      {
+        "name": "Machine palette available",
+        "passed": true
+      },
+      {
+        "name": "Resident palette available",
+        "passed": true
+      },
+      {
+        "name": "Habitat palette available",
+        "passed": true
+      },
+      {
+        "name": "Quiet Nest starts without injected forest placements",
+        "passed": true
+      },
+      {
+        "name": "Authoring and copy locations are clear in production collision",
+        "passed": true,
+        "detail": [
+          [
+            [
+              17,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              17,
+              10
+            ],
+            true
+          ],
+          [
+            [
+              19,
+              10
+            ],
+            true
+          ],
+          [
+            [
+              22,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              22,
+              10
+            ],
+            true
+          ],
+          [
+            [
+              24,
+              10
+            ],
+            true
+          ]
+        ]
+      },
+      {
+        "name": "Nursery chooses the real brush",
+        "passed": true
+      },
+      {
+        "name": "Nursery created exactly one authored placement",
+        "passed": true,
+        "detail": [
+          {
+            "id": "forest_machine_1",
+            "tile": [
+              17,
+              8
+            ],
+            "kind": "nursery",
+            "objective": "",
+            "initial_state": "restored",
+            "links": [],
+            "radius": 72
+          }
+        ]
+      },
+      {
+        "name": "Nursery uses the mouse-selected tile",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected machine forest_machine_1",
+        "passed": true
+      },
+      {
+        "name": "Single selection stays singular",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes kind",
+        "passed": true
+      },
+      {
+        "name": "Inspector kind commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes sprite",
+        "passed": true
+      },
+      {
+        "name": "Inspector sprite commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes initial_state",
+        "passed": true
+      },
+      {
+        "name": "Inspector initial_state commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Unbound dormant state appears in live simulation",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes initial_state",
+        "passed": true
+      },
+      {
+        "name": "Inspector initial_state commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Unbound restoration appears in live simulation",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes scale",
+        "passed": true
+      },
+      {
+        "name": "Inspector scale commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Gardener resident chooses the real brush",
+        "passed": true
+      },
+      {
+        "name": "Gardener resident created exactly one authored placement",
+        "passed": true,
+        "detail": [
+          {
+            "id": "forest_resident_1",
+            "tile": [
+              17,
+              10
+            ],
+            "profile": "gardener",
+            "variant": "cream",
+            "name": "Gardener",
+            "home_radius": 64,
+            "work_node": ""
+          }
+        ]
+      },
+      {
+        "name": "Gardener resident uses the mouse-selected tile",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected resident forest_resident_1",
+        "passed": true
+      },
+      {
+        "name": "Single selection stays singular",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes profile",
+        "passed": true
+      },
+      {
+        "name": "Inspector profile commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes variant",
+        "passed": true
+      },
+      {
+        "name": "Inspector variant commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes name",
+        "passed": true
+      },
+      {
+        "name": "Inspector name commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes work_node",
+        "passed": true
+      },
+      {
+        "name": "Inspector work_node commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Rabbit habitat chooses the real brush",
+        "passed": true
+      },
+      {
+        "name": "Rabbit habitat created exactly one authored placement",
+        "passed": true,
+        "detail": [
+          {
+            "id": "forest_habitat_1",
+            "tile": [
+              19,
+              10
+            ],
+            "kind": "rabbit",
+            "count": 3,
+            "seed": 17,
+            "node": ""
+          }
+        ]
+      },
+      {
+        "name": "Rabbit habitat uses the mouse-selected tile",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected habitat forest_habitat_1",
+        "passed": true
+      },
+      {
+        "name": "Single selection stays singular",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes kind",
+        "passed": true
+      },
+      {
+        "name": "Inspector kind commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes node",
+        "passed": true
+      },
+      {
+        "name": "Inspector node commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes variety",
+        "passed": true
+      },
+      {
+        "name": "Inspector variety commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Inspector exposes count",
+        "passed": true
+      },
+      {
+        "name": "Inspector count commits its transaction",
+        "passed": true
+      },
+      {
+        "name": "Count property changes authored habitat",
+        "passed": true
+      },
+      {
+        "name": "Real UNDO restores prior habitat count",
+        "passed": true
+      },
+      {
+        "name": "Real REDO restores modified habitat count",
+        "passed": true
+      },
+      {
+        "name": "Live population follows inspector and history",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected machine forest_machine_1",
+        "passed": true
+      },
+      {
+        "name": "Single selection stays singular",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected resident forest_resident_1",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected habitat forest_habitat_1",
+        "passed": true
+      },
+      {
+        "name": "Shift-click selects the three authored object types",
+        "passed": true
+      },
+      {
+        "name": "COPY captures full authored group",
+        "passed": true
+      },
+      {
+        "name": "Actual paste creates one independent group",
+        "passed": true
+      },
+      {
+        "name": "Pasted group remains selected",
+        "passed": true
+      },
+      {
+        "name": "Copied resident reference remaps to copied machine",
+        "passed": true
+      },
+      {
+        "name": "Copied habitat reference remaps to copied machine",
+        "passed": true
+      },
+      {
+        "name": "All six persistent IDs are unique",
+        "passed": true
+      },
+      {
+        "name": "Group paste keeps relative placement at cursor",
+        "passed": true
+      },
+      {
+        "name": "Authoring ambient content does not complete story objectives",
+        "passed": true
+      },
+      {
+        "name": "All environment creation, properties, history and copy: zero static texture upload calls",
+        "passed": true,
+        "detail": {
+          "before": 9,
+          "after": 9
+        }
+      },
+      {
+        "name": "All environment creation, properties, history and copy: zero static texture upload bytes",
+        "passed": true
+      },
+      {
+        "name": "All environment creation, properties, history and copy: static cache signature unchanged",
+        "passed": true
+      },
+      {
+        "name": "All environment creation, properties, history and copy: no static rebuild",
+        "passed": true
+      },
+      {
+        "name": "All environment creation, properties, history and copy: no water rebuild",
+        "passed": true
+      },
+      {
+        "name": "All environment creation, properties, history and copy: no foliage rebuild",
+        "passed": true
+      },
+      {
+        "name": "All environment creation, properties, history and copy: no runtime faults",
+        "passed": true
+      },
+      {
+        "name": "Semantic validation has zero errors",
+        "passed": true,
+        "detail": "DIRTY PROJECT/ROOM \u00b7 0E 1W"
+      },
+      {
+        "name": "Normal save has no validation override",
+        "passed": true
+      },
+      {
+        "name": "Production save endpoint confirms committed map",
+        "passed": true,
+        "detail": {
+          "ok": true,
+          "file": "relay_moth_maps.json",
+          "backup": "relay_moth_maps-20261209-021020-0pwc1a2p.json"
+        }
+      },
+      {
+        "name": "Successful project save establishes clean baseline",
+        "passed": true
+      },
+      {
+        "name": "Backup uses timestamped unique filename",
+        "passed": true,
+        "detail": "relay_moth_maps-20261209-021020-0pwc1a2p.json"
+      },
+      {
+        "name": "Timestamped backup preserves exact previous bytes",
+        "passed": true
+      },
+      {
+        "name": "Saved project contains every authored property and ID",
+        "passed": true
+      },
+      {
+        "name": "Project save: zero static texture upload calls",
+        "passed": true,
+        "detail": {
+          "before": 9,
+          "after": 9
+        }
+      },
+      {
+        "name": "Project save: zero static texture upload bytes",
+        "passed": true
+      },
+      {
+        "name": "Project save: static cache signature unchanged",
+        "passed": true
+      },
+      {
+        "name": "Project save: no static rebuild",
+        "passed": true
+      },
+      {
+        "name": "Project save: no water rebuild",
+        "passed": true
+      },
+      {
+        "name": "Project save: no foliage rebuild",
+        "passed": true
+      },
+      {
+        "name": "Project save: no runtime faults",
+        "passed": true
+      },
+      {
+        "name": "Close restores the normal gameplay view",
+        "passed": true
+      },
+      {
+        "name": "Reopen remains in the authored room",
+        "passed": true
+      },
+      {
+        "name": "Reload fetches exact authored map data from disk",
+        "passed": true
+      },
+      {
+        "name": "Reopened live machines use saved kind, appearance, scale and restored state",
+        "passed": true
+      },
+      {
+        "name": "Reopened residents use saved routine and appearance",
+        "passed": true
+      },
+      {
+        "name": "Reopened resident assignments preserve copied references",
+        "passed": true
+      },
+      {
+        "name": "Reopened habitats produce exact saved counts and variety",
+        "passed": true
+      },
+      {
+        "name": "Reopen preserves untouched story authority",
+        "passed": true
+      },
+      {
+        "name": "Reopened simulation has no contract or runtime faults",
+        "passed": true
+      },
+      {
+        "name": "Pointer selected resident forest_resident_1",
+        "passed": true
+      },
+      {
+        "name": "Single selection stays singular",
+        "passed": true
+      },
+      {
+        "name": "Reopened F2 inspector reads saved routine",
+        "passed": true
+      },
+      {
+        "name": "Reopened F2 inspector reads saved relationship",
+        "passed": true
+      },
+      {
+        "name": "Actual F8 produces PNG and JSON browser downloads",
+        "passed": true,
+        "detail": [
+          "quiet_nest-pretty39952-static.png",
+          "quiet_nest-pretty39952-static.json"
+        ]
+      },
+      {
+        "name": "Browser download completes: quiet_nest-pretty39952-static.png",
+        "passed": true
+      },
+      {
+        "name": "Browser download completes: quiet_nest-pretty39952-static.json",
+        "passed": true
+      },
+      {
+        "name": "F8 download pair has expected types",
+        "passed": true
+      },
+      {
+        "name": "Downloaded raster has original logical dimensions",
+        "passed": true,
+        "detail": [
+          640,
+          360
+        ]
+      },
+      {
+        "name": "Downloaded raster contains rendered image data",
+        "passed": true
+      },
+      {
+        "name": "Raster sidecar names authored room",
+        "passed": true
+      },
+      {
+        "name": "Sidecar includes persistent machinery export",
+        "passed": true
+      },
+      {
+        "name": "Sidecar keeps ambient actors in the live layer",
+        "passed": true
+      },
+      {
+        "name": "Raster export does not modify authored content",
+        "passed": true
+      },
+      {
+        "name": "Raster export does not upload runtime static textures",
+        "passed": true
+      },
+      {
+        "name": "F8 leaves runtime fault-free",
+        "passed": true
+      }
+    ],
+    "authored_environment": {
+      "schema": "relay-moth-environment/v1",
+      "nodes": [
+        {
+          "id": "forest_machine_1",
+          "tile": [
+            17,
+            8
+          ],
+          "kind": "pump",
+          "objective": "",
+          "initial_state": "restored",
+          "links": [],
+          "radius": 72,
+          "sprite": "forest_pump_house",
+          "scale": 0.9
+        },
+        {
+          "id": "forest_machine_2",
+          "tile": [
+            22,
+            8
+          ],
+          "kind": "pump",
+          "objective": "",
+          "initial_state": "restored",
+          "links": [],
+          "radius": 72,
+          "sprite": "forest_pump_house",
+          "scale": 0.9
+        }
+      ],
+      "residents": [
+        {
+          "id": "forest_resident_1",
+          "tile": [
+            17,
+            10
+          ],
+          "profile": "mechanic",
+          "variant": "ivy",
+          "name": "Browser Mechanic",
+          "home_radius": 64,
+          "work_node": "forest_machine_1"
+        },
+        {
+          "id": "forest_resident_2",
+          "tile": [
+            22,
+            10
+          ],
+          "profile": "mechanic",
+          "variant": "ivy",
+          "name": "Browser Mechanic",
+          "home_radius": 64,
+          "work_node": "forest_machine_2"
+        }
+      ],
+      "habitats": [
+        {
+          "id": "forest_habitat_1",
+          "tile": [
+            19,
+            10
+          ],
+          "kind": "moth",
+          "count": 5,
+          "seed": 17,
+          "node": "forest_machine_1",
+          "variety": "ripple"
+        },
+        {
+          "id": "forest_habitat_2",
+          "tile": [
+            24,
+            10
+          ],
+          "kind": "moth",
+          "count": 5,
+          "seed": 17,
+          "node": "forest_machine_2",
+          "variety": "ripple"
+        }
+      ]
+    },
+    "copied_relationships_verified": true,
+    "save": {
+      "endpoint": "/__editor/save_maps",
+      "reply": {
+        "ok": true,
+        "file": "relay_moth_maps.json",
+        "backup": "relay_moth_maps-20261209-021020-0pwc1a2p.json"
+      },
+      "backup_sha256": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+      "previous_map_sha256": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+      "saved_map_sha256": "e99dea9f927edef3f72003363d57e513d9b341e1ba9a193b293382f49c7d41df",
+      "exact_backup": true
+    },
+    "reopen": {
+      "room": "quiet_nest",
+      "completed": [],
+      "errors": 0,
+      "dirty_project": false,
+      "dirty_room": false,
+      "exact_environment_preserved": true
+    },
+    "raster": {
+      "files": {
+        "quiet_nest-pretty39952-static.png": "5c589e17469d760de511e4ea02c1a334625039fd35ae497899e82eaff98b2d50",
+        "quiet_nest-pretty39952-static.json": "cacfb500bfc2b05926856ba8087ac426567ef708f68f7c819b690593a210d86f"
+      },
+      "dimensions": [
+        640,
+        360
+      ],
+      "sidecar": {
+        "schema": "relay-moth-raster/v3.9952",
+        "resolution": [
+          640,
+          360
+        ],
+        "room": "quiet_nest",
+        "completed": [],
+        "recruited_robots": [],
+        "channels": {
+          "WORLD": "Moonlit Copper",
+          "BLOCKERS": "Moonlit Copper",
+          "FOREST": "Moonlit Copper",
+          "MOTHS": "Berry Starlight",
+          "SPARKLES": "Sunrise Tin",
+          "STORY": "Mint Circuit",
+          "EFFECTS": "Berry Starlight",
+          "INTERFACE": "Winter Relay"
+        },
+        "exported_layers": [
+          "static_room",
+          "generated_decor",
+          "editor_decor",
+          "unrecruited_robots",
+          "completed_objectives",
+          "gate_state",
+          "bridge_and_pattern_state",
+          "persistent_forest_machinery"
+        ],
+        "live_layer": [
+          "water_effects",
+          "fine_grass",
+          "foliage",
+          "spark_cursor",
+          "relay_moths",
+          "followers",
+          "ambient_actors",
+          "foreground_scenery",
+          "uncompleted_objectives",
+          "completion_particles",
+          "UI/dialogue",
+          "lighting_and_postprocessing"
+        ]
+      }
+    }
+  },
+  "profiler": {
+    "passed": true,
+    "recorded_frames": 63,
+    "recorded_simulation_seconds": 1.800000000000001,
+    "recorded_wall_seconds": 32.30461499999999,
+    "download": "relay-moth-local-timing-2026-12-09T02-09-35-672Z.json",
+    "download_sha256": "73e351782bcefc55c47f15029354559299fe03eed81788f1146bf597329bf4e7",
+    "static_refresh_events": [
+      {
+        "kind": "static-refresh",
+        "elapsedWallSeconds": 19.01377000000002,
+        "detail": {
+          "room": "quiet_nest",
+          "completed": true,
+          "synchronousMs": 5448.459999999963,
+          "mode": "full",
+          "reason": "forced",
+          "native": [
+            639,
+            359
+          ],
+          "work": {
+            "changedCells": 0,
+            "rasterCells": 760,
+            "rasterPixels": 229401,
+            "uploadCalls": 3,
+            "uploadBytes": 2752812,
+            "scratchAllocations": 3,
+            "scratchAllocationBytes": 2752812,
+            "colorSyncReads": 19,
+            "readbackPixels": 229420,
+            "floorReplayCells": 760,
+            "floorSnapshotHits": 0,
+            "floorSnapshotMisses": 1,
+            "floorSnapshotCaptureReadbackPixels": 229401,
+            "floorSnapshotCopiedBytes": 0,
+            "floorSnapshotFailures": 0
+          },
+          "retainedFloor": {
+            "entries": 1,
+            "bytes": 917604,
+            "maxBytes": 33177600,
+            "enabled": true
+          },
+          "timingScope": "Synchronous refreshEditorStatic call including its uploads, validation and cleanup; not the whole input event, GPU completion or scanout."
+        }
+      },
+      {
+        "kind": "static-refresh",
+        "elapsedWallSeconds": 27.444739999999992,
+        "detail": {
+          "room": "quiet_nest",
+          "completed": true,
+          "synchronousMs": 7128.930000000051,
+          "mode": "full",
+          "reason": "forced",
+          "native": [
+            1278,
+            718
+          ],
+          "work": {
+            "changedCells": 0,
+            "rasterCells": 760,
+            "rasterPixels": 917604,
+            "uploadCalls": 3,
+            "uploadBytes": 11011248,
+            "scratchAllocations": 3,
+            "scratchAllocationBytes": 11011248,
+            "colorSyncReads": 19,
+            "readbackPixels": 917623,
+            "floorReplayCells": 760,
+            "floorSnapshotHits": 0,
+            "floorSnapshotMisses": 1,
+            "floorSnapshotCaptureReadbackPixels": 917604,
+            "floorSnapshotCopiedBytes": 0,
+            "floorSnapshotFailures": 0
+          },
+          "retainedFloor": {
+            "entries": 1,
+            "bytes": 3670416,
+            "maxBytes": 33177600,
+            "enabled": true
+          },
+          "timingScope": "Synchronous refreshEditorStatic call including its uploads, validation and cleanup; not the whole input event, GPU completion or scanout."
+        }
+      }
+    ],
+    "ordinary_resolution_round_trip": [
+      [
+        1278,
+        718
+      ],
+      [
+        639,
+        359
+      ],
+      [
+        1278,
+        718
+      ]
+    ],
+    "checks": [
+      "ordinary G start and JSON download",
+      "modal and paused frames have zero simulation",
+      "applied simulation remains clamped",
+      "F9 HUD uses real frames",
+      "graphics and progression unchanged",
+      "ordinary G resize records bounded synchronous refresh work and restores exact settings",
+      "optional GL meter returns to disabled",
+      "no page or caught runtime faults"
+    ],
+    "measurement_scope": "Production RAF; no claim of GPU completion, display scanout or owner hardware performance."
+  },
+  "independently_checked": [
+    "Actual evidence wrapper byte length, SHA-256 and all ZIP CRCs.",
+    "Exact source/tree agreement across independent extraction, browser and owner JSON.",
+    "114 passed editor check records, six unique IDs, copied reference remapping and exact saved/reopened environment.",
+    "Actual F8 PNG/JSON bytes, hashes, PNG dimensions and static/live layer contract.",
+    "Every owner sample sum/clamp, count, exact settings restoration and both bounded cold refresh work/ownership records."
+  ],
+  "limits": [
+    "This review independently downloads the separate Windows evidence wrapper. The root separately rehashes/extracts the final evaluator inner ZIP; its complete inventory is not redundantly re-extracted here.",
+    "The package inventory receipt is from a separate actual Windows runner and its source validator checks the complete Git blob set, not merely the metadata hashes.",
+    "Normal 0Play uses bundled CPython and System32-only PATH. Edge is selected through the supported BROWSER environment option; subsequent editor/timing workflows use a fresh CDP browser context on the same loopback application.",
+    "Monitored application external requests are zero; browser-internal background component requests are not included in that statement.",
+    "Windows Server2022 hosted Edge158/ANGLE SwiftShader is not owner Windows11 Firefox/TITAN RTX.",
+    "The owner recorder exposes 5.45s and7.13s cold resize calls and1.8simulation seconds over32.30wall seconds. This is functional/recovery evidence, not smooth real-time performance.",
+    "No merge, Ready promotion, release or owner acceptance is inferred."
+  ],
+  "canonical_git_blob_count": 483,
+  "reviewed_validator_sources": [
+    {
+      "path": "tests/current/forest_profiler_browser.py",
+      "git_blob": "6173cbe0476297292e6cc50eab45190a72087b91",
+      "bytes": 9003
+    },
+    {
+      "path": "tools/verify_evaluation.py",
+      "git_blob": "69923713e15f4730bddbde94b53b3015c845a77c",
+      "bytes": 5454
+    },
+    {
+      "path": "tools/verify_windows_browser.py",
+      "git_blob": "e420083554be5650cdd277371208960e0bf05980",
+      "bytes": 6727
+    }
+  ],
+  "visual_review": [
+    "Actual 640x360 F8 PNG contains both saved physical machines and no transient actor overlay.",
+    "Actual reopened F2 inspector displays saved Mechanic routine, persistent ID and saved work relationship.",
+    "Actual F9 HUD distinguishes frame interval, CPU submission and simulation advancement."
+  ]
+}

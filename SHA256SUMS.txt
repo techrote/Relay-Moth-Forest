@@ -218,6 +218,8 @@ eca66cb209d4aed6ee0217e1f8287d75e5e7919e6a052e65ed37517964181f3e  ./docs/GAMEPLA
 bf6c8be114efef7e3dd5193db55a767a460f618ffb7e31a2715a98d639427145  ./docs/TESTING.md
 798c1a7ba7bc5de74fc2b0a61665c684e1edeb75fedbe61c8de1b08e8c4edb21  ./docs/living-forest/ART_REFINEMENT_002.md
 bcc8fa30e145da57d12b573c1f8d822228ef9bf84950e5ce69f1fd8a722a9779  ./docs/living-forest/ASSET_RECOVERY.md
+52876d8c521c99a04c214d0df796fe20fc4fe3b00114ba4cdbd47f028e6bb9a2  ./docs/living-forest/FINAL_DELIVERY_002.md
+8b5632301fe543df1a33a50b85f89b2dc90776d979f636148fbfb95162b0cf4c  ./docs/living-forest/FINAL_GAMEPLAY_C939_REVIEW.md
 fad6830ef999649c66858b7d54fb5256b51e178a92cf1ab4478919850db184cb  ./docs/living-forest/FLOOR_CACHE_INDEPENDENT_REVIEW.md
 249170789424773bf6b2e18c7bc1c26bc6e223a8088d7273fb5ce93799c331f7  ./docs/living-forest/FLOOR_REUSE_ADMISSION_002.md
 dcc9040b4bbaa71bed26a10d1c8408ebfd5c191186993e777d346a628ffd3103  ./docs/living-forest/GAMEPLAY_002_QUALIFICATION.md
@@ -234,6 +236,7 @@ c71c8ce97fcb6aea87a5fdf8900248c3e903c5925fa0ac334970c54774be9d74  ./docs/living-
 f800d40636c5deb0fa66516c9a71210a94c70f5f3034836cd99f91dea7e26588  ./docs/living-forest/STATIC_QUALIFICATION_SCOPE.md
 1011a229966e660bc2462b036cbb0a2227b7c57c1ddfd4db851fae56aea87a58  ./docs/living-forest/VISUAL_REVIEW.md
 2abbc9ae0fbb9a5b00c9b0b582a129702bb70432066b0a42ffe2c94dd989bfae  ./docs/living-forest/WATER_WORK_002.md
+899195727131e391217b3ce53f597424890d7b4ab55c6a0dcabcde20d1503ae1  ./docs/living-forest/WINDOWS_371_INDEPENDENT_REVIEW.md
 a12101019577b5dce5d023b5f6464b81effe7cc4730ecda6896d9516e6d47365  ./docs/living-forest/WINDOWS_7F_FALLBACK_REVIEW.md
 3e1802d9b70a2bea6e9d3c0daf120afdbc330841c9690cc58124ef88676d9b13  ./docs/living-forest/evidence/002-fixed-frame-experiments.json
 3aa34a4d5ce925b5f40110552a50aab7916c53912ba7c44fd68d267782eabdef  ./docs/living-forest/evidence/002-floor-runtime-contract.json
@@ -241,11 +244,17 @@ cd4fcf2f7c5f70785bb6e8b1abdebafc440172f1666d8faef86877f72f73b7c4  ./docs/living-
 35fd7bc14bd33ef3bf97bb6389e032dba7bc1344e8b46ff96cd081c30102cb0e  ./docs/living-forest/evidence/002-integrated-render-parity.json
 ed3beaffd7d911511084d028dfb3186a6c72de2f95301e8686e3211a284581c8  ./docs/living-forest/evidence/002-native-frame-experiments.json
 4623c8e0c6ca4ac2de3466005ff6b3095f4a7dc7f9b5974294790f2b23dbbd06  ./docs/living-forest/evidence/002-production-pass-attribution.json
+d510a4d19387cb295572848618c7a441a94b50dc745c2e90733d7f906a1ae57c  ./docs/living-forest/evidence/C_FINAL_C939_CORE_FLOOR_REVIEW.json
+14834e8d98a71d33197f697143a377e9850200fb8eb191e2fdb215eb26282f34  ./docs/living-forest/evidence/C_FINAL_C939_RENDERING_REVIEW.json
+90cb3f56224bd27f4cead1bd87402192d8427bc7b61ee7a32da7e463651f48f2  ./docs/living-forest/evidence/C_FINAL_C939_SOURCE_QUALITY_REVIEW.json
+4e0ea5956ba4d7aed4cf9c977e985092732f497333be4cc5dd21514d76a6f027  ./docs/living-forest/evidence/FINAL-GAMEPLAY-C939-RECEIPT.json
 48159f380ecb5058f899df8e3c93ae50b8753a8c8ae8ddfd3b41e85a781ef7ee  ./docs/living-forest/evidence/FLOOR-CACHE-INDEPENDENT-REVIEW.json
 7bdfd48de102e3484124e70a982536c9eccda8dfc402b9c20375616116ef5b55  ./docs/living-forest/evidence/GAMEPLAY-75D-RECEIPT.json
 f017e9bd54c990feee264aa482aa6f22c67eb5fede9c54ee3d2125a671aee738  ./docs/living-forest/evidence/GAMEPLAY-AA11-RECEIPT.json
 69a16000fefbc8986f017cc96f075987e2ac81910ed357b6ff6bfdd2350677d3  ./docs/living-forest/evidence/PARENT-INTEGRATED-7F-RECEIPT.json
+38d58037e7d382065bc3e0b66423fe91c28e4afe2ab1944e455be689f478008f  ./docs/living-forest/evidence/PARENT_FINAL_PACKAGE_371_REVIEW.json
 05496ff129789c135ebfda441a82a9c5130fb8d99d58cc0d5a887ad8f5807ee3  ./docs/living-forest/evidence/WATER_WORK_RECEIPT_002.json
+d6c9aeba0109b0897725f5e5e923d59077b95d44cfc0db5edad43a59515569be  ./docs/living-forest/evidence/WINDOWS-371-INDEPENDENT-REVIEW.json
 943155d7268982bad6effcdc3c61f3a88943ff3abef054b5f7dbcb50321cf6d1  ./docs/living-forest/evidence/WINDOWS-7F-FALLBACK-RECEIPT.json
 ba86f87038482a308043e9b89db329db6b5039e825b7b03b996ea9568d092e51  ./docs/rag/editor-v415/00-implementation-map.md
 f56bb3131f8bcb60fe1083ff6bca18578fa2661f8cd89bb596e296d3f120525d  ./docs/rag/editor-v415/01-current-editor-contract.md
@@ -267,6 +276,8 @@ b1fe36a53af73352ee8643513b7ea9e34002a9503d38f98864409a9a13fc4a06  ./docs/rag/edi
 50be6e0dd5f009f5e50c3825515dce00666c53e2643ddd0c5e0807574396ffbf  ./docs/validation/living-forest-002/ART_INTEGRATION_REVIEW_75D0_7F1B.md
 b759d2be846ed311485682fe3f31cf286efe16e1643c05cded3fb8fb7739f5bc  ./docs/validation/living-forest-002/ART_VISUAL_RECEIPTS.json
 0e38e5be68f0bfb0c038ea15bb593b952a461e7023e9fb2dd15b44de4e8e88f3  ./docs/validation/living-forest-002/ART_VISUAL_REVIEW.md
+0b4467e02e189a34c60e111a20b35d65430a65920b98de9ef78e47c95d37a5bb  ./docs/validation/living-forest-002/FINAL_RENDER_REVIEW.json
+fc9de9aa5e8eadf0d0d8e9e68983974735958562666b274d3c9cded964eb8836  ./docs/validation/living-forest-002/FINAL_RENDER_REVIEW.md
 ee93d85cf0deb7c18f10772a1993241194b3341dc1689f22a4425108bf09b857  ./docs/validation/living-forest-002/INDEPENDENT_RENDER_REVIEW.json
 557485eec365be6a81709051ccadec30a426a39f941f365bb0d2a10f151fff9d  ./docs/validation/living-forest-002/INDEPENDENT_RENDER_REVIEW.md
 1d2cdb2515308161d963882807f6ba4135df02bfe7ff7f6e346703fb7817700d  ./docs/validation/living-forest-002/combined-map-75d0d217.json
