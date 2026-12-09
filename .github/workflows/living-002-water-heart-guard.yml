@@ -1,0 +1,53 @@
+name: Living 002 Heart-first water cadence guard
+on:
+  push:
+    branches: [renaissance/living-002-water-heart-guard]
+    paths:
+      - tools/forest_water_bounds_cadence.py
+      - .github/workflows/living-002-water-heart-guard.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-water-heart-guard-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  heart-first-natural:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: probe
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: c939faab082502f5e992563f8d5516b85d4cf92e
+          path: runtime
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Authenticate frozen integrated runtime and install pinned browser
+        run: |
+          test "$(git -C runtime rev-parse HEAD)" = c939faab082502f5e992563f8d5516b85d4cf92e
+          test "$(git -C runtime rev-parse HEAD^{tree})" = 65f479ae6a14da64c0d8bbf000e26d961e9afe2f
+          cd runtime
+          sha256sum --check --quiet SHA256SUMS.txt
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Measure Heart first in both water-draw orders with active simulation guards
+        run: python -u probe/tools/forest_water_bounds_cadence.py --root runtime --rooms forest_heart --frames 40 --rounds 2 --out "${{ runner.temp }}/water-heart-guard/cadence.json"
+      - name: Preserve both source checkouts
+        if: always()
+        run: |
+          git -C runtime diff --exit-code
+          git -C probe diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-water-heart-guard-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/water-heart-guard
+          if-no-files-found: error
+          retention-days: 30

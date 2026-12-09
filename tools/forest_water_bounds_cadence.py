@@ -36,8 +36,8 @@ def main():
   'sources':{str(f.relative_to(root)):digest(f)for f in files},'harness_sha256':digest(Path(__file__).resolve()),
   'host':{'platform':platform.platform(),'cpu_count':os.cpu_count(),'github_run_id':os.environ.get('GITHUB_RUN_ID')},
   'viewport':[1920,1080],'logical':[640,360],'profiles':PROFILES,'rounds':a.rounds,
-  'fixture':'Explicit all-completed-game state from the authenticated natural-frame fixture; no ordinary campaign traversal claim.',
-  'timing':'Natural animation-frame intervals; CPU submission durations do not measure GPU completion or display scanout.',
+  'fixture':'Explicit all-completed-game state with endings acknowledged before room entry; no ordinary campaign traversal claim. Every measured span requires active nonmodal simulation.',
+  'timing':'Natural production render-entry intervals; CPU submission durations do not measure GPU completion or display scanout.',
   'success_meaning':'Runtime/resource assertions passed for the recorded natural workload; does not qualify a physical hardware FPS goal.',
   'cases':[]}
  def journal():
@@ -53,7 +53,11 @@ def main():
     context=browser.new_context(viewport={'width':1920,'height':1080},device_scale_factor=1);page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(240000)
     page.goto(url+'/index.html',wait_until='load',timeout=120000);page.wait_for_function("document.body.dataset.ready==='1'",timeout=120000)
     page.evaluate("()=>{if(typeof game.renderer.configureQuality!=='function')throw Error('profile runtime absent');game.renderer.profileWorkEnabled=false;}")
+    # The explicitly completed renderer fixture must not depend on which room is first.
+    report['acknowledged_endings']=page.evaluate("()=>{const ids=[game.storyData.campaign?.completion_object,...game.storyData.rooms.flatMap(r=>r.objects.filter(o=>o.kind==='dawn').map(o=>o.object_id))].filter(Boolean);for(const id of ids)game.state.endings?.add(id);return ids;}")
     report['initial_environment']=page.evaluate(base.PREPARE,[1920,1080]);report['browser_version']=browser.version
+    def activity():
+     return page.evaluate("()=>({modal:game.isModal(),paused:!!game.paused,encounter:!!game.forestEncounters?.active})")
     page.evaluate(base.INSTALL);water=module('water_probe',Path(__file__).with_name('forest_water_bounds_browser.py'));page.evaluate(water.CONTROL);cdp=context.new_cdp_session(page);cdp.send('Performance.enable')
     def memory():
      data={x['name']:x['value']for x in cdp.send('Performance.getMetrics')['metrics']}
@@ -84,10 +88,13 @@ def main():
        water_plan=page.evaluate('__waterWork.prepare()');page.evaluate('(mode)=>__waterWork.select(mode)',PROFILES[name]['waterMode'])
        # Natural warm-up uses the same untouched scheduler and is separate from timing.
        page.evaluate('__livingPerf.start()');page.wait_for_function('__livingPerf.probe.frames>=12&&__livingPerf.state().elapsedMs>=8000',polling=100,timeout=180000);warm=page.evaluate('__livingPerf.stop()')
-       before=page.evaluate('__livingPerf.start()');case={'round':round_index+1,'profile':name,'room':key,'configuration':config,'waterPlan':water_plan,'warmup':{'frames':warm['frames'],'elapsedMs':warm['elapsedMs']},'entry':{**entry,**page.evaluate('__livingPerf.entry()')},'before':before,'beforeMemory':memory()}
+       activity_before=activity();assert not any(activity_before.values()),(key,activity_before)
+       before=page.evaluate('__livingPerf.start()');case={'round':round_index+1,'profile':name,'room':key,'configuration':config,'waterPlan':water_plan,'warmup':{'frames':warm['frames'],'elapsedMs':warm['elapsedMs']},'entry':{**entry,**page.evaluate('__livingPerf.entry()')},'before':before,'beforeMemory':memory(),'activityBefore':activity_before}
        report['cases'].append(case);journal();page.wait_for_function('(n)=>__livingPerf.probe.frames>=n',arg=a.frames,polling=100,timeout=240000)
        record=page.evaluate('__livingPerf.stop()');case['record']=record;case['afterMemory']=memory();case['summary']=base.summarize(record)
        case['simulationAdvancedSeconds']=record['simulationTime']-before['simulationTime'];case['elapsedWallSeconds']=record['elapsedMs']/1000
+       case['activityAfter']=activity();assert not any(case['activityAfter'].values()),(key,case['activityAfter'])
+       assert case['simulationAdvancedSeconds']>0,(key,case['simulationAdvancedSeconds'])
        check(record,key);journal()
        print(json.dumps({'round':round_index+1,'profile':name,'room':key,'native':record['native'],'summary':case['summary'],'wallSeconds':case['elapsedWallSeconds'],'simulationSeconds':case['simulationAdvancedSeconds']}),flush=True)
        if round_index==0 and key=='forest_heart':
