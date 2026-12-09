@@ -11359,7 +11359,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
-      "forest_art_revision": 2,
+      "forest_art_revision": 3,
       "forest_emitter": [
         0.5,
         0.1640625
@@ -11374,7 +11374,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
-      "forest_art_revision": 2,
+      "forest_art_revision": 3,
       "forest_emitter": [
         0.5,
         0.6796875
@@ -11389,7 +11389,7 @@
       "high_resolution": true,
       "source_sheet": "living_forest",
       "forest_asset_version": 1,
-      "forest_art_revision": 2
+      "forest_art_revision": 3
     },
     "forest_copper_reed": {
       "channel": "FOREST",

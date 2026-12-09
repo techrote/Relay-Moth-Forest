@@ -263,7 +263,7 @@
       ],
       "scale": 1.85,
       "element": "tree_metal",
-      "sha256": "4f692d4bb2a89c0045bc09f9d0749db33b708491aeca9ca20a1d03a29d232289"
+      "sha256": "bd3c20e3bcff4549a6708c688747cfe293343725fb14a995f36002826782a503"
     },
     "forest_heart_cradle": {
       "source": [
@@ -280,7 +280,7 @@
       ],
       "scale": 1.65,
       "element": "tree_metal",
-      "sha256": "7efd1f7468d284277faeefb9bf3c0c91fe7f39e4dd3ca726448422a8b25c97b5"
+      "sha256": "4f5d77036d8ae9077d39d0be20f1f6293e9fd67b37cda7d3c492c6ab78445d49"
     },
     "forest_heart_rotor": {
       "source": [
@@ -297,7 +297,7 @@
       ],
       "scale": 0.8,
       "element": "tree_metal",
-      "sha256": "8c91f4d4569d870954791cc4106902da5e415e3a75e452106da18d7d657f22a1"
+      "sha256": "d9e65462ff3980eee404eb6a6cfedab47c78ebc94369f383c083e0af7d04dc91"
     },
     "forest_copper_reed": {
       "source": [
