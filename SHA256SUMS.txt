@@ -220,8 +220,12 @@ b1fe36a53af73352ee8643513b7ea9e34002a9503d38f98864409a9a13fc4a06  ./docs/rag/edi
 5be56f435484186cd08324db01251d55f7302f26e258360e2c8f5af232c24c37  ./docs/rag/editor-v415/README.md
 8a7468b4f40f7243f57958734355046aee332c562ad882ae62e53a7dca48bd58  ./docs/validation/living-forest-001/MISSION.md
 0511365b6d86b243e1b4f078286e7c84b33fd4492d1875316af0e927a2650921  ./docs/validation/living-forest-001/campaign_life_evidence.json
+6550438204f598d11961518ea82d20a0e9d53cd9fe448ee19f8a0c7c14448ed3  ./docs/validation/living-forest-002/ART_FOLLOWUP_75D0.md
 b759d2be846ed311485682fe3f31cf286efe16e1643c05cded3fb8fb7739f5bc  ./docs/validation/living-forest-002/ART_VISUAL_RECEIPTS.json
 0e38e5be68f0bfb0c038ea15bb593b952a461e7023e9fb2dd15b44de4e8e88f3  ./docs/validation/living-forest-002/ART_VISUAL_REVIEW.md
+1d2cdb2515308161d963882807f6ba4135df02bfe7ff7f6e346703fb7817700d  ./docs/validation/living-forest-002/combined-map-75d0d217.json
+46da7b372455a142ed68f1d24e1df0ef5657900daa3a45c178043ece4c651bad  ./docs/validation/living-forest-002/combined-map-negative-controls.json
+8650922a8b45d8f6200fd5a31b16310dd362f43cb15a1eb034cf75f3d05080a7  ./docs/validation/living-forest-002/motion-consecutive-analysis.json
 1855d4b37da077cdabd1e6c0008042d0c91174ebb9f291ce1ebacbc86212a996  ./docs/validation/performance/PERF-001A.md
 4207abd8abf46d8577c6c41fc9123f69a7f5453a9c600a8a239d817e87c661df  ./docs/validation/performance/PERF-002.md
 f4d46b34b36eed30cd094fa8c2749583cb34d220013300a8e1cf089780370055  ./docs/validation/performance/PERF-003-local-after.json
@@ -367,6 +371,7 @@ cc09b4367a43ad3102ba5f3bb27c6fdf15b60fdab6f0d496c25d828f042ee1a1  ./tools/build_
 1f9508288ba91a3eb2726d858744abe8478d999623ad02f9839b205aa624ceb4  ./tools/editor_snapshot_benchmark.js
 075218d3a70ee171afe0282df0400dfc5af802a931410c6a2e9db3fe9c1d30f8  ./tools/generate_material_maps_413.py
 819f15d8b515e4daa2c6f0fbe2a7da9fe4aafdc2f02fe57c4c71727702059b38  ./tools/history/apply_v405_patch.py
+83bb4ebf66007f03eddaf4500b5033df49101f75baca1048d004f7dfe0c4b1af  ./tools/living_forest_combined_map_check.py
 72cb0da1b82662fc069718a7af18a6eda0676bb4ee66972a0435bec4b6e7df94  ./tools/living_forest_material_contact_sheet.py
 3d4ecef2037f5e03d012eaaf2b24013209ed383f6c420b544923af8d6ff848f3  ./tools/living_forest_performance.py
 359a72799929f7f2116cf993eb1767cdcd29d83d63f7e346ba9241db783933ba  ./tools/living_forest_visual_review.py

@@ -1,0 +1,29 @@
+[
+  {
+    "case": "quiet_nest changed beyond admitted edits",
+    "exit_code": 1,
+    "failed_checks": [
+      "quiet_nest: raw room value bytes",
+      "quiet_nest: decoded room payload",
+      "Combined full file: exact baseline bytes plus two authenticated room values",
+      "Combined decoded file: gameplay map plus qualified Heart only",
+      "quiet_nest: exact raw room bytes versus gameplay checkpoint"
+    ]
+  },
+  {
+    "case": "forest_heart changed beyond admitted edits",
+    "exit_code": 1,
+    "failed_checks": [
+      "Combined full file: exact baseline bytes plus two authenticated room values",
+      "Combined decoded file: gameplay map plus qualified Heart only"
+    ]
+  },
+  {
+    "case": "original Quiet Nest required value changed",
+    "exit_code": 1,
+    "failed_checks": [
+      "quiet_nest: raw objective array bytes",
+      "quiet_nest: decoded objective array"
+    ]
+  }
+]
