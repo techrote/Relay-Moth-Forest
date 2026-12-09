@@ -1,0 +1,470 @@
+{
+  "schema": "relay-moth-gameplay-qualification/v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "reviewer": "Actual Specialist A (/root/gameplay)",
+  "runtime_source": {
+    "commit": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+    "tree": "39664ade19cb73a5f521409f8e51682177bfffff",
+    "clean": true,
+    "repository": "https://github.com/techrote/Relay-Moth-Forest"
+  },
+  "checkpoint_scope": "Evidence only. This checkpoint changes no runtime, map, story, asset, setting or save bytes. It records previously executed and independently inspected evidence; it does not re-execute those jobs.",
+  "campaign": {
+    "status": "PASS",
+    "job_id": 147932995696,
+    "artifact": {
+      "id": 16234490868,
+      "run_id": 48195188823,
+      "run_url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48195188823",
+      "wrapper_bytes": 50396644,
+      "wrapper_sha256": "b3b85d51fb0aafa8efc8e54c5ad9d9e926ff5ff7e341185118eb107d67d1e14e",
+      "independently_downloaded_and_hashed": true
+    },
+    "report_path_in_wrapper": "living-forest-campaign/browser-campaign.json",
+    "report_bytes": 681391,
+    "report_sha256": "40deacda1c9cd58bbff443fc6ab4ca9d0663c5883f84403c2ed9e19cabfbefde",
+    "browser": "Chromium 151.0.7922.34",
+    "backend": "WebGL2 / ANGLE Vulkan 1.3 / SwiftShader Device (Subzero)",
+    "rooms": 17,
+    "completed_ids": 59,
+    "journal_events": 59,
+    "unique_journal_ids": 59,
+    "journal_matches_completed_set": true,
+    "pickup_ids": 37,
+    "flock_including_two_starters": 39,
+    "recruited_robot_ids_excluding_pip": 13,
+    "collision_checked_steps": 31426,
+    "scheduled_simulation_seconds": 503.4888888887711,
+    "rendered_frames": 60,
+    "wall_seconds": 120.8981306552887,
+    "heart_ending_acknowledged": true,
+    "reopen_progress_equal": true,
+    "reopen_room_memory_equal": true,
+    "revisits": [
+      {
+        "room": "tin_stream",
+        "errors": 0
+      },
+      {
+        "room": "lantern_nurseries",
+        "errors": 0
+      },
+      {
+        "room": "forest_heart",
+        "errors": 0
+      }
+    ],
+    "errors": [],
+    "controller_scope": "Synthetic standard navigator input through production debounce, D-pad and A handlers; no physical controller claim.",
+    "scheduler_scope": "Fresh campaign through production keyboard/mouse/controller-equivalent handlers and collision-checked Game.update. Animation scheduling is controlled/accelerated. No position, completion, moth-count or unlock injection. This is not natural-cadence or human first-play evidence."
+  },
+  "optional_free": {
+    "status": "PASS",
+    "job_id": 147932996247,
+    "artifact": {
+      "id": 16234119336,
+      "run_id": 48195188823,
+      "run_url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48195188823",
+      "wrapper_bytes": 32525199,
+      "wrapper_sha256": "a6804bb97357e04bacf8c9e42788014ca71e01aa5bfed443d9aa70ba38f109f8",
+      "independently_downloaded_and_hashed": true
+    },
+    "report_path_in_wrapper": "browser-campaign.json",
+    "report_bytes": 630057,
+    "report_sha256": "29a2647ad5b64720336d23b1c5c364bfcaaa5c9dacae8a1102e48590dec591d4",
+    "rooms": 17,
+    "completed_required_ids": 42,
+    "journal_events": 42,
+    "unique_journal_ids": 42,
+    "journal_matches_completed_set": true,
+    "missing_required_ids": [],
+    "optional_discovery_ids": [],
+    "reversed_prerequisite_orders": [
+      {
+        "first": "mill_sluice",
+        "second": "mill_prime",
+        "journal_indices_zero_based": [
+          25,
+          26
+        ],
+        "verified": true
+      },
+      {
+        "first": "cathedral_east",
+        "second": "cathedral_west",
+        "journal_indices_zero_based": [
+          36,
+          37
+        ],
+        "verified": true
+      },
+      {
+        "first": "heart_memory",
+        "second": "heart_breath",
+        "journal_indices_zero_based": [
+          39,
+          40
+        ],
+        "verified": true
+      }
+    ],
+    "collision_checked_steps": 17529,
+    "scheduled_simulation_seconds": 282.583333333408,
+    "rendered_frames": 55,
+    "wall_seconds": 134.03037786483765,
+    "incidental_pickup_ids": 16,
+    "flock_including_two_starters": 18,
+    "recruited_robot_ids_excluding_pip": 9,
+    "heart_ending_acknowledged": true,
+    "reopen_progress_equal": true,
+    "reopen_room_memory_equal": true,
+    "errors": [],
+    "scheduler_scope": "Separate fresh ordinary-input route with controlled/accelerated scheduling and continuous collision checks. Strict42-count gate and per-step optional isolation remain enforced. Incidental pickups/recruits are ordinary route consequences, not a zero-collection claim."
+  },
+  "natural_usability": {
+    "status": "PASS",
+    "job_id": 147932975702,
+    "artifact": {
+      "id": 16232803970,
+      "run_id": 48195182734,
+      "run_url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48195182734",
+      "wrapper_bytes": 45708392,
+      "wrapper_sha256": "cd3a387913738f3cede48ffb5dcee5dee3146d86c25536f847b6d32cae5d3157",
+      "independently_downloaded_and_hashed": true
+    },
+    "report_path_in_wrapper": "natural-usability.json",
+    "report_bytes": 281352,
+    "report_sha256": "53997ee22d751b394672858d2f4bc9af6927c17479f3f8f0500febb8b87db69b",
+    "browser": "Chromium 151.0.7922.34",
+    "cases_passed": 8,
+    "total_recorded_frames": 1090,
+    "total_simulation_seconds": 31.099519999999988,
+    "measured_case_wall_seconds": 274.4136678420001,
+    "total_harness_wall_seconds": 382.918264253,
+    "common_graphics": {
+      "resolutionScale": 1,
+      "renderQuality": 2,
+      "quality_label": "Full reference",
+      "referenceRendering": false
+    },
+    "all_native_select_typeahead_tests": {
+      "initial": 2,
+      "type_g_gentle": 0,
+      "home_restores_full": 2,
+      "passed": true
+    },
+    "required_selector_anchors_unobscured": true,
+    "errors": [],
+    "tested_controls": [
+      "ordinary movement after declared fixture setup",
+      "Space inspection",
+      "Tab focus containment",
+      "Escape cancellation",
+      "harmless route and reopen",
+      "keyboard and mouse restoring choices",
+      "P pause/resume during observation",
+      "G timing recording and JSON download"
+    ],
+    "cases": [
+      {
+        "objective": "nursery_water",
+        "display_css": [
+          640,
+          360
+        ],
+        "native": [
+          638,
+          358
+        ],
+        "frames": 165,
+        "simulation_seconds": 4.366570000000003,
+        "wall_seconds": 11.230197078999993,
+        "interval_ms": {
+          "count": 164,
+          "median": 50,
+          "p95": 147.49525000000057,
+          "p99": 256.16104999999993,
+          "max": 316.64999999999964
+        }
+      },
+      {
+        "objective": "signal_dish",
+        "display_css": [
+          640,
+          360
+        ],
+        "native": [
+          638,
+          358
+        ],
+        "frames": 166,
+        "simulation_seconds": 4.016550000000002,
+        "wall_seconds": 8.874104662000008,
+        "interval_ms": {
+          "count": 165,
+          "median": 49.9950000000008,
+          "p95": 100,
+          "p99": 189.32440000000014,
+          "max": 233.3249999999989
+        }
+      },
+      {
+        "objective": "observatory_sky",
+        "display_css": [
+          640,
+          360
+        ],
+        "native": [
+          638,
+          358
+        ],
+        "frames": 127,
+        "simulation_seconds": 3.766584999999995,
+        "wall_seconds": 8.256231450000001,
+        "interval_ms": {
+          "count": 126,
+          "median": 50,
+          "p95": 162.4937500000001,
+          "p99": 195.8287499999999,
+          "max": 233.3199999999997
+        }
+      },
+      {
+        "objective": "grove_automaton",
+        "display_css": [
+          640,
+          360
+        ],
+        "native": [
+          638,
+          358
+        ],
+        "frames": 135,
+        "simulation_seconds": 3.9165449999999984,
+        "wall_seconds": 7.148087677000007,
+        "interval_ms": {
+          "count": 134,
+          "median": 49.99499999999989,
+          "p95": 100,
+          "p99": 155.66109999999946,
+          "max": 299.9899999999998
+        }
+      },
+      {
+        "objective": "nursery_water",
+        "display_css": [
+          1920,
+          1080
+        ],
+        "native": [
+          1918,
+          1078
+        ],
+        "frames": 133,
+        "simulation_seconds": 3.716635000000005,
+        "wall_seconds": 69.78052144000003,
+        "interval_ms": {
+          "count": 132,
+          "median": 433.317500000001,
+          "p95": 1316.6149999999973,
+          "p99": 1824.2600499999983,
+          "max": 2049.915000000001
+        }
+      },
+      {
+        "objective": "signal_dish",
+        "display_css": [
+          1920,
+          1080
+        ],
+        "native": [
+          1918,
+          1078
+        ],
+        "frames": 142,
+        "simulation_seconds": 3.833319999999993,
+        "wall_seconds": 60.91232771199998,
+        "interval_ms": {
+          "count": 141,
+          "median": 399.9850000000006,
+          "p95": 849.9700000000012,
+          "p99": 1149.9549999999977,
+          "max": 1233.2849999999962
+        }
+      },
+      {
+        "objective": "observatory_sky",
+        "display_css": [
+          1920,
+          1080
+        ],
+        "native": [
+          1918,
+          1078
+        ],
+        "frames": 108,
+        "simulation_seconds": 3.6499949999999943,
+        "wall_seconds": 59.176751618000026,
+        "interval_ms": {
+          "count": 107,
+          "median": 416.65000000000146,
+          "p95": 1366.6135000000013,
+          "p99": 1982.2550999999974,
+          "max": 2049.92
+        }
+      },
+      {
+        "objective": "grove_automaton",
+        "display_css": [
+          1920,
+          1080
+        ],
+        "native": [
+          1918,
+          1078
+        ],
+        "frames": 114,
+        "simulation_seconds": 3.833319999999995,
+        "wall_seconds": 49.03544620400004,
+        "interval_ms": {
+          "count": 113,
+          "median": 383.3199999999997,
+          "p95": 1026.6229999999982,
+          "p99": 1756.5929999999985,
+          "max": 2516.564999999995
+        }
+      }
+    ],
+    "cosmetic_settings": {
+      "display_640": {
+        "forestAtmosphere": true,
+        "forestDetail": 2
+      },
+      "display_1920": {
+        "forestAtmosphere": false,
+        "forestDetail": 0
+      }
+    },
+    "scheduler_scope": "Explicit visited-room/prerequisite-save and nearby player-pose fixtures before measurement. Thereafter ordinary browser inputs under untouched production RAF/Game.loop; no update/render calls or scheduler/timestep overrides by the harness.",
+    "timing_limit": "Functional software-browser close usability only. Not fresh traversal, smoothness, GPU completion, scanout, independent human or physical-owner acceptance. The frame border explains native dimensions2px smaller than CSS display.",
+    "comparison_limit": "db07 and75d natural-usability jobs are separate runner cohorts. Their absolute timing difference is not a matched speedup."
+  },
+  "visual_observations": [
+    {
+      "artifact_id": 16234490868,
+      "path": "living-forest-campaign/inspect-nursery_water.png",
+      "observation": "Clock face and route destination are exposed. The frozen inspection pulse is gone; normal player light remains."
+    },
+    {
+      "artifact_id": 16234490868,
+      "path": "living-forest-campaign/heart-answer-0.png",
+      "observation": "Small cradle and residents remain readable during the first interruptible callback. The inherited Dawn burst no longer obscures the continuation."
+    },
+    {
+      "artifact_id": 16234490868,
+      "path": "living-forest-campaign/15-moonlit_reservoir-restored.png",
+      "observation": "The existing tide gauge is exposed on the northwestern bank and separated from the main causeway."
+    },
+    {
+      "artifact_id": 16232803970,
+      "path": "1920x1080-nursery_water-selected-route.png",
+      "sha256": "5e3c3060a90b793b7a4b2dafdd716e1c4a94d10c65063d249a5d47f07c822468",
+      "observation": "Cosmetics-off route inspection leaves source, seedbed, path and controls visible."
+    },
+    {
+      "artifact_id": 16232803970,
+      "path": "1920x1080-signal_dish-selected-route.png",
+      "sha256": "93888ae57a50eb1cf2e1ae678870924aff24d156e61d9e1185af20d61d124a77",
+      "observation": "Cosmetics-off route inspection leaves dish and destination machinery visible."
+    }
+  ],
+  "gauge_correction": {
+    "objective_id": "reservoir_tide_marks",
+    "old_tile": [
+      10,
+      5
+    ],
+    "new_tile": [
+      9,
+      4
+    ],
+    "decor_id": "lf-moonlit_reservoir-decor-13",
+    "decor_old_xy": [
+      168,
+      95
+    ],
+    "decor_new_xy": [
+      152,
+      79
+    ],
+    "trigger_radius_pixels": 18,
+    "ordinary_shortest_route_cells_before_and_after": 24,
+    "old_route_minimum_distance_pixels": 16,
+    "new_route_minimum_distance_pixels": 32,
+    "preserved_old_map_safe_detour": {
+      "cells": 28,
+      "minimum_distance_pixels": 45.254833995939045,
+      "collision_checked_swept_steps": 378
+    },
+    "terrain_and_other_target_changes": false
+  },
+  "native_fault_fixture_repair": {
+    "test_commit": "b3bfb981ea716f09e7a4863acde2d513190cc7af",
+    "test_tree": "bf7992eb62190c60fca9c5647e71f5ee537fc413",
+    "test_path": "tests/current/forest_effect_isolation_regression.js",
+    "test_sha256": "53b1bd730e0d8babb98d72ad49ccd52bc76b670afd591a8e10a0f5f7c88d3f66",
+    "production_game_sha256": "e360ea4640833440d413a47ccd0d2579d841ac48fc24c85f22d7231f16d781a5",
+    "status": "PASS",
+    "effect_isolation_checks": 96,
+    "related_encounter_checks": 81,
+    "scope": "Native production methods with controlled DOM/storage/effect boundaries. Actual Heart noticeDiscovery(seed) failure; separate original Dawn burst and shader failures retain90-particle semantics. Completion, save, ending DOM/acknowledgment and held movement remain authoritative. No browser claim."
+  },
+  "preserved_failures": [
+    {
+      "source": "aa11cffcfe0b4a2e684584a97c408803050dd959",
+      "status": "FAIL",
+      "scope": "Optional-free campaign",
+      "run_id": 48188985019,
+      "job_id": 147911509397,
+      "artifact_id": 16232171650,
+      "wrapper_bytes": 30240506,
+      "wrapper_sha256": "fd6c524c6bb77937b388e29ff5930fec153700ce00f3bc52313a74cfac653a29",
+      "finding": "All 42 required IDs plus reservoir_tide_marks produced 43 IDs. The old main path passed 16px from the 18px automatic trigger. The strict 42-count gate was retained."
+    },
+    {
+      "source": "db07fc0c9d06c3123de179b3cf1e41aea692eed2",
+      "status": "FAIL",
+      "scope": "Optional-free campaign",
+      "run_id": 48189750980,
+      "job_id": 147914148774,
+      "finding": "Inspected log reaches restored Heart then fails unchanged strict count assertion. This second failure artifact was not independently downloaded; no exact extra-ID claim is inferred from the log."
+    },
+    {
+      "source": "db07fc0c9d06c3123de179b3cf1e41aea692eed2",
+      "status": "PASS",
+      "scope": "Natural close usability",
+      "run_id": 48189743096,
+      "job_id": 147914122751,
+      "artifact_id": 16232059957,
+      "wrapper_bytes": 45882565,
+      "wrapper_sha256": "2e45409679dbb08eaac365c16b2125e5f10cf960cc65b316259269feff130425",
+      "finding": "Functional cases passed, but actual source-bound screens showed frozen pulse glare. 1,000 frames advanced 30.34985 simulation seconds over 594.989120 measured-case wall seconds; 1080 CSS medians were 783.3-1283.3ms. Neither smoothness nor matched before/after performance is established."
+    },
+    {
+      "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+      "status": "FAIL",
+      "scope": "Core qualification with obsolete Heart fault fixture",
+      "run_id": 48195188918,
+      "job_id": 147933004044,
+      "artifact_id": 16234656629,
+      "finding": "Old fixture injected particles.burst/fx.objective after Heart intentionally stopped calling them, then failed on the absent fault record. The b3b repair targets the actual seed response and retains independent original Dawn failures. Historical run remains failed."
+    }
+  ],
+  "not_qualified": [
+    "Independent human first-play or owner artistic acceptance",
+    "Windows 11 Firefox NVIDIA TITAN RTX 60/30 FPS objectives",
+    "GPU completion, scanout or displayed hardware FPS",
+    "PERF005 cache admission or closure of issue41",
+    "Merge, Ready promotion or public release"
+  ]
+}

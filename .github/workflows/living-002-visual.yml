@@ -14,8 +14,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-002-visual-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: living-002-visual-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
 jobs:
   visual-poses-and-motion:
     if: github.event_name != 'pull_request' || github.head_ref == 'renaissance/living-mechanical-forest-002'

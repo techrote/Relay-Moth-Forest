@@ -1,0 +1,2975 @@
+{
+  "artifact": {
+    "bytes": 22328,
+    "sha256": "a9c08f151d22f61c97f204f61fcbc677bcadc67fbd31e6c65f22553d382244ea",
+    "id": 16234896477,
+    "run": 48197105906
+  },
+  "status": "passed",
+  "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "room": "quiet_nest",
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "readbackInclusiveMs": 548.5,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 5,
+            "observedSignalMs": 462.20000000001164,
+            "polls": 116,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28896010,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3791600,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4409307,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 113515605,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5675444,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1013008,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 16086035,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 7054466,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9445815,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 113980,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4893240,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2095140,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0.09999999997671694,
+              "availableElapsedNs": 19796554,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 134410045,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.1000000000349246,
+              "availableElapsedNs": 56979195,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28452606,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27811573,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "reference-control",
+          "readbackInclusiveMs": 465.9000000000233,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.399999999965075,
+            "observedSignalMs": 456.20000000001164,
+            "polls": 115,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.09999999997671694,
+              "availableElapsedNs": 32599510,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3712345,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 929600,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110445462,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2909183,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1038794,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14966669,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 7021469,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9441090,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 122477,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4827034,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2271978,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19710089,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 125578413,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 57533012,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28500811,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27872871,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "optimized",
+          "readbackInclusiveMs": 351.4000000000233,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.600000000034925,
+            "observedSignalMs": 339.4000000000233,
+            "polls": 87,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 33618264,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3775347,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 912264,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 109776040,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2615333,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 937582,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15106740,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 7358090,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9516747,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 130099,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5518546,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2103950,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 20009270,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "lightSaturatedProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 54198298,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.1000000000349246,
+              "availableElapsedNs": 54668049,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 7837296,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4661249,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "room": "quiet_nest",
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "readbackInclusiveMs": 485.9000000000233,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 2.1000000000349246,
+            "observedSignalMs": 424.70000000001164,
+            "polls": 109,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 29045109,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3874369,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1163942,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110311564,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2902593,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 945808,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15194596,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 7244783,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9493067,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 124064,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4796637,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2094537,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19728368,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 131897007,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 54808735,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27765919,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "reference-control",
+          "readbackInclusiveMs": 438.5,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.099999999976717,
+            "observedSignalMs": 421.69999999995343,
+            "polls": 107,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 32816908,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4152808,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1135573,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 109989477,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2710256,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 991080,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14904949,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 7049058,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9511407,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 126282,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4861546,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2303118,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19646533,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 125612222,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 60013611,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28132029,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "optimized",
+          "readbackInclusiveMs": 348.70000000001164,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.7999999999883585,
+            "observedSignalMs": 343.29999999998836,
+            "polls": 87,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 31100813,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3753410,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1108239,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110017514,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2654182,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 961283,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14926514,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 6838673,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9469801,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 122663,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4673242,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2108137,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19797692,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "lightSaturatedProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 66172320,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.5,
+              "availableElapsedNs": 56527867,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4918041,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "room": "copperwater_mills",
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "readbackInclusiveMs": 531.2999999999884,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 2.2000000000116415,
+            "observedSignalMs": 471.5999999999767,
+            "polls": 117,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28036017,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9239907,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 977717,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 109993599,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2350479,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 473838,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14942497,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3747794,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 6,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 11777956,
+              "availableQueries": 6,
+              "statuses": {
+                "available": 6
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 249163,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5958153,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2385927,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19749760,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 143468599,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 54770319,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28339929,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27786090,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "reference-control",
+          "readbackInclusiveMs": 483.9000000000233,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 2.599999999976717,
+            "observedSignalMs": 468.0999999999767,
+            "polls": 118,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 29554086,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9161797,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1044468,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110516614,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2417711,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 492776,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15086666,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4029008,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 6,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 11910831,
+              "availableQueries": 6,
+              "statuses": {
+                "available": 6
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 273323,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5889974,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2140144,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19626976,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 143689303,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 54923977,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28355903,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27964218,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "optimized",
+          "readbackInclusiveMs": 399.20000000001164,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 2.300000000046566,
+            "observedSignalMs": 383.4000000000233,
+            "polls": 97,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.09999999997671694,
+              "availableElapsedNs": 30535094,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9824959,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1008419,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110726605,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2318738,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 498198,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15095190,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3902785,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 6,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 11979767,
+              "availableQueries": 6,
+              "statuses": {
+                "available": 6
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 270760,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5892389,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2332285,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19637910,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "lightSaturatedProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 105368664,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.09999999997671694,
+              "availableElapsedNs": 59697363,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1972470,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3661221,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "room": "copperwater_mills",
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "readbackInclusiveMs": 520.5,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.2999999999883585,
+            "observedSignalMs": 477.0999999999767,
+            "polls": 121,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28296020,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9850217,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1149516,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 116002999,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2350056,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 469314,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15119121,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3957538,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 6,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 12118241,
+              "availableQueries": 6,
+              "statuses": {
+                "available": 6
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 234302,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 6003294,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2095009,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19811581,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 172473906,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.1000000000349246,
+              "availableElapsedNs": 55168460,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27945101,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "reference-control",
+          "readbackInclusiveMs": 490.29999999998836,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 3.7999999999883585,
+            "observedSignalMs": 481.5,
+            "polls": 122,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.1000000000349246,
+              "availableElapsedNs": 28377849,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9669818,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1203829,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 114117419,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2749663,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 498790,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15967381,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4082901,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 6,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 12012213,
+              "availableQueries": 6,
+              "statuses": {
+                "available": 6
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 262762,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5933931,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2082192,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19812886,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 172684719,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 55039899,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27873396,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "optimized",
+          "readbackInclusiveMs": 368,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.399999999965075,
+            "observedSignalMs": 356.29999999998836,
+            "polls": 91,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 30436461,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 9176705,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 1191979,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 114442764,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2731882,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 532420,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15033103,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3839900,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 6,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 12069202,
+              "availableQueries": 6,
+              "statuses": {
+                "available": 6
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 245767,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5932994,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2142840,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19806909,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "lightSaturatedProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 76720634,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 54837955,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 3636126,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "room": "forest_heart",
+      "completed": false,
+      "records": [
+        {
+          "mode": "reference",
+          "readbackInclusiveMs": 505.29999999998836,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4,
+            "observedSignalMs": 467.3999999999651,
+            "polls": 117,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28274068,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 6026978,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 750666,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 111183276,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2382805,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 492238,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14981634,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4163119,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 5,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 12413231,
+              "availableQueries": 5,
+              "statuses": {
+                "available": 5
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 209312,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5430816,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2116985,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19764504,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 138195787,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 54557164,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28310536,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27652688,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "reference-control",
+          "readbackInclusiveMs": 471,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4,
+            "observedSignalMs": 472,
+            "polls": 119,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 29299456,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5571283,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 756359,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110232727,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2355046,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 555057,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14938351,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4479882,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 5,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 12260572,
+              "availableQueries": 5,
+              "statuses": {
+                "available": 5
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 236955,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5155555,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2354081,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19627445,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 137328717,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.09999999997671694,
+              "availableElapsedNs": 54885414,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28350150,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28223039,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "optimized",
+          "readbackInclusiveMs": 370.5,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 2.7000000000116415,
+            "observedSignalMs": 367.5999999999767,
+            "polls": 94,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 30537362,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5694757,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 4,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 783416,
+              "availableQueries": 4,
+              "statuses": {
+                "available": 4
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 110226499,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2327474,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 534896,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14960222,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4698480,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 5,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 12290291,
+              "availableQueries": 5,
+              "statuses": {
+                "available": 5
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 219358,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5154988,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2118154,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19800811,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "lightSaturatedProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 83085401,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.1000000000349246,
+              "availableElapsedNs": 56467466,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "objectiveProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2089887,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4537685,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "room": "forest_heart",
+      "completed": true,
+      "records": [
+        {
+          "mode": "reference",
+          "readbackInclusiveMs": 528.7000000000116,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.7999999999883585,
+            "observedSignalMs": 483.6000000000349,
+            "polls": 122,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 28387737,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5558786,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 802725,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 116743268,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2434373,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 526968,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 15036884,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4524873,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 5,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 13754443,
+              "availableQueries": 5,
+              "statuses": {
+                "available": 5
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 216298,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5115609,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2478529,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19811588,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 183443459,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 55102657,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27869911,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "reference-control",
+          "readbackInclusiveMs": 500.3999999999651,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.2000000000116415,
+            "observedSignalMs": 490.30000000004657,
+            "polls": 125,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 30809359,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5578881,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 839599,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 116555238,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2544955,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 551944,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 14940882,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4677503,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 5,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 13649157,
+              "availableQueries": 5,
+              "statuses": {
+                "available": 5
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 208834,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5151887,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2117822,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19820669,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "light.original": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 183947470,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.1000000000349246,
+              "availableElapsedNs": 55156917,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 27934438,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        },
+        {
+          "mode": "optimized",
+          "readbackInclusiveMs": 339,
+          "gpuDisjoint": false,
+          "fence": {
+            "status": "signaled",
+            "cpuSubmissionMs": 4.899999999965075,
+            "observedSignalMs": 323.29999999998836,
+            "polls": 83,
+            "scope": "Separate identical frozen frame; upper bound includes asynchronous polling and browser scheduling, not display scanout."
+          },
+          "passTotals": {
+            "bgMaterialProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 29177378,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "mutableHDProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5762055,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "spriteProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 793782,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "surface.water": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 115606534,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2353299,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "foliage.contactProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 546148,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "shadowCompositeProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 18272673,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "unknown": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4679076,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "hdProg": {
+              "drawCalls": 5,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 13568401,
+              "availableQueries": 5,
+              "statuses": {
+                "available": 5
+              }
+            },
+            "hdTintProg": {
+              "drawCalls": 3,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 210644,
+              "availableQueries": 3,
+              "statuses": {
+                "available": 3
+              }
+            },
+            "hdFlatProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 5324762,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "brightProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 2132471,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "blurProg": {
+              "drawCalls": 2,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 19812210,
+              "availableQueries": 2,
+              "statuses": {
+                "available": 2
+              }
+            },
+            "lightSaturatedProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 46287281,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "postProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0.09999999997671694,
+              "availableElapsedNs": 55136651,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            },
+            "guideProg": {
+              "drawCalls": 1,
+              "cpuSubmitMs": 0,
+              "availableElapsedNs": 4594903,
+              "availableQueries": 1,
+              "statuses": {
+                "available": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hooksRestored": true
+}
