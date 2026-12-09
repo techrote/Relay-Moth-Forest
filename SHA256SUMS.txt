@@ -226,6 +226,8 @@ b1fe36a53af73352ee8643513b7ea9e34002a9503d38f98864409a9a13fc4a06  ./docs/rag/edi
 50be6e0dd5f009f5e50c3825515dce00666c53e2643ddd0c5e0807574396ffbf  ./docs/validation/living-forest-002/ART_INTEGRATION_REVIEW_75D0_7F1B.md
 b759d2be846ed311485682fe3f31cf286efe16e1643c05cded3fb8fb7739f5bc  ./docs/validation/living-forest-002/ART_VISUAL_RECEIPTS.json
 0e38e5be68f0bfb0c038ea15bb593b952a461e7023e9fb2dd15b44de4e8e88f3  ./docs/validation/living-forest-002/ART_VISUAL_REVIEW.md
+6dbc1f4cf4fa0b87064a48961ed852bdcbdcd4c75af36c0d6ed730e40d3fe7a6  ./docs/validation/living-forest-002/INDEPENDENT_RENDER_REVIEW.json
+1e252e5714aabc6b4a390c3d4de53a5abd8fa6379f2839490185f66c8cd05c7f  ./docs/validation/living-forest-002/INDEPENDENT_RENDER_REVIEW.md
 1d2cdb2515308161d963882807f6ba4135df02bfe7ff7f6e346703fb7817700d  ./docs/validation/living-forest-002/combined-map-75d0d217.json
 46da7b372455a142ed68f1d24e1df0ef5657900daa3a45c178043ece4c651bad  ./docs/validation/living-forest-002/combined-map-negative-controls.json
 8650922a8b45d8f6200fd5a31b16310dd362f43cb15a1eb034cf75f3d05080a7  ./docs/validation/living-forest-002/motion-consecutive-analysis.json
