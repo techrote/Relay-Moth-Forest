@@ -40898,8 +40898,8 @@
           8
         ],
         "reservoir_tide_marks": [
-          10,
-          5
+          9,
+          4
         ],
         "reservoir_drifter": [
           35,
@@ -41818,8 +41818,8 @@
         {
           "editor_id": "lf-moonlit_reservoir-decor-13",
           "sprite": "forest_tide_gauge",
-          "x": 168,
-          "y": 95,
+          "x": 152,
+          "y": 79,
           "scale": 0.95,
           "alpha": 1
         },
