@@ -149,3 +149,25 @@ Forest controls off through G while retaining native/full-reference rendering.
 Contact sheets and per-case timing JSON expose actual frames, simulation and wall
 time. This is software-assisted close usability, not fresh traversal, human
 blind play, physical-controller proof or owner acceptance.
+
+### Optional-free route negative control
+
+The separate aa11 optional-free/reversed-pair run reached the completed Heart
+but **failed** its strict 42-ID assertion: it held 43 IDs because its ordinary
+shortest path passed 16 pixels from `reservoir_tide_marks`, inside the unchanged
+18-pixel automatic-discovery radius. No required objective was missing. Preserve
+job `147911509397`, artifact `16232171650`, 30,240,506 bytes, SHA-256
+`fd6c524c6bb77937b388e29ff5930fec153700ce00f3bc52313a74cfac653a29`.
+This failed run is not relabelled as optional-free success.
+
+The test driver now plans around automatic optional trigger circles using the
+production Room centre/edge-clearance queries. It still presses ordinary movement
+keys, checks every swept movement, and requires exactly 42 completion IDs.
+Native execution of the embedded planner preserves the original negative gauge
+position [10,5]: the 24-cell control passes at 16 pixels; a 28-cell route stays
+45.254834 pixels away and passed 378 production swept-movement checks. This is a
+modest four-cell detour, establishing feasibility rather than a browser pass.
+A dedicated regression retains that negative fixture even if authored placement
+later improves. The new hosted route must pass before optional-free completion
+is qualified. The nearby gauge's intentional-discovery placement is also being
+reviewed from the actual room capture; route avoidance is not an artistic verdict.

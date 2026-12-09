@@ -208,6 +208,7 @@ def main():
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_fps_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_progression_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_encounters_regression.js')],check=True)
+    subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_campaign_route_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_effect_isolation_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_runtime_coupling_regression.js')],check=True)
     subprocess.run(['node',str(ROOT/'tests'/'current'/'forest_reset_regression.js')],check=True)

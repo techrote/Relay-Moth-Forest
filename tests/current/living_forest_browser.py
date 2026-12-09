@@ -15,7 +15,7 @@ def save_report(path,result):
  except OSError as error:
   if error.errno!=28:raise
   print("Evidence write deferred until browser shutdown:",path.name,flush=True)
-DRIVER=r'''()=>{
+DRIVER=r'''(options={})=>{
  const check=(ok,msg)=>{if(!ok)throw Error('Campaign: '+msg)},held=new Set();let now=1000;
  const key=(k,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key:k,bubbles:true}));
  const hold=want=>{for(const k of held)if(!want.includes(k)){key(k,false);held.delete(k)}for(const k of want)if(!held.has(k)){key(k,true);held.add(k)}};
@@ -27,21 +27,41 @@ DRIVER=r'''()=>{
   check(Number.isFinite(game.x)&&Number.isFinite(game.y),'nonfinite player');check(game.room.circleClear(game.x,game.y,PLAYER_COLLISION_R),'collision '+game.room.key);
   if(game.room===r){const d=Math.hypot(game.x-x,game.y-y);check(d<=PLAYER_SPEED*dt+.00001,'movement jumped '+d);audit.distance+=d}else audit.transitions.push({from:r.key,to:game.room.key,time:now});
   observeProgress('simulation-update');check((game.frameErrorCount||0)===0,'runtime fault '+game.lastFrameError);
+  if(options.optionalFree){const optional=game.storyData.rooms.flatMap(s=>s.objects.filter(o=>o.optional));check(!optional.some(o=>game.state.isDone(o.object_id)),'optional-free route entered '+optional.filter(o=>game.state.isDone(o.object_id)).map(o=>o.object_id).join(','));}
  };
  const render=()=>{game.render(now);game.renderer.gl.finish();check(game.renderer.gl.getError()===0,'WebGL error');audit.renders++};
  const dismiss=()=>{if(!document.querySelector('#storyModal').classList.contains('hidden')){key('Enter',true);key('Enter',false)}};
- const walk=({tile,allowTransition=false})=>{const r=game.room;check(r.centerClear(tile),'destination blocked '+tile+' '+r.key);const path=r.findPathClear(r.tile(game.x,game.y),tile);check(path.length&&path.at(-1).join(',')===tile.join(','),'unreachable '+tile+' '+r.key);
+ const pathTo=(r,start,target)=>{
+  if(!options.optionalFree)return r.findPathClear(start,target);
+  // Navigation chooses a route around automatic optional discoveries. Room
+  // collision and story triggers remain unchanged; every movement is ordinary.
+  const hazards=r.spec.objects.filter(o=>o.optional&&o.interaction!=='pulse'&&!game.state.isDone(o.object_id)).map(o=>{
+   const p=r.center(r.objects[o.object_id]);return{x:p[0],y:p[1],radius:Math.max(12,Math.min(32,Number(o.interaction_radius)||18))+.02};
+  });
+  const safeEdge=(a,b)=>{const [ax,ay]=r.center(a),[bx,by]=r.center(b),dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy;
+   return hazards.every(h=>{const t=den?Math.max(0,Math.min(1,((h.x-ax)*dx+(h.y-ay)*dy)/den)):0;return Math.hypot(ax+t*dx-h.x,ay+t*dy-h.y)>=h.radius});
+  };
+  if(!r.centerClear(target)||!safeEdge(target,target))return[];
+  const first=r.nearestClearWalkable(start),queue=[first],previous=new Map([[first.join(','),null]]);let qi=0;
+  while(qi<queue.length){const cell=queue[qi++],key=cell.join(',');if(key===target.join(','))break;
+   for(const n of [[cell[0]+1,cell[1]],[cell[0]-1,cell[1]],[cell[0],cell[1]+1],[cell[0],cell[1]-1]]){
+    const nk=n.join(',');if(previous.has(nk)||!r.centerClear(n)||!r.edgeClear(cell,n)||!safeEdge(cell,n))continue;previous.set(nk,key);queue.push(n);
+   }
+  }
+  let key=target.join(',');if(!previous.has(key))return[];const route=[];while(key){route.push(key.split(',').map(Number));key=previous.get(key)}return route.reverse();
+ };
+ const walk=({tile,allowTransition=false})=>{const r=game.room;check(r.centerClear(tile),'destination blocked '+tile+' '+r.key);const path=pathTo(r,r.tile(game.x,game.y),tile);check(path.length&&path.at(-1).join(',')===tile.join(','),'unreachable '+tile+' '+r.key);
   for(const cell of path){const [tx,ty]=r.center(cell);for(let guard=0;Math.hypot(tx-game.x,ty-game.y)>.02;guard++){
    check(guard<90,'stuck '+cell+' '+r.key);if(game.pendingRoomTransition||game.room!==r){hold([]);if(allowTransition)return;throw Error('Unexpected gate along objective route '+r.key)}
    const dx=tx-game.x,dy=ty-game.y,h=Math.abs(dx)>Math.abs(dy),d=h?Math.abs(dx):Math.abs(dy);hold([h?(dx>0?'d':'a'):(dy>0?'s':'w')]);tick(Math.min(1/60,d/PLAYER_SPEED));
   }}hold([]);tick();return[game.x,game.y];
  };
  const gate=()=>{const r=game.room,s=r.spec,target=s.next_room;check(target!=null,'no next gate');const at=r.doorTile(s.next_side,s.next_fraction,1),[gx,gy]=r.center(at),from=r.tile(game.x,game.y),choices=[];
-  for(let y=Math.max(1,at[1]-1);y<=Math.min(17,at[1]+1);y++)for(let x=Math.max(1,at[0]-1);x<=Math.min(38,at[0]+1);x++){const t=[x,y],[px,py]=r.center(t),p=r.findPathClear(from,t);if(r.centerClear(t)&&Math.hypot(px-gx,py-gy)<18&&p.length)choices.push({tile:t,length:p.length})}
+  for(let y=Math.max(1,at[1]-1);y<=Math.min(17,at[1]+1);y++)for(let x=Math.max(1,at[0]-1);x<=Math.min(38,at[0]+1);x++){const t=[x,y],[px,py]=r.center(t),p=pathTo(r,from,t);if(r.centerClear(t)&&Math.hypot(px-gx,py-gy)<18&&p.length)choices.push({tile:t,length:p.length})}
   check(choices.length,'gate unreachable '+r.key);choices.sort((a,b)=>a.length-b.length);walk({tile:choices[0].tile,allowTransition:true});hold([]);for(let n=0;n<120&&game.room===r;n++)tick();check(game.room===game.rooms[target],'gate failed '+r.key);dismiss();render();return{from:r.key,to:game.room.key};
  };
  const state=()=>({room:game.room.key,position:[game.x,game.y],completed:[...game.state.completed],moths:[...game.state.moths],robots:[...game.state.robots],flock:game.flock.m.length,endings:[...game.state.endings],life:game.forestLife.snapshot(),presentation:RelayForestPresentation.diagnostics(game.forestLife),staticUploads:game.renderer.backgroundUploadCalls||0,errors:game.frameErrorCount||0});
- window.campaignDriver={check,key,hold,tick,render,dismiss,walk,gate,state,audit};dismiss();render();return state();
+ window.campaignDriver={check,key,hold,tick,render,dismiss,pathTo,walk,gate,state,audit};dismiss();render();return state();
 }'''
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def server_snapshot(root,directory):
@@ -71,7 +91,7 @@ def controller_button(page,button):
  page.wait_for_timeout(70);page.evaluate('campaignDriver.tick()')
 
 def play(page,out,result,optional_free=False,reverse_pairs=False):
- page.evaluate(DRIVER);assert page.evaluate('game.state.completed.size===0&&game.room.spec.index===0');result['rooms']=[]
+ page.evaluate(DRIVER,{'optionalFree':optional_free});assert page.evaluate('game.state.completed.size===0&&game.room.spec.index===0');result['rooms']=[]
  for index in range(17):
   info=page.evaluate('({index:game.room.spec.index,key:game.room.key,title:game.room.spec.title,objects:game.room.spec.objects.map(o=>({...o,tile:game.room.objects[o.object_id]})),moths:game.room.mothPickups,robots:game.room.decorRobots})');assert info['index']==index,info
   page.evaluate('()=>{campaignDriver.hold([]);for(let n=0;n<120;n++)campaignDriver.tick()}')
@@ -139,7 +159,7 @@ def play(page,out,result,optional_free=False,reverse_pairs=False):
  assert len(result['traversal']['completions'])==len(result['complete']['completed']),'Completion trace omitted a synchronous ordinary-input event'
 def reopen(page,out,result):
  before=page.evaluate('()=>{game.rememberForest();game.state.save();return JSON.parse(localStorage.getItem("relayMothForestPretty394"))}')
- page.reload(wait_until='load');page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=90000);page.evaluate(DRIVER)
+ page.reload(wait_until='load');page.wait_for_function("document.body.dataset.ready==='1'",polling=100,timeout=90000);page.evaluate(DRIVER,{'optionalFree':result.get('optional_free',False)})
  after=page.evaluate('()=>JSON.parse(localStorage.getItem("relayMothForestPretty394"))')
  for key in ['completed','moths','robots','endings','room','forestMemory']:assert before[key]==after[key],'Reopen changed '+key
  assert page.evaluate('game.forestLife.nodes.every(n=>n.active===(n.objective?game.state.isDone(n.objective):n.initialState==="restored"))'),'Machine state disagrees after reopen'

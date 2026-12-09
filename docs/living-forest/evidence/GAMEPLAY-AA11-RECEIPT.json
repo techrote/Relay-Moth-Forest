@@ -120,5 +120,35 @@
     "relay_moth_story.json": "4e483f3f5be9ffbb61f525f983f50deda9a4ed8b59aa0d8b0888c81794e19fb7",
     "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
     "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+  },
+  "optional_free_negative": {
+    "source_commit": "aa11cffcfe0b4a2e684584a97c408803050dd959",
+    "job": 147911509397,
+    "artifact_id": 16232171650,
+    "wrapper_size": 30240506,
+    "wrapper_sha256": "fd6c524c6bb77937b388e29ff5930fec153700ce00f3bc52313a74cfac653a29",
+    "status": "FAIL",
+    "expected_completion_ids": 42,
+    "actual_completion_ids": 43,
+    "extra_ids": [
+      "reservoir_tide_marks"
+    ],
+    "missing_required_ids": [],
+    "stage": "Final assertion after reaching and completing Heart",
+    "cause": "Shortest ordinary entry-to-sluice path passed [11,5],16px from automatic tide gauge at[10,5], inside18px trigger.",
+    "native_corrected_navigation": {
+      "status": "PASS",
+      "scope": "Embedded browser route planner, production Room edge/circle clearance and swept movement; no browser claim.",
+      "old_cells": 24,
+      "new_cells": 28,
+      "old_minimum_px": 16,
+      "new_minimum_px": 45.254833995939045,
+      "swept_steps": 378,
+      "negative_fixture_gauge": [
+        10,
+        5
+      ]
+    },
+    "browser_requalification": "Required; strict42-ID gate remains unchanged."
   }
 }
