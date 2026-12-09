@@ -56,6 +56,7 @@ def main():
                 page.locator('[data-editor-category="forest"]').click()
                 assert page.locator('#editorPaletteGrid [data-kind="machine"]').count()==9
                 page.locator('#editorClose').click()
+                export_nodes=page.evaluate('game.forestLife?.nodes.length||0')
                 downloads=[];page.on('download',lambda d:downloads.append(d));page.keyboard.press('F8')
                 deadline=time.monotonic()+90
                 while len(downloads)<2 and time.monotonic()<deadline:page.wait_for_timeout(100)
@@ -67,7 +68,9 @@ def main():
                 from PIL import Image
                 with Image.open(png)as image:assert image.size==(640,360)
                 sidecar=json.loads(side.read_text());assert sidecar['room']=='quiet_nest'
-                assert 'persistent_forest_machinery'in sidecar['exported_layers']and'ambient_actors'in sidecar['live_layer']
+                assert 'static_room' in sidecar['exported_layers'] and 'ambient_actors' in sidecar['live_layer']
+                assert ('persistent_forest_machinery' in sidecar['exported_layers']) == bool(export_nodes)
+                report['raster_export']={'room':sidecar['room'],'pixels':[640,360],'persistent_nodes':export_nodes,'exported_layers':sidecar['exported_layers'],'live_layer':sidecar['live_layer']}
                 report['checks'].append({'name':'G profile and F2 palette; F8 remains640x360 at50% live resolution','downloads':{x.name:hashlib.sha256(x.read_bytes()).hexdigest()for x in paths}})
                 # A fresh page keeps the owner's observer fixture independent of
                 # the smoke walk; no source or persistence flags are injected.
@@ -79,15 +82,18 @@ def main():
                 assert page.evaluate('(game.frameErrorCount||0)===0')
                 page.screenshot(path=str(a.out/'firefox-game.png'))
                 report['status']='PASS'
-            finally:browser.close()
+            finally:
+                # Record diagnostics while Playwright and the page are still alive.
+                if report['status']=='running':
+                    try:
+                        report['failure_graphics']=page.evaluate('({graphics:game.graphics,renderer:game.renderer.diagnostics(),canvasRect:document.querySelector("#game").getBoundingClientRect().toJSON()})')
+                        page.screenshot(path=str(a.out/'firefox-failure.png'))
+                    except Exception as diagnostic_error:report['failure_diagnostic_error']=repr(diagnostic_error)
+                browser.close()
     except SystemExit:
         raise
     except BaseException as e:
         report['status']='FAIL';report['failure']=repr(e)
-        try:
-            report['failure_graphics']=page.evaluate('({graphics:game.graphics,renderer:game.renderer.diagnostics(),canvasRect:document.querySelector("#game").getBoundingClientRect().toJSON()})')
-            page.screenshot(path=str(a.out/'firefox-failure.png'))
-        except Exception as diagnostic_error:report['failure_diagnostic_error']=repr(diagnostic_error)
         raise
     finally:
         report['wall_seconds']=time.time()-report['started'];save();print(json.dumps(report,indent=2),flush=True)
