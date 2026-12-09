@@ -1,0 +1,2954 @@
+{
+  "schema": "relay-moth-final-art-render-inspection/v1",
+  "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+  "tree": "65f479ae6a14da64c0d8bbf000e26d961e9afe2f",
+  "reviewer": "Specialist B /root/art",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "source_identity": {
+    "schema": "relay-moth-final-art-source-identity/v1",
+    "final_source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+    "final_tree": "65f479ae6a14da64c0d8bbf000e26d961e9afe2f",
+    "qualified_art_source": "f557f0f655753ed6c4ae69cadd5c5904af3e7fee",
+    "qualified_art_tree": "ec0458525d343afc0b99ef4012483cec6b4df2e7",
+    "art_inputs": 59,
+    "total_art_bytes": 143436601,
+    "status": "PASS",
+    "water_source_equal": true,
+    "water_git_blob": "bdd5cdd1fcec1ad16ffb40d21b31b7ce501fac55",
+    "comparisons": [
+      {
+        "path": "assets/HD_remake_pixel_art_sample.png",
+        "expected": "0f2168f66145e82e7c8cb4293b9bfd8f60681008",
+        "actual": "0f2168f66145e82e7c8cb4293b9bfd8f60681008",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/bridge_complete.png",
+        "expected": "4ac44d0a04d131e5463f176e55e4ead1b9ba46e2",
+        "actual": "4ac44d0a04d131e5463f176e55e4ead1b9ba46e2",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/bridge_complete_bump.png",
+        "expected": "5790eb299112c22852fd01392ebf7195bacbb035",
+        "actual": "5790eb299112c22852fd01392ebf7195bacbb035",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/bridge_complete_edit_grid.png",
+        "expected": "c61834a25fabefa610907224c7ef5e57340c9b88",
+        "actual": "c61834a25fabefa610907224c7ef5e57340c9b88",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_a.png",
+        "expected": "e488b2821e9d5607fce8acd0025098e70225e6be",
+        "actual": "e488b2821e9d5607fce8acd0025098e70225e6be",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_b.png",
+        "expected": "930c031fca5874c8d29b3d4f719167550b2097f0",
+        "actual": "930c031fca5874c8d29b3d4f719167550b2097f0",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_c.png",
+        "expected": "3605513345125f7a00a261bed7a7376cb2bcd90b",
+        "actual": "3605513345125f7a00a261bed7a7376cb2bcd90b",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_d.png",
+        "expected": "234ec291e3d60396e9a158d6c21697f55e808106",
+        "actual": "234ec291e3d60396e9a158d6c21697f55e808106",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/forest_sprite_bumpmap.png",
+        "expected": "552813c0c22ac76a152da4e04e9af97ff78e9477",
+        "actual": "552813c0c22ac76a152da4e04e9af97ff78e9477",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/forest_sprite_normalmap.png",
+        "expected": "e430653c1cbdaeb82713bf66a342a37e7d8858b9",
+        "actual": "e430653c1cbdaeb82713bf66a342a37e7d8858b9",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/forest_sprite_runtime_atlas.png",
+        "expected": "212cb9182c17bcf44a94d0e9ebaf5936d4e0b6ae",
+        "actual": "212cb9182c17bcf44a94d0e9ebaf5936d4e0b6ae",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/forest_sprite_specularmap.png",
+        "expected": "6f145467f88b4f858ca81bce61d0511591d674d1",
+        "actual": "6f145467f88b4f858ca81bce61d0511591d674d1",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/living_forest_assets.json",
+        "expected": "2c629577c7081ab0e7a57358f96734424c8d3a99",
+        "actual": "2c629577c7081ab0e7a57358f96734424c8d3a99",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/robot_variants_source.png",
+        "expected": "7f21c703b21de109024c2cbbdf1654b36bd4a280",
+        "actual": "7f21c703b21de109024c2cbbdf1654b36bd4a280",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprite_bumpmap.png",
+        "expected": "2ce88280ebd26ad586b75287bf2ec6b2c1abe807",
+        "actual": "2ce88280ebd26ad586b75287bf2ec6b2c1abe807",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprite_normalmap.png",
+        "expected": "657e0710d217293a6bc68a7fdbb7e7ccad901037",
+        "actual": "657e0710d217293a6bc68a7fdbb7e7ccad901037",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprite_runtime_atlas.png",
+        "expected": "d76f90733b4eae82d7f78da1ddca0b91aa71750d",
+        "actual": "d76f90733b4eae82d7f78da1ddca0b91aa71750d",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprite_specularmap.png",
+        "expected": "29aade4156d403064bf5b758b5532e7634da85d1",
+        "actual": "29aade4156d403064bf5b758b5532e7634da85d1",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_bridge.png",
+        "expected": "0929e3b76938f050cddd884e753012b418978237",
+        "actual": "0929e3b76938f050cddd884e753012b418978237",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_bridge_bump.png",
+        "expected": "1d02cf0bfc12bbafbadab3c5e13f852f5b573d78",
+        "actual": "1d02cf0bfc12bbafbadab3c5e13f852f5b573d78",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_bridge_edit_grid.png",
+        "expected": "36c4dc8fe7e32d7d6cf4465862e2038fda1a6fa5",
+        "actual": "36c4dc8fe7e32d7d6cf4465862e2038fda1a6fa5",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_characters.png",
+        "expected": "005c4edae3456d09ccd868b09ed5cb8f04b59765",
+        "actual": "005c4edae3456d09ccd868b09ed5cb8f04b59765",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_characters_bump.png",
+        "expected": "5348973b6c0e5839c464332fe9781deb22dc0acd",
+        "actual": "5348973b6c0e5839c464332fe9781deb22dc0acd",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_characters_edit_grid.png",
+        "expected": "bb643483c26a415944a6ef7864a7c6ca83673fc1",
+        "actual": "bb643483c26a415944a6ef7864a7c6ca83673fc1",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_creatures.png",
+        "expected": "993849b540d9946fa340c1a6cf40c8e25338bc8e",
+        "actual": "993849b540d9946fa340c1a6cf40c8e25338bc8e",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_creatures_bump.png",
+        "expected": "cc66f7f48b51f1bc22b2ec1f12f0cafad0868996",
+        "actual": "cc66f7f48b51f1bc22b2ec1f12f0cafad0868996",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_creatures_edit_grid.png",
+        "expected": "b4acf068f098b2225bf224f4c2439bbbcf202edf",
+        "actual": "b4acf068f098b2225bf224f4c2439bbbcf202edf",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_foliage.png",
+        "expected": "87168688755fad7bda2114bcfff2a1f3fb1bfe49",
+        "actual": "87168688755fad7bda2114bcfff2a1f3fb1bfe49",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_foliage_bump.png",
+        "expected": "0b13032d64859d05c04dbf9f15595067cb3e7246",
+        "actual": "0b13032d64859d05c04dbf9f15595067cb3e7246",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_foliage_edit_grid.png",
+        "expected": "41dd6372b3e6e178fb31a7a25aec0a9ad2dda035",
+        "actual": "41dd6372b3e6e178fb31a7a25aec0a9ad2dda035",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_foliage_hd.png",
+        "expected": "35ea952adfcdd24cfabb45c203658b1399d94990",
+        "actual": "35ea952adfcdd24cfabb45c203658b1399d94990",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_foliage_hd_bump.png",
+        "expected": "711858b72dffe112f94889524085e92b982f896f",
+        "actual": "711858b72dffe112f94889524085e92b982f896f",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_foliage_hd_edit_grid.png",
+        "expected": "c5a90ef063ea23e6fd6a4cb63c9d3639f084e836",
+        "actual": "c5a90ef063ea23e6fd6a4cb63c9d3639f084e836",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_fx.png",
+        "expected": "d93627223e78bd678663fdfc7541e89dbc4f79ff",
+        "actual": "d93627223e78bd678663fdfc7541e89dbc4f79ff",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_fx_bump.png",
+        "expected": "bc492d7c8206421db4cca16bd0e9424d228ba809",
+        "actual": "bc492d7c8206421db4cca16bd0e9424d228ba809",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_fx_edit_grid.png",
+        "expected": "24ea6520260d942a6596014c024a36567e325676",
+        "actual": "24ea6520260d942a6596014c024a36567e325676",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_large.png",
+        "expected": "58ce47f7ae7605822feab4a589b5c0d429d58986",
+        "actual": "58ce47f7ae7605822feab4a589b5c0d429d58986",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_large_bump.png",
+        "expected": "25daa5b781e5d652d9a07f2a99bfdde75f67e1ac",
+        "actual": "25daa5b781e5d652d9a07f2a99bfdde75f67e1ac",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_large_edit_grid.png",
+        "expected": "41ce1230f83e9eee0a68449c5699b09780cc184c",
+        "actual": "41ce1230f83e9eee0a68449c5699b09780cc184c",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_living_forest.png",
+        "expected": "e773169582114ed578a48b91234272eab0ce148d",
+        "actual": "e773169582114ed578a48b91234272eab0ce148d",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_living_forest_bump.png",
+        "expected": "61a2c3bace1ffd9d3670a26d2ad8417c3131ca3c",
+        "actual": "61a2c3bace1ffd9d3670a26d2ad8417c3131ca3c",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_minirobots.png",
+        "expected": "449c78bdf9a0cff6d8f4324d14952bdab9ef5345",
+        "actual": "449c78bdf9a0cff6d8f4324d14952bdab9ef5345",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_minirobots_bump.png",
+        "expected": "1521cf044007666d0f02f64cd0c1bb9518bdbd3b",
+        "actual": "1521cf044007666d0f02f64cd0c1bb9518bdbd3b",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_minirobots_edit_grid.png",
+        "expected": "6149771e1ae474de94fd34b8aed131ca596e9d75",
+        "actual": "6149771e1ae474de94fd34b8aed131ca596e9d75",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_small.png",
+        "expected": "0311b02f8382d4ee72e412396d9557e85ccbf682",
+        "actual": "0311b02f8382d4ee72e412396d9557e85ccbf682",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_small_bump.png",
+        "expected": "46949196c98b9ddbd2fb0863c7e9e76b90295638",
+        "actual": "46949196c98b9ddbd2fb0863c7e9e76b90295638",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_small_edit_grid.png",
+        "expected": "8ce3d6f8807660942b49e1e4654b20b7ecc8683d",
+        "actual": "8ce3d6f8807660942b49e1e4654b20b7ecc8683d",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_terrain.png",
+        "expected": "596709b245def5d24dd6402278aeedcb2ade6cdc",
+        "actual": "596709b245def5d24dd6402278aeedcb2ade6cdc",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_terrain_bump.png",
+        "expected": "16ffda3b03dd64358cd6440330b76420d27a8c36",
+        "actual": "16ffda3b03dd64358cd6440330b76420d27a8c36",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_terrain_edit_grid.png",
+        "expected": "4114f8a0333dcae523fc58a5ba3343e682e23877",
+        "actual": "4114f8a0333dcae523fc58a5ba3343e682e23877",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_trees.png",
+        "expected": "a4c9b0954afe42ed78dbb251655b6939e9a20def",
+        "actual": "a4c9b0954afe42ed78dbb251655b6939e9a20def",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_trees_bump.png",
+        "expected": "a0d0e5ec7d1119ea260fdecc06c002ad55164642",
+        "actual": "a0d0e5ec7d1119ea260fdecc06c002ad55164642",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_trees_edit_grid.png",
+        "expected": "bbd0a9517271a8452ea0f8200b71e1c2f5710dc7",
+        "actual": "bbd0a9517271a8452ea0f8200b71e1c2f5710dc7",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_ui.png",
+        "expected": "0271bb45666290f0190e9ce1e836bdfdeb57bd94",
+        "actual": "0271bb45666290f0190e9ce1e836bdfdeb57bd94",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_ui_bump.png",
+        "expected": "6d996e018c25c3efadf043977a41d65399236b5e",
+        "actual": "6d996e018c25c3efadf043977a41d65399236b5e",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "assets/sprites_ui_edit_grid.png",
+        "expected": "7a97dd84bd814ca02fa4fbb4e3e1c6674a4b5f36",
+        "actual": "7a97dd84bd814ca02fa4fbb4e3e1c6674a4b5f36",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "hd_remake_atlas.json",
+        "expected": "0c10373fa915e5835cdda296b304f97ea7412e48",
+        "actual": "0c10373fa915e5835cdda296b304f97ea7412e48",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "tests/current/living_forest_assets_regression.py",
+        "expected": "28f4aa507ca1e1645a540bb01f59d0b9002a8da4",
+        "actual": "28f4aa507ca1e1645a540bb01f59d0b9002a8da4",
+        "mode_equal": true,
+        "equal": true
+      },
+      {
+        "path": "tools/build_living_forest_assets.py",
+        "expected": "57a48db4a5ad51c9de64ec1f5905697040d9d84b",
+        "actual": "57a48db4a5ad51c9de64ec1f5905697040d9d84b",
+        "mode_equal": true,
+        "equal": true
+      }
+    ],
+    "presentation": {
+      "qualified_source": "d4cc775bda8be70be7e8c54d56e464c4d0ee5911",
+      "qualified_blob": "231d846df5f655c8a6d20492c8fed6c885f56131",
+      "final_blob": "231d846df5f655c8a6d20492c8fed6c885f56131",
+      "equal": true
+    },
+    "maps": {
+      "qualified_combined_75d_blob": "a017c474a5378626e12cad94e3943f947b37246b",
+      "final_blob": "a017c474a5378626e12cad94e3943f947b37246b",
+      "equal": true
+    }
+  },
+  "water_artifacts": [
+    {
+      "id": 16240550589,
+      "kind": "edits",
+      "bytes": 34289,
+      "sha256": "fb3753aa2cfe7fc4bc5f2e6b82403721b41e0cd26fa04ab06b01b0d307cfe9d2",
+      "file": "edits.json",
+      "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5"
+      },
+      "browser": "151.0.7922.34",
+      "status": "PASS",
+      "cases": 48,
+      "configurations": [
+        [
+          640,
+          360,
+          1
+        ],
+        [
+          640,
+          360,
+          2
+        ],
+        [
+          640,
+          360,
+          3
+        ],
+        [
+          640,
+          360,
+          4
+        ],
+        [
+          997,
+          563,
+          3
+        ],
+        [
+          1920,
+          1080,
+          3
+        ]
+      ],
+      "labels": {
+        "add-near": 6,
+        "add-far": 6,
+        "remove-far": 6,
+        "remove-last": 6,
+        "fault-add": 6,
+        "repair-remove": 6,
+        "tin-stream-complete-first": 6,
+        "tin-stream-reset-confirmed": 6
+      },
+      "drawModes": {
+        "bounds": 30,
+        "empty": 12,
+        "full": 6
+      },
+      "frameAndLightComparisons": 288,
+      "shoreComparisons": 144,
+      "errors": []
+    },
+    {
+      "id": 16239806300,
+      "kind": "parity",
+      "bytes": 87520,
+      "sha256": "fceae84d77737352cfd14bc142e5c0854fa71a7b6676e7ee5eeb0f3d5956757a",
+      "file": "parity-640.json",
+      "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3"
+      },
+      "browser": "151.0.7922.34",
+      "status": "PASS",
+      "cases": 136,
+      "configurations": [
+        [
+          640,
+          360,
+          1
+        ],
+        [
+          640,
+          360,
+          2
+        ],
+        [
+          640,
+          360,
+          3
+        ],
+        [
+          640,
+          360,
+          4
+        ]
+      ],
+      "labels": {},
+      "drawModes": {
+        "empty": 56,
+        "bounds": 80
+      },
+      "frameAndLightComparisons": 816,
+      "shoreComparisons": 408,
+      "errors": []
+    },
+    {
+      "id": 16238962954,
+      "kind": "parity",
+      "bytes": 26647,
+      "sha256": "79be273c23bada4e2ee445be75f9cb9f65ab5bb35d54591b0d3220bebea7ed0b",
+      "file": "parity-997.json",
+      "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+      "source_sha256": {
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e"
+      },
+      "browser": "151.0.7922.34",
+      "status": "PASS",
+      "cases": 34,
+      "configurations": [
+        [
+          997,
+          563,
+          3
+        ]
+      ],
+      "labels": {},
+      "drawModes": {
+        "empty": 14,
+        "bounds": 20
+      },
+      "frameAndLightComparisons": 204,
+      "shoreComparisons": 102,
+      "errors": []
+    },
+    {
+      "id": 16240545688,
+      "kind": "parity",
+      "bytes": 27119,
+      "sha256": "d16270c66135f387b218558fe5f629fdba82cfa397dad97bab488e31770f7a92",
+      "file": "parity-1920.json",
+      "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+        "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+        "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+        "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+        "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+        "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+        "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+        "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+        "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+        "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+        "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+        "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+        "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3"
+      },
+      "browser": "151.0.7922.34",
+      "status": "PASS",
+      "cases": 34,
+      "configurations": [
+        [
+          1920,
+          1080,
+          3
+        ]
+      ],
+      "drawModes": {
+        "empty": 14,
+        "bounds": 20
+      },
+      "frameAndLightComparisons": 204,
+      "shoreComparisons": 102,
+      "errors": []
+    }
+  ],
+  "water_summary": {
+    "fixed_cases": 204,
+    "incremental_cases": 48,
+    "status": "PASS",
+    "fixed_scope": "All17rooms×2states, water qualities1–4 at640×360 andquality3 at997×563/1920×1080. Exact frame/light/shore comparisons.",
+    "incremental_scope": "Six size/quality configurations×eight actual F2/bridge/failure/repair states; exact full-shore recomputation and frame/light comparisons. No ordinary-input campaign claim."
+  },
+  "overall_scope": "This independent review qualifies only the named rendering, art, source-identity and sampled motion evidence. It does not mark the entire mission or owner acceptance passed. Separate movement/controls gates, package inspection and physical/human acceptance retain their actual statuses.",
+  "review_source": "3715614da117cc6db2cb97510f75661f0d80fed8",
+  "review_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+  "runtime_equality": {
+    "schema": "relay-moth-runtime-input-equality/v1",
+    "baseline_source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+    "baseline_tree": "65f479ae6a14da64c0d8bbf000e26d961e9afe2f",
+    "review_source": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "review_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+    "method": "Independent complete recursive Git tree comparison including every blob identity and file mode; full trees not truncated. All changed paths enumerated. Explicit top-level JS/JSON/HTML/CSS and every assets/ blob unchanged.",
+    "status": "PASS",
+    "baseline_blobs": 483,
+    "review_blobs": 483,
+    "unchanged_blob_count": 478,
+    "changes": [
+      {
+        "path": ".github/workflows/living-002-controls.yml",
+        "before": {
+          "sha": "4abe8f7c869e116c2c9752cb9a1ef60aac96d386",
+          "mode": "100644",
+          "size": 3216
+        },
+        "after": {
+          "sha": "3c7edb410e1441d6cfd0470c19a2b5ac36a3700d",
+          "mode": "100644",
+          "size": 3216
+        }
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "before": {
+          "sha": "5e95dfa0c629f4e3bcd02bcdbad0055d476aaa0d",
+          "mode": "100644",
+          "size": 55705
+        },
+        "after": {
+          "sha": "41fe3ba5634d7b8d877835f5cf3859c7481ba3e6",
+          "mode": "100644",
+          "size": 55705
+        }
+      },
+      {
+        "path": "docs/living-forest/RENAISSANCE_002_PROGRESS.md",
+        "before": {
+          "sha": "b260e8963476bc5d900a333d5250c2acc2e9e525",
+          "mode": "100644",
+          "size": 10749
+        },
+        "after": {
+          "sha": "e148f41e82524bef3a95b11713f69422632b06a3",
+          "mode": "100644",
+          "size": 13287
+        }
+      },
+      {
+        "path": "tests/current/forest_control_browser.py",
+        "before": {
+          "sha": "6754404bb3d7314ef1b3ca6325b4b5718268ee8d",
+          "mode": "100644",
+          "size": 21498
+        },
+        "after": {
+          "sha": "91348e96e94d3dcd5f3b494760a792c3044e0c66",
+          "mode": "100644",
+          "size": 21655
+        }
+      },
+      {
+        "path": "tools/forest_water_bounds_cadence.py",
+        "before": {
+          "sha": "1ab09ab8077ca0994627585f02404637f6d9affc",
+          "mode": "100644",
+          "size": 8489
+        },
+        "after": {
+          "sha": "85ad3a494bf414727313c988223a547f1e55a559",
+          "mode": "100644",
+          "size": 9399
+        }
+      }
+    ],
+    "runtime_input_count": 80,
+    "runtime_input_bytes": 145616053,
+    "runtime_inputs": [
+      {
+        "path": "assets/HD_remake_pixel_art_sample.png",
+        "sha": "0f2168f66145e82e7c8cb4293b9bfd8f60681008",
+        "mode": "100644",
+        "size": 2853681
+      },
+      {
+        "path": "assets/bridge_complete.png",
+        "sha": "4ac44d0a04d131e5463f176e55e4ead1b9ba46e2",
+        "mode": "100644",
+        "size": 3336
+      },
+      {
+        "path": "assets/bridge_complete_bump.png",
+        "sha": "5790eb299112c22852fd01392ebf7195bacbb035",
+        "mode": "100644",
+        "size": 5460
+      },
+      {
+        "path": "assets/bridge_complete_edit_grid.png",
+        "sha": "c61834a25fabefa610907224c7ef5e57340c9b88",
+        "mode": "100644",
+        "size": 3549
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_a.png",
+        "sha": "e488b2821e9d5607fce8acd0025098e70225e6be",
+        "mode": "100644",
+        "size": 2829573
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_b.png",
+        "sha": "930c031fca5874c8d29b3d4f719167550b2097f0",
+        "mode": "100644",
+        "size": 2405231
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_c.png",
+        "sha": "3605513345125f7a00a261bed7a7376cb2bcd90b",
+        "mode": "100644",
+        "size": 1551034
+      },
+      {
+        "path": "assets/foliage_v401_sources/foliage_sheet_d.png",
+        "sha": "234ec291e3d60396e9a158d6c21697f55e808106",
+        "mode": "100644",
+        "size": 2607180
+      },
+      {
+        "path": "assets/forest_sprite_bumpmap.png",
+        "sha": "552813c0c22ac76a152da4e04e9af97ff78e9477",
+        "mode": "100644",
+        "size": 11962186
+      },
+      {
+        "path": "assets/forest_sprite_normalmap.png",
+        "sha": "e430653c1cbdaeb82713bf66a342a37e7d8858b9",
+        "mode": "100644",
+        "size": 14774998
+      },
+      {
+        "path": "assets/forest_sprite_runtime_atlas.png",
+        "sha": "212cb9182c17bcf44a94d0e9ebaf5936d4e0b6ae",
+        "mode": "100644",
+        "size": 19518245
+      },
+      {
+        "path": "assets/forest_sprite_specularmap.png",
+        "sha": "6f145467f88b4f858ca81bce61d0511591d674d1",
+        "mode": "100644",
+        "size": 10192346
+      },
+      {
+        "path": "assets/living_forest_assets.json",
+        "sha": "2c629577c7081ab0e7a57358f96734424c8d3a99",
+        "mode": "100644",
+        "size": 12137
+      },
+      {
+        "path": "assets/robot_variants_source.png",
+        "sha": "7f21c703b21de109024c2cbbdf1654b36bd4a280",
+        "mode": "100644",
+        "size": 1345900
+      },
+      {
+        "path": "assets/sprite_bumpmap.png",
+        "sha": "2ce88280ebd26ad586b75287bf2ec6b2c1abe807",
+        "mode": "100644",
+        "size": 11358947
+      },
+      {
+        "path": "assets/sprite_normalmap.png",
+        "sha": "657e0710d217293a6bc68a7fdbb7e7ccad901037",
+        "mode": "100644",
+        "size": 14018886
+      },
+      {
+        "path": "assets/sprite_runtime_atlas.png",
+        "sha": "d76f90733b4eae82d7f78da1ddca0b91aa71750d",
+        "mode": "100644",
+        "size": 19326077
+      },
+      {
+        "path": "assets/sprite_specularmap.png",
+        "sha": "29aade4156d403064bf5b758b5532e7634da85d1",
+        "mode": "100644",
+        "size": 9738590
+      },
+      {
+        "path": "assets/sprites_bridge.png",
+        "sha": "0929e3b76938f050cddd884e753012b418978237",
+        "mode": "100644",
+        "size": 1741
+      },
+      {
+        "path": "assets/sprites_bridge_bump.png",
+        "sha": "1d02cf0bfc12bbafbadab3c5e13f852f5b573d78",
+        "mode": "100644",
+        "size": 2582
+      },
+      {
+        "path": "assets/sprites_bridge_edit_grid.png",
+        "sha": "36c4dc8fe7e32d7d6cf4465862e2038fda1a6fa5",
+        "mode": "100644",
+        "size": 1827
+      },
+      {
+        "path": "assets/sprites_characters.png",
+        "sha": "005c4edae3456d09ccd868b09ed5cb8f04b59765",
+        "mode": "100644",
+        "size": 1296894
+      },
+      {
+        "path": "assets/sprites_characters_bump.png",
+        "sha": "5348973b6c0e5839c464332fe9781deb22dc0acd",
+        "mode": "100644",
+        "size": 233089
+      },
+      {
+        "path": "assets/sprites_characters_edit_grid.png",
+        "sha": "bb643483c26a415944a6ef7864a7c6ca83673fc1",
+        "mode": "100644",
+        "size": 1271569
+      },
+      {
+        "path": "assets/sprites_creatures.png",
+        "sha": "993849b540d9946fa340c1a6cf40c8e25338bc8e",
+        "mode": "100644",
+        "size": 51992
+      },
+      {
+        "path": "assets/sprites_creatures_bump.png",
+        "sha": "cc66f7f48b51f1bc22b2ec1f12f0cafad0868996",
+        "mode": "100644",
+        "size": 23945
+      },
+      {
+        "path": "assets/sprites_creatures_edit_grid.png",
+        "sha": "b4acf068f098b2225bf224f4c2439bbbcf202edf",
+        "mode": "100644",
+        "size": 60022
+      },
+      {
+        "path": "assets/sprites_foliage.png",
+        "sha": "87168688755fad7bda2114bcfff2a1f3fb1bfe49",
+        "mode": "100644",
+        "size": 469067
+      },
+      {
+        "path": "assets/sprites_foliage_bump.png",
+        "sha": "0b13032d64859d05c04dbf9f15595067cb3e7246",
+        "mode": "100644",
+        "size": 127949
+      },
+      {
+        "path": "assets/sprites_foliage_edit_grid.png",
+        "sha": "41dd6372b3e6e178fb31a7a25aec0a9ad2dda035",
+        "mode": "100644",
+        "size": 450566
+      },
+      {
+        "path": "assets/sprites_foliage_hd.png",
+        "sha": "35ea952adfcdd24cfabb45c203658b1399d94990",
+        "mode": "100644",
+        "size": 22099
+      },
+      {
+        "path": "assets/sprites_foliage_hd_bump.png",
+        "sha": "711858b72dffe112f94889524085e92b982f896f",
+        "mode": "100644",
+        "size": 23387
+      },
+      {
+        "path": "assets/sprites_foliage_hd_edit_grid.png",
+        "sha": "c5a90ef063ea23e6fd6a4cb63c9d3639f084e836",
+        "mode": "100644",
+        "size": 22413
+      },
+      {
+        "path": "assets/sprites_fx.png",
+        "sha": "d93627223e78bd678663fdfc7541e89dbc4f79ff",
+        "mode": "100644",
+        "size": 481679
+      },
+      {
+        "path": "assets/sprites_fx_bump.png",
+        "sha": "bc492d7c8206421db4cca16bd0e9424d228ba809",
+        "mode": "100644",
+        "size": 81532
+      },
+      {
+        "path": "assets/sprites_fx_edit_grid.png",
+        "sha": "24ea6520260d942a6596014c024a36567e325676",
+        "mode": "100644",
+        "size": 485876
+      },
+      {
+        "path": "assets/sprites_large.png",
+        "sha": "58ce47f7ae7605822feab4a589b5c0d429d58986",
+        "mode": "100644",
+        "size": 1234818
+      },
+      {
+        "path": "assets/sprites_large_bump.png",
+        "sha": "25daa5b781e5d652d9a07f2a99bfdde75f67e1ac",
+        "mode": "100644",
+        "size": 179592
+      },
+      {
+        "path": "assets/sprites_large_edit_grid.png",
+        "sha": "41ce1230f83e9eee0a68449c5699b09780cc184c",
+        "mode": "100644",
+        "size": 1310383
+      },
+      {
+        "path": "assets/sprites_living_forest.png",
+        "sha": "e773169582114ed578a48b91234272eab0ce148d",
+        "mode": "100644",
+        "size": 232166
+      },
+      {
+        "path": "assets/sprites_living_forest_bump.png",
+        "sha": "61a2c3bace1ffd9d3670a26d2ad8417c3131ca3c",
+        "mode": "100644",
+        "size": 654334
+      },
+      {
+        "path": "assets/sprites_minirobots.png",
+        "sha": "449c78bdf9a0cff6d8f4324d14952bdab9ef5345",
+        "mode": "100644",
+        "size": 160861
+      },
+      {
+        "path": "assets/sprites_minirobots_bump.png",
+        "sha": "1521cf044007666d0f02f64cd0c1bb9518bdbd3b",
+        "mode": "100644",
+        "size": 44349
+      },
+      {
+        "path": "assets/sprites_minirobots_edit_grid.png",
+        "sha": "6149771e1ae474de94fd34b8aed131ca596e9d75",
+        "mode": "100644",
+        "size": 169675
+      },
+      {
+        "path": "assets/sprites_small.png",
+        "sha": "0311b02f8382d4ee72e412396d9557e85ccbf682",
+        "mode": "100644",
+        "size": 1271304
+      },
+      {
+        "path": "assets/sprites_small_bump.png",
+        "sha": "46949196c98b9ddbd2fb0863c7e9e76b90295638",
+        "mode": "100644",
+        "size": 207956
+      },
+      {
+        "path": "assets/sprites_small_edit_grid.png",
+        "sha": "8ce3d6f8807660942b49e1e4654b20b7ecc8683d",
+        "mode": "100644",
+        "size": 1213456
+      },
+      {
+        "path": "assets/sprites_terrain.png",
+        "sha": "596709b245def5d24dd6402278aeedcb2ade6cdc",
+        "mode": "100644",
+        "size": 1028896
+      },
+      {
+        "path": "assets/sprites_terrain_bump.png",
+        "sha": "16ffda3b03dd64358cd6440330b76420d27a8c36",
+        "mode": "100644",
+        "size": 187042
+      },
+      {
+        "path": "assets/sprites_terrain_edit_grid.png",
+        "sha": "4114f8a0333dcae523fc58a5ba3343e682e23877",
+        "mode": "100644",
+        "size": 991386
+      },
+      {
+        "path": "assets/sprites_trees.png",
+        "sha": "a4c9b0954afe42ed78dbb251655b6939e9a20def",
+        "mode": "100644",
+        "size": 2075864
+      },
+      {
+        "path": "assets/sprites_trees_bump.png",
+        "sha": "a0d0e5ec7d1119ea260fdecc06c002ad55164642",
+        "mode": "100644",
+        "size": 278451
+      },
+      {
+        "path": "assets/sprites_trees_edit_grid.png",
+        "sha": "bbd0a9517271a8452ea0f8200b71e1c2f5710dc7",
+        "mode": "100644",
+        "size": 1959121
+      },
+      {
+        "path": "assets/sprites_ui.png",
+        "sha": "0271bb45666290f0190e9ce1e836bdfdeb57bd94",
+        "mode": "100644",
+        "size": 146322
+      },
+      {
+        "path": "assets/sprites_ui_bump.png",
+        "sha": "6d996e018c25c3efadf043977a41d65399236b5e",
+        "mode": "100644",
+        "size": 18168
+      },
+      {
+        "path": "assets/sprites_ui_edit_grid.png",
+        "sha": "7a97dd84bd814ca02fa4fbb4e3e1c6674a4b5f36",
+        "mode": "100644",
+        "size": 146204
+      },
+      {
+        "path": "editor.js",
+        "sha": "33e73c53b5017dc56fa9acf32bedabcf317b92ec",
+        "mode": "100644",
+        "size": 94696
+      },
+      {
+        "path": "editor_identity.js",
+        "sha": "c3f75da0c9deec974d06269faf9cf51f11cae8c4",
+        "mode": "100644",
+        "size": 2635
+      },
+      {
+        "path": "editor_validation.js",
+        "sha": "31861807a430545a74311cbcac116ceabd27b2fe",
+        "mode": "100644",
+        "size": 17472
+      },
+      {
+        "path": "foliagefx.js",
+        "sha": "e12e614455af118b6bc0723fbd0569b429747901",
+        "mode": "100644",
+        "size": 35917
+      },
+      {
+        "path": "forest_editor.js",
+        "sha": "2b620399d17d956b951a9219c35012ab2697c3a8",
+        "mode": "100644",
+        "size": 15745
+      },
+      {
+        "path": "forest_encounters.js",
+        "sha": "6db6b4c992b9565778bd87335c1b05684c868af6",
+        "mode": "100644",
+        "size": 12788
+      },
+      {
+        "path": "forest_life.js",
+        "sha": "f62d0b578f6cc3e442dee6fa4461eac7147bcb9b",
+        "mode": "100644",
+        "size": 32291
+      },
+      {
+        "path": "forest_presentation.js",
+        "sha": "231d846df5f655c8a6d20492c8fed6c885f56131",
+        "mode": "100644",
+        "size": 20126
+      },
+      {
+        "path": "forest_profiler.js",
+        "sha": "298a206abc82e3d90455d93fa557786928f03c2a",
+        "mode": "100644",
+        "size": 14043
+      },
+      {
+        "path": "forest_validation.js",
+        "sha": "c4f7cfdb228fa428991c4d69651273d6d3531edd",
+        "mode": "100644",
+        "size": 8493
+      },
+      {
+        "path": "game.js",
+        "sha": "14beab8a8b003781f95dbbe6a8a12c0349f31031",
+        "mode": "100644",
+        "size": 257554
+      },
+      {
+        "path": "hd_remake_atlas.json",
+        "sha": "0c10373fa915e5835cdda296b304f97ea7412e48",
+        "mode": "100644",
+        "size": 270543
+      },
+      {
+        "path": "index.html",
+        "sha": "05e65d59413497f1b6638a859efc8957f53ab45e",
+        "mode": "100644",
+        "size": 21416
+      },
+      {
+        "path": "procedural_decor.js",
+        "sha": "e3ea601086d6b98cf8e7862c4db3b6107900611f",
+        "mode": "100644",
+        "size": 5928
+      },
+      {
+        "path": "relay_moth_effects.json",
+        "sha": "e9ce674c72cbf2f044f4090aa583a78a68995793",
+        "mode": "100644",
+        "size": 5992
+      },
+      {
+        "path": "relay_moth_maps.json",
+        "sha": "a017c474a5378626e12cad94e3943f947b37246b",
+        "mode": "100644",
+        "size": 843859
+      },
+      {
+        "path": "relay_moth_pixel_luts.json",
+        "sha": "c8c4fe10256245d1fe6d3f24aaca45a3c46676dd",
+        "mode": "100644",
+        "size": 651371
+      },
+      {
+        "path": "relay_moth_sprites.json",
+        "sha": "f13582b0c24be06f984fb08f2d25d03465797169",
+        "mode": "100644",
+        "size": 1196
+      },
+      {
+        "path": "relay_moth_story.json",
+        "sha": "8dc70992d477f86bfcdb53f514953e0b5385b173",
+        "mode": "100644",
+        "size": 41783
+      },
+      {
+        "path": "sprite_material.js",
+        "sha": "6cbfe606d91157e93360d19a11756dba772472c4",
+        "mode": "100644",
+        "size": 4239
+      },
+      {
+        "path": "sprite_sheet_manifest.json",
+        "sha": "6308e40a2c731918a3deed10f4ab2dc4b7245c55",
+        "mode": "100644",
+        "size": 51017
+      },
+      {
+        "path": "static_terrain.js",
+        "sha": "4c0b07c264f390ab569410dffcb11655ffde66fe",
+        "mode": "100644",
+        "size": 17588
+      },
+      {
+        "path": "style.css",
+        "sha": "5218a299d95473e0c1f33ce71c8d854813fbca28",
+        "mode": "100644",
+        "size": 21802
+      },
+      {
+        "path": "surfacefx.js",
+        "sha": "bdd5cdd1fcec1ad16ffb40d21b31b7ce501fac55",
+        "mode": "100644",
+        "size": 41626
+      }
+    ],
+    "scope": "Allows c939 actual runtime/map/art/material captures and performance evidence to bind to identical production inputs in3715614. Modified test/harness code needs its own fresh results; package must bind exact3715614 source. Does not convert a pending/failed gate into PASS."
+  },
+  "visual": {
+    "artifact_id": 16238403833,
+    "bytes": 117885460,
+    "sha256": "3321e73392e4d07850e16ee2cfe5784c5414a368e80381e75515158939baacc1",
+    "baseline": {
+      "source": "8c96037297b322bd1bd9798701a6e92b2912920f"
+    },
+    "candidate_source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+    "candidate_tree": "65f479ae6a14da64c0d8bbf000e26d961e9afe2f",
+    "captured_stills": 88,
+    "verified_image_hashes_dimensions": 88,
+    "errors": [],
+    "motion": {
+      "started": 13809.69000000006,
+      "simulationStart": 0.05,
+      "last": 58776.81500000006,
+      "frames": 1027,
+      "wallMs": 45003.44999999995,
+      "simulationEnd": 40.43201499999987,
+      "errors": 0,
+      "fixture": {
+        "room": "copperwater_mills",
+        "restored": true,
+        "position": [
+          56,
+          152
+        ],
+        "simulation": 0,
+        "completed": [
+          "nest_lamp",
+          "lane_a",
+          "lane_b",
+          "lane_c",
+          "rivet_a",
+          "rivet_b",
+          "rivet_c",
+          "rivet_d",
+          "pip",
+          "pip_home",
+          "bell_a",
+          "bell_b",
+          "bell_c",
+          "star_a",
+          "star_b",
+          "star_c",
+          "star_d",
+          "star_e",
+          "dawn_core",
+          "nursery_water",
+          "nursery_bloom",
+          "nursery_roost",
+          "nursery_smallest_pot",
+          "nursery_paper_wings",
+          "signal_fork",
+          "signal_dish",
+          "signal_tower",
+          "signal_old_hello",
+          "signal_cups",
+          "mill_prime",
+          "mill_sluice",
+          "mill_wheel",
+          "mill_measuring_cup",
+          "mill_water_song"
+        ],
+        "endings": [],
+        "nodes": [
+          {
+            "id": "mill-pump",
+            "active": true,
+            "activation": 1
+          },
+          {
+            "id": "mill-wheel",
+            "active": true,
+            "activation": 1
+          },
+          {
+            "id": "mill-sluice",
+            "active": true,
+            "activation": 1
+          }
+        ],
+        "presentation": {
+          "cachedNodes": 0,
+          "hd": 0,
+          "fx": 0,
+          "time": null,
+          "limits": {
+            "nodes": 24,
+            "residents": 24,
+            "wildlife": 24,
+            "moths": 48,
+            "signals": 48,
+            "companions": 16,
+            "interactions": 8,
+            "lights": 6,
+            "casters": 12,
+            "hd": 224,
+            "fx": 112
+          }
+        },
+        "errors": 0
+      },
+      "frame_count_kind": "Production render invocations reached through natural RAF; not GPU/compositor completions.",
+      "recording": "Natural RAF render-entry intervals and genuine browser video, including stalls; no forced ticks or frame interpolation. Capture overhead is included.",
+      "video": "video/page@0494f3fbdb8310ceaa98408d9a7ef5e2.webm",
+      "render_entry_ms": {
+        "n": 1026,
+        "min": 3.8850000000093132,
+        "median": 42.63500000000931,
+        "p95_nearest_rank": 79.08499999996275,
+        "p99_nearest_rank": 114.02999999991152,
+        "max": 184.2049999999581
+      },
+      "cpu_submission_ms": {
+        "n": 1027,
+        "min": 1.3399999999674037,
+        "median": 2.0300000000279397,
+        "p95_nearest_rank": 4.510000000009313,
+        "p99_nearest_rank": 6.744999999995343,
+        "max": 13.444999999948777
+      },
+      "simulation_seconds": 40.382014999999875,
+      "environment": {
+        "native": [
+          640,
+          360
+        ],
+        "logical": [
+          640,
+          360
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "presentation": {
+        "cachedNodes": 3,
+        "hd": 21,
+        "fx": 15,
+        "time": 40.43201499999987,
+        "limits": {
+          "nodes": 24,
+          "residents": 24,
+          "wildlife": 24,
+          "moths": 48,
+          "signals": 48,
+          "companions": 16,
+          "interactions": 8,
+          "lights": 6,
+          "casters": 12,
+          "hd": 224,
+          "fx": 112
+        }
+      }
+    },
+    "video_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "59.640000",
+        "size": "4841764"
+      }
+    },
+    "video_sha256": "86777b21832feb9ffb878bec0c8a74ec4bac1e7fa261417cdc31e1accb4bac6e",
+    "reports": {
+      "baseline": {
+        "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+        "tree": "9abdcfa941c663b25a163fcb4dac339695d4cbd1",
+        "browser": "151.0.7922.34",
+        "sha256": "26f9a8b25a300abe9741de00c15b9c965919987646fd7fbe1343b5f3978ec9a5",
+        "captures": [
+          {
+            "file": "640x360-quiet_nest-dormant.png",
+            "sha256": "34388d75fce32420dd18624b7054adf4d2895536628ea8252607e570fd7d0586",
+            "room": "quiet_nest",
+            "restored": false,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-quiet_nest-restored.png",
+            "sha256": "b25d233cd451777974e43857214cbef022635fe4a513121dddc2f4cb767a49a5",
+            "room": "quiet_nest",
+            "restored": true,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-tin_stream-dormant.png",
+            "sha256": "c51c981f14791cbe6a425180e0e57e9a058195b70347c3e040423bc84758fc70",
+            "room": "tin_stream",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-tin_stream-restored.png",
+            "sha256": "bdbee29f2c97247e1318e4c42bb4c53407698f18c456ec4af39fba77ab56ccc2",
+            "room": "tin_stream",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-morning_garden-dormant.png",
+            "sha256": "77ff297603df43cbaaf851c72d8c63691a60c3be0d382269121def7c03cc9ee0",
+            "room": "morning_garden",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-morning_garden-restored.png",
+            "sha256": "fcd4e4494c18d237a15796a60e7d6b38c489e8f54137048af18192c091c432b5",
+            "room": "morning_garden",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-lantern_nurseries-dormant.png",
+            "sha256": "3371f06b0d82206855df535231645276135e3105fe8fafb015e4176e19315ca4",
+            "room": "lantern_nurseries",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-lantern_nurseries-restored.png",
+            "sha256": "d5dd37da149a80c615ae157ddc052ddf1ea3c15e5999238cf04f2ed7ae48231d",
+            "room": "lantern_nurseries",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-signal_gardens-dormant.png",
+            "sha256": "26191288eb745658c02a3352ba25dbfd377ce48007b46c721d28bc6bc6886507",
+            "room": "signal_gardens",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-signal_gardens-restored.png",
+            "sha256": "5145ee470fe3d6dd2608e61f1fbb2cc7afeda1c4dbd8d95b229e5f52a6bb91a3",
+            "room": "signal_gardens",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-copperwater_mills-dormant.png",
+            "sha256": "457f1a36375e8349127757d42b693a2e6fa6923a47d3dd491d51420d5838b788",
+            "room": "copperwater_mills",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-copperwater_mills-restored.png",
+            "sha256": "519a5ddaccd5ff33c1b285e903c0cec5495258ae0143897ccd85af128a6dd4ea",
+            "room": "copperwater_mills",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-mycelial_observatory-dormant.png",
+            "sha256": "87746816f38925712aae3a0e2a1c3b562c006aad53a2446a0b7d698b3879b62a",
+            "room": "mycelial_observatory",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-mycelial_observatory-restored.png",
+            "sha256": "b8cda8524fa613f86d336835050e29578643b5c7fce675f2a828161f69abb164",
+            "room": "mycelial_observatory",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-sleeping_automata-dormant.png",
+            "sha256": "d8704d5d7dd63f0f83a026140e65bab87a4d9850864bdf388d2920004569fa36",
+            "room": "sleeping_automata",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-sleeping_automata-restored.png",
+            "sha256": "82c105d58cc19bc49720542fbe35fc990f6044fdde2fa580dfe9cab3c46c423a",
+            "room": "sleeping_automata",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-moonlit_reservoir-dormant.png",
+            "sha256": "91272aa622e9f7390c53cb91cb2489c144fbaa5b48f5152aabe0cbf1ce4254ed",
+            "room": "moonlit_reservoir",
+            "restored": false,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-moonlit_reservoir-restored.png",
+            "sha256": "93a04d1b2c0e1233fb33eb0b2747027861faf2022572e8fddcc082d5b7b39060",
+            "room": "moonlit_reservoir",
+            "restored": true,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-relay_cathedral-dormant.png",
+            "sha256": "431b4f75b03aaabe5fd6e9e6b955a6826a966f3236a5e604b37253a506bf131b",
+            "room": "relay_cathedral",
+            "restored": false,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-relay_cathedral-restored.png",
+            "sha256": "4f9e630ec5927039b7ee9815886632684f80220e1b1b43201c105aa45cf826cd",
+            "room": "relay_cathedral",
+            "restored": true,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-forest_heart-dormant.png",
+            "sha256": "733a03ed772af982f7bf1648bf27d0760bacb5f844f60087571c7b251dc7fbb0",
+            "room": "forest_heart",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-forest_heart-restored.png",
+            "sha256": "f2473800eff86a065f393b90ddd4681d05e6803d4ddb67b1ec03866ad48ca876",
+            "room": "forest_heart",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-quiet_nest-dormant.png",
+            "sha256": "3e63e117b054060eed0cba189b8ab7821d80e9861efa0d8304bccb7aeb4e7e7e",
+            "room": "quiet_nest",
+            "restored": false,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-quiet_nest-restored.png",
+            "sha256": "b11bc39ccb4686cb28807b217bfb3094571fe2400fbed018236ef6d834bcf926",
+            "room": "quiet_nest",
+            "restored": true,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-tin_stream-dormant.png",
+            "sha256": "988ee109ed645d4fb18c1d19aee0aea4d264236466ae9910310c3a37ae1dcca4",
+            "room": "tin_stream",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-tin_stream-restored.png",
+            "sha256": "bfc80fe06a2cda1dabf37bff4d4ca5b8d997a0105dcd7440bfd8c20e95221521",
+            "room": "tin_stream",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-morning_garden-dormant.png",
+            "sha256": "c4d398065287e93a1ba5d003326bfd25a68482db0954d5dc597fab2470c9b1b7",
+            "room": "morning_garden",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-morning_garden-restored.png",
+            "sha256": "c68d683c042594dba5180a97a6a9bfc8382b94d3d3aedab68e3f5f7009060c32",
+            "room": "morning_garden",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-lantern_nurseries-dormant.png",
+            "sha256": "8245245b45a8c6869feea8f1e9694c7d638694b1701e335085adf4e611e92daa",
+            "room": "lantern_nurseries",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-lantern_nurseries-restored.png",
+            "sha256": "74787d961f5beb091f3a9fe5b45c823d981cfed9639a6c3eb8e3c1db8848405a",
+            "room": "lantern_nurseries",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-signal_gardens-dormant.png",
+            "sha256": "13877abe57a29f4a0a0776358c61b8c7915f706121176b6aba88ca4f9824063a",
+            "room": "signal_gardens",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-signal_gardens-restored.png",
+            "sha256": "2893e8abdc5b8246c568e039fa72025b507408aa73e211a11f263f7666c3bbc4",
+            "room": "signal_gardens",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-copperwater_mills-dormant.png",
+            "sha256": "dbf9663f0bc91f2c0ffd763d20affdbdbd4335b168dfd1b76b35821debee3ab3",
+            "room": "copperwater_mills",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-copperwater_mills-restored.png",
+            "sha256": "d161ca38d8823fa5260c7c9ab6b19c5436454eeb17334c922c42e55bf8038b60",
+            "room": "copperwater_mills",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-mycelial_observatory-dormant.png",
+            "sha256": "e2b7866ebdbc6701148bf3a35b560fa47392c598307664f6f8b35e4012f9ce07",
+            "room": "mycelial_observatory",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-mycelial_observatory-restored.png",
+            "sha256": "d784444e227c2d49c7cc3a084424b7882e76e911a9c9b2867e87ab275eccb66b",
+            "room": "mycelial_observatory",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-sleeping_automata-dormant.png",
+            "sha256": "b6fef4be6029e062149f644bd538a50d652a49c8aa45ac7bccd37039ff8ccaa1",
+            "room": "sleeping_automata",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-sleeping_automata-restored.png",
+            "sha256": "0ead1acb1343285cc2cff4554d0574ee4bd80db3f7795fa471d9dc6eb2e935bb",
+            "room": "sleeping_automata",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-moonlit_reservoir-dormant.png",
+            "sha256": "bf8d3231f8b1020f4e494f0a85b40252c86e06b15812b352ebc55fe4aa196a26",
+            "room": "moonlit_reservoir",
+            "restored": false,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-moonlit_reservoir-restored.png",
+            "sha256": "9e4d26f481766e40af472a1b88c07284d7ccaa2f77c1e9afe4e9df4f5c6451b9",
+            "room": "moonlit_reservoir",
+            "restored": true,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-relay_cathedral-dormant.png",
+            "sha256": "bad8f9147847daa18948394696c4107f4d37cb6cf53359cbf6b920d933ce0f96",
+            "room": "relay_cathedral",
+            "restored": false,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-relay_cathedral-restored.png",
+            "sha256": "57e7eddc98eeed9859e819706b9d38b2e6dd7e355fe7c231491492412d8bda7d",
+            "room": "relay_cathedral",
+            "restored": true,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-forest_heart-dormant.png",
+            "sha256": "3225775f554a4f0a94108e7cfaa8f7da575312a4526f4682336a69babcd0bda2",
+            "room": "forest_heart",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-forest_heart-restored.png",
+            "sha256": "3b6f5f4317e46a24cb306dad190a24287298293854f6f3d22a7fe8d34e4cbd20",
+            "room": "forest_heart",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          }
+        ],
+        "environment": {
+          "640x360": {
+            "native": [
+              640,
+              360
+            ],
+            "logical": [
+              640,
+              360
+            ],
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+          },
+          "1920x1080": {
+            "native": [
+              1920,
+              1080
+            ],
+            "logical": [
+              640,
+              360
+            ],
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+          }
+        },
+        "source_sha256": {
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "forest_editor.js": "ed3892b1de82f5f46d047aad65e12c10125591307b171f2131854405ec2ef7a0",
+          "forest_life.js": "1bf7893d7b319ee6a838ca0e6284cb175b082e717f54fd073be990714ea2c210",
+          "forest_presentation.js": "0d7fed59313a271bf9e858c32b69fe258ed3188d294c7d4a19ec12629441e220",
+          "forest_validation.js": "8e70125c4b510c8e5edefb1a0a0b95307a9d517cea96e7b2789870c8842ca955",
+          "game.js": "fc1dac552242f5ec498b2144da42cc34b04d19c8ce6d821fba087a05eddc11c9",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "surfacefx.js": "0e85b1c93d9b451ab1faf83e9698eaa390f4aa58dd1f1bae241fe6fe4b9e116e",
+          "hd_remake_atlas.json": "fa8e9ac94e4d31fa652cbe3903f8f785ecd4c7097302a9353014dfaab73864ca",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_story.json": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "index.html": "52bf499cbd994b5dd3e7e5ba0fdd2a5eb634a7f0d30dff1ca0551d31f82bfd75",
+          "style.css": "2a3deb6293455cc41f779559069e27e1bd3ac299a2a54c16ac1bcd0bd6adb0ea",
+          "assets/forest_sprite_bumpmap.png": "60db926a01a4a5db6deda49e143abc77a302bcc694b5d66e2fba0f8e162debbe",
+          "assets/forest_sprite_normalmap.png": "3e756ce0b07e7c7bb07a9a4a9d2f4326c7459f903e2ac09038c6ffa516df2007",
+          "assets/forest_sprite_runtime_atlas.png": "9727063b88d64cb7fe374e230df74c9844525ed9afc73fc51163e4c4dafb6177",
+          "assets/forest_sprite_specularmap.png": "431ea8211cc8062052e8a59a425bfd2578048333086adc1438cfb3710cd11000"
+        },
+        "graphics": {
+          "maxFPS": 60,
+          "bloom": true,
+          "bloomIntensity": 0.28,
+          "bloomThreshold": 0.74,
+          "saturation": 1.05,
+          "gradeMix": 0.03,
+          "vignette": 0.065,
+          "grain": 0.0006,
+          "exposure": 1,
+          "brightness": 0,
+          "contrast": 1,
+          "gamma": 1,
+          "gradeTemperature": 0,
+          "gradeTint": 0,
+          "shadowLift": 0,
+          "highlightGain": 0,
+          "lighting": true,
+          "ambientInitial": 0.68,
+          "ambientComplete": 0.94,
+          "forceCompleteLight": false,
+          "emissive": 1,
+          "lightRadius": 1.78,
+          "shadows": true,
+          "shadowStrength": 0.2,
+          "shadowLength": 0.92,
+          "shadowSoftness": 1.05,
+          "shadowWidthRobots": 0.96,
+          "shadowWidthLargeDecor": 1.12,
+          "shadowWidthSmallDecor": 0.8,
+          "ao": true,
+          "aoStrength": 0.16,
+          "bump": true,
+          "bumpStrength": 1.15,
+          "specular": 0.28,
+          "waterFX": true,
+          "waterStrength": 1.05,
+          "magicFX": true,
+          "fxIntensity": 0.92,
+          "portalFX": true,
+          "surfaceFX": true,
+          "waterQuality": 3,
+          "waterWaveScale": 1,
+          "waterWaveSpeed": 0.9,
+          "shoreFoamStrength": 1.08,
+          "waterRippleStrength": 1.18,
+          "waterRippleBudget": 10,
+          "waterNormalStrength": 1.34,
+          "waterDetailStrength": 1.12,
+          "waterHighlightStrength": 1.42,
+          "waterEdgeStrength": 1.18,
+          "waterRefractionStrength": 1.05,
+          "grassFX": true,
+          "grassFineFX": false,
+          "grassQuality": 3,
+          "grassDensity": 2.15,
+          "grassWindStrength": 0.82,
+          "grassWindSpeed": 0.82,
+          "grassPushStrength": 0.95,
+          "grassHeroStrength": 1,
+          "foliageFX": true,
+          "foliageQuality": 3,
+          "foliageWindStrength": 0.78,
+          "foliageWindSpeed": 0.82,
+          "foliageInteractionStrength": 1,
+          "foliageShadingStrength": 0.9,
+          "foliageBendAmount": 1,
+          "foliageShowRoots": false,
+          "foliageShowInteractionRadii": false,
+          "foliageFreezeWind": false,
+          "foliageCategoryView": false,
+          "floaterFX": false,
+          "floaterStrength": 1,
+          "mothOrbitSpeed": 1,
+          "mothOrbitDistance": 1,
+          "mothChaos": 0.55,
+          "forestAtmosphere": true,
+          "forestDetail": 2
+        }
+      },
+      "candidate": {
+        "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+        "tree": "65f479ae6a14da64c0d8bbf000e26d961e9afe2f",
+        "browser": "151.0.7922.34",
+        "sha256": "d8da44660a669f89058b96589f98a41523cea81d20e3e1e136237c12135d4503",
+        "captures": [
+          {
+            "file": "640x360-quiet_nest-dormant.png",
+            "sha256": "9f34c589ac69e1cbf6a61c375bb5930360379c937054ea943331af32428c5bd6",
+            "room": "quiet_nest",
+            "restored": false,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-quiet_nest-restored.png",
+            "sha256": "ef0e77227416f9da5cba01d774fea29cf891bdd865b94236ec68797095094aa4",
+            "room": "quiet_nest",
+            "restored": true,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-tin_stream-dormant.png",
+            "sha256": "a24e98a1f7fa8318487927d65c183d869e33d58a86063a5857f3d6c7c109b32a",
+            "room": "tin_stream",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-tin_stream-restored.png",
+            "sha256": "15689558af554869c86793b022c7f44fc9e29239672da4efdc8b325868068ebf",
+            "room": "tin_stream",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-morning_garden-dormant.png",
+            "sha256": "cd6f7f7d5ea98e419705f61b8e3f57d78a7c9a4787e85b8d9088ece684fb1f00",
+            "room": "morning_garden",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-morning_garden-restored.png",
+            "sha256": "0de491c61aba6d6838f1cbf8713b75c731482d25a40246132aef1a8ecb7d6988",
+            "room": "morning_garden",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-lantern_nurseries-dormant.png",
+            "sha256": "b542ddd7b45aa5450f93f1c0dd9457410ea5e209fa55aeadc4bc2d545dcdfdaf",
+            "room": "lantern_nurseries",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-lantern_nurseries-restored.png",
+            "sha256": "3da4aa685678918c0489241d7807c1a8dea3c04f049d2b66bbcb5a0579f51d36",
+            "room": "lantern_nurseries",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-signal_gardens-dormant.png",
+            "sha256": "6218fc5667fd1567ed3bf86274407753ea0fab660ba69229fd434288491e714f",
+            "room": "signal_gardens",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-signal_gardens-restored.png",
+            "sha256": "44f29230539c3227c8b43c6754e1e14bb90f10aee97582bfd6fb238694156f4a",
+            "room": "signal_gardens",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-copperwater_mills-dormant.png",
+            "sha256": "795df91d68cf0164938ee29c7394916b6fde88ddc421201c554680d54e23383a",
+            "room": "copperwater_mills",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-copperwater_mills-restored.png",
+            "sha256": "d036ada45bb0c50d23acee671c04495d3eafac07a49d848b2b122f632ec2c3bd",
+            "room": "copperwater_mills",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-mycelial_observatory-dormant.png",
+            "sha256": "ee8cc8810aac8bb90c8607c969e8cc4d01711370bcdb06b809fb5fe81776b588",
+            "room": "mycelial_observatory",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-mycelial_observatory-restored.png",
+            "sha256": "9b3d59bae6d2683d1b3d93892aada3363287c6a6b8c0dd2c7d60089e3f2977b6",
+            "room": "mycelial_observatory",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-sleeping_automata-dormant.png",
+            "sha256": "5de594f662e54d7bea9dfc824c604a467c7c785c7f89401501c1f6956d573ab4",
+            "room": "sleeping_automata",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-sleeping_automata-restored.png",
+            "sha256": "172b64d194d5c27ae9c2f2ab4e8a7209dc6d8b9cf6c804a5a43ca565e76fa82b",
+            "room": "sleeping_automata",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-moonlit_reservoir-dormant.png",
+            "sha256": "1e5acab132cc781acb7f568541391b6a86b73aa4659c6a36b23418efc81997a3",
+            "room": "moonlit_reservoir",
+            "restored": false,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-moonlit_reservoir-restored.png",
+            "sha256": "b298c87bcd7c4c5acc7f370dbb4d3446a7e65fd6b82d58eb31ebde7c3e9e4f29",
+            "room": "moonlit_reservoir",
+            "restored": true,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-relay_cathedral-dormant.png",
+            "sha256": "8186f6dce6ab0b7adb77191c34f469268f6c6256c45140ad710680bc544809b5",
+            "room": "relay_cathedral",
+            "restored": false,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-relay_cathedral-restored.png",
+            "sha256": "b8a67d1855892942b99e84d4ece223f8f1b50b29aa9b34038971c39112e72b6b",
+            "room": "relay_cathedral",
+            "restored": true,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-forest_heart-dormant.png",
+            "sha256": "09edccdd27d6297b28e1a5f278ad43abcea6ff19555d201f27672a48e023a7a3",
+            "room": "forest_heart",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "640x360-forest_heart-restored.png",
+            "sha256": "19ed6c15449104f98705e6cef0e54800af371a33366a6e63fed7536f20e77cbc",
+            "room": "forest_heart",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-quiet_nest-dormant.png",
+            "sha256": "417962270dd06bb4cc17be4b6c65ebdb0775add8203ce9480b45e1417b6eeb68",
+            "room": "quiet_nest",
+            "restored": false,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-quiet_nest-restored.png",
+            "sha256": "f78759688009435bf562374d229bbac4cf51f75dda5a03c47fce003b21ca4799",
+            "room": "quiet_nest",
+            "restored": true,
+            "position": [
+              136,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-tin_stream-dormant.png",
+            "sha256": "b0a9b060ef8fefdd901f98b144608bff1525e8dddf8dd607877dea4be90b6f46",
+            "room": "tin_stream",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-tin_stream-restored.png",
+            "sha256": "e665577fc812a61b2ce03bfa4fcbb4e7759ba238aa3e043986fad3d867ec0fc2",
+            "room": "tin_stream",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-morning_garden-dormant.png",
+            "sha256": "81ea7e88a61381aca32e451b726105e30fdd4790fc789188a4694a0d4ada0342",
+            "room": "morning_garden",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-morning_garden-restored.png",
+            "sha256": "ebb19257ff6994413a74bea7a0e8ac825fb29ceeda05aa6953f584cacb9cc691",
+            "room": "morning_garden",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-lantern_nurseries-dormant.png",
+            "sha256": "7500bc4538866e8568b61f9d32a97e97a50a539592d84ee1078939b903a4ea7e",
+            "room": "lantern_nurseries",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-lantern_nurseries-restored.png",
+            "sha256": "35dcee321c8a35c85f626d7c602333f10960cc165bcae877d7a5bd2dd277cae5",
+            "room": "lantern_nurseries",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-signal_gardens-dormant.png",
+            "sha256": "2c0f3b8001f08d3472ecf0b225b81df1087a88e598538bfb3e92cc95ffc17ebf",
+            "room": "signal_gardens",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-signal_gardens-restored.png",
+            "sha256": "4b971ff42259a16a5d87a8d5a79f1d1587e9d9276a70fa34724c96742e7889ab",
+            "room": "signal_gardens",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-copperwater_mills-dormant.png",
+            "sha256": "1eafc4f375b64c299a3b32267997bdffca94d5e94a0234c27a676efdceff792f",
+            "room": "copperwater_mills",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-copperwater_mills-restored.png",
+            "sha256": "8714b0fba8662e5080913ba6156270b940853e5fc6f4c371266b2877b8bb04a9",
+            "room": "copperwater_mills",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-mycelial_observatory-dormant.png",
+            "sha256": "7359759403f20fe0e8836df3a2c5272bd275751803a952e741d0d5e28d7adf22",
+            "room": "mycelial_observatory",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-mycelial_observatory-restored.png",
+            "sha256": "83e7c3b64c28f7344723e1772ae4f5decc3953ce1cac97fff34be6aad96b0530",
+            "room": "mycelial_observatory",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-sleeping_automata-dormant.png",
+            "sha256": "5c2c5af240b6cf3bccf2e67848fa78ee12599638084118a8ee97270a8a1eb5bc",
+            "room": "sleeping_automata",
+            "restored": false,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-sleeping_automata-restored.png",
+            "sha256": "3bc6d4adf015cbbdfe36f60dc6fff0d6116d3f08383df9a619b1b1539b3cbbec",
+            "room": "sleeping_automata",
+            "restored": true,
+            "position": [
+              56,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-moonlit_reservoir-dormant.png",
+            "sha256": "9b3279d0d6de04bdfc84e4633377cb4cb4816bbfbd1ba310eb2a5402c2fccb87",
+            "room": "moonlit_reservoir",
+            "restored": false,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-moonlit_reservoir-restored.png",
+            "sha256": "4f48fdf6f9f05f2006df66e24db8e7e1e10c79236b763a5890c8f4e64a580552",
+            "room": "moonlit_reservoir",
+            "restored": true,
+            "position": [
+              328,
+              56
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-relay_cathedral-dormant.png",
+            "sha256": "ae941d5c187b93059d3140a80ca794d78408423d4c5926d89979212ffd51dd3a",
+            "room": "relay_cathedral",
+            "restored": false,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-relay_cathedral-restored.png",
+            "sha256": "58970cf4d0245698de9cf0851e3376dc336d439dd019f94e4c524d27294b2b1b",
+            "room": "relay_cathedral",
+            "restored": true,
+            "position": [
+              568,
+              152
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-forest_heart-dormant.png",
+            "sha256": "e33568568d8f097f27832ec0fc06e59640576825525e5b03feb2cbd238221386",
+            "room": "forest_heart",
+            "restored": false,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          },
+          {
+            "file": "1920x1080-forest_heart-restored.png",
+            "sha256": "614c5c4382faf22f9b1b1cb40647ed0419699c514d55940445a593d5c171358d",
+            "room": "forest_heart",
+            "restored": true,
+            "position": [
+              328,
+              248
+            ],
+            "simulation": 1.9999999999999978,
+            "errors": 0
+          }
+        ],
+        "environment": {
+          "640x360": {
+            "native": [
+              640,
+              360
+            ],
+            "logical": [
+              640,
+              360
+            ],
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+          },
+          "1920x1080": {
+            "native": [
+              1920,
+              1080
+            ],
+            "logical": [
+              640,
+              360
+            ],
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+          }
+        },
+        "source_sha256": {
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d",
+          "assets/forest_sprite_bumpmap.png": "b0a79ef9dc3a70c9bf2542c3469d11940b5a6a23b3cab65b21a1974c5e83e094",
+          "assets/forest_sprite_normalmap.png": "3323eb5de0bbd03fd5afb0fef31eea75e682cc012db0c168337e23afc098aebe",
+          "assets/forest_sprite_runtime_atlas.png": "e86bdadb65a8246e8312063dc8c39b050bf4160259bf6e53c1d553d18a8bd9ea",
+          "assets/forest_sprite_specularmap.png": "6bde2fcff2c2591b9caeb856c4b633f448fe26d398b7c057f1fb2169c457124d"
+        },
+        "graphics": {
+          "maxFPS": 60,
+          "resolutionScale": 1,
+          "renderQuality": 2,
+          "referenceRendering": false,
+          "bloom": true,
+          "bloomIntensity": 0.28,
+          "bloomThreshold": 0.74,
+          "saturation": 1.05,
+          "gradeMix": 0.03,
+          "vignette": 0.065,
+          "grain": 0.0006,
+          "exposure": 1,
+          "brightness": 0,
+          "contrast": 1,
+          "gamma": 1,
+          "gradeTemperature": 0,
+          "gradeTint": 0,
+          "shadowLift": 0,
+          "highlightGain": 0,
+          "lighting": true,
+          "ambientInitial": 0.68,
+          "ambientComplete": 0.94,
+          "forceCompleteLight": false,
+          "emissive": 1,
+          "lightRadius": 1.78,
+          "shadows": true,
+          "shadowStrength": 0.2,
+          "shadowLength": 0.92,
+          "shadowSoftness": 1.05,
+          "shadowWidthRobots": 0.96,
+          "shadowWidthLargeDecor": 1.12,
+          "shadowWidthSmallDecor": 0.8,
+          "ao": true,
+          "aoStrength": 0.16,
+          "bump": true,
+          "bumpStrength": 1.15,
+          "specular": 0.28,
+          "waterFX": true,
+          "waterStrength": 1.05,
+          "magicFX": true,
+          "fxIntensity": 0.92,
+          "portalFX": true,
+          "surfaceFX": true,
+          "waterQuality": 3,
+          "waterWaveScale": 1,
+          "waterWaveSpeed": 0.9,
+          "shoreFoamStrength": 1.08,
+          "waterRippleStrength": 1.18,
+          "waterRippleBudget": 10,
+          "waterNormalStrength": 1.34,
+          "waterDetailStrength": 1.12,
+          "waterHighlightStrength": 1.42,
+          "waterEdgeStrength": 1.18,
+          "waterRefractionStrength": 1.05,
+          "grassFX": true,
+          "grassFineFX": false,
+          "grassQuality": 3,
+          "grassDensity": 2.15,
+          "grassWindStrength": 0.82,
+          "grassWindSpeed": 0.82,
+          "grassPushStrength": 0.95,
+          "grassHeroStrength": 1,
+          "foliageFX": true,
+          "foliageQuality": 3,
+          "foliageWindStrength": 0.78,
+          "foliageWindSpeed": 0.82,
+          "foliageInteractionStrength": 1,
+          "foliageShadingStrength": 0.9,
+          "foliageBendAmount": 1,
+          "foliageShowRoots": false,
+          "foliageShowInteractionRadii": false,
+          "foliageFreezeWind": false,
+          "foliageCategoryView": false,
+          "floaterFX": false,
+          "floaterStrength": 1,
+          "mothOrbitSpeed": 1,
+          "mothOrbitDistance": 1,
+          "mothChaos": 0.55,
+          "forestAtmosphere": true,
+          "forestDetail": 2
+        }
+      }
+    },
+    "inspection_sheets": [
+      {
+        "file": "sequential-20.png",
+        "sha256": "ced33b716f438ca060531831413ac6b534add3849407cbf5f4af76812b55510f",
+        "start_seconds": 20,
+        "consecutive_frames": 16,
+        "container_fps": 25,
+        "method": "Original decoded video pixels cropped at native scale and arranged in time order for inspection; no interpolation."
+      },
+      {
+        "file": "sequential-40.png",
+        "sha256": "5c1ecbbb0f5e9e1c9a74b496e5d65d2c6109afeae70272951bb9f62b1a2d7194",
+        "start_seconds": 40,
+        "consecutive_frames": 16,
+        "container_fps": 25,
+        "method": "Original decoded video pixels cropped at native scale and arranged in time order for inspection; no interpolation."
+      }
+    ],
+    "water_natural_images": [
+      {
+        "file": "work-water-bounds-heart.png",
+        "sha256": "f67e6130a11d97f0b29dc8889cc47d1ea01d12055091214f9157b26343ee2050"
+      },
+      {
+        "file": "work-water-original-heart.png",
+        "sha256": "4f43b8081143d9de59a8591a7c4441d5c1aa9ae4089584f8c1e7bbbde50e1a12"
+      }
+    ],
+    "water_natural_report_sha256": "7a4b20416981b40d7ef7bf24cec3b52056fe317bf426f18272b94c3c2310ce51",
+    "water_natural_artifact": {
+      "id": 16240561465,
+      "bytes": 4380325,
+      "sha256": "6b964e0c9750472664dc24e7cc9afeeb3135a43301ec282fd97bf0a212309e99",
+      "scope": "Actual Full/native1920x1080 natural original/bounds Heart captures; different natural poses, not a fixed-input pixel oracle."
+    },
+    "campaign_review": {
+      "id": 16240385283,
+      "bytes": 50416060,
+      "sha256": "66b404c0d5f7f4b436830a71e9f17645d5af3db2072218eb255c5e62e010022f",
+      "reviewed_files": [
+        {
+          "file": "atlas/room-atlas-overview.png",
+          "sha256": "dfd2a5dd00b35ee143674b8fbfec45a8d918c17e42728d1984f01276e8739328",
+          "dimensions": [
+            1790,
+            1733
+          ]
+        },
+        {
+          "file": "inspect-nursery_water.png",
+          "sha256": "9cb4943792be68f8fbc7a0223af94fa40f80546bdcfd2d765e9488f53b3b0c44",
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        {
+          "file": "inspect-signal_dish.png",
+          "sha256": "0cff3caf7cef15529feb028b5cbf51f222e5e7270628f7ce77657660d6834674",
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        {
+          "file": "heart-answer-0.png",
+          "sha256": "79ea8d8aef11a88a37ba16850f93218d4ba520494b2f00ac03fc4deec89cbc97",
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        {
+          "file": "heart-answer-1.png",
+          "sha256": "213e4b156c1d93d963e5d6dc7dec1f029b302cde8c7fca62dbb560126623e240",
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        {
+          "file": "heart-answer-2.png",
+          "sha256": "74a94f321193ae5d5673518931b42079fdc3d7a228ac22c13ba9f6ef2792fd54",
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        {
+          "file": "15-moonlit_reservoir-restored.png",
+          "sha256": "b2228bc8959876e8a1d31fca06a300a354b95fb3a2235d30653cc177725df055",
+          "dimensions": [
+            960,
+            540
+          ]
+        }
+      ],
+      "source": "c939faab082502f5e992563f8d5516b85d4cf92e",
+      "report_sha256": "29680220557a59236526f95d5bab288ea4b4db1cc109d897041437dbe64a7fe9",
+      "browser": "151.0.7922.34",
+      "renderer": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "method": "Walk the entire campaign in real localhost Chromium/WebGL2.\n\nProduction keyboard handlers and Game.update move the player; no position,\ncompleted objective, collection or unlocked-room values are injected. Only the\nanimation scheduler is controlled. Every step checks continuous displacement\nand collision. Captures are rendered frames. All saves use an isolated map copy.\n",
+      "viewport": "960x640"
+    }
+  },
+  "visual_inspection": {
+    "method": "Specialist B inspected unaltered actual browser PNGs through the image viewer and native-pixel crops from decoded genuine runtime video. The atlas/contact sheets arrange captured pixels; they do not reconstruct scenes.",
+    "still_scope": {
+      "native_dormant_restored_rooms": [
+        "lantern_nurseries",
+        "signal_gardens",
+        "copperwater_mills",
+        "mycelial_observatory",
+        "sleeping_automata",
+        "moonlit_reservoir",
+        "relay_cathedral",
+        "forest_heart"
+      ],
+      "display_1080_restored": [
+        "copperwater_mills",
+        "mycelial_observatory"
+      ],
+      "same_quality_natural_1080": [
+        "forest_heart:water-original",
+        "forest_heart:water-bounds"
+      ],
+      "original_matched_native_dormant": [
+        "quiet_nest",
+        "morning_garden"
+      ],
+      "campaign": [
+        "17-room restored atlas",
+        "Nursery selector",
+        "Signal selector",
+        "Heart callbacks0/1/2",
+        "Reservoir restored"
+      ]
+    },
+    "findings": [
+      "All eight continuation rooms retain readable principal paths and distinct machine silhouettes at640×360. Completed visual states expose plant growth, eyes/lamps, machinery poses and open gates without new missing surfaces.",
+      "Current Heart retains the smaller cradle at its original authoritative node, the side arch and open central approach. Water original/bounds natural captures retain all four pools and their edges. Different natural actor/water phases prevent treating those two PNGs as a pixel-pair oracle.",
+      "Nursery and Signal inspection panels leave the source machine, available destinations and main paths exposed. The former frozen pulse flash is absent; normal player glow and the collected flock remain.",
+      "The three Heart callback frames keep the small heart and residents visible while showing the successive text. They are sampled frames of the already-qualified conclusion, not independent human pacing acceptance.",
+      "The Reservoir gauge remains visible on the northern bank west of the sluice; it no longer occupies the main causeway. This visual review complements the ordinary-route and exact-map checks, and does not replace them.",
+      "Quiet Nest and Morning Garden preserve their scenery and routes in the matched native views. Morning Garden now explicitly names the optional continuation in the HUD. Source/texel identity and the compatibility ledger remain the authority for exact preservation.",
+      "Both main and small Mills wheels and the sluice key retain fixed mounting positions and stable housing overlap across32 consecutive decoded video frames. Visible motion proceeds without a sampled phase reset or disappearing attachment; repeated recorded frames remain present.",
+      "Large machinery faces and fungal caps remain more graphic than the original painted trees. This refinement improves material definition and focal hierarchy, but does not establish complete painterly equivalence or owner artistic acceptance."
+    ],
+    "motion_review": {
+      "samples": [
+        {
+          "start_seconds": 20,
+          "frames": 16
+        },
+        {
+          "start_seconds": 40,
+          "frames": 16
+        }
+      ],
+      "container_fps": 25,
+      "interpolation": false,
+      "scope": "Native-scale decoded pixels and consecutive samples establish the observed pivots/occlusion/pose continuity only. Nominal video rate, JavaScript render entry and CPU submission are not GPU completion or displayed hardware FPS.",
+      "limitation": "The45.00345-second native640×360 recording advanced40.382015simulation seconds. Full real-time simulation and60FPS are not established."
+    },
+    "status": "PASS: no new concrete visual or animation defect found in inspected final-current-art scope"
+  },
+  "qualification": [
+    {
+      "gate": "Production water fixed frame/light/shore parity",
+      "status": "PASS",
+      "scope": "204 cases on final c939,17rooms×2states across six size/quality configurations."
+    },
+    {
+      "gate": "Production incremental water edits/failure/repair/bridge/reset",
+      "status": "PASS",
+      "scope": "48 final c939 states, actual production invalidation and reset; exact frame/light/shore oracles."
+    },
+    {
+      "gate": "Source-bound art still artifact",
+      "status": "PASS",
+      "scope": "44 authenticated001 plus44c939 stills: every PNG hash/dimension/error field checked; fixture arranging completed state is explicit."
+    },
+    {
+      "gate": "Actual final-current-art visual inspection",
+      "status": "PASS",
+      "scope": "Eight native dormant/restored room pairs, named1080/original/campaign views and32consecutive video frames; sampled software-assisted inspection."
+    },
+    {
+      "gate": "Evidence-only371 runtime inheritance",
+      "status": "PASS",
+      "scope": "All80 runtime inputs andall478 unchanged blobs/modes equalc939; exactly5test/workflow/doc/manifest paths changed."
+    },
+    {
+      "gate": "Physical owner graphics/input/art/pacing acceptance",
+      "status": "NOT RUN",
+      "scope": "No owner Windows/Firefox/TITAN RTX access or blind human first-play test."
+    },
+    {
+      "gate": "Fresh371 test-harness jobs and exact-source portable package",
+      "status": "NOT RUN BY THIS REVIEWER",
+      "scope": "Parent owns fresh changed-harness gates and final package. Historical/c939 artifacts cannot be relabelled as371 package."
+    }
+  ]
+}
