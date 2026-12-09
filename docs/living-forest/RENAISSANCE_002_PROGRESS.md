@@ -175,3 +175,42 @@ work, not additional authoritative gameplay systems. Final exact-head results,
 source/tree and package identity are recorded in Draft PR #43 and its linked
 artifacts. No merge, Ready transition, release, issue closure or physical/human
 acceptance is implied by this checkpoint.
+
+
+## Qualification-fixture repairs; runtime frozen at c939
+
+Production runtime remains `c939faab082502f5e992563f8d5516b85d4cf92e`, tree
+`65f479ae6a14da64c0d8bbf000e26d961e9afe2f`. This checkpoint changes only two
+qualification scripts, the natural-controls workflow, this record and the manifest.
+Game, maps, art, materials, UI and launcher inputs remain byte-identical. Each new
+evaluator binds its own exact source/tree, including its tests; earlier ZIPs are
+not relabelled. Other runtime evidence requires independent input-equality review.
+
+The first control fixture clicked [15,15], beneath the ordinary room-title overlay.
+Playwright refused that setup click before movement measurement. Preserve c939
+run 48208385799 and the first specialist failure. The repair focuses the canvas
+through its existing tabindex and labels phases before key dispatch; no gameplay
+handler or assertion threshold changes. Checkpoint
+`81db57623f51d49a6a776a935e5d23210b2a7ef4` tested exact c939 in run 48208973911:
+Chromium 151/SwiftShader and Firefox 153/Mesa both passed deadzone, slow subpixel
+motion, keyboard/analog speed, keyboard priority, pause and collision/reverse
+recovery. Their 61/64 consecutive slow steps match applied simulation to below
+1.5e-14 pixels. Both used the disclosed synthetic window-blur fallback: handler
+recovery passed; actual browser/physical focus transfer remains NOT VERIFIED.
+Progress and graphics settings stayed unchanged.
+
+The water cadence default begins in Quiet Nest, whose production entry acknowledges
+and dismisses the completed ending before later Heart cases. Those active default
+cohorts remain valid. Heart-only ordering needed explicit fixture acknowledgment.
+Checkpoint `a3f99ac032621a385a844e4fec89acc3245d4cb7` adds that acknowledgment,
+nonmodal/unpaused/non-encounter checks before/after each span, and positive simulation
+advancement. It passed Heart-first in both orders against exact c939 in run
+48209076948. The published script SHA-256 is
+`d8869998e637082a01eb23889491cd36e795a65867c24a1f66e01d25061399f1`;
+a scratch copy with an extra newline was not the executed source. Separate-runner
+timings are not absolute cross-host comparisons. No game or renderer behavior changes.
+
+Fresh exact-head controls, water and portable-package gates follow these repairs.
+Final statuses, independently verified runtime equality, exact package identity
+and extraction receipts are recorded in Draft PR #43. Incomplete jobs are not
+passed gates; physical owner hardware and human acceptance remain separate.

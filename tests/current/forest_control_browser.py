@@ -155,7 +155,7 @@ def exercise(page, context, out, report):
     page.add_style_tag(content='#frame{width:640px!important;height:360px!important;aspect-ratio:auto!important;border:0!important;}')
     if page.locator('#storyModal').is_visible():page.keyboard.press('Enter')
     page.wait_for_function('game.renderer.nativeW===640&&game.renderer.nativeH===360&&!game.isModal()',polling=100)
-    page.bring_to_front();page.click('#game',position={'x':15,'y':15})
+    page.bring_to_front();page.locator('#game').focus()
     state=r"""()=>({room:game.room.key,completed:[...game.state.completed].sort(),moths:[...game.state.moths].sort(),
       robots:[...game.state.robots].sort(),graphics:JSON.stringify(game.graphics),keys:[...game.keys],errors:game.frameErrorCount||0})"""
     report['before']=page.evaluate(state)
@@ -174,10 +174,14 @@ def exercise(page, context, out, report):
         info=page.evaluate("""([name,x,y])=>{__rmfControl.stage=name;__rmfControlPad.axes=[x,y,0,0];
           return{wallMs:performance.now()-__rmfControl.started,x:game.x,y:game.y,ownerFrame:game.profiler.recordFrames};}""",[name,*axes])
         actions.append({'phase':name,'axes':list(axes),**info})
+        print(json.dumps({'control_phase':name,**info}),flush=True)
     def frames(name,count):
         page.wait_for_function("([name,n])=>__rmfControl.samples.filter(s=>s.stage===name).length>=n",arg=[name,count],polling=100)
     def walk(name,key,count,axes=(0,0)):
-        page.keyboard.down(key);phase(name,axes);frames(name,count)
+        phase(name)
+        page.keyboard.down(key)
+        if axes!=(0,0):page.evaluate('([x,y])=>{__rmfControlPad.axes=[x,y,0,0]}',list(axes))
+        frames(name,count)
         # Neutralize pad before releasing keyboard to avoid unintended handover.
         page.evaluate('__rmfControlPad.axes=[0,0,0,0]');page.keyboard.up(key)
     try:
@@ -196,7 +200,7 @@ def exercise(page, context, out, report):
         assert page.evaluate('game.paused')
         walk('pause_resume',reverse,8)
         assert not page.evaluate('game.paused')
-        page.keyboard.down(forward);phase('focus_held');frames('focus_held',8)
+        phase('focus_held');page.keyboard.down(forward);frames('focus_held',8)
         blur_before=page.evaluate("__rmfControl.events.filter(e=>e.kind==='blur').length")
         other=context.new_page();other.goto('about:blank');other.bring_to_front();other.wait_for_timeout(350)
         blur_after=page.evaluate("__rmfControl.events.filter(e=>e.kind==='blur').length")
@@ -215,7 +219,7 @@ def exercise(page, context, out, report):
           'keys_cleared':not at_blur['keys'],'stationary_while_away':abs(away['x']-at_blur['x'])+abs(away['y']-at_blur['y'])<1e-7,
           'stationary_after_return':abs(returned['x']-at_blur['x'])+abs(returned['y']-at_blur['y'])<1e-7}
         walk('focus_recovery_move',reverse,8)
-        page.keyboard.down(forward);phase('collision_approach')
+        phase('collision_approach');page.keyboard.down(forward)
         page.wait_for_function("""([ux,uy])=>{const a=__rmfControl.samples.filter(s=>s.stage==='collision_approach').slice(-12);
           return a.length===12&&a.every(s=>s.inputMode==='keyboard'&&Math.hypot(s.dx,s.dy)<1e-7)&&
             !game.room.circleClear(game.x+ux,game.y+uy,PLAYER_COLLISION_R);}""",arg=[ux,uy],polling=100,timeout=180000)
