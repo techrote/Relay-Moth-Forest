@@ -1,0 +1,167 @@
+{
+  "schema": "relay-moth-art-visual-review/v1",
+  "reviewer": "Specialist B / root/art",
+  "scope": "Software-assisted art and capture review; not independent human first-play or owner acceptance.",
+  "full_comparison": {
+    "source": "db07fc0c9d06c3123de179b3cf1e41aea692eed2",
+    "tree": "babdae150cee34bb6a9fb8e3c8f40c036cdc344c",
+    "baseline": "8c96037297b322bd1bd9798701a6e92b2912920f",
+    "baseline_tree": "9abdcfa941c663b25a163fcb4dac339695d4cbd1",
+    "run": 48189750969,
+    "artifact": 16229979358,
+    "wrapper_bytes": 116792758,
+    "wrapper_sha256": "4168452160e8e1ea805a3dd7ce3f0aada5f1e0a200ff80e438876693bbaa70c8",
+    "wrapper_inventory_entries": 91,
+    "independent_download": true,
+    "sha256_verified": true,
+    "selected_extraction_files": 58,
+    "captures_per_source": 44,
+    "rooms_per_source": 11,
+    "states": [
+      "dormant",
+      "restored"
+    ],
+    "sizes": [
+      [
+        640,
+        360
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "fixture": "Completion and room explicitly arranged; not gameplay traversal",
+    "browser": "Chrome 151.0.7922.34",
+    "backend": "ANGLE Vulkan SwiftShader Subzero",
+    "webgl": "WebGL 2.0",
+    "runtime_errors": 0,
+    "source_dirty": false,
+    "original_room_scope": [
+      "quiet_nest",
+      "tin_stream",
+      "morning_garden"
+    ],
+    "original_whole_frame_pixel_equal": false,
+    "original_pixel_diagnostic_scope": "Animated actors/effects and intentional Morning Garden HUD text differ; these whole frames are not a protected-atlas texel oracle.",
+    "inspected": [
+      "eight restored pairs at native logical scale",
+      "Observatory at 1920x1080",
+      "representative original rooms",
+      "Heart at 1920x1080",
+      "aa11 ordinary-input selector and conclusion captures"
+    ],
+    "motion": {
+      "room": "copperwater_mills",
+      "size": [
+        640,
+        360
+      ],
+      "wall_ms": 45007.09500000009,
+      "simulation_seconds": 20.649900000000162,
+      "render_invocations": 436,
+      "interval_median_ms": 101.21999999997206,
+      "interval_p95_ms": 187.58499999996275,
+      "interval_max_ms": 316.2699999999022,
+      "runtime_errors": 0,
+      "counter_scope": "Natural-RAF render-entry cadence, not measured GPU/compositor completion or physical displayed FPS"
+    }
+  },
+  "valve": {
+    "source": "d4cc775bda8be70be7e8c54d56e464c4d0ee5911",
+    "tree": "55c7dfa0fd3df1a7840a025c89356e638c8eb796",
+    "run": 48189421540,
+    "artifact": 16232122390,
+    "wrapper_bytes": 13786131,
+    "wrapper_sha256": "839c08e38f68b6cb65e6575e3c50e4bea66be2050b7e2187dbfe1aa95b5fb2ad",
+    "independent_download": true,
+    "sha256_verified": true,
+    "inventory_entries": 12,
+    "captures": 8,
+    "rooms": [
+      "copperwater_mills",
+      "moonlit_reservoir"
+    ],
+    "sizes": [
+      [
+        640,
+        360
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "browser": "Chrome 159.0.8154.6",
+    "backend": "ANGLE Vulkan SwiftShader Subzero",
+    "source_dirty": false,
+    "runtime_errors": 0,
+    "native_pose_cases": 24,
+    "native_room_integration": {
+      "rooms": 8,
+      "machines": 30,
+      "dormant_restored_poses": 60,
+      "residents": 27
+    },
+    "alpha_projection_states": 33,
+    "source_texel_visibility": {
+      "before_min": 0.10562796208530806,
+      "before_mean": 0.2372002010627603,
+      "after_min": 0.6972156398104266,
+      "after_mean": 0.7244775958638517,
+      "scope": "Projected opaque source texel centers using actual production pose descriptors; not a screenshot parity oracle."
+    },
+    "motion": {
+      "room": "copperwater_mills",
+      "size": [
+        640,
+        360
+      ],
+      "wall_ms": 20015.595,
+      "simulation_seconds": 10.96660000000003,
+      "render_invocations": 238,
+      "interval_median_ms": 82.08499999999185,
+      "interval_p95_ms": 140.07000000000698,
+      "interval_max_ms": 258.9900000000198,
+      "cpu_submission_median_ms": 3.9649999999965075,
+      "runtime_errors": 0
+    },
+    "review": "Attached source-space shaft is visible above the sluice; the restored handle reaches a stable stop and the housing ordering remains consistent in inspected actual stills and recorded motion samples.",
+    "recommendation": "Adopt presentation/test correction, subject to parent integrated qualification.",
+    "timing_comparison": "Do not compare absolute intervals against full-comparison Chrome151 run as a speedup; browser version and runner differ."
+  },
+  "retained_negatives": [
+    {
+      "run": 48185417993,
+      "artifact": 16229421728,
+      "status": "FAIL",
+      "scope": "Readiness test used RAF polling while still fixture disabled RAF; zero screenshots. Harness corrected to polling=100."
+    },
+    {
+      "run": 48185806631,
+      "status": "FAIL",
+      "scope": "Initial full-room visual attempt inherited readiness scheduling defect."
+    },
+    {
+      "run": 48189443880,
+      "status": "CANCELLED",
+      "artifact_count": 0,
+      "scope": "Superseded full-room attempt; not a pass."
+    }
+  ],
+  "pending_focused_art": {
+    "source": "912dfd0091628a2d4bc2d00de992af4065311bd1",
+    "tree": "c308b2bb7904c9558705944920e5d458b30f643c",
+    "run": 48192001269,
+    "status": "PENDING",
+    "changed_regions": [
+      "forest_relay_arch",
+      "forest_heart_cradle",
+      "forest_heart_rotor"
+    ],
+    "unchanged_source_regions": 31,
+    "unchanged_room_payloads": 16,
+    "native_collision_checked_steps": 1760,
+    "scope": "Generator and Heart composition candidate. Actual generated-material and paired-scene qualification pending at this receipt."
+  }
+}
