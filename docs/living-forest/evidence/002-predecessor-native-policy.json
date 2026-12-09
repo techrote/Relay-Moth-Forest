@@ -1,0 +1,81 @@
+{
+  "schema": "relay-moth-prior-native-policy-receipt/v1",
+  "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+  "artifact": {
+    "id": 16210444625,
+    "bytes": 4947789,
+    "sha256": "27f41f4ab2151d22a3eb215bb2e9a4c32777fdfd9a10163a8ff32e16d98e0f79"
+  },
+  "browser": "158.0.8127.0",
+  "playwright": "1.65.3",
+  "driver": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Mesa)",
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+  },
+  "policy": "canvas2d-row-sync-v1",
+  "native_gate_status": {
+    "static_terrain": "passed",
+    "raster_export_415": "passed"
+  },
+  "roomSizeEntries": 51,
+  "quietNest997": {
+    "native": [
+      997,
+      563
+    ],
+    "selectedPolicyColorNormalSpecularExact": true,
+    "coldIndependentSelectedPolicyExact": true,
+    "oldDefault": {
+      "warm": {
+        "colorBytes": 3,
+        "colorPixels": 2,
+        "colorMax": 1,
+        "channelBytes": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "channelMax": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "normalBytes": 0,
+        "specularBytes": 0
+      },
+      "cold": {
+        "colorBytes": 3,
+        "colorPixels": 2,
+        "colorMax": 1,
+        "channelBytes": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "channelMax": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "normalBytes": 0,
+        "specularBytes": 0
+      }
+    }
+  },
+  "observedPatchContext": {
+    "native": [
+      112,
+      96
+    ],
+    "alpha": false,
+    "explicitAlpha": false,
+    "willReadFrequently": false,
+    "explicitReadFrequently": false
+  },
+  "scope": "Actual original validation ZIP independently downloaded/hashed/extracted. Metadata and selected case read from browser/browser_results.json; Playwright read from python-packages.txt. Context attributes shown are observed patch contexts, not inferred full-canvas internals. All raw original evidence remains in the linked artifact."
+}
