@@ -1,0 +1,55 @@
+name: Living 002 independent portable audit
+on:
+  push:
+    branches: [renaissance/living-002-package-audit]
+    paths: [.github/workflows/living-002-package-audit.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: living-002-package-audit-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  independent-uploaded-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: c939faab082502f5e992563f8d5516b85d4cf92e
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify independent exact source
+        run: |
+          test "$(git rev-parse HEAD)" = "c939faab082502f5e992563f8d5516b85d4cf92e"
+          test "$(git rev-parse HEAD^{tree})" = "65f479ae6a14da64c0d8bbf000e26d961e9afe2f"
+          python tools/source_manifest.py --check
+      - name: Download actual uploaded wrapper on a separate hosted runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/download_evaluation_artifact.py
+          --repo techrote/Relay-Moth-Forest --artifact-id 16239701993
+          --run-id 48208391480 --out "${{ runner.temp }}/independent-download"
+      - name: Verify all package hashes and independent Git blobs then serve extracted copy
+        run: >-
+          python tools/verify_evaluation.py
+          "${{ runner.temp }}/independent-download/uploaded-files/Relay-Moth-Forest-Living-002-Windows.zip"
+          --extract "${{ runner.temp }}/independent package with spaces"
+          --source-root . --launch
+          --out "${{ runner.temp }}/parent-package-inspection.json"
+      - name: Confirm source remained unchanged
+        if: always()
+        run: python tools/source_manifest.py --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-parent-package-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/independent-download/download-receipt.json
+            ${{ runner.temp }}/parent-package-inspection.json
+            ${{ runner.temp }}/independent package with spaces/server-inspection.log
+          if-no-files-found: error
+          retention-days: 30
