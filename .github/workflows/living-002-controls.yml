@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: Exact candidate commit; defaults to current main or the declared a056 specialist baseline
+        description: Exact candidate commit; defaults to current main or the declared c939 specialist baseline
         required: false
         type: string
 permissions:
@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.source_ref || (github.ref_name == 'renaissance/living-002-gameplay-recovered' && 'a056ecd7845471f0fe69998507ccb0c8ae226d2f') || github.sha }}
+          ref: ${{ inputs.source_ref || (github.ref_name == 'renaissance/living-002-gameplay-recovered' && 'c939faab082502f5e992563f8d5516b85d4cf92e') || github.sha }}
           path: candidate
           persist-credentials: false
       - uses: actions/setup-python@v7
