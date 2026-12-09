@@ -1,7 +1,7 @@
 {
   "schema": "relay-moth-independent-render-review/v1",
   "reviewer": "Specialist B /root/art",
-  "status": "FLOOR_CACHE_SUITABLE_FOR_INTEGRATION_COMBINED_GATES_PENDING",
+  "status": "INDEPENDENT_FLOOR_AND_WATER_REVIEW_PASS_FINAL_COMBINED_WATER_GATE_REQUIRED",
   "runtime_candidate": "060c813946f3b030aad8673e2651e4b9e899c191",
   "tested_orchestrator": "f2c7266c20a9fd8ea4fac5a441cdcda99231c0e0",
   "tested_tree": "54e8da7b33aa963be8959a76a659ae3e0a315e4b",
@@ -23,10 +23,10 @@
     "fallbacks": "Invalid or oversized keys use original primitives. Capture failure preserves already completed floor without caching. Copy failure discards scratch surfaces and retries original primitives once. Build/upload failure clears the cache.",
     "memory_scope": "One additional retained native RGBA entry, explicitly distinct from released scratch canvases. A 1920×1080 entry is8294400bytes; cap33177600bytes. Cold full builds add one complete native readback.",
     "limitations": [
-      "Matrix candidate uses authenticated001 map/story content; combined main with refined art and two-room placement changes needs fresh qualification after integration.",
       "Chrome151/SwiftShader997 old-default RGB failure is retained for both uncached001 control and candidate; do not call that backend gate passed.",
       "Single sequential cold observations in the parity matrix are diagnostics, not repeated cold-entry performance proof.",
-      "Both explicit Chrome158.0.8127.0/Mesa and additionalChrome159/Mesa matrices are now independently verified. These results do not erase the separate SwiftShader old-default failure."
+      "Both explicit Chrome158.0.8127.0/Mesa and additionalChrome159/Mesa matrices are now independently verified. These results do not erase the separate SwiftShader old-default failure.",
+      "Combined e889 artwork, actual2609a64d map and c1c2b6db story passed the complete independent cache matrix. Maina056 subsequently adopted cache; any later runtime change needs its own current qualification."
     ]
   },
   "matrix_artifacts": [
@@ -172,7 +172,7 @@
     }
   },
   "pending_water_review": {
-    "status": "NOT_YET_ADMITTED",
+    "status": "REQUESTED_SPECIALIST_GATES_COMPLETE_FINAL_COMBINED_GATE_REQUIRED",
     "proof_requirements": [
       "Use exact uploaded mask ownership, not only map tile bounds.",
       "LINEAR field sampling requires conservative texel support padding and outward native rounding.",
@@ -260,7 +260,7 @@
       "oracle": "Independent bilinear CLAMP_TO_EDGE weights at every native pixel centre in each axis, plus full independent enumeration after incremental edits.",
       "scope": "Pure JavaScript ownership/projection proof. Assumes the existing vertical texture upload orientation. Not WebGL raster, timing or browser state qualification."
     },
-    "followup": "Requested real F2/production bounded-mask edits beyond prior bounds, outer/last removal and Tin Stream bridge/reversal frames and shore-byte parity. C is implementing."
+    "followup": "Completed48 actual F2/bridge/reset/failure/repair states, all204 fixed frame/light/shore cases, both-order six natural pairs and actual Heart screenshot review. Parent integration gate remains separate."
   },
   "matrix158_repeat": {
     "run": 48200779874,
@@ -550,5 +550,1402 @@
       }
     ],
     "review_decision": "Suitable to integrate for fresh combined-source qualification. Genuine repeated warm-full work removal demonstrated; cold-entry acceleration, universal small-edit improvement and target-hardware FPS are not established."
+  },
+  "combined_cache": {
+    "source": "e889087811122317a16283d0729cad4b11854e05",
+    "run": 48202169474,
+    "status": "PASS",
+    "artifacts": [
+      {
+        "id": 16236333284,
+        "bytes": 17371,
+        "sha256": "149539994d39492d66b2e8a4a704fac98ac8ab6b6fd111a8af0cb28109891401",
+        "files": [
+          {
+            "name": "original-640.json",
+            "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+            "source_sha256": {
+              "game.js": "fc1dac552242f5ec498b2144da42cc34b04d19c8ce6d821fba087a05eddc11c9",
+              "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
+              "relay_moth_story.json": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
+              "tests/current/static_terrain_browser_415.js": "234b7d18714b84cc0fb213e372a507fa44b7d0ef1a4ae183d7a0c1d21dce1188"
+            },
+            "native": [
+              640,
+              360
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "counts": {
+              "selected_texture_comparisons": 0,
+              "uncached_texture_comparisons": 102,
+              "gl_checks": 0,
+              "old_nine_max_rgb": 0,
+              "expansion_max_rgb": 0
+            }
+          },
+          {
+            "name": "production-640.json",
+            "source": "e889087811122317a16283d0729cad4b11854e05",
+            "source_sha256": {
+              "game.js": "0c598f86e1e23da851309e038f96dc8f6f3729634e0bf5b0acdc5f072cb75421",
+              "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+              "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+              "tests/current/static_terrain_browser_415.js": "5ac6ca3e15ed32a93f343af9de41183cf4c4f6c0cbb1bc260bc04a7a1aea0f59"
+            },
+            "native": [
+              640,
+              360
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "counts": {
+              "selected_texture_comparisons": 204,
+              "uncached_texture_comparisons": 102,
+              "gl_checks": 68,
+              "old_nine_max_rgb": 0,
+              "expansion_max_rgb": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": 16237528401,
+        "bytes": 18890,
+        "sha256": "3f6b8baa581db69c37896a62524504a6d7cb24462f6b30d8d25fd459a4b8b6c6",
+        "files": [
+          {
+            "name": "original-997.json",
+            "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+            "source_sha256": {
+              "game.js": "fc1dac552242f5ec498b2144da42cc34b04d19c8ce6d821fba087a05eddc11c9",
+              "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
+              "relay_moth_story.json": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
+              "tests/current/static_terrain_browser_415.js": "234b7d18714b84cc0fb213e372a507fa44b7d0ef1a4ae183d7a0c1d21dce1188"
+            },
+            "native": [
+              997,
+              563
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "counts": {
+              "selected_texture_comparisons": 0,
+              "uncached_texture_comparisons": 102,
+              "gl_checks": 0,
+              "old_nine_max_rgb": 1,
+              "expansion_max_rgb": 3
+            }
+          },
+          {
+            "name": "production-997.json",
+            "source": "e889087811122317a16283d0729cad4b11854e05",
+            "source_sha256": {
+              "game.js": "0c598f86e1e23da851309e038f96dc8f6f3729634e0bf5b0acdc5f072cb75421",
+              "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+              "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+              "tests/current/static_terrain_browser_415.js": "5ac6ca3e15ed32a93f343af9de41183cf4c4f6c0cbb1bc260bc04a7a1aea0f59"
+            },
+            "native": [
+              997,
+              563
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "counts": {
+              "selected_texture_comparisons": 204,
+              "uncached_texture_comparisons": 102,
+              "gl_checks": 68,
+              "old_nine_max_rgb": 1,
+              "expansion_max_rgb": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": 16236648636,
+        "bytes": 16041,
+        "sha256": "c23ce3eb0ea52240735ec388f7c8efa60e2e1dde83d341d8c4b6544603431047",
+        "files": [
+          {
+            "name": "original-1280.json",
+            "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+            "source_sha256": {
+              "game.js": "fc1dac552242f5ec498b2144da42cc34b04d19c8ce6d821fba087a05eddc11c9",
+              "relay_moth_maps.json": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
+              "relay_moth_story.json": "6a6dd2cc04d626dc9735d0c107245d1afbd73497e8918991ac4412ff9ea8a0d7",
+              "tests/current/static_terrain_browser_415.js": "234b7d18714b84cc0fb213e372a507fa44b7d0ef1a4ae183d7a0c1d21dce1188"
+            },
+            "native": [
+              1280,
+              720
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "counts": {
+              "selected_texture_comparisons": 0,
+              "uncached_texture_comparisons": 102,
+              "gl_checks": 0,
+              "old_nine_max_rgb": 0,
+              "expansion_max_rgb": 0
+            }
+          },
+          {
+            "name": "production-1280.json",
+            "source": "e889087811122317a16283d0729cad4b11854e05",
+            "source_sha256": {
+              "game.js": "0c598f86e1e23da851309e038f96dc8f6f3729634e0bf5b0acdc5f072cb75421",
+              "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+              "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+              "tests/current/static_terrain_browser_415.js": "5ac6ca3e15ed32a93f343af9de41183cf4c4f6c0cbb1bc260bc04a7a1aea0f59"
+            },
+            "native": [
+              1280,
+              720
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "counts": {
+              "selected_texture_comparisons": 204,
+              "uncached_texture_comparisons": 102,
+              "gl_checks": 68,
+              "old_nine_max_rgb": 0,
+              "expansion_max_rgb": 0
+            }
+          }
+        ]
+      }
+    ],
+    "room_sizes": 51,
+    "candidate_cold_warm_texture_comparisons": 612,
+    "candidate_uncached_texture_comparisons": 306,
+    "immutable001_texture_comparisons": 306,
+    "candidate_gl_error_checks": 204,
+    "page_errors": 0,
+    "cache_releases": "all zero after explicit clear",
+    "original_nine_old_default_rgb_maximum": 1,
+    "expansion_old_default_diagnostic_maximum": 3,
+    "alpha_materials_exact": true,
+    "oracle_file_diff": "Only outer run explicitly disables cache/sets referenceRendering, labels original primitive control and asserts no retained snapshot. Original frozen builders, thresholds, negative controls and helper definitions are byte-identical. Complete source oracle file hashes differ because of that explicit control wrapper."
+  },
+  "water_review": {
+    "run": 48202386494,
+    "source": "2b66da728f0c848f01f178bce899e6eeec3bf343",
+    "source_map_sha256": "97f079b040b0e076bb45a2f9237252c40b9618a3e13236623874d226cd0ff385",
+    "status": "FIXED_INCREMENTAL_AND_NATURAL_REVIEW_PASS",
+    "browser": "151.0.7922.34",
+    "water_hooks_restored": true,
+    "errors": [],
+    "fixed_cases": 204,
+    "fixed_native_and_qualities": [
+      [
+        640,
+        360,
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        997,
+        563,
+        [
+          3
+        ]
+      ],
+      [
+        1920,
+        1080,
+        [
+          3
+        ]
+      ]
+    ],
+    "fixed_empty_draws": 84,
+    "fixed_bounded_draws": 120,
+    "scope": "Exact final-frame, light texture and native shore bytes under fixed input. Natural render-entry intervals measured separately at Full/native1920x1080 with only water selection changing; not completed GPU or scanout timing. C source still uses001content.",
+    "pairs": [
+      {
+        "order": 1,
+        "room": "quiet_nest",
+        "interval_samples": [
+          39,
+          39
+        ],
+        "median_ms": [
+          685.5,
+          544
+        ],
+        "p95_ms": [
+          1398.579999999999,
+          1161.840000000014
+        ],
+        "p99_ms": [
+          1424.65200000001,
+          1167.909999999999
+        ],
+        "maximum_ms": [
+          1426.4000000000233,
+          1168.0999999999767
+        ],
+        "median_reduction_pct": 20.641867250182344,
+        "wall_seconds": [
+          25.672799999999988,
+          21.687
+        ],
+        "simulation_seconds": [
+          1.949999999999998,
+          1.9999999999999973
+        ]
+      },
+      {
+        "order": 1,
+        "room": "copperwater_mills",
+        "interval_samples": [
+          39,
+          39
+        ],
+        "median_ms": [
+          738.7999999999884,
+          630.2999999999302
+        ],
+        "p95_ms": [
+          1482.45,
+          1359.1699999999837
+        ],
+        "p99_ms": [
+          1494.684000000007,
+          1362.2799999999743
+        ],
+        "maximum_ms": [
+          1499.7000000000116,
+          1363.7999999999302
+        ],
+        "median_reduction_pct": 14.685977260430416,
+        "wall_seconds": [
+          28.905899999999964,
+          25.811900000000023
+        ],
+        "simulation_seconds": [
+          1.9667000000000099,
+          1.9164999999999695
+        ]
+      },
+      {
+        "order": 1,
+        "room": "forest_heart",
+        "interval_samples": [
+          39,
+          39
+        ],
+        "median_ms": [
+          693,
+          599.7999999999302
+        ],
+        "p95_ms": [
+          1402.7100000000094,
+          1287.5900000000024
+        ],
+        "p99_ms": [
+          1418.8320000000099,
+          1594.7420000000077
+        ],
+        "maximum_ms": [
+          1425.9000000000233,
+          1782.5
+        ],
+        "median_reduction_pct": 13.448773448783523,
+        "wall_seconds": [
+          28.626,
+          24.105300000000046
+        ],
+        "simulation_seconds": [
+          1.949999999999998,
+          1.9832999999999867
+        ]
+      },
+      {
+        "order": 2,
+        "room": "quiet_nest",
+        "interval_samples": [
+          39,
+          39
+        ],
+        "median_ms": [
+          679.1999999999534,
+          560.6999999999534
+        ],
+        "p95_ms": [
+          1359.9599999999512,
+          1151.8900000000374
+        ],
+        "p99_ms": [
+          1383.5500000000025,
+          1157.3859999999822
+        ],
+        "maximum_ms": [
+          1388.3000000000466,
+          1157.5
+        ],
+        "median_reduction_pct": 17.446996466432296,
+        "wall_seconds": [
+          26.58320000000007,
+          21.289
+        ],
+        "simulation_seconds": [
+          1.9167000000000098,
+          1.9666000000000325
+        ]
+      },
+      {
+        "order": 2,
+        "room": "copperwater_mills",
+        "interval_samples": [
+          39,
+          39
+        ],
+        "median_ms": [
+          717.8000000000466,
+          667.4000000000233
+        ],
+        "p95_ms": [
+          1464.6499999999883,
+          1349.4800000000396
+        ],
+        "p99_ms": [
+          1469.7860000000499,
+          1351.3479999999913
+        ],
+        "maximum_ms": [
+          1469.9000000000233,
+          1351.5
+        ],
+        "median_reduction_pct": 7.0214544441376425,
+        "wall_seconds": [
+          28.95979999999993,
+          25.723
+        ],
+        "simulation_seconds": [
+          1.9164999999999983,
+          1.96670000000001
+        ]
+      },
+      {
+        "order": 2,
+        "room": "forest_heart",
+        "interval_samples": [
+          39,
+          39
+        ],
+        "median_ms": [
+          680,
+          618.5
+        ],
+        "p95_ms": [
+          1400.75,
+          1278.3300000000047
+        ],
+        "p99_ms": [
+          1812.1479999999406,
+          1631.9720000000307
+        ],
+        "maximum_ms": [
+          2057.399999999907,
+          1846.9000000000233
+        ],
+        "median_reduction_pct": 9.044117647058824,
+        "wall_seconds": [
+          27.341899999999907,
+          23.467099999999977
+        ],
+        "simulation_seconds": [
+          1.966599999999975,
+          1.9165999999999745
+        ]
+      }
+    ],
+    "images": [
+      {
+        "file": "work-water-bounds-heart.png",
+        "bytes": 2175458,
+        "sha256": "5be7264f464d81307a204c49d1a548f02d5eaef581f78b8ad90a77f143c160fd",
+        "native": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "file": "work-water-original-heart.png",
+        "bytes": 2174094,
+        "sha256": "932863bc6b78019652f1395ad12609fd0ae4dd35fdb010d40f099425fc112d12",
+        "native": [
+          1920,
+          1080
+        ]
+      }
+    ],
+    "visual_review": "Original/bounds Heart PNGs independently viewed: four pool silhouettes, shore bands, reed edges, terrain and material readability remain intact. Actor and animation poses differ, so these stills are not the exact pixel oracle. No new final-art acceptance is inferred.",
+    "artifacts": [
+      {
+        "id": 16236184155,
+        "bytes": 86972,
+        "sha256": "037adbff7de56241ceb56c26ae2278a708d452736f08317b0ceda8bb9d753f75"
+      },
+      {
+        "id": 16236672466,
+        "bytes": 26696,
+        "sha256": "e9a8bcf6e4bbf3db2528623b723850f2db3cafec8188fa597097a6c3bedc805a"
+      },
+      {
+        "id": 16235754552,
+        "bytes": 27027,
+        "sha256": "8f608a8b2b57afcdd9c5f7a6e0dd9248198cfb1a71a199e16187c005aa624683"
+      },
+      {
+        "id": 16237494117,
+        "bytes": 4368310,
+        "sha256": "4667804b6c2d9f8ef26c9f7b69e2fe5a1c978c03c718a9234cf2d1e1a75b99d7"
+      }
+    ],
+    "incremental": {
+      "run": 48207055423,
+      "artifact": 16238847031,
+      "bytes": 34020,
+      "sha256": "c35d0f2f6b5a7ab7486b82e2fe3f8d35640254950c530968e1464a8dba5cb9ec",
+      "source": "3387ed0083766f7318fe8777d2f32a7f2ac11544",
+      "source_sha256": {
+        "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+        "game.js": "0ec691d8e57b2082be56bb737244f8fe522f3c464d39d72b536debac2e45154e",
+        "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5"
+      },
+      "browser": "151.0.7922.34",
+      "status": "PASS",
+      "states": 48,
+      "configurations": [
+        [
+          640,
+          360,
+          1
+        ],
+        [
+          640,
+          360,
+          2
+        ],
+        [
+          640,
+          360,
+          3
+        ],
+        [
+          640,
+          360,
+          4
+        ],
+        [
+          997,
+          563,
+          3
+        ],
+        [
+          1920,
+          1080,
+          3
+        ]
+      ],
+      "labels": {
+        "add-near": 6,
+        "add-far": 6,
+        "remove-far": 6,
+        "remove-last": 6,
+        "fault-add": 6,
+        "repair-remove": 6,
+        "tin-stream-complete-first": 6,
+        "tin-stream-reset-confirmed": 6
+      },
+      "final_draw_modes": {
+        "bounds": 30,
+        "empty": 12,
+        "full": 6
+      },
+      "dialogs": [
+        {
+          "type": "confirm",
+          "message": "Reset objectives and collected moths in THE TIN-STREAM BRIDGE?",
+          "accepted": true
+        },
+        {
+          "type": "confirm",
+          "message": "Reset objectives and collected moths in THE TIN-STREAM BRIDGE?",
+          "accepted": true
+        },
+        {
+          "type": "confirm",
+          "message": "Reset objectives and collected moths in THE TIN-STREAM BRIDGE?",
+          "accepted": true
+        },
+        {
+          "type": "confirm",
+          "message": "Reset objectives and collected moths in THE TIN-STREAM BRIDGE?",
+          "accepted": true
+        },
+        {
+          "type": "confirm",
+          "message": "Reset objectives and collected moths in THE TIN-STREAM BRIDGE?",
+          "accepted": true
+        },
+        {
+          "type": "confirm",
+          "message": "Reset objectives and collected moths in THE TIN-STREAM BRIDGE?",
+          "accepted": true
+        }
+      ],
+      "errors": [],
+      "events": [
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "add-near",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": 16,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 1156,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "add-far",
+          "sourceMode": "bounded",
+          "wet_before": 16,
+          "wet_after": 28,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 150876,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "remove-far",
+          "sourceMode": "bounded",
+          "wet_before": 28,
+          "wet_after": 16,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 1156,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "remove-last",
+          "sourceMode": "bounded",
+          "wet_before": 16,
+          "wet_after": 0,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "fault-add",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": null,
+          "index_full_delta": 0,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 0,
+          "draw_mode": "full",
+          "draw_area_pixels": 230400,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "repair-remove",
+          "sourceMode": "bounded",
+          "wet_before": null,
+          "wet_after": 0,
+          "index_full_delta": 1,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 9216,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "tin-stream-complete-first",
+          "sourceMode": "bounded",
+          "wet_before": 1286,
+          "wet_after": 1250,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 41616,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 1,
+          "event": "tin-stream-reset-confirmed",
+          "sourceMode": "bounded",
+          "wet_before": 1250,
+          "wet_after": 1286,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 41616,
+          "full_shore_bytes": 36864
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "add-near",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": 36,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 784,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "add-far",
+          "sourceMode": "bounded",
+          "wet_before": 36,
+          "wet_after": 66,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 147588,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "remove-far",
+          "sourceMode": "bounded",
+          "wet_before": 66,
+          "wet_after": 36,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 784,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "remove-last",
+          "sourceMode": "bounded",
+          "wet_before": 36,
+          "wet_after": 0,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "fault-add",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": null,
+          "index_full_delta": 0,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 0,
+          "draw_mode": "full",
+          "draw_area_pixels": 230400,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "repair-remove",
+          "sourceMode": "bounded",
+          "wet_before": null,
+          "wet_after": 0,
+          "index_full_delta": 1,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 28224,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "tin-stream-complete-first",
+          "sourceMode": "bounded",
+          "wet_before": 3696,
+          "wet_after": 3586,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 38352,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 2,
+          "event": "tin-stream-reset-confirmed",
+          "sourceMode": "bounded",
+          "wet_before": 3586,
+          "wet_after": 3696,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 38352,
+          "full_shore_bytes": 112896
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "add-near",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": 64,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 576,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "add-far",
+          "sourceMode": "bounded",
+          "wet_before": 64,
+          "wet_after": 128,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 144832,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "remove-far",
+          "sourceMode": "bounded",
+          "wet_before": 128,
+          "wet_after": 64,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 576,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "remove-last",
+          "sourceMode": "bounded",
+          "wet_before": 64,
+          "wet_after": 0,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "fault-add",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": null,
+          "index_full_delta": 0,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 0,
+          "draw_mode": "full",
+          "draw_area_pixels": 230400,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "repair-remove",
+          "sourceMode": "bounded",
+          "wet_before": null,
+          "wet_after": 0,
+          "index_full_delta": 1,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 57600,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "tin-stream-complete-first",
+          "sourceMode": "bounded",
+          "wet_before": 7680,
+          "wet_after": 7424,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 38080,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 3,
+          "event": "tin-stream-reset-confirmed",
+          "sourceMode": "bounded",
+          "wet_before": 7424,
+          "wet_after": 7680,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 38080,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "add-near",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": 100,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 576,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "add-far",
+          "sourceMode": "bounded",
+          "wet_before": 100,
+          "wet_after": 210,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 144832,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "remove-far",
+          "sourceMode": "bounded",
+          "wet_before": 210,
+          "wet_after": 100,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 576,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "remove-last",
+          "sourceMode": "bounded",
+          "wet_before": 100,
+          "wet_after": 0,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "fault-add",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": null,
+          "index_full_delta": 0,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 0,
+          "draw_mode": "full",
+          "draw_area_pixels": 230400,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "repair-remove",
+          "sourceMode": "bounded",
+          "wet_before": null,
+          "wet_after": 0,
+          "index_full_delta": 1,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 97344,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "tin-stream-complete-first",
+          "sourceMode": "bounded",
+          "wet_before": 13104,
+          "wet_after": 12642,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 38778,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            640,
+            360
+          ],
+          "quality": 4,
+          "event": "tin-stream-reset-confirmed",
+          "sourceMode": "bounded",
+          "wet_before": 12642,
+          "wet_after": 13104,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 38778,
+          "full_shore_bytes": 389376
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "add-near",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": 64,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 1332,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "add-far",
+          "sourceMode": "bounded",
+          "wet_before": 64,
+          "wet_after": 128,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 351783,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "remove-far",
+          "sourceMode": "bounded",
+          "wet_before": 128,
+          "wet_after": 64,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 1332,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "remove-last",
+          "sourceMode": "bounded",
+          "wet_before": 64,
+          "wet_after": 0,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "fault-add",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": null,
+          "index_full_delta": 0,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 0,
+          "draw_mode": "full",
+          "draw_area_pixels": 561311,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "repair-remove",
+          "sourceMode": "bounded",
+          "wet_before": null,
+          "wet_after": 0,
+          "index_full_delta": 1,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 57600,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "tin-stream-complete-first",
+          "sourceMode": "bounded",
+          "wet_before": 7680,
+          "wet_after": 7424,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 92207,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            997,
+            563
+          ],
+          "quality": 3,
+          "event": "tin-stream-reset-confirmed",
+          "sourceMode": "bounded",
+          "wet_before": 7424,
+          "wet_after": 7680,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 92207,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "add-near",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": 64,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 4096,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "add-far",
+          "sourceMode": "bounded",
+          "wet_before": 64,
+          "wet_after": 128,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 1283584,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "remove-far",
+          "sourceMode": "bounded",
+          "wet_before": 128,
+          "wet_after": 64,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 4096,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "remove-last",
+          "sourceMode": "bounded",
+          "wet_before": 64,
+          "wet_after": 0,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "fault-add",
+          "sourceMode": "bounded",
+          "wet_before": 0,
+          "wet_after": null,
+          "index_full_delta": 0,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 0,
+          "draw_mode": "full",
+          "draw_area_pixels": 2073600,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "repair-remove",
+          "sourceMode": "bounded",
+          "wet_before": null,
+          "wet_after": 0,
+          "index_full_delta": 1,
+          "index_patch_delta": 0,
+          "index_scanned_cells": 57600,
+          "draw_mode": "empty",
+          "draw_area_pixels": 0,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "tin-stream-complete-first",
+          "sourceMode": "bounded",
+          "wet_before": 7680,
+          "wet_after": 7424,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 332800,
+          "full_shore_bytes": 230400
+        },
+        {
+          "native": [
+            1920,
+            1080
+          ],
+          "quality": 3,
+          "event": "tin-stream-reset-confirmed",
+          "sourceMode": "bounded",
+          "wet_before": 7424,
+          "wet_after": 7680,
+          "index_full_delta": 0,
+          "index_patch_delta": 1,
+          "index_scanned_cells": 0,
+          "draw_mode": "bounds",
+          "draw_area_pixels": 332800,
+          "full_shore_bytes": 230400
+        }
+      ],
+      "scope": "Actual F2 synchronous TERRAIN invalidation, production bridge/reset, exact original/bounds frame/light and independent full shore recomputation. Renderer/editor fixtures, not ordinary-input campaign play or natural cadence.",
+      "runtime_binding": {
+        "runtime_source": "2b66da728f0c848f01f178bce899e6eeec3bf343",
+        "fixture_source": "3387ed0083766f7318fe8777d2f32a7f2ac11544",
+        "binding": "3387 parent is2b66; only new edits harness/workflow files differ. Runtime bytes unchanged."
+      }
+    },
+    "admission_recommendation": "Suitable for integration, with final current-artwork/source parity and cumulative cadence/resource qualification required. No physical hardware or human acceptance inferred."
   }
 }
