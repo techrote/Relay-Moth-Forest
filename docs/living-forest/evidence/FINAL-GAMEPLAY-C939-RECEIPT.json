@@ -1574,5 +1574,577 @@
       "tools/forest_water_bounds_cadence.py"
     ],
     "production_runtime_and_assets_unchanged": true
+  },
+  "fresh_review_head_journeys": {
+    "schema": "relay-moth-371-fresh-journeys-review/v1",
+    "status": "PASS",
+    "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+    "run": 48210449045,
+    "jobs": {
+      "campaign": 147985008374,
+      "optional": 147985008421
+    },
+    "journeys": [
+      {
+        "kind": "campaign",
+        "status": "PASS",
+        "wrapper": {
+          "kind": "campaign",
+          "artifact": 16241635000,
+          "bytes": 50406485,
+          "sha256": "cb743f2554241ea453ab38e2ac4f5583e8e74a4155c507e07823d43b69079d37",
+          "report_path": "living-forest-campaign/browser-campaign.json",
+          "report_bytes": 681225,
+          "report_sha256": "36c88a2fa1078ac3fcd12141ef158702813d5580b630e5adebeb05a79a95cfa5"
+        },
+        "source_hash_count": 24,
+        "source_sha256": {
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e"
+        },
+        "room_count": 17,
+        "completed_ids": [
+          "nest_lamp",
+          "lane_a",
+          "lane_b",
+          "lane_c",
+          "rivet_a",
+          "rivet_b",
+          "rivet_d",
+          "rivet_c",
+          "pip",
+          "pip_home",
+          "bell_a",
+          "bell_b",
+          "bell_c",
+          "star_c",
+          "star_a",
+          "star_b",
+          "star_d",
+          "star_e",
+          "dawn_core",
+          "nursery_paper_wings",
+          "nursery_water",
+          "nursery_bloom",
+          "nursery_roost",
+          "nursery_smallest_pot",
+          "signal_cups",
+          "signal_fork",
+          "signal_dish",
+          "signal_tower",
+          "signal_old_hello",
+          "mill_measuring_cup",
+          "mill_prime",
+          "mill_sluice",
+          "mill_wheel",
+          "mill_water_song",
+          "observatory_first_drawing",
+          "observatory_leaf_moon",
+          "observatory_spores",
+          "observatory_lens",
+          "observatory_sky",
+          "grove_sleep_schedule",
+          "grove_teacup",
+          "grove_nightlamp",
+          "grove_automaton",
+          "grove_greeting",
+          "reservoir_tide_marks",
+          "reservoir_drifter",
+          "reservoir_sluice",
+          "reservoir_lamp",
+          "reservoir_post",
+          "cathedral_last_builder",
+          "cathedral_west",
+          "cathedral_east",
+          "cathedral_bell",
+          "cathedral_small_choir",
+          "heart_first_seed",
+          "heart_spare_seat",
+          "heart_breath",
+          "heart_memory",
+          "heart_song"
+        ],
+        "journal_ids": [
+          "nest_lamp",
+          "lane_a",
+          "lane_b",
+          "lane_c",
+          "rivet_a",
+          "rivet_b",
+          "rivet_d",
+          "rivet_c",
+          "pip",
+          "pip_home",
+          "bell_a",
+          "bell_b",
+          "bell_c",
+          "star_c",
+          "star_a",
+          "star_b",
+          "star_d",
+          "star_e",
+          "dawn_core",
+          "nursery_paper_wings",
+          "nursery_water",
+          "nursery_bloom",
+          "nursery_roost",
+          "nursery_smallest_pot",
+          "signal_cups",
+          "signal_fork",
+          "signal_dish",
+          "signal_tower",
+          "signal_old_hello",
+          "mill_measuring_cup",
+          "mill_prime",
+          "mill_sluice",
+          "mill_wheel",
+          "mill_water_song",
+          "observatory_first_drawing",
+          "observatory_leaf_moon",
+          "observatory_spores",
+          "observatory_lens",
+          "observatory_sky",
+          "grove_sleep_schedule",
+          "grove_teacup",
+          "grove_nightlamp",
+          "grove_automaton",
+          "grove_greeting",
+          "reservoir_tide_marks",
+          "reservoir_drifter",
+          "reservoir_sluice",
+          "reservoir_lamp",
+          "reservoir_post",
+          "cathedral_last_builder",
+          "cathedral_west",
+          "cathedral_east",
+          "cathedral_bell",
+          "cathedral_small_choir",
+          "heart_first_seed",
+          "heart_spare_seat",
+          "heart_breath",
+          "heart_memory",
+          "heart_song"
+        ],
+        "journal_unique_count": 59,
+        "pair_order_indices": {
+          "mill_prime / mill_sluice": [
+            30,
+            31
+          ],
+          "cathedral_west / cathedral_east": [
+            50,
+            51
+          ],
+          "heart_breath / heart_memory": [
+            56,
+            57
+          ]
+        },
+        "optional_free": false,
+        "reverse_pairs": false,
+        "movement_steps": 31426,
+        "simulation_seconds": 503.4888888887711,
+        "renders": 60,
+        "measured_wall_seconds": 154.24778509140015,
+        "distance_pixels": 29358.400000013116,
+        "flock": 39,
+        "collected_moth_ids": 37,
+        "robot_ids": 13,
+        "acknowledged_endings": [
+          "heart_song"
+        ],
+        "reopen_progress_equal": true,
+        "reopen_room_memory_equal": true,
+        "revisits": [
+          {
+            "room": "tin_stream",
+            "errors": 0
+          },
+          {
+            "room": "lantern_nurseries",
+            "errors": 0
+          },
+          {
+            "room": "forest_heart",
+            "errors": 0
+          }
+        ],
+        "inspection_bounds": [
+          {
+            "panel": {
+              "x": 29.734375,
+              "y": 476.625,
+              "w": 900.515625,
+              "h": 107
+            },
+            "points": [
+              {
+                "id": "nursery-clock",
+                "x": 228,
+                "y": 350,
+                "covered": false
+              },
+              {
+                "id": "nursery-bed",
+                "x": 564,
+                "y": 230,
+                "covered": false
+              }
+            ]
+          },
+          {
+            "panel": {
+              "x": 29.734375,
+              "y": 476.625,
+              "w": 900.515625,
+              "h": 107
+            },
+            "points": [
+              {
+                "id": "signal-dish",
+                "x": 540,
+                "y": 205.99999999999997,
+                "covered": false
+              },
+              {
+                "id": "signal-echo",
+                "x": 84,
+                "y": 158,
+                "covered": false
+              },
+              {
+                "id": "signal-tower",
+                "x": 804,
+                "y": 182,
+                "covered": false
+              }
+            ]
+          }
+        ],
+        "controller_selector": "PASS: synthetic standard navigator input, production debounce/D-pad/A handlers",
+        "browser": "151.0.7922.34",
+        "renderer": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "method": "Walk the entire campaign in real localhost Chromium/WebGL2.\n\nProduction keyboard handlers and Game.update move the player; no position,\ncompleted objective, collection or unlocked-room values are injected. Only the\nanimation scheduler is controlled. Every step checks continuous displacement\nand collision. Captures are rendered frames. All saves use an isolated map copy.\n",
+        "errors": []
+      },
+      {
+        "kind": "optional",
+        "status": "PASS",
+        "wrapper": {
+          "kind": "optional",
+          "artifact": 16238629976,
+          "bytes": 32523486,
+          "sha256": "5392b52d2de787b551026c86a3a415150303933d170d30ac8577f61f6386a037",
+          "report_path": "browser-campaign.json",
+          "report_bytes": 630255,
+          "report_sha256": "def49b17b9244c2d4f9d023272ec50a791d1efb17e5512fcd9e04f03946e9318"
+        },
+        "source_hash_count": 24,
+        "source_sha256": {
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e"
+        },
+        "room_count": 17,
+        "completed_ids": [
+          "nest_lamp",
+          "lane_a",
+          "lane_b",
+          "lane_c",
+          "rivet_a",
+          "rivet_b",
+          "rivet_d",
+          "rivet_c",
+          "pip",
+          "pip_home",
+          "bell_a",
+          "bell_b",
+          "bell_c",
+          "star_a",
+          "star_b",
+          "star_c",
+          "star_d",
+          "star_e",
+          "dawn_core",
+          "nursery_water",
+          "nursery_bloom",
+          "nursery_roost",
+          "signal_fork",
+          "signal_dish",
+          "signal_tower",
+          "mill_sluice",
+          "mill_prime",
+          "mill_wheel",
+          "observatory_spores",
+          "observatory_lens",
+          "observatory_sky",
+          "grove_nightlamp",
+          "grove_automaton",
+          "reservoir_sluice",
+          "reservoir_lamp",
+          "reservoir_post",
+          "cathedral_east",
+          "cathedral_west",
+          "cathedral_bell",
+          "heart_memory",
+          "heart_breath",
+          "heart_song"
+        ],
+        "journal_ids": [
+          "nest_lamp",
+          "lane_a",
+          "lane_b",
+          "lane_c",
+          "rivet_a",
+          "rivet_b",
+          "rivet_d",
+          "rivet_c",
+          "pip",
+          "pip_home",
+          "bell_a",
+          "bell_b",
+          "bell_c",
+          "star_a",
+          "star_b",
+          "star_c",
+          "star_d",
+          "star_e",
+          "dawn_core",
+          "nursery_water",
+          "nursery_bloom",
+          "nursery_roost",
+          "signal_fork",
+          "signal_dish",
+          "signal_tower",
+          "mill_sluice",
+          "mill_prime",
+          "mill_wheel",
+          "observatory_spores",
+          "observatory_lens",
+          "observatory_sky",
+          "grove_nightlamp",
+          "grove_automaton",
+          "reservoir_sluice",
+          "reservoir_lamp",
+          "reservoir_post",
+          "cathedral_east",
+          "cathedral_west",
+          "cathedral_bell",
+          "heart_memory",
+          "heart_breath",
+          "heart_song"
+        ],
+        "journal_unique_count": 42,
+        "pair_order_indices": {
+          "mill_prime / mill_sluice": [
+            26,
+            25
+          ],
+          "cathedral_west / cathedral_east": [
+            37,
+            36
+          ],
+          "heart_breath / heart_memory": [
+            40,
+            39
+          ]
+        },
+        "optional_free": true,
+        "reverse_pairs": true,
+        "movement_steps": 17529,
+        "simulation_seconds": 282.583333333408,
+        "renders": 55,
+        "measured_wall_seconds": 128.28870511054993,
+        "distance_pixels": 13952.40000000274,
+        "flock": 18,
+        "collected_moth_ids": 16,
+        "robot_ids": 9,
+        "acknowledged_endings": [
+          "heart_song"
+        ],
+        "reopen_progress_equal": true,
+        "reopen_room_memory_equal": true,
+        "revisits": [
+          {
+            "room": "tin_stream",
+            "errors": 0
+          },
+          {
+            "room": "lantern_nurseries",
+            "errors": 0
+          },
+          {
+            "room": "forest_heart",
+            "errors": 0
+          }
+        ],
+        "inspection_bounds": [
+          {
+            "panel": {
+              "x": 29.734375,
+              "y": 476.625,
+              "w": 900.515625,
+              "h": 107
+            },
+            "points": [
+              {
+                "id": "nursery-clock",
+                "x": 228,
+                "y": 350,
+                "covered": false
+              },
+              {
+                "id": "nursery-bed",
+                "x": 564,
+                "y": 230,
+                "covered": false
+              }
+            ]
+          },
+          {
+            "panel": {
+              "x": 29.734375,
+              "y": 476.625,
+              "w": 900.515625,
+              "h": 107
+            },
+            "points": [
+              {
+                "id": "signal-dish",
+                "x": 540,
+                "y": 205.99999999999997,
+                "covered": false
+              },
+              {
+                "id": "signal-echo",
+                "x": 84,
+                "y": 158,
+                "covered": false
+              },
+              {
+                "id": "signal-tower",
+                "x": 804,
+                "y": 182,
+                "covered": false
+              }
+            ]
+          }
+        ],
+        "controller_selector": null,
+        "browser": "151.0.7922.34",
+        "renderer": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "method": "Walk the entire campaign in real localhost Chromium/WebGL2.\n\nProduction keyboard handlers and Game.update move the player; no position,\ncompleted objective, collection or unlocked-room values are injected. Only the\nanimation scheduler is controlled. Every step checks continuous displacement\nand collision. Captures are rendered frames. All saves use an isolated map copy.\n",
+        "errors": []
+      }
+    ],
+    "comparison_to_c939": [
+      {
+        "kind": "campaign",
+        "all24_source_hashes_equal": true,
+        "complete_progress_equal": true,
+        "complete_journal_except_browser_wall_markers_equal": true,
+        "scheduled_steps_times_distances_transitions_renders_equal": true,
+        "room_order_and_objective_actions_equal": true,
+        "source_dirty": false,
+        "state_snapshots_checked": 39,
+        "all_snapshots_zero_errors_and_coherent_machine_activation": true,
+        "c939_wall_seconds": 116.54479002952576,
+        "fresh371_wall_seconds": 154.24778509140015,
+        "changed_fields_scope": "Exact source commit and host/browser wall observations differ; scheduled trace, actions and outcomes do not."
+      },
+      {
+        "kind": "optional",
+        "all24_source_hashes_equal": true,
+        "complete_progress_equal": true,
+        "complete_journal_except_browser_wall_markers_equal": true,
+        "scheduled_steps_times_distances_transitions_renders_equal": true,
+        "room_order_and_objective_actions_equal": true,
+        "source_dirty": false,
+        "state_snapshots_checked": 39,
+        "all_snapshots_zero_errors_and_coherent_machine_activation": true,
+        "c939_wall_seconds": 97.25283718109131,
+        "fresh371_wall_seconds": 128.28870511054993,
+        "changed_fields_scope": "Exact source commit and host/browser wall observations differ; scheduled trace, actions and outcomes do not."
+      }
+    ],
+    "negative_scope": {
+      "all_discovery_executed_assertions": [
+        "Each selector opens without completing its objective.",
+        "Tab remains within the active selector.",
+        "Escape cancels each selector.",
+        "The harmless initial route neither completes its objective nor leaves the control panel active.",
+        "The useful route then completes via ordinary keyboard or declared standard gamepad buttons.",
+        "No unexpected gate transition or collision violation occurs during a walked objective route.",
+        "The completion trace includes synchronous keyboard/mouse completions exactly once."
+      ],
+      "both_journeys": [
+        "Panel geometry leaves every essential source/destination cue uncovered.",
+        "Exactly the canonical expected set of completion IDs; strict optional-free remains42.",
+        "No extra journal ID, duplicate completion or lost synchronous completion.",
+        "Exact progress and room memory after reopen.",
+        "Machine activity agrees with authoritative saved completion in every inspected snapshot.",
+        "Tin Stream revisit retains bridge authority; Nursery and Heart retain restoration.",
+        "No page or caught runtime errors."
+      ],
+      "scope": "These assertions ran in the real browser using the unchanged committed campaign harness. Raw reports independently establish their recorded source, counts, state and outcome; the report is not a new fault-injection campaign."
+    },
+    "scheduler_scope": "Production keyboard/mouse/controller-equivalent handlers and Game.update with controlled accelerated scheduling; no position, completion, pickup or unlock injection. Scheduled simulation time, render count and wall time remain separate. This is not natural-frame or human first-play qualification.",
+    "campaign_harness": {
+      "path": "tests/current/living_forest_browser.py",
+      "git_blob": "7d053d29415106fa59708fcad47af1a75c069b77",
+      "sha256": "63ec86e01160111b58c117d98da238eaa74637ff63799457932916cb2d31ea75",
+      "bytes": 20206,
+      "unchanged_from_c939": true
+    }
   }
 }
