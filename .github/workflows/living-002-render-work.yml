@@ -1,0 +1,45 @@
+name: Living 002 production render work parity
+on:
+  push:
+    branches: [renaissance/living-002-performance-recovered, renaissance/living-mechanical-forest-002]
+    paths:
+      - game.js
+      - index.html
+      - tests/current/forest_render_work_browser.py
+      - tests/current/forest_render_work_regression.js
+      - .github/workflows/living-002-render-work.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-render-work-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  production-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Validate production guards and install browser
+        run: |
+          node tests/current/forest_render_work_regression.js
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Compare all seventeen rooms in both states at native and display scale
+        run: python -u tests/current/forest_render_work_browser.py --out "${{ runner.temp }}/render-work/production-parity.json"
+      - name: Verify unchanged source
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-production-render-work-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/render-work
+          if-no-files-found: error
+          retention-days: 30
