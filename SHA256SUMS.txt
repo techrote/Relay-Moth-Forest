@@ -6,6 +6,7 @@
 b7a85f0c68330f77a91aa15eb370218c4230f117249049a44bfcddfc49d67cee  ./.github/workflows/living-002-frame-work.yml
 69c89852ee32ff4090c273f9671e21cec42fd4d1d10e45e28f6673cefe1e9fd4  ./.github/workflows/living-002-natural-work.yml
 bb0bf81b755dcc484a196e53aa4732023906b3a048ed5c1b08f13e719281e9b3  ./.github/workflows/living-002-render-work.yml
+2349ade913f85cd6a273746986d5feb52eb066f29cc335294491c6265580c0d5  ./.github/workflows/living-002-source-pair.yml
 419c5c575b1148a1196329f421f3e6a183670a8901678aa5e94df84f85ed9828  ./.github/workflows/living-002-valve.yml
 24bd032ba149d5d8339e79587128639c65397b1ab7d6daaa15e8a42bd254a005  ./.github/workflows/living-002-visual.yml
 82eba3bce5735405a4047fd58de9c6f76a964aacbcd947fd06fa9bfa92a170b5  ./.github/workflows/living-forest-assets.yml
@@ -402,6 +403,7 @@ a3165d21b1760fddb4efa48e6f485f372cd7c13626c3f735ec1df3765ac37265  ./tools/forest
 583b2dffe3902b2d9e3f74f719c5e86bdc9f4475d1d0cfeeb86c1611daf1ff45  ./tools/forest_natural_work_diagnostic.py
 389bb046e1ee609704f7944721108632dcf656bbd2c5222fcd2848ae5a7d153d  ./tools/forest_production_work_cadence.py
 e47db40e228ef026792caee5a160b1a226ff0ba5abcbc4fded9a95e62b866174  ./tools/forest_quality_cadence.py
+f47a4a7c2b118e255bd04f5a380e75df273b528cea1c246539e1c26d3351bcf0  ./tools/forest_source_pair_cadence.py
 075218d3a70ee171afe0282df0400dfc5af802a931410c6a2e9db3fe9c1d30f8  ./tools/generate_material_maps_413.py
 819f15d8b515e4daa2c6f0fbe2a7da9fe4aafdc2f02fe57c4c71727702059b38  ./tools/history/apply_v405_patch.py
 4434327712b6d906c4526bc489a88baf931d432fa397d6f4bebeb6d294ace2ea  ./tools/living_forest_art_polish_check.js
