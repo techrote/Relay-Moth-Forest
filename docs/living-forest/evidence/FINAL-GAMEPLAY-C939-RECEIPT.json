@@ -1087,5 +1087,492 @@
     "scope": "Synchronous refreshEditorStatic call, distinct from whole input event and GPU completion.",
     "settings": "Browser fixture restores exact prior resolution selection and disables optional work counting at stop.",
     "finding": "No authority, recovery, scope or settings-restoration blocker found."
+  },
+  "fresh_review_head_controls": {
+    "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+    "run": 48210437517,
+    "jobs": {
+      "chromium": 147984970566,
+      "firefox": 147984971190
+    },
+    "independently_downloaded": true,
+    "all_24_recorded_source_inputs_equal_c939": true,
+    "controls": [
+      {
+        "browser": "chromium",
+        "status": "PASS",
+        "wrapper": {
+          "browser": "chromium",
+          "artifact": 16238599600,
+          "bytes": 1439792,
+          "sha256": "efa01d6afcf356f4c30c8f7b5fa8b7f92ec1a8288d3f9e53a7b12c0a51094983",
+          "members": [
+            {
+              "path": "chromium/controls-slow-end.png",
+              "bytes": 471120,
+              "sha256": "e97f2d08b366616da792ec5dc00d70a8c28d4dc060d895c10668007a3a21dc97"
+            },
+            {
+              "path": "chromium/controls-start.png",
+              "bytes": 463907,
+              "sha256": "1a5a4307f03777eddd48b9beadba1212765a999c557f58d880e66045ccb29e04"
+            },
+            {
+              "path": "chromium/consecutive-positions.csv",
+              "bytes": 56823,
+              "sha256": "d46581b10f060b1f17521b92aa19e8f696cbe9d06399bd43f48a858332baddf5"
+            },
+            {
+              "path": "chromium/controls-collision.png",
+              "bytes": 466251,
+              "sha256": "cc0b5acd930998b3743ec5250ec8aa9fabb7b128a3489490449a4c63c5fe5439"
+            },
+            {
+              "path": "chromium/relay-moth-local-timing-2026-12-09T02-09-13-235Z.json",
+              "bytes": 86875,
+              "sha256": "d4ef0f9aed8ac85d36bcd4d58caebdf292f70a1ac159b0a9c72817b524b5d72f"
+            },
+            {
+              "path": "chromium/natural-controls.json",
+              "bytes": 337669,
+              "sha256": "e2287bd93ed73de373830780d20fae266a30c08d19c3bde63de42af81667a0a3"
+            }
+          ]
+        },
+        "source_hash_count": 24,
+        "source_sha256": {
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+        },
+        "harness_sha256": "b4f96aeebfa55631a42727c7af463dd344a28f39d296b3ef1d46066fd22b8894",
+        "browser_version": "151.0.7922.34",
+        "backend": {
+          "available": true,
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "initial_pose": {
+          "kind": "declared initial pose before recording only",
+          "room": "quiet_nest",
+          "before": [
+            136,
+            152
+          ],
+          "after": [
+            40,
+            154
+          ],
+          "x": 40,
+          "y": 154,
+          "direction": [
+            0,
+            1
+          ],
+          "forwardClearApprox": 120,
+          "backwardClearAtLeast": 60,
+          "firstBlocked": [
+            40,
+            274
+          ],
+          "candidateCount": 322,
+          "collisionRadius": 2.4,
+          "playerSpeed": 72,
+          "noProgressionInjected": true,
+          "interactionAvoidanceRadii": [
+            23,
+            22
+          ]
+        },
+        "native": [
+          640,
+          360
+        ],
+        "graphics_profile": {
+          "renderQuality": 2,
+          "resolutionScale": 1,
+          "referenceRendering": false
+        },
+        "summary": {
+          "sample_count": 415,
+          "visible_consecutive_samples": 414,
+          "low_analog": {
+            "raw_axis": 0.224,
+            "post_deadzone_axis": 0.029999999999999992,
+            "expected_pixels_per_simulation_second": 2.1599999999999993,
+            "samples": 62,
+            "subpixel_steps": 62,
+            "max_displacement_error_pixels": 1.4092893518835581e-14,
+            "per_frame_displacement_pixels": {
+              "count": 62,
+              "min": 0.03585599999999545,
+              "median": 0.10778400000000943,
+              "p95": 0.10800000000000409,
+              "p99": 0.10800000000000409,
+              "max": 0.10800000000000409
+            },
+            "natural_frame_interval_ms": {
+              "count": 62,
+              "min": 16.599999999998545,
+              "median": 49.899999999999636,
+              "p95": 83.29999999999927,
+              "p99": 89.87399999999978,
+              "max": 100
+            },
+            "applied_simulation_seconds": 2.499699999999995
+          },
+          "frame_interval_ms": {
+            "count": 414,
+            "min": 16.599999999998545,
+            "median": 33.29999999999927,
+            "p95": 66.69999999999773,
+            "p99": 99.9870000000002,
+            "max": 699.9000000000015
+          },
+          "owner_observed_simulation_seconds": 12.782500000000002,
+          "checks": [
+            "consecutive subpixel analog steps match the production deadzone and clamped simulation",
+            "full analog and keyboard speed match",
+            "held keyboard owns direction despite a perpendicular gamepad axis",
+            "P pause and ordinary keyboard resume",
+            "focus-loss handler clears held keys and recovery has no stale movement",
+            "ordinary held-key collision approach remains clear and settles without oscillation; reverse movement recovers",
+            "no story, collection, recruitment or graphics state mutation"
+          ],
+          "scope": "640x360 native functional natural-RAF cohort with a read-only per-frame observer; not hardware smoothness or displayed FPS."
+        },
+        "independent_full_speed_checks": {
+          "analog_full": {
+            "samples": 9,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "keyboard_full": {
+            "samples": 9,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "keyboard_priority": {
+            "samples": 6,
+            "max_model_error_pixels": 1.0658141036401503e-13
+          },
+          "pause_resume": {
+            "samples": 7,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "focus_recovery_move": {
+            "samples": 10,
+            "max_model_error_pixels": 4.263256414560601e-14
+          },
+          "collision_reverse": {
+            "samples": 7,
+            "max_model_error_pixels": 2.1316282072803006e-13
+          }
+        },
+        "independent_low_speed_model_error": 1.4106771306643395e-14,
+        "focus": {
+          "mechanism": "declared synthetic window blur fallback; physical/browser focus transfer NOT VERIFIED",
+          "at_blur": {
+            "x": 40,
+            "y": 201.64160799999945,
+            "keys": []
+          },
+          "while_away": {
+            "x": 40,
+            "y": 201.64160799999945,
+            "keys": []
+          },
+          "after_return": {
+            "x": 40,
+            "y": 201.64160799999945,
+            "keys": []
+          },
+          "keys_cleared": true,
+          "stationary_while_away": true,
+          "stationary_after_return": true
+        },
+        "collision": {
+          "x": 40,
+          "y": 273.634407999998,
+          "clear": true,
+          "onePixelForwardClear": false
+        },
+        "owner_timing": {
+          "file": "relay-moth-local-timing-2026-12-09T02-09-13-235Z.json",
+          "sha256": "d4ef0f9aed8ac85d36bcd4d58caebdf292f70a1ac159b0a9c72817b524b5d72f",
+          "frames": 424,
+          "simulation_seconds": 13.049200000000003,
+          "wall_seconds": 15.379200000000012,
+          "includes_setup_and_stop_menu_frames": true
+        },
+        "observation_wall_ms": 14916.200000000012,
+        "total_fixture_wall_seconds": 32.40879949700002,
+        "raw_csv_equality": true,
+        "settings_and_progress_unchanged": true,
+        "errors": [],
+        "external_requests": []
+      },
+      {
+        "browser": "firefox",
+        "status": "PASS",
+        "wrapper": {
+          "browser": "firefox",
+          "artifact": 16239299880,
+          "bytes": 1611896,
+          "sha256": "3a84f98c895e30156f7cd9a7628468a41aceb1cb0593e4f8a7d670b876cd2be0",
+          "members": [
+            {
+              "path": "firefox/consecutive-positions.csv",
+              "bytes": 51290,
+              "sha256": "ed6711eff70b2f3b4f1852cea71c10e6972cbdc6a663479bfb158a121bd25694"
+            },
+            {
+              "path": "firefox/controls-collision.png",
+              "bytes": 527111,
+              "sha256": "b5ab52b901ab86028c8702cda9c2314928419278b77292f8a2b2f0c2ed909062"
+            },
+            {
+              "path": "firefox/controls-slow-end.png",
+              "bytes": 531344,
+              "sha256": "4a883abdff3a78be035719debcdb7f2502c27326a2e31d466b85eba00f57ab40"
+            },
+            {
+              "path": "firefox/controls-start.png",
+              "bytes": 521284,
+              "sha256": "db1462d3197a92e07db104386fb114f73cf883739efe1b9e596da286924742c7"
+            },
+            {
+              "path": "firefox/natural-controls.json",
+              "bytes": 319380,
+              "sha256": "8e31f4554d1aacbd66cbe589d32d8e456ccb310b151f17d0bf27c60fe0f8b067"
+            },
+            {
+              "path": "firefox/relay-moth-local-timing-2026-12-09T02-08-33-107Z.json",
+              "bytes": 73287,
+              "sha256": "b750e7e1d9345e99e6c947314d0c874b7b6dd004ece1bc3907fdb007dcfe3526"
+            }
+          ]
+        },
+        "source_hash_count": 24,
+        "source_sha256": {
+          "forest_life.js": "81cbec16966e7977cbf2b00a25f45ce26fe64bcf21c5da4a484aa7062e964a3e",
+          "static_terrain.js": "bd3573efd69ec1187f0e357c5fe3a6a38b7704ff1e3d62883189af17bfe37ad8",
+          "game.js": "832f6da46208cd68df99fc37b30ba5024086b7b6422dcc4714c5d7656d67069e",
+          "forest_validation.js": "77e07998830c93d9628ee672a2cb0925273488ce5ed0008aead785252c8bf116",
+          "forest_profiler.js": "05b45761d432d88d247b084ac4f39e2eb730f5904c0e17d9fa96d29c231f1163",
+          "editor_validation.js": "dd512eeb8a7c600d27962cfb48b8be623c060182830d4dac506c3827dc086625",
+          "forest_presentation.js": "75a223179d4c1c5f6056fc0c3aad20ec7edf8faea13c84fa979b253a68661da3",
+          "forest_encounters.js": "2079ec9d5957f54a8052b845e58c73f26e111fcf69d30728c9944de67b6f5eed",
+          "foliagefx.js": "9b9054e6d37363b57c710b65e69691bbe127525ba5852ba3cae17c3e4b7180a5",
+          "surfacefx.js": "58ddad89b222eb828b2c18c19d94bd92f3aa22c5f0b5c81c9a541c71d0fc4c44",
+          "procedural_decor.js": "b19caade0dfd9e998dc0fc557c3ad9d14718cbcd221484efdf7c761497286d1e",
+          "editor_identity.js": "d414aba309f726d604b3593c69ab9faf29601519ad5bd6f7fbb79919d8f644eb",
+          "sprite_material.js": "68ed69caa71a7b8601a97e4a5a473df5141810dd8a3352e5972ced960989b683",
+          "editor.js": "977d0eed5aa06d3f577a6ef0efb1d19cdc4bfe1c6d3614671748525e2252fcf5",
+          "forest_editor.js": "f9d165bdf0f5348b8bffa020b33ba58cd14084af8cdf6a02c2faa6949cdea77e",
+          "sprite_sheet_manifest.json": "49010a593af0f16a2ddeef71d3798d0cb0b55330df54fe9a94c25c760604ddb3",
+          "hd_remake_atlas.json": "7bb84cc2a1822482ab1a71e6d04cff9d4b537a1f4c3e5060235571f9e9edf2ee",
+          "relay_moth_sprites.json": "6e6253ab4f80c3a1763ed9adb99b9f478dc14cc8dbd1346eb0ffa7537cf2f7b1",
+          "relay_moth_effects.json": "cedb8bd0d5d868ad2d02098bcedabe96447ac676f488b8962376c67a38e8260a",
+          "relay_moth_maps.json": "2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a",
+          "relay_moth_story.json": "c1c2b6db37c50a7e27e52f6a496f8000cb8daced1dec945f0320347a28d849c8",
+          "relay_moth_pixel_luts.json": "86a0dbf426ad6e7032f00ce4fe0995d034f23b461dab20e5294ab86d2b9ca71f",
+          "index.html": "3ac8f60d23a9e9a6306f46ef9b327ba2aa8c79bd331e6ffd28c10ec080e4be4c",
+          "style.css": "5de733416d19dde2b107fe1a8311faa9d7e742b09564a1504db4ba51e7e4e97d"
+        },
+        "harness_sha256": "b4f96aeebfa55631a42727c7af463dd344a28f39d296b3ef1d46066fd22b8894",
+        "browser_version": "153.0",
+        "backend": {
+          "available": true,
+          "version": "WebGL 2.0",
+          "renderer": "llvmpipe, or similar"
+        },
+        "initial_pose": {
+          "kind": "declared initial pose before recording only",
+          "room": "quiet_nest",
+          "before": [
+            136,
+            152
+          ],
+          "after": [
+            40,
+            154
+          ],
+          "x": 40,
+          "y": 154,
+          "direction": [
+            0,
+            1
+          ],
+          "forwardClearApprox": 120,
+          "backwardClearAtLeast": 60,
+          "firstBlocked": [
+            40,
+            274
+          ],
+          "candidateCount": 322,
+          "collisionRadius": 2.4,
+          "playerSpeed": 72,
+          "noProgressionInjected": true,
+          "interactionAvoidanceRadii": [
+            23,
+            22
+          ]
+        },
+        "native": [
+          640,
+          360
+        ],
+        "graphics_profile": {
+          "renderQuality": 2,
+          "resolutionScale": 1,
+          "referenceRendering": false
+        },
+        "summary": {
+          "sample_count": 392,
+          "visible_consecutive_samples": 391,
+          "low_analog": {
+            "raw_axis": 0.224,
+            "post_deadzone_axis": 0.029999999999999992,
+            "expected_pixels_per_simulation_second": 2.1599999999999993,
+            "samples": 65,
+            "subpixel_steps": 65,
+            "max_displacement_error_pixels": 1.3225531780847177e-14,
+            "per_frame_displacement_pixels": {
+              "count": 65,
+              "min": 0.03676319999999578,
+              "median": 0.036892800000003945,
+              "p95": 0.07170335999999225,
+              "p99": 0.07184505599999852,
+              "max": 0.07192799999998556
+            },
+            "natural_frame_interval_ms": {
+              "count": 65,
+              "min": 17.019999999999527,
+              "median": 17.079999999999927,
+              "p95": 33.19599999999991,
+              "p99": 33.26160000000018,
+              "max": 33.29999999999927
+            },
+            "applied_simulation_seconds": 1.2716400000000012
+          },
+          "frame_interval_ms": {
+            "count": 391,
+            "min": 16.9399999999996,
+            "median": 17.079999999999927,
+            "p95": 33.220000000000255,
+            "p99": 33.302000000001044,
+            "max": 33.840000000000146
+          },
+          "owner_observed_simulation_seconds": 7.322160000000014,
+          "checks": [
+            "consecutive subpixel analog steps match the production deadzone and clamped simulation",
+            "full analog and keyboard speed match",
+            "held keyboard owns direction despite a perpendicular gamepad axis",
+            "P pause and ordinary keyboard resume",
+            "focus-loss handler clears held keys and recovery has no stale movement",
+            "ordinary held-key collision approach remains clear and settles without oscillation; reverse movement recovers",
+            "no story, collection, recruitment or graphics state mutation"
+          ],
+          "scope": "640x360 native functional natural-RAF cohort with a read-only per-frame observer; not hardware smoothness or displayed FPS."
+        },
+        "independent_full_speed_checks": {
+          "analog_full": {
+            "samples": 8,
+            "max_model_error_pixels": 3.197442310920451e-14
+          },
+          "keyboard_full": {
+            "samples": 9,
+            "max_model_error_pixels": 3.197442310920451e-14
+          },
+          "keyboard_priority": {
+            "samples": 7,
+            "max_model_error_pixels": 6.394884621840902e-14
+          },
+          "pause_resume": {
+            "samples": 8,
+            "max_model_error_pixels": 3.197442310920451e-14
+          },
+          "focus_recovery_move": {
+            "samples": 7,
+            "max_model_error_pixels": 2.1316282072803006e-14
+          },
+          "collision_reverse": {
+            "samples": 7,
+            "max_model_error_pixels": 1.4921397450962104e-13
+          }
+        },
+        "independent_low_speed_model_error": 1.3211653993039363e-14,
+        "focus": {
+          "mechanism": "declared synthetic window blur fallback; physical/browser focus transfer NOT VERIFIED",
+          "at_blur": {
+            "x": 40,
+            "y": 210.52643680000043,
+            "keys": []
+          },
+          "while_away": {
+            "x": 40,
+            "y": 210.52643680000043,
+            "keys": []
+          },
+          "after_return": {
+            "x": 40,
+            "y": 210.52643680000043,
+            "keys": []
+          },
+          "keys_cleared": true,
+          "stationary_while_away": true,
+          "stationary_after_return": true
+        },
+        "collision": {
+          "x": 40,
+          "y": 273.5945968000003,
+          "clear": true,
+          "onePixelForwardClear": false
+        },
+        "owner_timing": {
+          "file": "relay-moth-local-timing-2026-12-09T02-08-33-107Z.json",
+          "sha256": "b750e7e1d9345e99e6c947314d0c874b7b6dd004ece1bc3907fdb007dcfe3526",
+          "frames": 403,
+          "simulation_seconds": 7.508000000000016,
+          "wall_seconds": 7.953,
+          "includes_setup_and_stop_menu_frames": true
+        },
+        "observation_wall_ms": 7712,
+        "total_fixture_wall_seconds": 15.522182367000028,
+        "raw_csv_equality": true,
+        "settings_and_progress_unchanged": true,
+        "errors": [],
+        "external_requests": []
+      }
+    ],
+    "canonical_git_changed_paths_from_c939": [
+      ".github/workflows/living-002-controls.yml",
+      "SHA256SUMS.txt",
+      "docs/living-forest/RENAISSANCE_002_PROGRESS.md",
+      "tests/current/forest_control_browser.py",
+      "tools/forest_water_bounds_cadence.py"
+    ],
+    "production_runtime_and_assets_unchanged": true
   }
 }

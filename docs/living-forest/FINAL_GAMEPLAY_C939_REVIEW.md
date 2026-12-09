@@ -89,3 +89,24 @@ The earlier 43-object optional-free failure, frozen inspection flare and obsolet
 The owner static-refresh recorder was independently reviewed at bbee33dee96256bcfb55a6e06a9c2955e0d27694. Its actual Node regression passed: original refresh authority is called once with preserved arguments/return/error, recorder clock faults cannot mask it, and synchronous call cost is distinguished from whole input-event or GPU cost. The recorded tests restore the exact graphics selection and disable optional work counting afterward. This review is separate from the final runtime browser cohort above.
 
 Physical Windows 11 / Firefox / TITAN RTX at 1920×1080, physical controller behavior, actual window-focus transfer, independent human first-play pacing and owner artistic acceptance remain outstanding. The final c939 portable evaluator is qualified by its separate package receipt, not by these gameplay artifacts.
+
+## Fresh review-head controls — 3715614
+
+The same harness was then executed afresh against review head `3715614da117cc6db2cb97510f75661f0d80fed8`, tree `8a79308f0ec85fe01bcd40d67e4ee0dafe425aac`, in [run 48210437517](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437517). Chromium job 147984970566 and Firefox job 147984971190 both **PASS**. The reviewer independently downloaded both new wrappers, checked CRC/size/SHA-256, checked every raw sample against the CSV, repeated the movement and recovery assertions, and matched all 24 recorded runtime inputs to c939.
+
+The canonical Git comparison contains exactly five changed paths: this test's Python file and workflow, the water-cadence fixture, progress documentation and the source manifest. No production runtime or asset path changed.
+
+| Fresh result | Chromium / SwiftShader | Firefox / Mesa |
+|---|---:|---:|
+| Raw consecutive samples | 415 | 392 |
+| Slow subpixel steps | 62 | 65 |
+| Slow natural median / p95 / maximum | 49.9 / 83.3 / 100 ms | 17.08 / 33.196 / 33.3 ms |
+| Owner simulation / wall seconds | 13.0492 / 15.3792 | 7.508 / 7.953 |
+| Artifact ID | 16238599600 | 16239299880 |
+| Wrapper bytes | 1,439,792 | 1,611,896 |
+
+Chromium wrapper SHA-256: `efa01d6afcf356f4c30c8f7b5fa8b7f92ec1a8288d3f9e53a7b12c0a51094983`. Its raw report is 337,669 bytes, SHA-256 `e2287bd93ed73de373830780d20fae266a30c08d19c3bde63de42af81667a0a3`.
+
+Firefox wrapper SHA-256: `3a84f98c895e30156f7cd9a7628468a41aceb1cb0593e4f8a7d670b876cd2be0`. Its raw report is 319,380 bytes, SHA-256 `8e31f4554d1aacbd66cbe589d32d8e456ccb310b151f17d0bf27c60fe0f8b067`.
+
+The fresh cohort retains the same declared initial pose, software gamepad, Full/native settings and scope. Both again require synthetic blur fallback: actual window-focus transfer is still **NOT VERIFIED**. Chromium's slower fresh intervals are preserved; the subpixel/clamp checks pass without asserting smooth hardware playback. The JSON receipt contains the complete fresh addendum, member hashes and owner-export counters.
