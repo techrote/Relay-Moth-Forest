@@ -1,6 +1,6 @@
 # Living Forest 002 — rendering controls and performance evidence
 
-This is an implementation and evidence checkpoint for the Draft/HOLD successor. The full reference rendering remains the default. The named lower-cost profiles are explicit quality choices. No Windows/Firefox/TITAN RTX frame-rate target or human smoothness acceptance is qualified by the hosted results below.
+This is an implementation and evidence checkpoint for the Draft/HOLD successor. Full-quality effects and native scene resolution remain the default. Pixel-qualified work elimination is selected while the ordinary G comparison switch retains the original rendering work. The named lower-cost profiles are explicit quality choices. No Windows/Firefox/TITAN RTX frame-rate target or human smoothness acceptance is qualified by the hosted results below.
 
 ## Shipped controls and recovery
 
@@ -63,7 +63,7 @@ Entry and profile-change timing is retained raw. It is not claimed as a room-ent
 
 The immutable #42 source `8c96037297b322bd1bd9798701a6e92b2912920f` was measured against a temporary scope change that retained each original rectangle/circle, draw order, alpha, native geometry and in-bounds row readback. It only replaced repeated per-primitive save/restore with one scope per cell.
 
-All independent selected-policy full color, normal and specular texture comparisons passed. Complete events, final GL validation, canvas cleanup and first subsequent frame markers remained measured.
+All unmodified full-reference selected-policy color, normal and specular texture comparisons passed. Complete events, final GL validation, canvas cleanup and first subsequent frame markers remained measured.
 
 | 640×360 scenario | 1× original → scoped median | 4× original → scoped median |
 | --- | ---: | ---: |
@@ -95,15 +95,59 @@ The v2 harness:
 - Submits a separate identical frame for asynchronous fence observation; its duration includes polling/browser scheduling and is not scanout.
 - Restores all temporary programs and context hooks.
 
-The original, monotone saturation, squared-distance and bounded guide/objective alternatives remain isolated until these controls and natural cadence support a decision. The untouched full-quality path remains available.
+The corrected fixed-input experiment passed its unchanged-original controls in [run 48190996848](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48190996848). Across 24 room/state/size observations, monotone saturation and conservative guide/objective bounds matched final-frame and light-buffer bytes exactly. The squared-distance rewrite changed light pixels by one byte step and was rejected. The independent native GLES experiment also rejected that rewrite while accepting all 24 marker and 12 saturation cases; neither result substitutes for browser cadence.
+
+The original light program remains compiled and selectable. The saturation variant stops adding nonnegative light contributions only after every output channel reaches the clamped maximum. Submitted Float32 light values and ambient values are guarded; negative or nonfinite inputs select the original program. Optional compilation failure retains the original program. Conservative marker scissor bounds include invalid-input fallback and cleanup covering setup and drawing failures.
+
+### Same-quality natural shader experiment
+
+[Run 48190077442](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48190077442) used immutable #42 source with temporary isolated alternatives, unchanged Full/native 1920×1080 rendering, two counterbalanced orders and 40 natural frames per cohort. Warm-up required both 12 frames and at least 8 wall seconds. Saturation improved all six observed medians:
+
+| Room/order | Original median | Saturation median | Observed reduction |
+| --- | ---: | ---: | ---: |
+| Quiet Nest, first | 776.2 ms | 692.5 ms | 10.8% |
+| Quiet Nest, reverse | 770.0 ms | 706.1 ms | 8.3% |
+| Mills, first | 773.6 ms | 735.8 ms | 4.9% |
+| Mills, reverse | 800.8 ms | 741.8 ms | 7.4% |
+| Heart, first | 799.5 ms | 657.1 ms | 17.8% |
+| Heart, reverse | 800.0 ms | 706.8 ms | 11.7% |
+
+Bounds alone produced smaller/mixed changes: Quiet Nest 3.9–5.5%, Mills −0.9–2.3%, Heart 2.7–3.0%. These small software-backend cohorts do not qualify physical FPS or robust tails. Raw intervals, p95/p99/max and resource observations remain in the artifacts. Readback-inclusive reductions and asynchronous fences are separate metrics.
+
+The independently downloaded artifacts were:
+
+- [Natural work 16232561866](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48190077442/artifacts/16232561866): 22,186 bytes; SHA-256 ae76dff7e037e95f3a578a45e3abbdd44e9a67c4983d5f8dd691a1052128f6f9.
+- [Corrected fixed work 16230314323](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48190996848/artifacts/16230314323): 52,178 bytes; SHA-256 9db427a1e4e51a7fc09c8522a1f431c486c8ca5dc28a251dec3bf53b2301b744.
+
+Earlier pending driver-query results remain labeled unavailable/not-yet-available. No elapsed GPU attribution was inferred from them. A separate production probe resolves queries after an asynchronous fence yield.
+
+### Actual production rendering qualification
+
+[Run 48192770643](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48192770643) executed source 6cba5ac332d30b7df45f40f6c9f82a850d97686a: 17 rooms × dormant/restored × 640×360/1920×1080 = 68 environments. Each included original, unchanged-original control and actual optimized production renders. All final-frame and light-buffer comparisons were byte exact; no renderer/page errors occurred and hooks restored. The ordinary G comparison checkbox and persisted preference were exercised.
+
+[Artifact 16234710654](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48192770643/artifacts/16234710654) is 44,420 bytes, SHA-256 85c640a0bc67507c05b51ac704963eeaca5cfe7b3299ded6bcf2f0b2d837fe65. Its only file is production-parity.json, with no screenshots. Specialists C and B independently downloaded and verified it; B also reviewed production switch authority. The receipt is evidence/002-production-render-work.json.
+
+The guarded production implementation was integrated in 75d0d217cef8a5df91fb01fde44c1b921ca0b857. Its exact combined-runtime parity and ordinary-G natural-cadence jobs are separate pending gates at this checkpoint. The later cohort supplies same-quality Heart screenshots and a 180-wall-second resource observation. Earlier isolated timings cannot establish the final integrated game's overall improvement.
 
 ## Separately named floor snapshot experiment
 
-The next isolated PERF-005 candidate stores at most one native-resolution floor `ImageData`. Its key includes native dimensions, room seed, normalized microtile, every floor-cell classification including bridge state, and all six relevant palette tables. Changed keys release the old entry before replacement.
+The separate PERF-005 candidate stores at most one native-resolution floor `ImageData`. Its key includes native dimensions, room seed, normalized microtile, every floor-cell classification including bridge state, and all six relevant palette tables. Changed keys release the old entry before replacement.
 
 Cold builds preserve the original primitives and row synchronization, with an additional full native readback explicitly counted. Warm reuse copies those exact bytes, retains all 19 in-bounds row reads, rebuilds the original static overlays/materials and retains all uploads, GL validation and cleanup. Small bounded patches continue through the unchanged path. The independent frozen selected-policy oracle is never patched.
 
-This introduces an explicit experimental cache budget of `4 × nativeWidth × nativeHeight` bytes, capped at **33,177,600 bytes**, plus a bounded key/record. It is **not** silently admitted under the old no-retained-floor budget, and no production cache is selected by this checkpoint. Memory, invalidation, cold cost, full-event benefit and the historical parity matrix must support a separate admission.
+This introduces an explicit experimental cache budget of `4 × nativeWidth × nativeHeight` bytes, capped at **33,177,600 bytes**, plus a bounded key/record. It is **not** silently admitted under the old no-retained-floor budget. Memory, invalidation, cold cost, full-event benefit and the historical parity matrix must support a separate admission.
+
+The isolated paired run 48190809078 at 640×360 preserved all 48 unmodified-full-reference texture checks. Original forced-full medians were 3329.8 ms at 1× and 5126.85 ms at 4×. First cache-cold builds were 3214.2/5035.0 ms; three warm repeats were 323.5–362.3/378.9–454.4 ms. First subsequent frame intervals also fell: original 3.23–3.43 s versus warm 0.333–0.368 s at 1×, and original 4.83–5.36 s versus warm 0.395–0.477 s at 4×. These small cohorts demonstrate removed repeated work, without qualifying cold entry improvement or robust tails.
+
+[Artifact 16232416023](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48190809078/artifacts/16232416023) was independently downloaded and verified: 43,165 bytes, SHA-256 edc8a057e2a06b86b7f8c6b6189d3ba80b6883ddd0d00fef2d0b136ca55685ef. One retained floor entry was 921,600 bytes. Cold 760-cell replays, warm zero-cell replays, capture/copy bytes, all 19 row reads, uploads, GL checks and cleanup are explicit. Path edits do not use this cache; the historical 4× path-edit regression is not claimed fixed.
+
+The broader frozen-oracle admission is **not complete**. The 640×360 shard passed all 17 rooms with shared/fresh derived sources and cold/warm floor entries: 204 selected-policy texture comparisons, old-default historical RGB bounds and alpha/material equality. At 997×563, the first Quiet Nest comparison passed exact selected-policy textures but failed old-default RGB compatibility (13 changed bytes across 6 pixels, maximum 15). That failure remains fatal; no tolerance was relaxed. Uncached original controls and production cohorts were added to distinguish reuse from baseline/backend/source-warmth differences. The 1280×720 shard and later production matrix remain separate gates.
+
+A recoverable production cache candidate exists only on the specialist branch. Game owns one entry; independent/F8 painters remain uncached. G original-rendering selection disables and clears the entry. A failed optional capture continues with the original completed floor. A failed copy discards all three partial surfaces and retries the uncached full builder once, retaining failed-attempt work in diagnostics. Primitive, overlay, required row-read and GL upload faults preserve explicit failure. Specialist A independently executed and reviewed these actual production methods.
+
+New floorReplayCells and cache fields expose actual replay, capture attempts/readbacks, copied bytes and final retained ownership. Total readbackPixels includes successful capture pixels. The old runtime fixture explicitly selects the original comparison path and retains every prior 16-cell/8-region, allocation, row synchronization and failure assertion; the new contract is independently tested. That full reference runtime fixture exited 137 on the shared executor and is not reported passed; hosted completion is pending.
+
+Issue #41 remains open. The cache stays outside integrated production until frozen, legacy, cold-cost, failure and complete-event gates pass.
 
 ## Reproduction and owner measurement
 

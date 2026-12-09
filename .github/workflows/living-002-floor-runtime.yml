@@ -1,0 +1,48 @@
+name: Living 002 floor reference and recovery contracts
+on:
+  push:
+    branches: [renaissance/living-002-performance-recovered]
+    paths:
+      - game.js
+      - tests/current/forest_floor_snapshot_regression.js
+      - tests/current/static_terrain_runtime_regression_415.js
+      - .github/workflows/living-002-floor-runtime.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-floor-runtime-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  reference-and-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Execute unchanged reference budgets and separate production cache recovery
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time
+          from pathlib import Path
+          out=Path(os.environ['RUNNER_TEMP'])/'floor-runtime';out.mkdir()
+          result={'schema':'relay-moth-floor-reference-runtime/v1','source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'node':subprocess.check_output(['node','--version'],text=True).strip(),'tests':[]}
+          for name in ['static_terrain_runtime_regression_415.js','static_terrain_regression_415.js','editor_invalidation_regression_415.js','static_matrix_orchestration_415.js','forest_floor_snapshot_regression.js']:
+           started=time.monotonic();r=subprocess.run(['node','tests/current/'+name],capture_output=True,text=True);(out/(name+'.log')).write_text(r.stdout+r.stderr);result['tests'].append({'name':name,'exit':r.returncode,'wall_seconds':time.monotonic()-started});print(name,r.returncode,flush=True);print(r.stdout+r.stderr,flush=True);(out/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+          assert all(t['exit']==0 for t in result['tests']),result
+          PY
+      - name: Preserve exact source
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-floor-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/floor-runtime
+          if-no-files-found: error
+          retention-days: 30
