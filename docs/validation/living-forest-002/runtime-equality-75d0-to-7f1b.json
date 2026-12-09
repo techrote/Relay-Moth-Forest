@@ -1,0 +1,593 @@
+{
+  "schema": "relay-moth-independent-source-input-equality/v1",
+  "reviewer": "Specialist B; independent authenticated Git commit and recursive tree reads",
+  "base": {
+    "commit": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+    "tree": "39664ade19cb73a5f521409f8e51682177bfffff"
+  },
+  "candidate": {
+    "commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+    "tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e"
+  },
+  "truncated": false,
+  "status": "PASS",
+  "scope": "Every tracked asset under assets/ and every top-level JavaScript, JSON, HTML and CSS file; Git blob identity and file mode equality. No claim of inherited test-fixture correctness or package identity.",
+  "runtime_file_count": 80,
+  "runtime_total_bytes": 145601379,
+  "mismatches": [],
+  "changed_files": [
+    {
+      "path": ".github/workflows/living-002-source-pair.yml",
+      "before": null,
+      "after": "9e9afd3a0426da1c3b7cf8c7910e4a19aac63e83",
+      "before_bytes": null,
+      "after_bytes": 2070
+    },
+    {
+      "path": "README.md",
+      "before": "316d47c73bae33150aa57697462518361acfa8b8",
+      "after": "9623284540eefda6e628e48d8dadc1b06174cb26",
+      "before_bytes": 8845,
+      "after_bytes": 9769
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "before": "46d159694d30c596439092fa4fe9cded122eaf00",
+      "after": "8a5c8a46953cd2c18aaba8e59f15c5d38303e782",
+      "before_bytes": 50245,
+      "after_bytes": 51097
+    },
+    {
+      "path": "docs/living-forest/OWNER_EVALUATION_002.md",
+      "before": "6c0f01d034467adb3c01cfffa44278c289ad9e8e",
+      "after": "f245f87b3f6cee36b08f00253bf40b8e5a36f886",
+      "before_bytes": 7130,
+      "after_bytes": 7531
+    },
+    {
+      "path": "docs/living-forest/RENAISSANCE_002_PROGRESS.md",
+      "before": "419cc57ee5f058e0df04866d886d887f07e3d456",
+      "after": "fb0f217a1ee870fd106f8c979eb59bd63b78f5a6",
+      "before_bytes": 2998,
+      "after_bytes": 7282
+    },
+    {
+      "path": "docs/living-forest/START_HERE_002.txt",
+      "before": "9d1fb544fcf1f1ae763a06b76fdc27b2b13a47cd",
+      "after": "a34b29ab5b2cacfaf15b453160b62a260c269c4d",
+      "before_bytes": 4972,
+      "after_bytes": 5198
+    },
+    {
+      "path": "docs/validation/living-forest-002/ART_FOLLOWUP_75D0.md",
+      "before": null,
+      "after": "06843630566dd7072bd5e2e8e5c158878867c506",
+      "before_bytes": null,
+      "after_bytes": 5793
+    },
+    {
+      "path": "docs/validation/living-forest-002/combined-map-75d0d217.json",
+      "before": null,
+      "after": "853923e19f102ca4df362fe5b7fdb8cbe6b4c737",
+      "before_bytes": null,
+      "after_bytes": 7937
+    },
+    {
+      "path": "docs/validation/living-forest-002/combined-map-negative-controls.json",
+      "before": null,
+      "after": "85d8c3eedeae8ee9b59e62fa4b6a5744b279d9fe",
+      "before_bytes": null,
+      "after_bytes": 903
+    },
+    {
+      "path": "docs/validation/living-forest-002/motion-consecutive-analysis.json",
+      "before": null,
+      "after": "fc9483054dafe5c1b403bca9bc2d5e2bb546ea38",
+      "before_bytes": null,
+      "after_bytes": 1163
+    },
+    {
+      "path": "tests/current/forest_effect_isolation_regression.js",
+      "before": "706d0f000fbb585280c4021353813ce78e9f3610",
+      "after": "fc94b26459e2b5144e2a7d5486d8a8f59ddb72ad",
+      "before_bytes": 4850,
+      "after_bytes": 6436
+    },
+    {
+      "path": "tools/forest_source_pair_cadence.py",
+      "before": null,
+      "after": "0b3015a42aaf52510e50e9d3a8def75cee31c512",
+      "before_bytes": null,
+      "after_bytes": 10745
+    },
+    {
+      "path": "tools/living_forest_combined_map_check.py",
+      "before": null,
+      "after": "ba3de4db7295729bfa99487b497537b5f2e040d8",
+      "before_bytes": null,
+      "after_bytes": 9904
+    }
+  ],
+  "runtime_inputs": [
+    {
+      "path": "assets/HD_remake_pixel_art_sample.png",
+      "git_blob": "0f2168f66145e82e7c8cb4293b9bfd8f60681008",
+      "bytes": 2853681,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/bridge_complete.png",
+      "git_blob": "4ac44d0a04d131e5463f176e55e4ead1b9ba46e2",
+      "bytes": 3336,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/bridge_complete_bump.png",
+      "git_blob": "5790eb299112c22852fd01392ebf7195bacbb035",
+      "bytes": 5460,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/bridge_complete_edit_grid.png",
+      "git_blob": "c61834a25fabefa610907224c7ef5e57340c9b88",
+      "bytes": 3549,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/foliage_v401_sources/foliage_sheet_a.png",
+      "git_blob": "e488b2821e9d5607fce8acd0025098e70225e6be",
+      "bytes": 2829573,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/foliage_v401_sources/foliage_sheet_b.png",
+      "git_blob": "930c031fca5874c8d29b3d4f719167550b2097f0",
+      "bytes": 2405231,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/foliage_v401_sources/foliage_sheet_c.png",
+      "git_blob": "3605513345125f7a00a261bed7a7376cb2bcd90b",
+      "bytes": 1551034,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/foliage_v401_sources/foliage_sheet_d.png",
+      "git_blob": "234ec291e3d60396e9a158d6c21697f55e808106",
+      "bytes": 2607180,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/forest_sprite_bumpmap.png",
+      "git_blob": "552813c0c22ac76a152da4e04e9af97ff78e9477",
+      "bytes": 11962186,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/forest_sprite_normalmap.png",
+      "git_blob": "e430653c1cbdaeb82713bf66a342a37e7d8858b9",
+      "bytes": 14774998,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/forest_sprite_runtime_atlas.png",
+      "git_blob": "212cb9182c17bcf44a94d0e9ebaf5936d4e0b6ae",
+      "bytes": 19518245,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/forest_sprite_specularmap.png",
+      "git_blob": "6f145467f88b4f858ca81bce61d0511591d674d1",
+      "bytes": 10192346,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/living_forest_assets.json",
+      "git_blob": "2c629577c7081ab0e7a57358f96734424c8d3a99",
+      "bytes": 12137,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/robot_variants_source.png",
+      "git_blob": "7f21c703b21de109024c2cbbdf1654b36bd4a280",
+      "bytes": 1345900,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprite_bumpmap.png",
+      "git_blob": "2ce88280ebd26ad586b75287bf2ec6b2c1abe807",
+      "bytes": 11358947,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprite_normalmap.png",
+      "git_blob": "657e0710d217293a6bc68a7fdbb7e7ccad901037",
+      "bytes": 14018886,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprite_runtime_atlas.png",
+      "git_blob": "d76f90733b4eae82d7f78da1ddca0b91aa71750d",
+      "bytes": 19326077,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprite_specularmap.png",
+      "git_blob": "29aade4156d403064bf5b758b5532e7634da85d1",
+      "bytes": 9738590,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_bridge.png",
+      "git_blob": "0929e3b76938f050cddd884e753012b418978237",
+      "bytes": 1741,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_bridge_bump.png",
+      "git_blob": "1d02cf0bfc12bbafbadab3c5e13f852f5b573d78",
+      "bytes": 2582,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_bridge_edit_grid.png",
+      "git_blob": "36c4dc8fe7e32d7d6cf4465862e2038fda1a6fa5",
+      "bytes": 1827,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_characters.png",
+      "git_blob": "005c4edae3456d09ccd868b09ed5cb8f04b59765",
+      "bytes": 1296894,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_characters_bump.png",
+      "git_blob": "5348973b6c0e5839c464332fe9781deb22dc0acd",
+      "bytes": 233089,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_characters_edit_grid.png",
+      "git_blob": "bb643483c26a415944a6ef7864a7c6ca83673fc1",
+      "bytes": 1271569,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_creatures.png",
+      "git_blob": "993849b540d9946fa340c1a6cf40c8e25338bc8e",
+      "bytes": 51992,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_creatures_bump.png",
+      "git_blob": "cc66f7f48b51f1bc22b2ec1f12f0cafad0868996",
+      "bytes": 23945,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_creatures_edit_grid.png",
+      "git_blob": "b4acf068f098b2225bf224f4c2439bbbcf202edf",
+      "bytes": 60022,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_foliage.png",
+      "git_blob": "87168688755fad7bda2114bcfff2a1f3fb1bfe49",
+      "bytes": 469067,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_foliage_bump.png",
+      "git_blob": "0b13032d64859d05c04dbf9f15595067cb3e7246",
+      "bytes": 127949,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_foliage_edit_grid.png",
+      "git_blob": "41dd6372b3e6e178fb31a7a25aec0a9ad2dda035",
+      "bytes": 450566,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_foliage_hd.png",
+      "git_blob": "35ea952adfcdd24cfabb45c203658b1399d94990",
+      "bytes": 22099,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_foliage_hd_bump.png",
+      "git_blob": "711858b72dffe112f94889524085e92b982f896f",
+      "bytes": 23387,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_foliage_hd_edit_grid.png",
+      "git_blob": "c5a90ef063ea23e6fd6a4cb63c9d3639f084e836",
+      "bytes": 22413,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_fx.png",
+      "git_blob": "d93627223e78bd678663fdfc7541e89dbc4f79ff",
+      "bytes": 481679,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_fx_bump.png",
+      "git_blob": "bc492d7c8206421db4cca16bd0e9424d228ba809",
+      "bytes": 81532,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_fx_edit_grid.png",
+      "git_blob": "24ea6520260d942a6596014c024a36567e325676",
+      "bytes": 485876,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_large.png",
+      "git_blob": "58ce47f7ae7605822feab4a589b5c0d429d58986",
+      "bytes": 1234818,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_large_bump.png",
+      "git_blob": "25daa5b781e5d652d9a07f2a99bfdde75f67e1ac",
+      "bytes": 179592,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_large_edit_grid.png",
+      "git_blob": "41ce1230f83e9eee0a68449c5699b09780cc184c",
+      "bytes": 1310383,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_living_forest.png",
+      "git_blob": "e773169582114ed578a48b91234272eab0ce148d",
+      "bytes": 232166,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_living_forest_bump.png",
+      "git_blob": "61a2c3bace1ffd9d3670a26d2ad8417c3131ca3c",
+      "bytes": 654334,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_minirobots.png",
+      "git_blob": "449c78bdf9a0cff6d8f4324d14952bdab9ef5345",
+      "bytes": 160861,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_minirobots_bump.png",
+      "git_blob": "1521cf044007666d0f02f64cd0c1bb9518bdbd3b",
+      "bytes": 44349,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_minirobots_edit_grid.png",
+      "git_blob": "6149771e1ae474de94fd34b8aed131ca596e9d75",
+      "bytes": 169675,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_small.png",
+      "git_blob": "0311b02f8382d4ee72e412396d9557e85ccbf682",
+      "bytes": 1271304,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_small_bump.png",
+      "git_blob": "46949196c98b9ddbd2fb0863c7e9e76b90295638",
+      "bytes": 207956,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_small_edit_grid.png",
+      "git_blob": "8ce3d6f8807660942b49e1e4654b20b7ecc8683d",
+      "bytes": 1213456,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_terrain.png",
+      "git_blob": "596709b245def5d24dd6402278aeedcb2ade6cdc",
+      "bytes": 1028896,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_terrain_bump.png",
+      "git_blob": "16ffda3b03dd64358cd6440330b76420d27a8c36",
+      "bytes": 187042,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_terrain_edit_grid.png",
+      "git_blob": "4114f8a0333dcae523fc58a5ba3343e682e23877",
+      "bytes": 991386,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_trees.png",
+      "git_blob": "a4c9b0954afe42ed78dbb251655b6939e9a20def",
+      "bytes": 2075864,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_trees_bump.png",
+      "git_blob": "a0d0e5ec7d1119ea260fdecc06c002ad55164642",
+      "bytes": 278451,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_trees_edit_grid.png",
+      "git_blob": "bbd0a9517271a8452ea0f8200b71e1c2f5710dc7",
+      "bytes": 1959121,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_ui.png",
+      "git_blob": "0271bb45666290f0190e9ce1e836bdfdeb57bd94",
+      "bytes": 146322,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_ui_bump.png",
+      "git_blob": "6d996e018c25c3efadf043977a41d65399236b5e",
+      "bytes": 18168,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/sprites_ui_edit_grid.png",
+      "git_blob": "7a97dd84bd814ca02fa4fbb4e3e1c6674a4b5f36",
+      "bytes": 146204,
+      "mode": "100644"
+    },
+    {
+      "path": "editor.js",
+      "git_blob": "33e73c53b5017dc56fa9acf32bedabcf317b92ec",
+      "bytes": 94696,
+      "mode": "100644"
+    },
+    {
+      "path": "editor_identity.js",
+      "git_blob": "c3f75da0c9deec974d06269faf9cf51f11cae8c4",
+      "bytes": 2635,
+      "mode": "100644"
+    },
+    {
+      "path": "editor_validation.js",
+      "git_blob": "31861807a430545a74311cbcac116ceabd27b2fe",
+      "bytes": 17472,
+      "mode": "100644"
+    },
+    {
+      "path": "foliagefx.js",
+      "git_blob": "e12e614455af118b6bc0723fbd0569b429747901",
+      "bytes": 35917,
+      "mode": "100644"
+    },
+    {
+      "path": "forest_editor.js",
+      "git_blob": "2b620399d17d956b951a9219c35012ab2697c3a8",
+      "bytes": 15745,
+      "mode": "100644"
+    },
+    {
+      "path": "forest_encounters.js",
+      "git_blob": "6db6b4c992b9565778bd87335c1b05684c868af6",
+      "bytes": 12788,
+      "mode": "100644"
+    },
+    {
+      "path": "forest_life.js",
+      "git_blob": "f62d0b578f6cc3e442dee6fa4461eac7147bcb9b",
+      "bytes": 32291,
+      "mode": "100644"
+    },
+    {
+      "path": "forest_presentation.js",
+      "git_blob": "231d846df5f655c8a6d20492c8fed6c885f56131",
+      "bytes": 20126,
+      "mode": "100644"
+    },
+    {
+      "path": "forest_profiler.js",
+      "git_blob": "82e2e7725e8b8f41e8b551fbfe49465f4119c870",
+      "bytes": 12321,
+      "mode": "100644"
+    },
+    {
+      "path": "forest_validation.js",
+      "git_blob": "c4f7cfdb228fa428991c4d69651273d6d3531edd",
+      "bytes": 8493,
+      "mode": "100644"
+    },
+    {
+      "path": "game.js",
+      "git_blob": "4eb6f03a771a07dfc993b7aaad10133a26fdb056",
+      "bytes": 250129,
+      "mode": "100644"
+    },
+    {
+      "path": "hd_remake_atlas.json",
+      "git_blob": "0c10373fa915e5835cdda296b304f97ea7412e48",
+      "bytes": 270543,
+      "mode": "100644"
+    },
+    {
+      "path": "index.html",
+      "git_blob": "ce8cd928c54e8673ccf1ae2de072e8a5f532cea1",
+      "bytes": 21386,
+      "mode": "100644"
+    },
+    {
+      "path": "procedural_decor.js",
+      "git_blob": "e3ea601086d6b98cf8e7862c4db3b6107900611f",
+      "bytes": 5928,
+      "mode": "100644"
+    },
+    {
+      "path": "relay_moth_effects.json",
+      "git_blob": "e9ce674c72cbf2f044f4090aa583a78a68995793",
+      "bytes": 5992,
+      "mode": "100644"
+    },
+    {
+      "path": "relay_moth_maps.json",
+      "git_blob": "a017c474a5378626e12cad94e3943f947b37246b",
+      "bytes": 843859,
+      "mode": "100644"
+    },
+    {
+      "path": "relay_moth_pixel_luts.json",
+      "git_blob": "c8c4fe10256245d1fe6d3f24aaca45a3c46676dd",
+      "bytes": 651371,
+      "mode": "100644"
+    },
+    {
+      "path": "relay_moth_sprites.json",
+      "git_blob": "f13582b0c24be06f984fb08f2d25d03465797169",
+      "bytes": 1196,
+      "mode": "100644"
+    },
+    {
+      "path": "relay_moth_story.json",
+      "git_blob": "8dc70992d477f86bfcdb53f514953e0b5385b173",
+      "bytes": 41783,
+      "mode": "100644"
+    },
+    {
+      "path": "sprite_material.js",
+      "git_blob": "6cbfe606d91157e93360d19a11756dba772472c4",
+      "bytes": 4239,
+      "mode": "100644"
+    },
+    {
+      "path": "sprite_sheet_manifest.json",
+      "git_blob": "6308e40a2c731918a3deed10f4ab2dc4b7245c55",
+      "bytes": 51017,
+      "mode": "100644"
+    },
+    {
+      "path": "static_terrain.js",
+      "git_blob": "4c0b07c264f390ab569410dffcb11655ffde66fe",
+      "bytes": 17588,
+      "mode": "100644"
+    },
+    {
+      "path": "style.css",
+      "git_blob": "5218a299d95473e0c1f33ce71c8d854813fbca28",
+      "bytes": 21802,
+      "mode": "100644"
+    },
+    {
+      "path": "surfacefx.js",
+      "git_blob": "5c4e87a9c5374f7c584d91a7786b3b90dc153422",
+      "bytes": 36129,
+      "mode": "100644"
+    }
+  ]
+}
