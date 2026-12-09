@@ -16,23 +16,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: c939faab082502f5e992563f8d5516b85d4cf92e
+          ref: 3715614da117cc6db2cb97510f75661f0d80fed8
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Verify independent exact source
         run: |
-          test "$(git rev-parse HEAD)" = "c939faab082502f5e992563f8d5516b85d4cf92e"
-          test "$(git rev-parse HEAD^{tree})" = "65f479ae6a14da64c0d8bbf000e26d961e9afe2f"
+          test "$(git rev-parse HEAD)" = "3715614da117cc6db2cb97510f75661f0d80fed8"
+          test "$(git rev-parse HEAD^{tree})" = "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac"
           python tools/source_manifest.py --check
       - name: Download actual uploaded wrapper on a separate hosted runner
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python tools/download_evaluation_artifact.py
-          --repo techrote/Relay-Moth-Forest --artifact-id 16239701993
-          --run-id 48208391480 --out "${{ runner.temp }}/independent-download"
+          --repo techrote/Relay-Moth-Forest --artifact-id 16241030465
+          --run-id 48210449045 --out "${{ runner.temp }}/independent-download"
       - name: Verify all package hashes and independent Git blobs then serve extracted copy
         run: >-
           python tools/verify_evaluation.py

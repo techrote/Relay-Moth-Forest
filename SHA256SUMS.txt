@@ -9,7 +9,7 @@ ccbde794442cc388105cb7f060103df87ba406706579b339860c0ae1023d35be  ./.github/work
 b7a85f0c68330f77a91aa15eb370218c4230f117249049a44bfcddfc49d67cee  ./.github/workflows/living-002-frame-work.yml
 69c89852ee32ff4090c273f9671e21cec42fd4d1d10e45e28f6673cefe1e9fd4  ./.github/workflows/living-002-natural-work.yml
 0ef69ce76f36f5b1c35cb8dcece1c2b6b4642b42973b771c76f58fccf1318575  ./.github/workflows/living-002-owner-refresh.yml
-351d237e90adb4497f4fcc8b861ad12ff2f80b76912544e883a561d8109b0176  ./.github/workflows/living-002-package-audit.yml
+ee63601c0a0aff792f621069bbc0502466e204c612f8639d171e5477b2513384  ./.github/workflows/living-002-package-audit.yml
 bb0bf81b755dcc484a196e53aa4732023906b3a048ed5c1b08f13e719281e9b3  ./.github/workflows/living-002-render-work.yml
 2349ade913f85cd6a273746986d5feb52eb066f29cc335294491c6265580c0d5  ./.github/workflows/living-002-source-pair.yml
 8347998967b56ef495fec3682f77b223d8a2cb93aff4b20015f5bef5636ef79f  ./.github/workflows/living-002-transition-resource.yml
