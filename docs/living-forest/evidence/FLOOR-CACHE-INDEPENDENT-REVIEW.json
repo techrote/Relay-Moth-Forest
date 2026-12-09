@@ -1,0 +1,1648 @@
+{
+  "schema": "relay-moth-floor-cache-independent-admission-review/v1",
+  "disposition": "ADMIT the unchanged 060 implementation for integration and exact-head qualification. This is not a final merged-runtime, portable-package, physical hardware or owner acceptance.",
+  "reviewer": "Specialist A; independent of Specialist C implementation",
+  "runtime": {
+    "implementation_commit": "060c813946f3b030aad8673e2651e4b9e899c191",
+    "game_sha256": "470883b274e7c534c77f5dbd799bb7a04486b7e47b144077d50db3a8cad49250",
+    "game_byte_identical_in_f2c7266": true,
+    "test_sha256": "cdd76631ef67ab8a251d6aabdd0d6481c0b1094c3a40cbf392a0bc9ec366035f"
+  },
+  "production_method_test": {
+    "status": "PASS",
+    "execution": "Fresh Node execution of the exact downloaded f2c7266 production-method unit; no browser pixels inferred from the Canvas boundary stub.",
+    "stdout": "Production floor snapshot: keys, bounded ownership, live overlays, nineteen row reads, capture fallback, fresh-copy repair, failed-work accounting and explicit GL failure PASS"
+  },
+  "ownership_review": {
+    "status": "PASS",
+    "contract": "One retained native floor ImageData, evicted before replacement. Key includes dimensions, room seed, normalized microtile, every effective terrain/bridge cell and all six 256-entry floor color tables. Overlays, material layers and footer remain live.",
+    "recovery": "Optional key/capture failure retains original floor work. Copy failure releases all partial surfaces and retries the uncached original builder once. Other primitive, overlay, readback or GL failures retain explicit failure paths; failed attempts remain counted. Finally refreshes actual retained-cache diagnostics, including no-op and failure. G original-rendering bypass clears/disables the cache; F8 does not own this cache."
+  },
+  "matrix159": {
+    "run": 48198754619,
+    "artifacts": [
+      {
+        "width": 640,
+        "id": 16235762755,
+        "bytes": 17297,
+        "sha256": "8652b12d99d44b4b1e59cc3ad9ae814c4e98852fe6f100bc10f61ab82a16fc62"
+      },
+      {
+        "width": 997,
+        "id": 16235501353,
+        "bytes": 18921,
+        "sha256": "8569f4931b5a910733ba67ae6d309c074e4046dad8009415ada0284898a47803"
+      },
+      {
+        "width": 1280,
+        "id": 16235057253,
+        "bytes": 15999,
+        "sha256": "419d4c634cd43ed326817f8335ebf48419f0fb58b89428e73349ec93b4c01d39"
+      }
+    ],
+    "independent_wrapper_hashes_verified": true,
+    "review": {
+      "schema": "relay-moth-independent-floor-matrix-review/v1",
+      "status": "PASS",
+      "scope": "Read and asserted every actual recorded texture/default comparison; no new browser execution inferred",
+      "files": [
+        {
+          "path": "640/original-640.json",
+          "bytes": 165529,
+          "sha256": "b715ccc833b2dc012e8670269560244b50b2f5b1cd8b360a62b71c6104f89e2d",
+          "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+          "entries": 17
+        },
+        {
+          "path": "640/production-640.json",
+          "bytes": 524956,
+          "sha256": "03b1a6fa2d416f81ff12522364c536f8626b1630dacb5a29f8b3300fe62aa0dc",
+          "source": "f2c7266c20a9fd8ea4fac5a441cdcda99231c0e0",
+          "entries": 17
+        },
+        {
+          "path": "997/original-997.json",
+          "bytes": 163477,
+          "sha256": "298bc45cb052b2ee61e0293ac31745bb97420630b3f0c9cfca1ce5ab617edbe6",
+          "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+          "entries": 17
+        },
+        {
+          "path": "997/production-997.json",
+          "bytes": 518968,
+          "sha256": "9a1fd7312fe8c067ceb94c1d052b927802751dd76b71f24bff52117cd4b10e99",
+          "source": "f2c7266c20a9fd8ea4fac5a441cdcda99231c0e0",
+          "entries": 17
+        },
+        {
+          "path": "1280/original-1280.json",
+          "bytes": 146426,
+          "sha256": "981ce484486f71d79c2399b256ffe3dbbe36fa918179999e10d0b5fabb316983",
+          "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+          "entries": 17
+        },
+        {
+          "path": "1280/production-1280.json",
+          "bytes": 467882,
+          "sha256": "7508851e36f0aa1ea5dcae65be6a8d030c004c287c7a5aaa6ecd1fed34f0245a",
+          "source": "f2c7266c20a9fd8ea4fac5a441cdcda99231c0e0",
+          "entries": 17
+        }
+      ],
+      "counts": {
+        "candidate_entries": 51,
+        "candidate_textures": 612,
+        "candidate_control_textures": 306,
+        "original_control_textures": 306
+      },
+      "historical_rgb_max": 1,
+      "expansion_rgb_max": 3,
+      "cold_snapshots": 102,
+      "warm_snapshots": 102,
+      "rooms": [
+        "quiet_nest",
+        "lantern_lane",
+        "tin_stream",
+        "fern_hollow",
+        "home_loop",
+        "whisper_orchard",
+        "star_battery",
+        "dawn_tree",
+        "morning_garden",
+        "lantern_nurseries",
+        "signal_gardens",
+        "copperwater_mills",
+        "mycelial_observatory",
+        "sleeping_automata",
+        "moonlit_reservoir",
+        "relay_cathedral",
+        "forest_heart"
+      ]
+    }
+  },
+  "matrix158": {
+    "run": 48200779874,
+    "artifacts": [
+      {
+        "width": 1280,
+        "id": 16237316936,
+        "bytes": 16005,
+        "sha256": "7e8db2c4660ec39a7c319fbf3a1de54d62ba9ddf5a96d97cdebfde9b7a5a9710"
+      },
+      {
+        "width": 997,
+        "id": 16236802134,
+        "bytes": 18815,
+        "sha256": "8798fc9d3abe90f59b9da25574ea0ff25aac4857aee457a1baa08c09b8bde7c4"
+      },
+      {
+        "width": 640,
+        "id": 16235498120,
+        "bytes": 17345,
+        "sha256": "b07adf64375ba2541ca55c14603ba35acd43679ad16aa97bb7b81edf4d208aa7"
+      }
+    ],
+    "independent_wrapper_hashes_verified": true,
+    "review": {
+      "schema": "relay-moth-independent-floor-matrix-review/v1",
+      "status": "PASS",
+      "scope": "Read and asserted every actual recorded texture/default comparison; no new browser execution inferred",
+      "browser_version": "158.0.8127.0",
+      "files": [
+        {
+          "path": "640/original-640.json",
+          "bytes": 165516,
+          "sha256": "42c0e1ba33577d525ebcd5fe441e9a424cdb0d40f388862120cd4bb704ee162b",
+          "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+          "entries": 17
+        },
+        {
+          "path": "640/production-640.json",
+          "bytes": 525149,
+          "sha256": "23d0aed858a177a509596986ab8b4b6252e95f3573bfa8c878730cae4c05cb56",
+          "source": "76fc3406f821ea18495412fd90089681f1394fde",
+          "entries": 17
+        },
+        {
+          "path": "997/original-997.json",
+          "bytes": 163491,
+          "sha256": "68d5a957941082c03e544b5f4ac30bf23bc13c83da4b5543b526e5f43a46a8c9",
+          "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+          "entries": 17
+        },
+        {
+          "path": "997/production-997.json",
+          "bytes": 519046,
+          "sha256": "c0916d2d6fe9b62fe8d5acf06096be37af5d861028747a67443d9e68535d5d60",
+          "source": "76fc3406f821ea18495412fd90089681f1394fde",
+          "entries": 17
+        },
+        {
+          "path": "1280/original-1280.json",
+          "bytes": 146384,
+          "sha256": "5f0573beb83e94adacc8e81ea38666220af16bdb2ece3215358eb846ee4313ab",
+          "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+          "entries": 17
+        },
+        {
+          "path": "1280/production-1280.json",
+          "bytes": 467847,
+          "sha256": "1920e5f6df8c45fdf2fe161b91c2c850d59937859ba4948caab45a67faad0d4a",
+          "source": "76fc3406f821ea18495412fd90089681f1394fde",
+          "entries": 17
+        }
+      ],
+      "counts": {
+        "candidate_entries": 51,
+        "candidate_textures": 612,
+        "candidate_control_textures": 306,
+        "original_control_textures": 306
+      },
+      "historical_rgb_max": 1,
+      "expansion_rgb_max": 3,
+      "cold_snapshots": 102,
+      "warm_snapshots": 102,
+      "rooms": [
+        "quiet_nest",
+        "lantern_lane",
+        "tin_stream",
+        "fern_hollow",
+        "home_loop",
+        "whisper_orchard",
+        "star_battery",
+        "dawn_tree",
+        "morning_garden",
+        "lantern_nurseries",
+        "signal_gardens",
+        "copperwater_mills",
+        "mycelial_observatory",
+        "sleeping_automata",
+        "moonlit_reservoir",
+        "relay_cathedral",
+        "forest_heart"
+      ]
+    }
+  },
+  "complete_source_event_pair": {
+    "run": 48198754212,
+    "artifact": 16236175666,
+    "wrapper_bytes": 51759,
+    "wrapper_sha256": "38b378d61fc2fe672087114101f98f68ae15304583fcef78b17f7f00640b7b28",
+    "report": {
+      "bytes": 890368,
+      "sha256": "8592756038b1c3bd90800544aba0f4e225b6401efa7b75ccda27c6655d335915"
+    },
+    "baseline": "8c96037297b322bd1bd9798701a6e92b2912920f",
+    "candidate": "f2c7266c20a9fd8ea4fac5a441cdcda99231c0e0",
+    "browser": "158.0.8127.0",
+    "backend": "ANGLE Mesa llvmpipe LLVM20.1.2",
+    "native": [
+      1278,
+      718
+    ],
+    "comparison": [
+      {
+        "throttle": 1,
+        "scenario": "control-full-static",
+        "before_median_ms": 924.5,
+        "after_median_ms": 251.90000000002328,
+        "before_first_marker_median_ms": 933,
+        "after_first_marker_median_ms": 258,
+        "samples_each": 3
+      },
+      {
+        "throttle": 1,
+        "scenario": "editor-decor",
+        "before_median_ms": 17.79999999998836,
+        "after_median_ms": 11,
+        "before_first_marker_median_ms": 135.40000000002328,
+        "after_first_marker_median_ms": 102.39999999996508,
+        "samples_each": 3
+      },
+      {
+        "throttle": 1,
+        "scenario": "editor-objective",
+        "before_median_ms": 11.799999999988358,
+        "after_median_ms": 11.700000000011642,
+        "before_first_marker_median_ms": 21.900000000023283,
+        "after_first_marker_median_ms": 19.20000000001164,
+        "samples_each": 3
+      },
+      {
+        "throttle": 1,
+        "scenario": "editor-water",
+        "before_median_ms": 286.20000000001164,
+        "after_median_ms": 196.40000000002328,
+        "before_first_marker_median_ms": 294.70000000001164,
+        "after_first_marker_median_ms": 215.70000000001164,
+        "samples_each": 3
+      },
+      {
+        "throttle": 1,
+        "scenario": "editor-path",
+        "before_median_ms": 220,
+        "after_median_ms": 171.5,
+        "before_first_marker_median_ms": 226.89999999996508,
+        "after_first_marker_median_ms": 190.09999999997672,
+        "samples_each": 3
+      },
+      {
+        "throttle": 4,
+        "scenario": "control-full-static",
+        "before_median_ms": 1440.7999999999884,
+        "after_median_ms": 292.3999999999651,
+        "before_first_marker_median_ms": 1467.2000000000116,
+        "after_first_marker_median_ms": 323.8999999999651,
+        "samples_each": 3
+      },
+      {
+        "throttle": 4,
+        "scenario": "editor-decor",
+        "before_median_ms": 51.79999999998836,
+        "after_median_ms": 70.09999999997672,
+        "before_first_marker_median_ms": 110.40000000002328,
+        "after_first_marker_median_ms": 123.09999999997672,
+        "samples_each": 3
+      },
+      {
+        "throttle": 4,
+        "scenario": "editor-objective",
+        "before_median_ms": 32.5,
+        "after_median_ms": 51.90000000002328,
+        "before_first_marker_median_ms": 133.39999999996508,
+        "after_first_marker_median_ms": 124.40000000002328,
+        "samples_each": 3
+      },
+      {
+        "throttle": 4,
+        "scenario": "editor-water",
+        "before_median_ms": 302.20000000001164,
+        "after_median_ms": 314.9000000000233,
+        "before_first_marker_median_ms": 331.29999999998836,
+        "after_first_marker_median_ms": 350.20000000001164,
+        "samples_each": 3
+      },
+      {
+        "throttle": 4,
+        "scenario": "editor-path",
+        "before_median_ms": 282.5999999999767,
+        "after_median_ms": 275.5,
+        "before_first_marker_median_ms": 315.3999999999651,
+        "after_first_marker_median_ms": 303.20000000001164,
+        "samples_each": 3
+      }
+    ],
+    "full_records_verified": 6,
+    "full_record_work": "Zero replayed floor cells; 19 required reads; 3 uploads; one 3,670,416-byte cache entry; exact color/normal/specular parity; no retained scratch canvases."
+  },
+  "same_source_causation": {
+    "run": 48200780080,
+    "artifact": 16236562122,
+    "wrapper_bytes": 119152,
+    "wrapper_sha256": "55b6ea1dcdfb04e3c5b2bed74d832648fa0f91cb6a267374fd69fddf6e3c0c2d",
+    "report_bytes": 2341438,
+    "report_sha256": "be41cd9ac14dd3e0102130ea6fe5b5281b7358c46ee54338c06cd1a1ce7d373e",
+    "source": {
+      "commit": "76fc3406f821ea18495412fd90089681f1394fde",
+      "tree": "8b52d330bf46190949d5d339fc0dbcb526ea2460",
+      "trackedDirty": false,
+      "manifestSha256": "19a281ac2e7415b8088382583426e0593a3ed7b9f12b57f32a8cb98a705d3a46"
+    },
+    "method": "Same-source cache-only enable override, off/on then on/off; five samples per scenario and mode at 1x/4x; referenceRendering remains false and all other graphics/native settings identical.",
+    "status": "PASS for source/settings/work/recovery/parity; not a blanket no-regression assertion",
+    "records_verified": 240,
+    "texture_comparisons_verified": 360,
+    "all_hooks_restored": true,
+    "native": [
+      1278,
+      718
+    ],
+    "full_refresh_comparisons": [
+      {
+        "order": 1,
+        "throttle": 1,
+        "scenario": "control-full-static",
+        "disabled_sync": {
+          "median": 955.5,
+          "p95": 959.3200000000012,
+          "max": 959.6000000000058,
+          "samples": [
+            959.6000000000058,
+            958.1999999999825,
+            955.5,
+            947.8000000000175,
+            933.8999999999942
+          ]
+        },
+        "enabled_sync": {
+          "median": 274.3999999999651,
+          "p95": 279.3999999999884,
+          "max": 279.79999999998836,
+          "samples": [
+            277.79999999998836,
+            274.3999999999651,
+            279.79999999998836,
+            270,
+            269.9000000000233
+          ]
+        },
+        "disabled_marker": {
+          "median": 961.7999999999884,
+          "p95": 963.9599999999803,
+          "max": 964.0999999999767,
+          "samples": [
+            963.3999999999942,
+            964.0999999999767,
+            961.7999999999884,
+            951.3999999999942,
+            938.3000000000175
+          ]
+        },
+        "enabled_marker": {
+          "median": 278.29999999998836,
+          "p95": 285.1400000000256,
+          "max": 285.6000000000349,
+          "samples": [
+            283.29999999998836,
+            278.29999999998836,
+            285.6000000000349,
+            275.20000000001164,
+            274.4000000000233
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 4,
+        "scenario": "control-full-static",
+        "disabled_sync": {
+          "median": 1412,
+          "p95": 1420.0599999999627,
+          "max": 1420.1999999999534,
+          "samples": [
+            1420.1999999999534,
+            1408.5,
+            1419.5,
+            1412,
+            1392.5
+          ]
+        },
+        "enabled_sync": {
+          "median": 317.29999999998836,
+          "p95": 330.9200000000186,
+          "max": 332.9000000000233,
+          "samples": [
+            332.9000000000233,
+            314.9000000000233,
+            317.29999999998836,
+            307,
+            323
+          ]
+        },
+        "disabled_marker": {
+          "median": 1424.399999999965,
+          "p95": 1438.2799999999697,
+          "max": 1438.899999999965,
+          "samples": [
+            1438.899999999965,
+            1416.399999999965,
+            1435.7999999999884,
+            1424.399999999965,
+            1404.899999999965
+          ]
+        },
+        "enabled_marker": {
+          "median": 333.6000000000349,
+          "p95": 340.0600000000442,
+          "max": 340.30000000004657,
+          "samples": [
+            340.30000000004657,
+            323.29999999998836,
+            333.6000000000349,
+            320.5,
+            339.1000000000349
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 1,
+        "scenario": "control-full-static",
+        "disabled_sync": {
+          "median": 915.0999999999767,
+          "p95": 934.0199999999953,
+          "max": 938.2999999999884,
+          "samples": [
+            938.2999999999884,
+            915.0999999999767,
+            887.7999999999884,
+            906.7999999999884,
+            916.9000000000233
+          ]
+        },
+        "enabled_sync": {
+          "median": 273.9000000000233,
+          "p95": 287.61999999997204,
+          "max": 289.8999999999651,
+          "samples": [
+            278.5,
+            289.8999999999651,
+            269.20000000001164,
+            273.9000000000233,
+            269.79999999998836
+          ]
+        },
+        "disabled_marker": {
+          "median": 918.7999999999884,
+          "p95": 938.9800000000163,
+          "max": 943.4000000000233,
+          "samples": [
+            943.4000000000233,
+            918.7999999999884,
+            893.5999999999767,
+            912.7999999999884,
+            921.2999999999884
+          ]
+        },
+        "enabled_marker": {
+          "median": 278,
+          "p95": 294.88000000000466,
+          "max": 297.20000000001164,
+          "samples": [
+            285.5999999999767,
+            297.20000000001164,
+            274.70000000001164,
+            278,
+            275.0999999999767
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 4,
+        "scenario": "control-full-static",
+        "disabled_sync": {
+          "median": 1402.1999999999534,
+          "p95": 1417.1599999999394,
+          "max": 1417.7999999999302,
+          "samples": [
+            1414.5999999999767,
+            1387,
+            1417.7999999999302,
+            1394.5,
+            1402.1999999999534
+          ]
+        },
+        "enabled_sync": {
+          "median": 310.9000000000233,
+          "p95": 328.86000000002093,
+          "max": 331.4000000000233,
+          "samples": [
+            331.4000000000233,
+            304.9000000000233,
+            318.70000000001164,
+            310.9000000000233,
+            299.80000000004657
+          ]
+        },
+        "disabled_marker": {
+          "median": 1417.6999999999534,
+          "p95": 1433.8799999999349,
+          "max": 1435.2999999999302,
+          "samples": [
+            1435.2999999999302,
+            1399.7000000000698,
+            1428.1999999999534,
+            1417.6999999999534,
+            1416.0999999999767
+          ]
+        },
+        "enabled_marker": {
+          "median": 326.5,
+          "p95": 344.11999999999534,
+          "max": 347.5,
+          "samples": [
+            347.5,
+            312.70000000001164,
+            330.5999999999767,
+            326.5,
+            310.1000000000349
+          ]
+        }
+      }
+    ],
+    "small_edit_comparisons": [
+      {
+        "order": 1,
+        "throttle": 1,
+        "scenario": "editor-decor",
+        "disabled_sync": {
+          "median": 14.39999999999418,
+          "p95": 16.220000000001164,
+          "max": 16.5,
+          "samples": [
+            16.5,
+            15.10000000000582,
+            13.60000000000582,
+            13.299999999988358,
+            14.39999999999418
+          ]
+        },
+        "enabled_sync": {
+          "median": 13.199999999953434,
+          "p95": 20.1199999999837,
+          "max": 21.599999999976717,
+          "samples": [
+            21.599999999976717,
+            14.200000000011642,
+            13.199999999953434,
+            12.299999999988358,
+            11.699999999953434
+          ]
+        },
+        "disabled_marker": {
+          "median": 75.19999999998254,
+          "p95": 84.62000000000117,
+          "max": 85.5,
+          "samples": [
+            81.10000000000582,
+            50.5,
+            74.10000000000582,
+            75.19999999998254,
+            85.5
+          ]
+        },
+        "enabled_marker": {
+          "median": 65.69999999995343,
+          "p95": 119.82000000000698,
+          "max": 131.70000000001164,
+          "samples": [
+            131.70000000001164,
+            59.70000000001164,
+            62.899999999965075,
+            65.69999999995343,
+            72.29999999998836
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 1,
+        "scenario": "editor-objective",
+        "disabled_sync": {
+          "median": 13.39999999999418,
+          "p95": 16.620000000018624,
+          "max": 17.400000000023283,
+          "samples": [
+            17.400000000023283,
+            13.5,
+            13.299999999988358,
+            13.39999999999418,
+            13.299999999988358
+          ]
+        },
+        "enabled_sync": {
+          "median": 12.299999999988358,
+          "p95": 17.91999999997206,
+          "max": 18.899999999965075,
+          "samples": [
+            12.299999999988358,
+            18.899999999965075,
+            14,
+            10.700000000011642,
+            10.700000000011642
+          ]
+        },
+        "disabled_marker": {
+          "median": 22.79999999998836,
+          "p95": 23.800000000017462,
+          "max": 23.900000000023283,
+          "samples": [
+            23.900000000023283,
+            18.5,
+            22.29999999998836,
+            23.39999999999418,
+            22.79999999998836
+          ]
+        },
+        "enabled_marker": {
+          "median": 18.70000000001164,
+          "p95": 28.55999999999767,
+          "max": 30,
+          "samples": [
+            22.79999999998836,
+            30,
+            18.70000000001164,
+            15.099999999976717,
+            14.599999999976717
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 1,
+        "scenario": "editor-grass",
+        "disabled_sync": {
+          "median": 14,
+          "p95": 17.840000000019792,
+          "max": 17.900000000023283,
+          "samples": [
+            17.60000000000582,
+            12.299999999988358,
+            14,
+            12.299999999988358,
+            17.900000000023283
+          ]
+        },
+        "enabled_sync": {
+          "median": 14.799999999988358,
+          "p95": 22.91999999997206,
+          "max": 24.399999999965075,
+          "samples": [
+            24.399999999965075,
+            17,
+            14.799999999988358,
+            11.799999999988358,
+            11.200000000011642
+          ]
+        },
+        "disabled_marker": {
+          "median": 18.29999999998836,
+          "p95": 123.96000000002095,
+          "max": 126.90000000002328,
+          "samples": [
+            112.20000000001164,
+            16,
+            18.29999999998836,
+            18.29999999998836,
+            126.90000000002328
+          ]
+        },
+        "enabled_marker": {
+          "median": 18.20000000001164,
+          "p95": 74.63999999996739,
+          "max": 84.89999999996508,
+          "samples": [
+            33.59999999997672,
+            84.89999999996508,
+            18.20000000001164,
+            15.899999999965075,
+            14.5
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 1,
+        "scenario": "editor-water",
+        "disabled_sync": {
+          "median": 284.29999999998836,
+          "p95": 288.92000000000115,
+          "max": 290,
+          "samples": [
+            254.80000000001746,
+            246.30000000001746,
+            290,
+            284.29999999998836,
+            284.6000000000058
+          ]
+        },
+        "enabled_sync": {
+          "median": 200.5,
+          "p95": 216.7,
+          "max": 220,
+          "samples": [
+            220,
+            203.5,
+            194.90000000002328,
+            200.5,
+            197.30000000004657
+          ]
+        },
+        "disabled_marker": {
+          "median": 289.6000000000058,
+          "p95": 293.59999999998837,
+          "max": 294.19999999998254,
+          "samples": [
+            259.6000000000058,
+            250.90000000002328,
+            294.19999999998254,
+            291.20000000001164,
+            289.6000000000058
+          ]
+        },
+        "enabled_marker": {
+          "median": 214.80000000004657,
+          "p95": 228.24000000003724,
+          "max": 230.60000000003492,
+          "samples": [
+            230.60000000003492,
+            218.80000000004657,
+            207.80000000004657,
+            208.10000000003492,
+            214.80000000004657
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 1,
+        "scenario": "editor-path",
+        "disabled_sync": {
+          "median": 218.19999999998254,
+          "p95": 267.3999999999884,
+          "max": 269.19999999998254,
+          "samples": [
+            269.19999999998254,
+            260.20000000001164,
+            214.39999999999418,
+            214.39999999999418,
+            218.19999999998254
+          ]
+        },
+        "enabled_sync": {
+          "median": 175.29999999998836,
+          "p95": 176.36000000002096,
+          "max": 176.60000000003492,
+          "samples": [
+            175.29999999998836,
+            160.70000000001164,
+            175.39999999996508,
+            176.60000000003492,
+            174.09999999997672
+          ]
+        },
+        "disabled_marker": {
+          "median": 222.39999999999418,
+          "p95": 271.9199999999837,
+          "max": 273.5999999999767,
+          "samples": [
+            273.5999999999767,
+            265.20000000001164,
+            218.39999999999418,
+            218.5,
+            222.39999999999418
+          ]
+        },
+        "enabled_marker": {
+          "median": 187.70000000001164,
+          "p95": 190.93999999997905,
+          "max": 191.39999999996508,
+          "samples": [
+            191.39999999996508,
+            168.79999999998836,
+            187.39999999996508,
+            189.10000000003492,
+            187.70000000001164
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 4,
+        "scenario": "editor-decor",
+        "disabled_sync": {
+          "median": 40.89999999999418,
+          "p95": 50.00000000001164,
+          "max": 51.80000000001746,
+          "samples": [
+            51.80000000001746,
+            42.79999999998836,
+            40.89999999999418,
+            39.5,
+            37.70000000001164
+          ]
+        },
+        "enabled_sync": {
+          "median": 43.90000000002328,
+          "p95": 51.98000000000466,
+          "max": 53,
+          "samples": [
+            43.90000000002328,
+            53,
+            37.600000000034925,
+            47.90000000002328,
+            29.100000000034925
+          ]
+        },
+        "disabled_marker": {
+          "median": 106.60000000000582,
+          "p95": 115.04000000000815,
+          "max": 116.70000000001164,
+          "samples": [
+            116.70000000001164,
+            106.60000000000582,
+            103.5,
+            108.39999999999418,
+            100.30000000001746
+          ]
+        },
+        "enabled_marker": {
+          "median": 110.70000000001164,
+          "p95": 118.53999999997905,
+          "max": 120.09999999997672,
+          "samples": [
+            120.09999999997672,
+            106.70000000001164,
+            110.70000000001164,
+            112.29999999998836,
+            108.79999999998836
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 4,
+        "scenario": "editor-objective",
+        "disabled_sync": {
+          "median": 55.79999999998836,
+          "p95": 58.920000000006986,
+          "max": 59.70000000001164,
+          "samples": [
+            37.69999999998254,
+            55.79999999998836,
+            36,
+            59.70000000001164,
+            55.79999999998836
+          ]
+        },
+        "enabled_sync": {
+          "median": 39.70000000001164,
+          "p95": 91.69999999997671,
+          "max": 104.59999999997672,
+          "samples": [
+            104.59999999997672,
+            40.09999999997672,
+            38.59999999997672,
+            32.90000000002328,
+            39.70000000001164
+          ]
+        },
+        "disabled_marker": {
+          "median": 137,
+          "p95": 141.35999999999768,
+          "max": 141.5,
+          "samples": [
+            119.39999999999418,
+            137,
+            141.5,
+            140.79999999998836,
+            115.29999999998836
+          ]
+        },
+        "enabled_marker": {
+          "median": 117.90000000002328,
+          "p95": 128.08000000000465,
+          "max": 128.20000000001164,
+          "samples": [
+            128.20000000001164,
+            127.59999999997672,
+            110.90000000002328,
+            106.29999999998836,
+            117.90000000002328
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 4,
+        "scenario": "editor-grass",
+        "disabled_sync": {
+          "median": 49,
+          "p95": 57.37999999998719,
+          "max": 59.29999999998836,
+          "samples": [
+            35.60000000000582,
+            49.69999999998254,
+            59.29999999998836,
+            49,
+            39.60000000000582
+          ]
+        },
+        "enabled_sync": {
+          "median": 37.40000000002328,
+          "p95": 48.52000000001863,
+          "max": 48.90000000002328,
+          "samples": [
+            47,
+            48.90000000002328,
+            30.20000000001164,
+            34.40000000002328,
+            37.40000000002328
+          ]
+        },
+        "disabled_marker": {
+          "median": 127.89999999999418,
+          "p95": 131.93999999999068,
+          "max": 132.29999999998836,
+          "samples": [
+            127.89999999999418,
+            110,
+            130.5,
+            105.79999999998836,
+            132.29999999998836
+          ]
+        },
+        "enabled_marker": {
+          "median": 113.90000000002328,
+          "p95": 115.09999999998836,
+          "max": 115.29999999998836,
+          "samples": [
+            108.20000000001164,
+            114.29999999998836,
+            113.90000000002328,
+            112.90000000002328,
+            115.29999999998836
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 4,
+        "scenario": "editor-water",
+        "disabled_sync": {
+          "median": 325,
+          "p95": 335.88000000000466,
+          "max": 338,
+          "samples": [
+            338,
+            308.1000000000058,
+            320.69999999998254,
+            325,
+            327.4000000000233
+          ]
+        },
+        "enabled_sync": {
+          "median": 306.30000000004657,
+          "p95": 318.32000000001864,
+          "max": 320.9000000000233,
+          "samples": [
+            320.9000000000233,
+            297.0999999999767,
+            306.30000000004657,
+            308,
+            305.29999999998836
+          ]
+        },
+        "disabled_marker": {
+          "median": 341.4000000000233,
+          "p95": 354.06000000000347,
+          "max": 355,
+          "samples": [
+            355,
+            323.8999999999942,
+            338.19999999998254,
+            341.4000000000233,
+            350.30000000001746
+          ]
+        },
+        "enabled_marker": {
+          "median": 323.79999999998836,
+          "p95": 336.9200000000186,
+          "max": 339.9000000000233,
+          "samples": [
+            339.9000000000233,
+            312.5999999999767,
+            322.30000000004657,
+            323.79999999998836,
+            325
+          ]
+        }
+      },
+      {
+        "order": 1,
+        "throttle": 4,
+        "scenario": "editor-path",
+        "disabled_sync": {
+          "median": 288.30000000004657,
+          "p95": 290.5,
+          "max": 290.8999999999942,
+          "samples": [
+            283.3999999999942,
+            290.8999999999942,
+            288.9000000000233,
+            288.30000000004657,
+            269.79999999998836
+          ]
+        },
+        "enabled_sync": {
+          "median": 280.80000000004657,
+          "p95": 292.9,
+          "max": 293.5,
+          "samples": [
+            293.5,
+            280.80000000004657,
+            269,
+            290.5,
+            279.70000000001164
+          ]
+        },
+        "disabled_marker": {
+          "median": 305.1000000000349,
+          "p95": 312.620000000007,
+          "max": 313.1000000000058,
+          "samples": [
+            297,
+            313.1000000000058,
+            305.1000000000349,
+            310.70000000001164,
+            284.70000000001164
+          ]
+        },
+        "enabled_marker": {
+          "median": 299.20000000001164,
+          "p95": 313.24000000000234,
+          "max": 315,
+          "samples": [
+            315,
+            299.20000000001164,
+            283.9000000000233,
+            306.20000000001164,
+            296.0999999999767
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 1,
+        "scenario": "editor-decor",
+        "disabled_sync": {
+          "median": 12.799999999988358,
+          "p95": 15.64000000001397,
+          "max": 15.700000000011642,
+          "samples": [
+            15.700000000011642,
+            15.400000000023283,
+            12,
+            12.799999999988358,
+            11.5
+          ]
+        },
+        "enabled_sync": {
+          "median": 12.799999999988358,
+          "p95": 13.9,
+          "max": 14,
+          "samples": [
+            12.799999999988358,
+            11.799999999988358,
+            14,
+            12.400000000023283,
+            13.5
+          ]
+        },
+        "disabled_marker": {
+          "median": 65.20000000001164,
+          "p95": 122.34000000001396,
+          "max": 134.70000000001164,
+          "samples": [
+            134.70000000001164,
+            58.800000000046566,
+            64.70000000001164,
+            65.20000000001164,
+            72.90000000002328
+          ]
+        },
+        "enabled_marker": {
+          "median": 68.70000000001164,
+          "p95": 117.67999999998136,
+          "max": 129.59999999997672,
+          "samples": [
+            129.59999999997672,
+            57.79999999998836,
+            67,
+            70,
+            68.70000000001164
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 1,
+        "scenario": "editor-objective",
+        "disabled_sync": {
+          "median": 14.5,
+          "p95": 15.319999999995343,
+          "max": 15.5,
+          "samples": [
+            14.599999999976717,
+            15.5,
+            13.099999999976717,
+            14.5,
+            12.599999999976717
+          ]
+        },
+        "enabled_sync": {
+          "median": 11.400000000023283,
+          "p95": 14.379999999993014,
+          "max": 14.799999999988358,
+          "samples": [
+            12.700000000011642,
+            14.799999999988358,
+            11.400000000023283,
+            9.400000000023283,
+            9.600000000034925
+          ]
+        },
+        "disabled_marker": {
+          "median": 17.899999999965075,
+          "p95": 20.40000000001164,
+          "max": 20.70000000001164,
+          "samples": [
+            17.899999999965075,
+            20.70000000001164,
+            16.399999999965075,
+            19.20000000001164,
+            15.799999999988358
+          ]
+        },
+        "enabled_marker": {
+          "median": 16.70000000001164,
+          "p95": 20.54000000000233,
+          "max": 20.70000000001164,
+          "samples": [
+            16.70000000001164,
+            19.899999999965075,
+            15.799999999988358,
+            13.100000000034925,
+            20.70000000001164
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 1,
+        "scenario": "editor-grass",
+        "disabled_sync": {
+          "median": 13.400000000023283,
+          "p95": 13.859999999974388,
+          "max": 13.899999999965075,
+          "samples": [
+            13.400000000023283,
+            13.899999999965075,
+            13.700000000011642,
+            13.100000000034925,
+            13.400000000023283
+          ]
+        },
+        "enabled_sync": {
+          "median": 12.5,
+          "p95": 13.940000000002328,
+          "max": 14,
+          "samples": [
+            14,
+            12.5,
+            13.700000000011642,
+            11.5,
+            11.600000000034925
+          ]
+        },
+        "disabled_marker": {
+          "median": 20.199999999953434,
+          "p95": 21.44000000001397,
+          "max": 21.70000000001164,
+          "samples": [
+            17.300000000046566,
+            20.199999999953434,
+            17,
+            21.70000000001164,
+            20.400000000023283
+          ]
+        },
+        "enabled_marker": {
+          "median": 17,
+          "p95": 20.40000000001164,
+          "max": 21.20000000001164,
+          "samples": [
+            17,
+            21.20000000001164,
+            17.20000000001164,
+            15.900000000023283,
+            14.900000000023283
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 1,
+        "scenario": "editor-water",
+        "disabled_sync": {
+          "median": 239.59999999997672,
+          "p95": 251.9600000000093,
+          "max": 253.20000000001164,
+          "samples": [
+            253.20000000001164,
+            247,
+            237.29999999998836,
+            239.59999999997672,
+            239.39999999996508
+          ]
+        },
+        "enabled_sync": {
+          "median": 236.89999999996508,
+          "p95": 252.7600000000326,
+          "max": 256.1000000000349,
+          "samples": [
+            256.1000000000349,
+            239.40000000002328,
+            233.29999999998836,
+            234.39999999996508,
+            236.89999999996508
+          ]
+        },
+        "disabled_marker": {
+          "median": 243.59999999997672,
+          "p95": 260.63999999999066,
+          "max": 263.0999999999767,
+          "samples": [
+            263.0999999999767,
+            250.80000000004657,
+            241.39999999996508,
+            243.59999999997672,
+            243.5
+          ]
+        },
+        "enabled_marker": {
+          "median": 242.89999999996508,
+          "p95": 258.20000000001164,
+          "max": 261.70000000001164,
+          "samples": [
+            261.70000000001164,
+            244.20000000001164,
+            238.20000000001164,
+            240,
+            242.89999999996508
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 1,
+        "scenario": "editor-path",
+        "disabled_sync": {
+          "median": 213.39999999996508,
+          "p95": 215.97999999996972,
+          "max": 216.39999999996508,
+          "samples": [
+            216.39999999996508,
+            213.39999999996508,
+            214.29999999998836,
+            209.30000000004657,
+            206.40000000002328
+          ]
+        },
+        "enabled_sync": {
+          "median": 215.79999999998836,
+          "p95": 217.3400000000256,
+          "max": 217.40000000002328,
+          "samples": [
+            208.29999999998836,
+            215.79999999998836,
+            209.39999999996508,
+            217.40000000002328,
+            217.10000000003492
+          ]
+        },
+        "disabled_marker": {
+          "median": 217.19999999995343,
+          "p95": 220.15999999998604,
+          "max": 220.29999999998836,
+          "samples": [
+            220.29999999998836,
+            217.19999999995343,
+            219.59999999997672,
+            214.5,
+            210.20000000001164
+          ]
+        },
+        "enabled_marker": {
+          "median": 220,
+          "p95": 221.14000000001397,
+          "max": 221.20000000001164,
+          "samples": [
+            212.39999999996508,
+            220,
+            213.29999999998836,
+            220.90000000002328,
+            221.20000000001164
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 4,
+        "scenario": "editor-decor",
+        "disabled_sync": {
+          "median": 52.800000000046566,
+          "p95": 54.7,
+          "max": 55.09999999997672,
+          "samples": [
+            52.800000000046566,
+            53.10000000009313,
+            28.5,
+            44.29999999993015,
+            55.09999999997672
+          ]
+        },
+        "enabled_sync": {
+          "median": 40.20000000001164,
+          "p95": 45.02000000001863,
+          "max": 45.40000000002328,
+          "samples": [
+            43.5,
+            45.40000000002328,
+            37.20000000001164,
+            40.20000000001164,
+            28.29999999998836
+          ]
+        },
+        "disabled_marker": {
+          "median": 112.5,
+          "p95": 134.64000000006052,
+          "max": 139.70000000006985,
+          "samples": [
+            139.70000000006985,
+            110.90000000002328,
+            112.5,
+            96.79999999993015,
+            114.40000000002328
+          ]
+        },
+        "enabled_marker": {
+          "median": 107.90000000002328,
+          "p95": 115.28000000000466,
+          "max": 116.20000000001164,
+          "samples": [
+            116.20000000001164,
+            96.70000000001164,
+            100.59999999997672,
+            107.90000000002328,
+            111.59999999997672
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 4,
+        "scenario": "editor-objective",
+        "disabled_sync": {
+          "median": 40.300000000046566,
+          "p95": 79.13999999994411,
+          "max": 88.29999999993015,
+          "samples": [
+            32.800000000046566,
+            35.699999999953434,
+            88.29999999993015,
+            42.5,
+            40.300000000046566
+          ]
+        },
+        "enabled_sync": {
+          "median": 40.899999999965075,
+          "p95": 47.06000000000931,
+          "max": 47.20000000001164,
+          "samples": [
+            47.20000000001164,
+            31.5,
+            40.899999999965075,
+            46.5,
+            21.29999999998836
+          ]
+        },
+        "disabled_marker": {
+          "median": 130.59999999997672,
+          "p95": 135.78000000002794,
+          "max": 136.80000000004657,
+          "samples": [
+            126.20000000006985,
+            131.69999999995343,
+            112.90000000002328,
+            130.59999999997672,
+            136.80000000004657
+          ]
+        },
+        "enabled_marker": {
+          "median": 113.5,
+          "p95": 120.48000000003958,
+          "max": 120.80000000004657,
+          "samples": [
+            120.80000000004657,
+            113.5,
+            119.20000000001164,
+            108.79999999998836,
+            35
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 4,
+        "scenario": "editor-grass",
+        "disabled_sync": {
+          "median": 50.90000000002328,
+          "p95": 89.47999999998137,
+          "max": 94.09999999997672,
+          "samples": [
+            50.90000000002328,
+            37.199999999953434,
+            94.09999999997672,
+            71,
+            29.300000000046566
+          ]
+        },
+        "enabled_sync": {
+          "median": 39.59999999997672,
+          "p95": 44.979999999969735,
+          "max": 45.899999999965075,
+          "samples": [
+            41.29999999998836,
+            45.899999999965075,
+            39.59999999997672,
+            34.100000000034925,
+            34.90000000002328
+          ]
+        },
+        "disabled_marker": {
+          "median": 118.89999999990687,
+          "p95": 125.38000000002793,
+          "max": 125.40000000002328,
+          "samples": [
+            125.30000000004657,
+            109.69999999995343,
+            118.89999999990687,
+            101.59999999997672,
+            125.40000000002328
+          ]
+        },
+        "enabled_marker": {
+          "median": 107.70000000001164,
+          "p95": 113.19999999998836,
+          "max": 113.79999999998836,
+          "samples": [
+            107.19999999995343,
+            113.79999999998836,
+            110.79999999998836,
+            104,
+            107.70000000001164
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 4,
+        "scenario": "editor-water",
+        "disabled_sync": {
+          "median": 310.5999999999767,
+          "p95": 320.5999999999534,
+          "max": 321.69999999995343,
+          "samples": [
+            310.5999999999767,
+            321.69999999995343,
+            302.10000000009313,
+            316.19999999995343,
+            294.4000000000233
+          ]
+        },
+        "enabled_sync": {
+          "median": 303.3999999999651,
+          "p95": 305.5800000000396,
+          "max": 305.80000000004657,
+          "samples": [
+            304.70000000001164,
+            294.4000000000233,
+            293.5999999999767,
+            303.3999999999651,
+            305.80000000004657
+          ]
+        },
+        "disabled_marker": {
+          "median": 325,
+          "p95": 337.65999999998604,
+          "max": 339,
+          "samples": [
+            325,
+            339,
+            316.30000000004657,
+            332.29999999993015,
+            311.79999999993015
+          ]
+        },
+        "enabled_marker": {
+          "median": 319.9000000000233,
+          "p95": 321.88000000002796,
+          "max": 322.1000000000349,
+          "samples": [
+            319.9000000000233,
+            309,
+            311.0999999999767,
+            321,
+            322.1000000000349
+          ]
+        }
+      },
+      {
+        "order": 2,
+        "throttle": 4,
+        "scenario": "editor-path",
+        "disabled_sync": {
+          "median": 282.5,
+          "p95": 284.3599999999627,
+          "max": 284.79999999993015,
+          "samples": [
+            272.69999999995343,
+            274.69999999995343,
+            282.60000000009313,
+            284.79999999993015,
+            282.5
+          ]
+        },
+        "enabled_sync": {
+          "median": 264.5,
+          "p95": 296.11999999996044,
+          "max": 298.69999999995343,
+          "samples": [
+            298.69999999995343,
+            285.79999999998836,
+            264.5,
+            261.79999999998836,
+            263.79999999998836
+          ]
+        },
+        "disabled_marker": {
+          "median": 299,
+          "p95": 300.8600000000559,
+          "max": 301.20000000006985,
+          "samples": [
+            287.89999999990687,
+            291.39999999990687,
+            301.20000000006985,
+            299.5,
+            299
+          ]
+        },
+        "enabled_marker": {
+          "median": 281.20000000001164,
+          "p95": 326.1399999999674,
+          "max": 332.3999999999651,
+          "samples": [
+            332.3999999999651,
+            301.0999999999767,
+            281.20000000001164,
+            276.29999999998836,
+            281.20000000001164
+          ]
+        }
+      }
+    ],
+    "interpretation": "Warm full event medians improve 70.07–77.83% in all four order/throttle pairs and following markers agree. Small edits vary by order: 4x decor +7.33% then -23.86%; objective -28.85% then +1.49%. Earlier source-pair negatives do not reproduce as a consistent slowdown caused by enabling the cache."
+  },
+  "limitations": [
+    "The final integrated main runtime still needs its exact-head full regression and portable evaluator qualification.",
+    "The large benefit is warmed invariant structural refresh. Cold builds still replay all 760 floor cells and capture one full native snapshot. This does not establish faster room entry.",
+    "Matrix synchronous times are single-call descriptive observations, not a natural-frame timing campaign.",
+    "The old 001-to-candidate 4x decor/objective negatives remain recorded. Same-source controls explain attribution but do not erase those observations.",
+    "The prior accepted-main 4x path regression is a different historical comparison and is not closed by pairing 001 with this candidate.",
+    "Three- and five-sample cohorts provide local diagnostic evidence; software-browser timings are not owner GPU FPS or scanout.",
+    "The initial outside-policy/old-default failures remain negative evidence; no historical RGB/alpha/material rule was relaxed.",
+    "The matrix's original-only per-room log hardcodes 12 candidate comparisons; its raw JSON correctly records zero candidate cases and six uncached-control textures per room. This review uses the raw JSON counts."
+  ]
+}
