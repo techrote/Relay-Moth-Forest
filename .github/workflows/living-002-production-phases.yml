@@ -1,0 +1,53 @@
+name: Living 002 production pass attribution
+on:
+  push:
+    branches: [renaissance/living-002-performance-recovered]
+    paths:
+      - .github/workflows/living-002-production-phases.yml
+      - tools/forest_production_phase_diagnostic.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-production-phases-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  production-pass-queries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 75d0d217cef8a5df91fb01fde44c1b921ca0b857
+          path: production
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Authenticate fixed integrated production source
+        run: |
+          test "$(git -C production rev-parse HEAD)" = "75d0d217cef8a5df91fb01fde44c1b921ca0b857"
+          python production/tools/source_manifest.py --root production --check
+      - name: Collect actual driver queries after asynchronous fence yield
+        run: python -u candidate/tools/forest_production_phase_diagnostic.py --root production --out "${{ runner.temp }}/production-phases/phases.json"
+      - name: Preserve original source and oracle
+        if: always()
+        run: |
+          git -C production diff --exit-code
+          python production/tools/source_manifest.py --root production --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-production-phases-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/production-phases
+          if-no-files-found: error
+          retention-days: 30
