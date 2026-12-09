@@ -110,3 +110,37 @@ Chromium wrapper SHA-256: `efa01d6afcf356f4c30c8f7b5fa8b7f92ec1a8288d3f9e53a7b12
 Firefox wrapper SHA-256: `3a84f98c895e30156f7cd9a7628468a41aceb1cb0593e4f8a7d670b876cd2be0`. Its raw report is 319,380 bytes, SHA-256 `8e31f4554d1aacbd66cbe589d32d8e456ccb310b151f17d0bf27c60fe0f8b067`.
 
 The fresh cohort retains the same declared initial pose, software gamepad, Full/native settings and scope. Both again require synthetic blur fallback: actual window-focus transfer is still **NOT VERIFIED**. Chromium's slower fresh intervals are preserved; the subpixel/clamp checks pass without asserting smooth hardware playback. The JSON receipt contains the complete fresh addendum, member hashes and owner-export counters.
+
+## Fresh review-head complete journeys — 3715614
+
+The final frozen review head `3715614da117cc6db2cb97510f75661f0d80fed8` also completed both full journeys afresh in [run 48210449045](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045): all-discovery job **147985008374** and strict optional-free job **147985008421** both **PASS**.
+
+The reviewer independently downloaded both new wrappers, checked every ZIP CRC and exact wrapper/report identity, and compared the raw reports with c939. All 24 recorded runtime inputs match the canonical 371 manifest and are identical to c939. The committed campaign harness is also unchanged (Git blob `7d053d29415106fa59708fcad47af1a75c069b77`, SHA-256 `63ec86e01160111b58c117d98da238eaa74637ff63799457932916cb2d31ea75`).
+
+| Exact-head outcome | All discoveries | Strict optional-free |
+|---|---:|---:|
+| Rooms / transitions | 17 / 16 | 17 / 16 |
+| Exact unique journal IDs | 59 | 42 |
+| Collision-checked movement steps | 31,426 | 17,529 |
+| Scheduled simulation seconds | 503.488889 | 282.583333 |
+| Recorded renders | 60 | 55 |
+| Observed exercise wall seconds | 154.247785 | 128.288705 |
+| State snapshots independently checked | 39 | 39 |
+
+The room/action sequence, complete progress, journal including scheduled times and input origins, movement steps, distance, transitions and render counts are exactly equal to c939 after excluding the journal's browser wall-time markers. Both journals retain the intended opposite prerequisite orders. All 39 snapshots in each run have zero runtime errors and physical machine activation consistent with authoritative completion. Save/reopen and the three revisits retain their state.
+
+The unchanged production-browser assertions also execute the selector focus loop, Escape cancellation and harmless detour without completion; the useful route then restores the machine. Both runs retain panel cue visibility, collision and unexpected-transition checks, exact completion journal coverage, saved machine consistency and Tin Stream bridge authority. The optional-free set remains strictly 42, with no added discovery or weakened oracle. This is not a new broad fault-injection campaign.
+
+These are **controlled, accelerated scheduler traversals**. The fresh host wall times differ from c939, while the scheduled simulation and outcomes agree exactly. Those wall differences are not a matched performance comparison or natural-frame measurement.
+
+| Artifact | Bytes | Wrapper SHA-256 |
+|---|---:|---|
+| All-discovery 16241635000 | 50,406,485 | `cb743f2554241ea453ab38e2ac4f5583e8e74a4155c507e07823d43b69079d37` |
+| Optional-free 16238629976 | 32,523,486 | `5392b52d2de787b551026c86a3a415150303933d170d30ac8577f61f6386a037` |
+
+Fresh inner reports:
+
+- All-discovery `browser-campaign.json`: 681,225 bytes, SHA-256 `36c88a2fa1078ac3fcd12141ef158702813d5580b630e5adebeb05a79a95cfa5`.
+- Optional-free `browser-campaign.json`: 630,255 bytes, SHA-256 `def49b17b9244c2d4f9d023272ec50a791d1efb17e5512fcd9e04f03946e9318`.
+
+The detailed JSON receipt contains this fresh-head addendum and its comparison assertions. No runtime change, rerun or package rebuild was requested or performed for this review.

@@ -1,0 +1,68 @@
+{
+  "schema": "relay-moth-living-002-execution-checkpoint/v1",
+  "started_at_utc": "2026-12-08T22:53:18Z",
+  "evidence_checkpoint_at_utc": "2026-12-09 02:36:52 UTC",
+  "planning_horizon": "Approximately five hours where capabilities permit; not a runtime guarantee or claimed elapsed duration.",
+  "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+  "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+  "disposition": "Experimental / Draft / HOLD",
+  "actual_specialist_count": 3,
+  "specialists": [
+    {
+      "role": "Gameplay and environmental intelligence; independent controls and Windows",
+      "agent": "/root/gameplay",
+      "latest_checkpoint": "1390d3c8785696750d77fcb554bf1dcece14f6b1",
+      "branch": "renaissance/living-002-gameplay-recovered"
+    },
+    {
+      "role": "Art, materials, animation and independent renderer review",
+      "agent": "/root/art",
+      "latest_checkpoint": "1547ca89a414e4ce261476f3b25c47b074df82bd",
+      "branch": "renaissance/living-002-art-recovered"
+    },
+    {
+      "role": "Rendering, refresh, cadence and independent final raw-data review",
+      "agent": "/root/performance",
+      "latest_checkpoint": "81a089111d05ded382b6f0c3858af71103e4f5d4"
+    }
+  ],
+  "parent_scope": "Integration, creative direction, contracts, source and negative-evidence arbitration, PR/checkpoints, actual final ZIP download/complete inventory/Git verification/extraction/serving, native capture inspection and final natural-resource inspection.",
+  "execution_scope": "Actual repository tools, host execution and GitHub Actions. No owner desktop, physical GPU, new Work/Codex session or human owner acceptance.",
+  "final_source_state": {
+    "main": "f61a49d6ba09d17a4b7b04328a76056a89f84118",
+    "predecessor_pr42": "8c96037297b322bd1bd9798701a6e92b2912920f",
+    "pr43": {
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    "issue41": "open"
+  },
+  "runtime_input_equality": "c939 → 371 changes five tests/workflow/docs/manifest paths only; 478 other blobs/modes and all 80 runtime/asset inputs unchanged.",
+  "completed_ci": "17 successful executed checks; browser-toolchain skipped by event condition and not counted as acceptance.",
+  "artifacts": {
+    "windows": {
+      "id": 16241030465,
+      "run": 48210449045,
+      "inner_bytes": 279607286,
+      "inner_sha256": "b0e23e06aee173b490cc292c7a9739b2c6edade9f1cd53916730b3006c58121e"
+    },
+    "visual": {
+      "id": 16241260956,
+      "run": 48210448937
+    },
+    "campaign": {
+      "id": 16241635000,
+      "run": 48210449045
+    },
+    "optional_free": {
+      "id": 16238629976,
+      "run": 48210449045
+    },
+    "natural_resource": {
+      "id": 16241217335,
+      "run": 48210449045
+    }
+  },
+  "remaining": "Native software real-time/entry performance, mixed small-edit tails and issue41; original placement warning and scoped old-default diagnostic; physical/HID/real focus/human art and first-play acceptance."
+}

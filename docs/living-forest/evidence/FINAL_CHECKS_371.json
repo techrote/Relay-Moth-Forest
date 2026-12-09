@@ -1,0 +1,175 @@
+{
+  "schema": "relay-moth-final-check-snapshot/v1",
+  "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+  "source_tree": "8a79308f0ec85fe01bcd40d67e4ee0dafe425aac",
+  "observed_at_utc": "2026-12-09T02:29:41Z",
+  "successful_executed_checks": 17,
+  "skipped_checks": [
+    "browser-toolchain"
+  ],
+  "scope": "The browser-toolchain job is an event-specific bootstrap skipped on synchronized PR events; not counted as a passed acceptance gate.",
+  "checks": [
+    {
+      "name": "windows-independent-download",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:57Z",
+      "completed_at": "2026-12-09T02:11:14Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985341438"
+    },
+    {
+      "name": "browser-toolchain",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:12Z",
+      "completed_at": "2026-12-09T02:07:12Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985010465"
+    },
+    {
+      "name": "perf005-investigation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:15Z",
+      "completed_at": "2026-12-09T02:14:22Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985008485"
+    },
+    {
+      "name": "campaign-optional-free",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:15Z",
+      "completed_at": "2026-12-09T02:10:40Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985008421"
+    },
+    {
+      "name": "matched-performance",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:15Z",
+      "completed_at": "2026-12-09T02:28:03Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985008404"
+    },
+    {
+      "name": "campaign",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:14Z",
+      "completed_at": "2026-12-09T02:11:18Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985008374"
+    },
+    {
+      "name": "windows-evaluation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:14Z",
+      "completed_at": "2026-12-09T02:07:54Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210449045/job/147985008150"
+    },
+    {
+      "name": "frozen-floor-matrix (1280, 720)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:14Z",
+      "completed_at": "2026-12-09T02:14:36Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210448954/job/147985008050"
+    },
+    {
+      "name": "visual-poses-and-motion",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:14Z",
+      "completed_at": "2026-12-09T02:15:17Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210448937/job/147985007855"
+    },
+    {
+      "name": "frozen-floor-matrix (997, 563)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:14Z",
+      "completed_at": "2026-12-09T02:14:22Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210448954/job/147985007841"
+    },
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:14Z",
+      "completed_at": "2026-12-09T02:19:57Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210448952/job/147985007756"
+    },
+    {
+      "name": "frozen-floor-matrix (640, 360)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:15Z",
+      "completed_at": "2026-12-09T02:14:15Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210448954/job/147985007530"
+    },
+    {
+      "name": "natural-controls (firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:11Z",
+      "completed_at": "2026-12-09T02:08:40Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437517/job/147984971190"
+    },
+    {
+      "name": "exact-water-output (1920, 1080, 3)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:11Z",
+      "completed_at": "2026-12-09T02:10:57Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437559/job/147984971073"
+    },
+    {
+      "name": "natural-water-pairs",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:10Z",
+      "completed_at": "2026-12-09T02:16:03Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437559/job/147984970986"
+    },
+    {
+      "name": "exact-water-output (997, 563, 3)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:10Z",
+      "completed_at": "2026-12-09T02:10:09Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437559/job/147984970957"
+    },
+    {
+      "name": "exact-water-output (640, 360, 1 2 3 4)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:10Z",
+      "completed_at": "2026-12-09T02:10:35Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437559/job/147984970635"
+    },
+    {
+      "name": "natural-controls (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3715614da117cc6db2cb97510f75661f0d80fed8",
+      "started_at": "2026-12-09T02:07:10Z",
+      "completed_at": "2026-12-09T02:09:21Z",
+      "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48210437517/job/147984970566"
+    }
+  ]
+}

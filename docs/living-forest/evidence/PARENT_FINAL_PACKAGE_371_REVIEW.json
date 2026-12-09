@@ -52,5 +52,19 @@
     "evidence_artifact": 16240351928,
     "status": "PASS",
     "scope": "Independent uploaded ZIP download, complete Git/inventory verification, extraction and production loopback server with hosted Linux Python."
+  },
+  "native_review_preview": {
+    "source_commit": "3715614da117cc6db2cb97510f75661f0d80fed8",
+    "scope": "Parent directly inspected four native dormant/restored pairs. Controlled room poses; the separate campaign artifact establishes ordinary traversal.",
+    "rooms": [
+      "lantern_nurseries",
+      "copperwater_mills",
+      "mycelial_observatory",
+      "forest_heart"
+    ],
+    "bytes": 2161248,
+    "sha256": "f826f188b0c2c2a2205281e5bdc30c5b6fe6520f1f0e31b4ac46f8768df64cff",
+    "pixels": "Original 640x360 capture pixels pasted without resampling; descriptive source labels outside captures.",
+    "finding": "Heart approach and smaller cradle remain readable; water borders and machine silhouettes are coherent in inspected poses. Large fungal caps and machine faces remain more graphic than original painted trees; no claim of final artistic acceptance."
   }
 }
