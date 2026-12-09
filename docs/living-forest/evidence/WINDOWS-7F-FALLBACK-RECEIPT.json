@@ -283,5 +283,104 @@
     "The no-external-request observation covers the instrumented game/editor HTTP(S) context, not browser background services.",
     "Profiler frame and simulation records are observations, not GPU completion, displayed hardware FPS or an independent human first-play assessment.",
     "Other 7f workflow jobs were not needed to infer package integrity; the overall workflow was still running at this review."
-  ]
+  ],
+  "exact_source_journeys": {
+    "schema": "relay-moth-independent-7f-journey-review/v1",
+    "status": "PASS",
+    "source_commit": "7f1b6369fafc28b87d5f9a47dfdff10d48a495ac",
+    "source_tree": "5c8cdbca88b1591e09b88e7bba8b9efa47fdb94e",
+    "scheduling": "Accelerated/controlled scheduler with production keyboard handlers and collision-checked Game.update. No position, completed ID, pickup or unlock injection. Not natural-frame or human first-play evidence.",
+    "runs": [
+      {
+        "mode": "campaign",
+        "report_bytes": 681034,
+        "report_sha256": "3139965cc3b4244eeeab45f8f0d8d06f8692fcc105fdd87591c2b37d3c3fae00",
+        "rooms": 17,
+        "completed_ids": 59,
+        "unique_journal_events": 59,
+        "steps": 31426,
+        "scheduled_simulation_seconds": 503.4888888887711,
+        "renders": 60,
+        "wall_seconds": 152.21965289115906,
+        "moth_pickup_ids": 37,
+        "flock": 39,
+        "robot_ids": 13,
+        "endings_acknowledged": [
+          "heart_song"
+        ],
+        "source_inputs_byte_exact_to_evaluator": 24,
+        "reversed_prerequisite_journal_indices": {},
+        "reopen_progress_equal": true,
+        "reopen_room_memory_equal": true,
+        "revisits_zero_errors": true,
+        "controller": "PASS: synthetic standard navigator input, production debounce/D-pad/A handlers",
+        "browser": "151.0.7922.34",
+        "renderer": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      },
+      {
+        "mode": "optional",
+        "report_bytes": 629823,
+        "report_sha256": "14cb812ea722de4e96b42879690d7e6a45d94f75b01aa875f6061ad3fd806912",
+        "rooms": 17,
+        "completed_ids": 42,
+        "unique_journal_events": 42,
+        "steps": 17529,
+        "scheduled_simulation_seconds": 282.583333333408,
+        "renders": 55,
+        "wall_seconds": 131.314222574234,
+        "moth_pickup_ids": 16,
+        "flock": 18,
+        "robot_ids": 9,
+        "endings_acknowledged": [
+          "heart_song"
+        ],
+        "source_inputs_byte_exact_to_evaluator": 24,
+        "reversed_prerequisite_journal_indices": {
+          "mill_sluice -> mill_prime": [
+            25,
+            26
+          ],
+          "cathedral_east -> cathedral_west": [
+            36,
+            37
+          ],
+          "heart_memory -> heart_breath": [
+            39,
+            40
+          ]
+        },
+        "reopen_progress_equal": true,
+        "reopen_room_memory_equal": true,
+        "revisits_zero_errors": true,
+        "controller": null,
+        "browser": "151.0.7922.34",
+        "renderer": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "mode": "campaign",
+        "id": 16236051349,
+        "bytes": 50396041,
+        "sha256": "88bae66509d9f3c1eb8ec64b6a712326f8e9836fbdf30ff8b2d3cddeffc23062",
+        "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16236051349"
+      },
+      {
+        "mode": "optional",
+        "id": 16234679098,
+        "bytes": 32517756,
+        "sha256": "dd7cce468739781feef7f5dd0e7e9edd8ce9b66c58283a78231e90f787d966f8",
+        "url": "https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16234679098"
+      }
+    ],
+    "actions_run": 48196761684,
+    "campaign_job": 147938467419,
+    "optional_free_job": 147938467321
+  }
 }
