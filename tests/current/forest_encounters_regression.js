@@ -87,4 +87,12 @@ for(const key of ['copperwater_mills','relay_cathedral','forest_heart']){
   check(g.state.isDone('dawn_core'),'original Dawn objective still completes');
   eq(g.celebrationEvents,[{type:'burst',kind:'dawn',count:90},{type:'shader',kind:'dawn'}],'original Dawn keeps its established celebration');
 }
+{
+  const {g,rt}=fixture('quiet_nest');let toggles=0,prevented=false;
+  rt.context.toggleGraphics=()=>toggles++;
+  g.keyDown({key:'g',repeat:false,target:{tagName:'SELECT',closest:()=>({})},preventDefault(){prevented=true}});
+  check(toggles===0&&!prevented,'focused graphics select keeps native G type-ahead');
+  g.keyDown({key:'g',repeat:false,target:{tagName:'CANVAS'},preventDefault(){}});
+  eq(toggles,1,'G outside graphics select retains its ordinary shortcut');
+}
 console.log('FOREST ENCOUNTERS REGRESSION PASS '+checks+' checks');

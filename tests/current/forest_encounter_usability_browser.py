@@ -107,6 +107,14 @@ def exercise(page, out, story, object_id, display):
     record['fixture']=page.evaluate(SET_POSE,object_id)
     assert page.evaluate('game.frameErrorCount||0')==0
     page.click('#fxButton')
+    quality=page.locator('[data-gfx="renderQuality"]')
+    assert quality.input_value()=='2','Close review starts with Full reference quality'
+    quality.focus();page.keyboard.press('g')
+    assert page.locator('#graphicsMenu').is_visible(),'Native Gentle type-ahead closed G'
+    assert quality.input_value()=='0','Native G type-ahead did not choose Gentle effects'
+    page.keyboard.press('Home')
+    assert quality.input_value()=='2','Native Home did not restore Full reference'
+    record['quality_typeahead']={'initial':2,'gentle':0,'restored':2}
     # Explicitly exercise essential physical clues with cosmetic life effects off
     # at the 1080 display. Native full-reference resolution/quality stay selected.
     if width==1920:
