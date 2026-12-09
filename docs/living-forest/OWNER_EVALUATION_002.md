@@ -72,6 +72,14 @@ The report deliberately separates three quantities:
   modal and interrupted frames do not count as ordinary simulation. The existing
   0.05-second clamp remains; wall time and simulation time may diverge under load.
 
+The report also records synchronous static-refresh calls during room changes,
+resolution changes and editor work. Each event includes its outcome, upload/work
+counts and bounded floor-cache ownership. The duration includes that call's
+uploads, validation and cleanup; it excludes other input-handler work and does
+not measure GPU completion. Use the surrounding natural frame interval when
+judging the whole visible pause. The original-rendering checkbox provides an
+uncached comparison without changing image quality.
+
 The record retains up to 18,000 frames and 192 events; a longer capture reports
 dropped-oldest samples explicitly. Percentiles describe the retained sample
 window, while total frame/simulation/wall counters remain separate. The HUD uses

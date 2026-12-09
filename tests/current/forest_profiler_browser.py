@@ -42,6 +42,25 @@ def exercise(page, out: Path, identity: dict):
     page.wait_for_function('n=>game.profiler.recordFrames>=n+10', arg=paused['frames'], polling=100)
     assert page.evaluate('game.profiler.recordSimulationSeconds') == paused['sim']
     page.keyboard.press('p')
+    # Ordinary G choices cause genuine static refreshes while the recorder is
+    # active. Restore the exact choice before export; no scene/progress mutation
+    # or direct refresh injection is used for this observer check.
+    original_scale = str(before['environment']['graphics']['resolutionScale'])
+    alternate_scale = '0.5' if float(original_scale) != .5 else '1'
+    original_native = before['environment']['native']
+    refresh_start = page.evaluate("game.profiler.events.filter(e=>e.kind==='static-refresh').length")
+    page.click('#fxButton')
+    resolution = page.locator('[data-gfx="resolutionScale"]')
+    resolution.select_option(alternate_scale)
+    page.wait_for_function("""([n,w,h])=>game.profiler.events.filter(e=>e.kind==='static-refresh').length>n &&
+      (game.renderer.nativeW!==w||game.renderer.nativeH!==h)""",
+      arg=[refresh_start,*original_native],polling=100)
+    changed_native = page.evaluate('[game.renderer.nativeW,game.renderer.nativeH]')
+    resolution.select_option(original_scale)
+    page.wait_for_function("""([n,w,h])=>game.profiler.events.filter(e=>e.kind==='static-refresh').length>=n+2 &&
+      game.renderer.nativeW===w&&game.renderer.nativeH===h""",
+      arg=[refresh_start,*original_native],polling=100)
+    page.keyboard.press('Escape')
     page.keyboard.press('F9')
     page.wait_for_selector('#forestProfilerHud:not(.hidden)')
     page.screenshot(path=str(out/'timing-hud.png'))
@@ -64,6 +83,14 @@ def exercise(page, out: Path, identity: dict):
     assert report['wallSeconds'] >= report['totalSimulationSeconds']
     assert report['current']['gpuTiming']['measured'] is False
     assert report['summary']['drawCalls']['max'] > 0
+    static_events = [e for e in report['events'] if e['kind']=='static-refresh']
+    assert len(static_events) >= 2
+    assert all(e['detail']['completed'] and e['detail']['synchronousMs'] >= 0 for e in static_events)
+    assert all(e['detail']['work']['uploadCalls']==3 for e in static_events if e['detail']['mode']=='full')
+    assert all(0 <= e['detail']['retainedFloor']['bytes'] <= e['detail']['retainedFloor']['maxBytes'] for e in static_events)
+    assert any(e['detail']['native']==changed_native for e in static_events)
+    assert any(e['detail']['native']==original_native for e in static_events)
+
     if identity.get('packaged'):
         assert report['sourceIdentity']['commit'] == identity['source_commit']
         assert report['sourceIdentity']['tree'] == identity['source_tree']
@@ -80,9 +107,11 @@ def exercise(page, out: Path, identity: dict):
       'wall_seconds':time.monotonic()-wall_start,'environment':before['environment'],
       'recorded_frames':report['totalFrames'],'recorded_simulation_seconds':report['totalSimulationSeconds'],
       'recorded_wall_seconds':report['wallSeconds'],'download':destination.name,
+      'static_refresh_events':static_events,'ordinary_resolution_round_trip':[original_native,changed_native,original_native],
       'download_sha256':hashlib.sha256(destination.read_bytes()).hexdigest(),
       'checks':['ordinary G start and JSON download','modal and paused frames have zero simulation',
         'applied simulation remains clamped','F9 HUD uses real frames','graphics and progression unchanged',
+        'ordinary G resize records bounded synchronous refresh work and restores exact settings',
         'optional GL meter returns to disabled','no page or caught runtime faults'],
       'measurement_scope':'Production RAF; no claim of GPU completion, display scanout or owner hardware performance.'}
     (out/'profiler-browser.json').write_text(json.dumps(result,indent=2)+'\n')

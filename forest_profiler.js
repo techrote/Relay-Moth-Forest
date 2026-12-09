@@ -55,6 +55,16 @@
     mark(kind,detail={}){if(!this.recording)return;this.events.push({kind,elapsedWallSeconds:Math.max(0,(this.now()-this.startedMs)/1000),detail:clone(detail)});this.eventCount++;if(this.events.length>EVENT_CAP)this.events.shift();}
     beginRoomEntry(){return this.recording?{at:this.now(),from:this.game.room?.key}:null;}
     endRoomEntry(measurement){if(measurement&&this.recording)this.mark('room-entry',{from:measurement.from,to:this.game.room?.key,synchronousMs:Math.max(0,this.now()-measurement.at),native:[this.game.renderer?.nativeW,this.game.renderer?.nativeH]});}
+    beginStaticRefresh(){return this.recording?{at:this.now(),room:this.game.room?.key}:null;}
+    endStaticRefresh(measurement,completed){
+      if(!measurement||!this.recording)return;
+      const s=this.game.staticRefreshStats||{},cache=s.floorSnapshot||{},work={};
+      for(const key of ['changedCells','rasterCells','rasterPixels','uploadCalls','uploadBytes','scratchAllocations','scratchAllocationBytes','colorSyncReads','readbackPixels','floorReplayCells','floorSnapshotHits','floorSnapshotMisses','floorSnapshotCaptureReadbackPixels','floorSnapshotCopiedBytes','floorSnapshotFailures'])work[key]=finite(s[key]);
+      this.mark('static-refresh',{room:this.game.room?.key||measurement.room||null,completed:!!completed,synchronousMs:Math.max(0,this.now()-measurement.at),
+        mode:String(s.mode||'unknown').slice(0,64),reason:String(s.reason||'').slice(0,160),native:[this.game.renderer?.nativeW||0,this.game.renderer?.nativeH||0],work,
+        retainedFloor:{entries:finite(cache.entries),bytes:finite(cache.bytes),maxBytes:finite(cache.maxBytes),enabled:!!cache.enabled},
+        timingScope:'Synchronous refreshEditorStatic call including its uploads, validation and cleanup; not the whole input event, GPU completion or scanout.'});
+    }
     graphicsChanged(){this.mark('graphics-change',this.scene());}
     scene(){
       const g=this.game,r=g.renderer,gl=r?.gl;let backend=null,gpuTimerAvailable=false;
@@ -86,11 +96,19 @@
       try{return enter.apply(this,args);}finally{p.guard('endRoomEntry',measurement);}
     };
   }
+  function observeStaticRefresh(game,p){
+    const refresh=game.refreshEditorStatic;if(typeof refresh!=='function')return;
+    game.refreshEditorStatic=function(...args){
+      const measurement=p.guard('beginStaticRefresh');let completed=false;
+      try{const result=refresh.apply(this,args);completed=true;return result;}
+      finally{p.guard('endStaticRefresh',measurement,completed);}
+    };
+  }
   function attach(game){
     const p=new Recorder(game);if(typeof document==='undefined'||!document.createElement)return p;
     const host=document.querySelector('#graphicsMenu .settingsGrid'),frame=document.querySelector('#frame');if(!host||!frame)return p;
     const section=document.createElement('section');section.id='forestProfilerControls';
-    section.innerHTML='<h3>LOCAL TIMING</h3><div class="forestProfilerActions"><button type="button" data-profiler="hud">SHOW TIMING · F9</button><button type="button" data-profiler="record">START RECORDING</button><button type="button" data-profiler="save" disabled>STOP + SAVE JSON</button></div><div class="settingsNote">Frame intervals, simulation time and CPU submission are measured separately. Record a walk or room entry, then save the local report. Recording does not change graphics quality.</div><div id="forestProfilerStatus" role="status">Recorder idle.</div>';
+    section.innerHTML='<h3>LOCAL TIMING</h3><div class="forestProfilerActions"><button type="button" data-profiler="hud">SHOW TIMING · F9</button><button type="button" data-profiler="record">START RECORDING</button><button type="button" data-profiler="save" disabled>STOP + SAVE JSON</button></div><div class="settingsNote">Frame intervals, simulation time and CPU submission are measured separately. Record walking, room entries or editor work, then save the local report. Recording does not change graphics quality.</div><div id="forestProfilerStatus" role="status">Recorder idle.</div>';
     host.append(section);const hud=document.createElement('pre');hud.id='forestProfilerHud';hud.className='hidden';hud.setAttribute('aria-label','Local frame timing');frame.append(hud);
     const button=key=>section.querySelector('[data-profiler="'+key+'"]'),status=section.querySelector('#forestProfilerStatus'),fmt=n=>n===null?'—':n.toFixed(1);
     p.refreshUI=()=>{
@@ -108,8 +126,8 @@
     document.addEventListener('visibilitychange',()=>p.guard('visibility',document.hidden));
     window.addEventListener('keydown',e=>{if(e.key==='F9'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();p.guard('showHud',!p.hudVisible);}});
     document.querySelector('#graphicsMenu')?.addEventListener('change',()=>p.guard('graphicsChanged'));
-    observeRoomEntry(game,p);
+    observeRoomEntry(game,p);observeStaticRefresh(game,p);
     p.refreshUI();return p;
   }
-  return{Recorder,Ring,stats,attach,observeRoomEntry,SCHEMA,RECENT_CAP,RECORD_CAP,EVENT_CAP,FIELDS};
+  return{Recorder,Ring,stats,attach,observeRoomEntry,observeStaticRefresh,SCHEMA,RECENT_CAP,RECORD_CAP,EVENT_CAP,FIELDS};
 });

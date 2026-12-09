@@ -65,6 +65,9 @@ In G, choose START RECORDING, close G, and walk/play normally. Include a room
 entry, a revisit and low-speed controller movement. Reopen G and choose STOP +
 SAVE JSON. The file stays on your computer; no timing data is uploaded. It
 separates actual accepted frame intervals, applied simulation and CPU submission.
+Static-refresh events include their synchronous duration, submitted texture bytes
+and floor-reuse counters. Those events cover the refresh call, not the entire
+editor input event or GPU completion; the frame interval includes the wider pause.
 F9 shows the recent timing window without changing graphics. A 12 ms CPU submit
 value does not establish a 12 ms completed/displayed frame.
 
