@@ -57,6 +57,10 @@ Other SurfaceFX, FoliageFX, lighting, bloom, material, atmosphere and detail
 controls are still available independently. RESET DEFAULTS restores reference
 settings. A reduced resolution changes fine detail; judge it while moving.
 
+For a same-quality comparison, keep resolution and effects unchanged and toggle
+Compare original rendering in G. It selects the retained original light/effect
+work. Record the same route in each mode, then reverse the order.
+
 In G, choose START RECORDING, close G, and walk/play normally. Include a room
 entry, a revisit and low-speed controller movement. Reopen G and choose STOP +
 SAVE JSON. The file stays on your computer; no timing data is uploaded. It

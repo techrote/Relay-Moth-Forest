@@ -55,3 +55,68 @@ save identity, full-quality reference rendering, exact texture oracles and
 historical negative controls remain required. Any optimization is accepted only
 after matched total-cost and correctness evidence. Inaccessible or incomplete
 execution remains NOT RUN or BLOCKED.
+
+## Integrated runtime checkpoint — 9 December 2026
+
+The active integrated source is `75d0d217cef8a5df91fb01fde44c1b921ca0b857`, tree
+`39664ade19cb73a5f521409f8e51682177bfffff`. This is substantial implemented game
+work, not only the targets listed above. The three specialist inputs include
+A `fd9d0805`, B `f557f0f6` (painted assets/Heart) and `d4cc775b` (valve), and
+C `88bc51c9` / `cb5e7a2a` (guarded rendering and production cadence fixture).
+Their recoverable remote branches and parent links are retained.
+
+The runtime contains reversible Nursery/Signal choices, two bounded observation
+encounters, local prerequisite guidance, staged/skippable Heart response,
+role-specific resident work, refined material art, stable valve pivots,
+independent quality/resolution controls and the owner's bounded G/F9 recorder.
+The original light/effect path remains selectable for unchanged-quality
+comparisons. The optional floor snapshot is still experimental at this point.
+
+An independent strict check passed 59 preservation assertions: the original nine
+raw room bytes and objective arrays are exact, and the combined map is exactly
+the predecessor with only authenticated Heart and Reservoir room values replaced.
+The map SHA-256 is `2609a64dc26eb4009ff8e275bc562c68c75362e4cd4ad63509da247b4b78756a`.
+The Reservoir gauge retains its ID while moving off the shortest required route.
+
+The fresh 75d campaign/editor job in run 48195188823 passed: all seventeen rooms,
+59 completion IDs and 59 unique audited completion events, 39 moths, 13 recruited
+IDs plus Pip, 31,426 collision-checked ordinary movement/update steps, both
+endings, reopen and Tin/Nursery/Heart revisits. It used an accelerated scheduler:
+503.488889 scheduled simulation seconds in 120.898 wall seconds with 60 captures.
+The independently verified campaign wrapper16234490868 has 50,396,644 bytes and
+SHA-256 `b3b85d51fb0aafa8efc8e54c5ad9d9e926ff5ff7e341185118eb107d67d1e14e`.
+Actual captures confirm the frozen inspection glare is gone, the small Heart
+cradle remains visible during its response, and the optional gauge is readable
+on its side bank. These captures do not qualify natural motion or human pacing.
+
+The first 75d core suite failed at an old fault-injection fixture that still
+expected the removed Heart dawn burst to execute. Preserve run 48195188918,
+job 147933004044, artifact 16234656629 as FAIL. The repaired fixture from
+`b3bfb981ea716f09e7a4863acde2d513190cc7af` injects failure into the actual new
+Heart seed response and retains separate original Dawn burst/shader failures.
+Parent and specialist execution passed 96 isolation checks and 81 encounter checks
+against the unchanged 75d runtime. A fresh complete core gate is still required.
+
+Earlier aa11 and db07 strict optional-free runs failed their unchanged 42-ID
+assertion; the aa11 trace identified the incidental tide-mark collection.
+The corrected strict route/map now awaits fresh browser qualification. Earlier
+full-route success is not substituted for this distinct requirement.
+
+The initial genuine Firefox 153/Mesa probe created WebGL2 and passed ordinary
+collision-safe movement, but failed a fixture's 320x180 assertion because a 1px
+frame border made the logical 640x360 canvas 638x358. The failed artifact 16231358938
+is retained and independently SHA-256 checked. The corrected probe explicitly
+removes that fixture border and requires exact dimensions before changing G.
+No Firefox full-suite or physical hardware acceptance is inferred.
+
+The execution host has restarted repeatedly. Remote checkpoints and GitHub
+artifacts preserve work; temporary local evidence may need re-download. A real
+Chromium toolchain was recovered, but local browser launch was denied by the
+host's ProcessSingleton socket policy. Genuine hosted Chromium/Firefox and
+available native GLES execution are used without bypassing that restriction.
+
+The complete-source paired natural-frame fixture separately measures 001 and 002
+in one browser process, in both source orders, at full native 1920x1080. Completed
+renderer fixtures are declared, modal/inert states are refused, and CPU, natural
+render-entry intervals, wall/simulation time and source hashes remain separate.
+Its result and the final portable package identity belong in the final ledger.

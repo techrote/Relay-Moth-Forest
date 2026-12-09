@@ -42,6 +42,12 @@ LUT, sprite materials, bloom and Living Forest detail/atmosphere remain availabl
 Record changes explicitly. Turning cosmetics off must leave important objects,
 routes and interaction clues legible. RESET DEFAULTS returns the reference.
 
+For a comparison at unchanged image quality, toggle **Compare original rendering**
+in G while keeping scene resolution and effect quality fixed. The original light
+loop and full-screen guide/objective draws remain available; the default uses
+guarded work reductions. Run the same route in both orders and retain both
+JSON reports. This control is independent of the lower-resolution quality choices.
+
 Responsive 60 FPS at a useful setting, and smooth 30 FPS or better at a demanding
 setting, remain objectives. They are not inferred from software-renderer tests.
 

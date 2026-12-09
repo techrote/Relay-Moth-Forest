@@ -1,0 +1,38 @@
+[
+  {
+    "clip": "valve",
+    "offset_seconds": 18,
+    "encoded_frame_count": 32,
+    "frame_rate": "25/1",
+    "unique_decoded_whole_frames": 32,
+    "consecutive_exact_duplicate_pairs": 0,
+    "source_video_sha256": "b2251a16f215bd0118cc9f20e15b053ba1fa91940c38a0d3ad287ac40a18e4b0"
+  },
+  {
+    "clip": "valve",
+    "offset_seconds": 24,
+    "encoded_frame_count": 32,
+    "frame_rate": "25/1",
+    "unique_decoded_whole_frames": 32,
+    "consecutive_exact_duplicate_pairs": 0,
+    "source_video_sha256": "b2251a16f215bd0118cc9f20e15b053ba1fa91940c38a0d3ad287ac40a18e4b0"
+  },
+  {
+    "clip": "heart",
+    "offset_seconds": 18,
+    "encoded_frame_count": 32,
+    "frame_rate": "25/1",
+    "unique_decoded_whole_frames": 32,
+    "consecutive_exact_duplicate_pairs": 0,
+    "source_video_sha256": "84c6fb747db813106f5192f8541cf012bb17184206066ac81a1cb6380509278b"
+  },
+  {
+    "clip": "heart",
+    "offset_seconds": 24,
+    "encoded_frame_count": 32,
+    "frame_rate": "25/1",
+    "unique_decoded_whole_frames": 32,
+    "consecutive_exact_duplicate_pairs": 0,
+    "source_video_sha256": "84c6fb747db813106f5192f8541cf012bb17184206066ac81a1cb6380509278b"
+  }
+]

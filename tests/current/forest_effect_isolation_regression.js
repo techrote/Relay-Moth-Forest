@@ -12,11 +12,23 @@ for(const kind of ['particles','shader','water']){
   const ids=g.flock.m.map(m=>m.id);check(g.sparkPulse(),'pulse accepted');check(g.state.isDone('first'),'pulse completion survives '+kind);eq(g.completionHud,'Nursery restored','completion text committed');eq(g.uiUpdates,1,'HUD executes despite optional fault');check(g.keys.has('w'),'held movement preserved');eq(g.flock.m.map(m=>m.id),ids,'collected flock identity preserved');
   eq(g.updateFaultState.get('pulse-'+kind)?.last,error.message,'exact diagnostic');check(!g.sparkPulse(),'pulse debounce remains');rt.advance(250);check(g.sparkPulse(),'later pulse available');
 }
-for(const kind of ['burst','effect']){
-  const {g,rt}=fixture([{object_id:'heart_song',kind:'heart',interaction:'pulse'}]);g.storyData.campaign={completion_object:'heart_song',ending:{title:'THE FOREST KEEPS SINGING',lines:['Every little light helped.']}};
-  const error=new Error('ending '+kind);if(kind==='burst')g.particles.burst=()=>{throw error;};else g.fx.objective=()=>{throw error;};
-  check(g.sparkPulse(),'final pulse accepted');check(g.state.isDone('heart_song'),'ending objective authoritative');check(g.state.endings.has('heart_song'),'ending acknowledged');check(rt.elements.get('#storyBody').textContent.includes('THE FOREST KEEPS SINGING'),'ending actually presented to DOM boundary');eq(g.updateFaultState.get('objective-celebration').last,error.message,'ending fault diagnostic');eq(g.uiUpdates,1,'ending UI updated');
+{
+  const {g,rt}=fixture([{object_id:'heart_song',kind:'dawn',interaction:'pulse'}]);g.storyData.campaign={completion_object:'heart_song',ending:{title:'THE FOREST KEEPS SINGING',lines:['Every little light helped.']}};
+  const error=new Error('ending seed response');let inheritedBursts=0,inheritedEffects=0;
+  g.particles.burst=()=>inheritedBursts++;g.fx.objective=()=>inheritedEffects++;
+  g.forestLife.noticeDiscovery=(id,x,y,response)=>{eq(id,'heart_song','actual Heart response target');eq(response,'seed','actual restrained response kind');throw error;};
+  check(g.sparkPulse(),'final pulse accepted');check(g.state.isDone('heart_song'),'ending objective authoritative');check(g.state.endings.has('heart_song'),'ending acknowledged');check(rt.elements.get('#storyBody').textContent.includes('THE FOREST KEEPS SINGING'),'ending actually presented to DOM boundary');eq(g.updateFaultState.get('objective-celebration')?.last,error.message,'actual Heart response fault diagnostic');eq(g.uiUpdates,1,'ending UI updated');
+  eq(inheritedBursts,0,'Heart never falls back to inherited Dawn burst');eq(inheritedEffects,0,'Heart never falls back to inherited Dawn shader');check(g.keys.has('w'),'Heart response fault preserves held movement');
   const reopen=new rt.StoryState(g.storyData);check(reopen.endings.has('heart_song'),'ending acknowledgment saved');
+}
+for(const kind of ['burst','effect']){
+  // The original Dawn still uses both historical presentation paths. Keep
+  // deliberate failures here after the expanded Heart gained its own response.
+  const {g,rt}=fixture([{object_id:'dawn_core',kind:'dawn'}]);const error=new Error('original Dawn '+kind);let bursts=0,effects=0;
+  g.particles.burst=(name,x,y,count)=>{bursts++;eq(name,'dawn','original Dawn particle kind');eq(count,90,'original Dawn particle count unchanged');if(kind==='burst')throw error;};
+  g.fx.objective=name=>{effects++;eq(name,'dawn','original Dawn shader kind');if(kind==='effect')throw error;};
+  g.checkObjectives();check(g.state.isDone('dawn_core'),'original Dawn authority survives '+kind);eq(g.updateFaultState.get('objective-celebration')?.last,error.message,'original Dawn '+kind+' diagnostic');eq(g.uiUpdates,1,'original Dawn UI updated');check(g.keys.has('w'),'original Dawn fault preserves held movement');eq(bursts,1,'original Dawn burst attempted once');eq(effects,kind==='effect'?1:0,'original Dawn shader respects prior failure');
+  const reopen=new rt.StoryState(g.storyData);check(reopen.isDone('dawn_core'),'original Dawn completion saved');
 }
 {
   const {g}=fixture([{object_id:'pip',kind:'pip'}]);let synced=0;g.followers.sync=()=>synced++;g.miniGuides.init=()=>{throw Error('mini failure');};g.checkObjectives();check(g.state.isDone('pip'),'Pip progresses');eq(synced,1,'Pip sync independent of mini actor failure');eq(g.updateFaultState.get('objective-mini-robots').last,'mini failure','mini failure diagnostic');eq(g.uiUpdates,1,'Pip UI still updated');
@@ -29,3 +41,4 @@ for(const kind of ['burst','effect']){
   const before=g.waterCommits;g.checkObjectives();eq(g.waterCommits,before,'completed bridge has no repeat commit');
 }
 console.log('forest_effect_isolation_regression PASS '+checks+' checks');
+
