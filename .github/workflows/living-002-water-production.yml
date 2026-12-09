@@ -1,0 +1,84 @@
+name: Living 002 production water bounds qualification
+on:
+  push:
+    branches: [renaissance/living-002-performance-recovered]
+    paths:
+      - surfacefx.js
+      - game.js
+      - tests/current/forest_water_bounds_regression.js
+      - tools/forest_water_bounds_browser.py
+      - tools/forest_water_bounds_cadence.py
+      - .github/workflows/living-002-water-production.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-water-production-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  exact-water-output:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 640, height: 360, qualities: "1 2 3 4"}
+          - {width: 997, height: 563, qualities: "3"}
+          - {width: 1920, height: 1080, qualities: "3"}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check original field semantics and production bounds guards
+        run: |
+          node tests/current/surfacefx_regression.js
+          node tests/current/waterfield_bounded_regression_415.js
+          node tests/current/forest_water_bounds_regression.js
+      - name: Install pinned real browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exact whole-frame light and native shore comparisons
+        run: python -u tools/forest_water_bounds_browser.py --width ${{ matrix.width }} --height ${{ matrix.height }} --qualities ${{ matrix.qualities }} --out "${{ runner.temp }}/water-production/parity-${{ matrix.width }}.json"
+      - name: Preserve all source bytes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-water-production-${{ matrix.width }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/water-production
+          if-no-files-found: error
+          retention-days: 30
+  natural-water-pairs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned real browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Counterbalanced production water at identical native quality
+        run: python -u tools/forest_water_bounds_cadence.py --out "${{ runner.temp }}/water-natural/cadence.json"
+      - name: Preserve all source bytes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-water-production-natural-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/water-natural
+          if-no-files-found: error
+          retention-days: 30

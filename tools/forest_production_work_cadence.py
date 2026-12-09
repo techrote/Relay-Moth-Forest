@@ -3,7 +3,7 @@
 
 The ordinary G-panel comparison checkbox selects the actual production paths.
 Both choices keep Full reference effect quality and 1920x1080 native resolution.
-Same-browser, counterbalanced completed-room fixtures record real presentation
+Same-browser, counterbalanced completed-room fixtures record natural render-entry
 intervals, CPU submission, wall/simulation advancement and bounded resources.
 No scheduler replacement, GPU finish or readback is used inside timed cohorts.
 """
