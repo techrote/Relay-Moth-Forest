@@ -1,3 +1,4 @@
+3b1c9fe73f08812a3171a12bed59fb6977a1116a1a70cab3a4effabfb1cae085  ./.github/workflows/living-002-controls.yml
 198ee9d02ff127ff4ebce12e49dc33687df6e0f98a879ab75f1727e055d16b29  ./.github/workflows/living-002-diagnostics.yml
 82eba3bce5735405a4047fd58de9c6f76a964aacbcd947fd06fa9bfa92a170b5  ./.github/workflows/living-forest-assets.yml
 15890fb0f253621fa49325294a3827c31ccc82f9ad0e1db80c87d43f2c1e33fa  ./.github/workflows/living-forest.yml
@@ -298,6 +299,7 @@ e9ee8fdbf21a5f79b676e36b4ef40c9a9f4d1e2fd6526803a4be6e7c0c99005e  ./tests/curren
 e6961f68058f4393e87388259ffcb9a8d23a435921b7d9850bdf727d6e403288  ./tests/current/followers_casual_regression_409.js
 363c6c0789c24c5ab0a7f01d57773640cced1aed28dbbe934d4ab49e9ff0d28b  ./tests/current/forest_campaign_life_regression.js
 0df1cc933b8d7e4b49031b3b46a1db81ce8993d27b5212f9a71ffd937ae9c0a5  ./tests/current/forest_campaign_route_regression.js
+04dfb9d6f245a38020c5b3071ca6804347d6aa4e660f70fd103c39377a8f9e10  ./tests/current/forest_control_browser.py
 5b897a50f6b5c884c570a65b0b5a2c9acd85be7bc6dbe49d46e5bb15879bbdf3  ./tests/current/forest_editor_regression.js
 53b1bd730e0d8babb98d72ad49ccd52bc76b670afd591a8e10a0f5f7c88d3f66  ./tests/current/forest_effect_isolation_regression.js
 755e04aaf87bd7d755bf89f39b44b7fbaa8528a41c452e2937d145e5112dd447  ./tests/current/forest_encounter_usability_browser.py
