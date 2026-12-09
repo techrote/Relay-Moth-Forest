@@ -107,7 +107,7 @@ ONE=r"""
 """
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--out',type=Path,required=True)
- p.add_argument('--width',type=int,required=True);p.add_argument('--height',type=int,required=True);p.add_argument('--chromium');p.add_argument('--rooms',nargs='*',type=int);p.add_argument('--production',action='store_true');p.add_argument('--original-only',action='store_true');p.add_argument('--angle',choices=['swiftshader','gl-egl'],default='swiftshader');p.add_argument('--native-bootstrap',action='store_true')
+ p.add_argument('--width',type=int,required=True);p.add_argument('--height',type=int,required=True);p.add_argument('--chromium');p.add_argument('--expected-browser');p.add_argument('--rooms',nargs='*',type=int);p.add_argument('--production',action='store_true');p.add_argument('--original-only',action='store_true');p.add_argument('--angle',choices=['swiftshader','gl-egl'],default='swiftshader');p.add_argument('--native-bootstrap',action='store_true')
  a=p.parse_args();root=a.root.resolve();assert (a.width,a.height)in[(640,360),(997,563),(1280,720)]
  perf=module('state_perf',root/'tests/current/state_change_performance_415.py')
  experiment=module('floor_experiment',Path(__file__).with_name('perf005_floor_snapshot_diagnostic.py'))
@@ -145,6 +145,7 @@ def main():
     if not a.production:page.evaluate(experiment.INSTALL,'native_floor_snapshot')
     cdp=context.new_cdp_session(page)
     result['environment']=page.evaluate(experiment.ENV);result['browser_version']=browser.version;journal()
+    if a.expected_browser:assert browser.version==a.expected_browser,('expected browser',a.expected_browser,'actual',browser.version)
     rooms=a.rooms if a.rooms is not None else list(range(page.evaluate('game.rooms.length')))
     for index in rooms:
      entry=page.evaluate(ONE,[index,a.width,a.height,a.production,a.original_only]);result['entries'].append(entry);journal()

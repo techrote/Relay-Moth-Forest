@@ -1,0 +1,45 @@
+name: Living 002 isolated floor cache causation
+on:
+  push:
+    branches: [renaissance/living-002-performance-recovered]
+    paths:
+      - .github/workflows/living-002-floor-causation.yml
+      - tools/perf005_floor_cache_causation.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-002-floor-causation-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  same-source-cache-pairs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install browser driver and native Mesa dependencies
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+          /usr/bin/chromium --version
+      - name: Counterbalance actual cache work with identical UI and graphics
+        run: python -u tools/perf005_floor_cache_causation.py --out "${{ runner.temp }}/floor-causation/pairs.json" --samples 5
+      - name: Preserve all source bytes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: living-002-floor-causation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/floor-causation
+          if-no-files-found: error
+          retention-days: 30

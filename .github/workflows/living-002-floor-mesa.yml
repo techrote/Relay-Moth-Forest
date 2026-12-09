@@ -44,15 +44,17 @@ jobs:
           python -m pip install playwright==1.65.3
           python -m playwright install --with-deps chromium
           sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+      - name: Record historical system Chromium binary
+        run: /usr/bin/chromium --version
       - name: Authenticate immutable predecessor
         run: |
           test "$(git -C predecessor rev-parse HEAD)" = "8c96037297b322bd1bd9798701a6e92b2912920f"
           python predecessor/tools/source_manifest.py --root predecessor --check
       - name: Authenticate original reference on matched Mesa native contract
-        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root predecessor --original-only --angle gl-egl --native-bootstrap --out "${{ runner.temp }}/floor-mesa/original-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
+        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root predecessor --original-only --angle gl-egl --native-bootstrap --chromium /usr/bin/chromium --expected-browser 158.0.8127.0 --out "${{ runner.temp }}/floor-mesa/original-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
       - name: Qualify production floor cache with identical browser and backend
         if: always()
-        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root candidate --production --angle gl-egl --native-bootstrap --out "${{ runner.temp }}/floor-mesa/production-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
+        run: python -u candidate/tools/perf005_floor_snapshot_matrix.py --root candidate --production --angle gl-egl --native-bootstrap --chromium /usr/bin/chromium --expected-browser 158.0.8127.0 --out "${{ runner.temp }}/floor-mesa/production-${{ matrix.width }}.json" --width ${{ matrix.width }} --height ${{ matrix.height }}
       - name: Preserve original source and oracle
         if: always()
         run: |
