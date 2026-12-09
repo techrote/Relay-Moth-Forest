@@ -603,7 +603,7 @@ class GLRenderer{
     // Preserve the exact reference program. With finite, nonnegative light
     // contributions, later additions cannot change an already clamped pixel.
     this.lightProg=this.program(lightVertex,lightFragment);
-    this.lightSaturatedProg=this.program(lightVertex,lightFragment.replace('l+=uLightColor[i]*f;','l+=uLightColor[i]*f;if(all(greaterThanEqual(l,vec3(1.0))))break;'));
+    this.initLightOptimization(lightVertex,lightFragment);
     this.shadowProg=this.program(`#version 300 es
       precision mediump float;in vec2 aPos;in float aAlpha;out float vAlpha;out vec2 vWorld;void main(){vec2 p=vec2(aPos.x/${W.toFixed(1)}*2.0-1.0,1.0-aPos.y/${H.toFixed(1)}*2.0);gl_Position=vec4(p,0,1);vAlpha=aAlpha;vWorld=aPos;}`,
       `#version 300 es
@@ -678,6 +678,14 @@ class GLRenderer{
     this.hdTex=g.createTexture();this.setupTex(this.hdTex,g.LINEAR);g.bindTexture(g.TEXTURE_2D,this.hdTex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.hdArt.img);this.normalTex=g.createTexture();this.setupTex(this.normalTex,g.LINEAR);if(this.normalImg)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.normalImg);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([128,128,255,255]));this.specTex=g.createTexture();this.setupTex(this.specTex,g.LINEAR);g.bindTexture(g.TEXTURE_2D,this.specTex);if(this.specImg)g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.specImg);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([48,48,48,255]));this.waterMaskTex=g.createTexture();this.setupTex(this.waterMaskTex,g.LINEAR);g.bindTexture(g.TEXTURE_2D,this.waterMaskTex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
     this.scene=this.bloomA=this.bloomB=this.light=this.shadowMask=null;this.groundNormal=[];this.groundGlow=[];this.groundHDGrassNormal=[];this.grassFrontNormal=[];this.grassFrontHDNormal=[];this.foregroundHDNormal=[];this.foregroundHDFlat=[];this.mutableNormal=[];this.mutableGlow=[];this.mutableHD=[];this.normal=[];this.glow=[];this.hdNormal=[];this.hdGlow=[];this.hdTintNormal=[];this.hdTintGlow=[];this.topNormal=[];this.topGlow=[];this.resizeToDisplaySize(true);g.bindFramebuffer(g.FRAMEBUFFER,null);g.disable(g.DEPTH_TEST);g.enable(g.BLEND)
   }
+  initLightOptimization(vertex,fragment){
+    this.lightSaturatedProg=null;this.renderWorkError='';
+    try{
+      const optimized=fragment.replace('l+=uLightColor[i]*f;','l+=uLightColor[i]*f;if(all(greaterThanEqual(l,vec3(1.0))))break;');
+      if(optimized===fragment)throw new Error('Light optimization source boundary changed');
+      this.lightSaturatedProg=this.program(vertex,optimized);
+    }catch(error){this.renderWorkError=String(error?.message||error);}
+  }
   configureQuality(settings=GRAPHICS_DEFAULTS){
     const scale=Number(settings.resolutionScale),quality=Number(settings.renderQuality);
     this.resolutionScale=Number.isFinite(scale)?clamp(scale,1/3,1):1;
@@ -709,7 +717,7 @@ class GLRenderer{
   diagnostics(){
     const targets=Object.fromEntries(['scene','light','shadowMask','bloomA','bloomB'].map(k=>[k,this[k]?[this[k].w,this[k].h]:null]));
     return {requested:[this.requestedNativeW,this.requestedNativeH],native:[this.nativeW,this.nativeH],resolutionScale:this.resolutionScale,renderScale:this.renderScale,
-      renderQuality:this.renderQuality,qualityName:['Gentle effects','Balanced effects','Full reference'][this.renderQuality],referenceRendering:!!this.referenceRendering,targets,
+      renderQuality:this.renderQuality,qualityName:['Gentle effects','Balanced effects','Full reference'][this.renderQuality],referenceRendering:!!this.referenceRendering,lightSaturationAvailable:!!this.lightSaturatedProg,renderWorkError:this.renderWorkError||null,targets,
       targetBytes:Object.values(targets).reduce((n,d)=>n+(d?d[0]*d[1]*4:0),0),
       frameWork:this.frameWork?{...this.frameWork}:null,workScope:'WebGL draw submissions and supplied buffer/texture bytes; not shaded fragments, completed GPU time or scanout'};
   }
@@ -846,8 +854,7 @@ class GLRenderer{
     const x0=Math.max(0,Math.floor((x-radius)*w/W)-2),x1=Math.min(w,Math.ceil((x+radius)*w/W)+2);
     const y0=Math.max(0,Math.floor((H-y-radius)*h/H)-2),y1=Math.min(h,Math.ceil((H-y+radius)*h/H)+2);
     if(x1<=x0||y1<=y0)return;
-    g.enable(g.SCISSOR_TEST);g.scissor(x0,y0,x1-x0,y1-y0);
-    try{g.drawArrays(g.TRIANGLES,0,6);}finally{g.disable(g.SCISSOR_TEST);}
+    try{g.enable(g.SCISSOR_TEST);g.scissor(x0,y0,x1-x0,y1-y0);g.drawArrays(g.TRIANGLES,0,6);}finally{g.disable(g.SCISSOR_TEST);}
   }
   renderGuideFX(guide){if(!guide)return;const g=this.gl;g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.useProgram(this.guideProg);this.quadGeometry(this.guideProg);g.uniform2f(g.getUniformLocation(this.guideProg,'uPos'),guide.x,guide.y);g.uniform3f(g.getUniformLocation(this.guideProg,'uColor'),guide.color[0],guide.color[1],guide.color[2]);g.uniform2f(g.getUniformLocation(this.guideProg,'uLogicalSize'),W,H);g.uniform1f(g.getUniformLocation(this.guideProg,'uTime'),guide.time||0);this.drawLocalEffect(guide.x,guide.y,96,guide.color.every(c=>Number.isFinite(c)&&c>=0&&c<=1))}
   renderObjectiveMarker(marker){if(!marker)return;const g=this.gl;g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.useProgram(this.objectiveProg);this.quadGeometry(this.objectiveProg);g.uniform2f(g.getUniformLocation(this.objectiveProg,'uPos'),marker.x,marker.y);g.uniform3f(g.getUniformLocation(this.objectiveProg,'uColor'),marker.color[0],marker.color[1],marker.color[2]);g.uniform2f(g.getUniformLocation(this.objectiveProg,'uLogicalSize'),W,H);g.uniform1f(g.getUniformLocation(this.objectiveProg,'uTime'),marker.time||0);g.uniform1f(g.getUniformLocation(this.objectiveProg,'uScale'),marker.scale??1);g.uniform1f(g.getUniformLocation(this.objectiveProg,'uAlpha'),marker.alpha??1);this.drawLocalEffect(marker.x,marker.y,128*(marker.scale??1),Number.isFinite(marker.scale??1)&&(marker.scale??1)>0&&Number.isFinite(marker.alpha??1)&&(marker.alpha??1)>=0&&(marker.alpha??1)<=1&&marker.color.every(c=>Number.isFinite(c)&&c>=0&&c<=1))}
