@@ -1497,7 +1497,12 @@
       rectOwn:Object.prototype.hasOwnProperty.call(r.c,'getBoundingClientRect'),rect:r.c.getBoundingClientRect,choice:e.choice};
     const sourceMaps=structuredClone(root.__json?.['relay_moth_maps.json']||saved.maps);
     try{
-      const result={oracle:'clean full StaticPainter composition with production source canvases; all color/normal/specular GPU bytes; exact equality',colorPolicy:StaticPainter.COLOR_POLICY,
+      // Preserve the original primitive/no-retained-floor contract and every
+      // historical work limit. The separately named native floor matrix
+      // qualifies the cache's additional ownership and capture budget.
+      game.graphics={...game.graphics,referenceRendering:true};
+      game.painter.setFloorSnapshotEnabled?.(false);
+      const result={floorControl:'original-primitives-no-retained-floor',oracle:'clean full StaticPainter composition with production source canvases; all color/normal/specular GPU bytes; exact equality',colorPolicy:StaticPainter.COLOR_POLICY,
         defaultCompatibilityScope:{schema:'relay-static-default-scope/v1',historicalRooms:[...HISTORICAL_ROOM_KEYS],expansionRooms:[...EXPANSION_ROOM_KEYS],historicalRgbQuantizationLimit:1,expansionRgbDiagnosticOnly:true,alphaAndMaterialsExactForAllRooms:true},
         nativeCrop:nativeCropCases(),legacyPolicyNegativeControls:legacyPolicyNegativeControls(),legacyCompatibility:legacyCompatibility(sourceMaps),negativeControls:negativeControls(sourceMaps),native:[],naturalRooms:[],fallbacks:[],recovery:[],liveOwnership:[],expansionNaturalRooms:[]};
       return collectParityMatrix(()=>{
@@ -1508,6 +1513,7 @@
         result.expansionDefaultRgbDiagnostics=result.legacyCompatibility.filter(entry=>compatibilityCohort(entry.room)==='expansion'&&!defaultPolicyQualification(entry).withinHistoricalRgbBound);
         const legacyRejected=result.legacyCompatibility.filter(defaultPolicyRejected);
         if(legacyRejected.length){root.__staticRasterDiagnostics={...(root.__staticRasterDiagnostics||{}),legacyDefaultPolicyRejected:legacyRejected};check(false,'selected color policy exceeded its explicit default-legacy compatibility bound in '+legacyRejected.length+' room/size cases')}
+        check((game.painter.floorSnapshotDiagnostics?.().bytes||0)===0,'original reference retained a floor snapshot');
         return result;
       },result);
     }finally{

@@ -336,7 +336,30 @@ class HDArtSheet{
 
 class StaticPainter{
   static COLOR_POLICY='canvas2d-row-sync-v1';
-  constructor(art,luts){this.art=art;this.luts=luts;this.materialNormalCtx=null;this.materialSpecCtx=null;this.lastMaterialMaps=null}
+  constructor(art,luts,{floorSnapshot=false}={}){this.art=art;this.luts=luts;this.materialNormalCtx=null;this.materialSpecCtx=null;this.lastMaterialMaps=null;this.floorSnapshotEnabled=!!floorSnapshot;this.floorSnapshot=null;this.lastFloorWork=null}
+  static FLOOR_SNAPSHOT_CONTRACT='native-floor-snapshot-v1';
+  static FLOOR_SNAPSHOT_MAX_BYTES=33177600;
+  clearFloorSnapshot(reason='explicit'){this.floorSnapshot=null;this.floorSnapshotReason=String(reason).slice(0,160)}
+  setFloorSnapshotEnabled(enabled){this.floorSnapshotEnabled=!!enabled;if(!this.floorSnapshotEnabled)this.clearFloorSnapshot('disabled')}
+  floorSnapshotDiagnostics(){const entry=this.floorSnapshot;return{contract:StaticPainter.FLOOR_SNAPSHOT_CONTRACT,enabled:!!this.floorSnapshotEnabled,entries:entry?1:0,bytes:entry?.pixels.data.byteLength||0,maxBytes:StaticPainter.FLOOR_SNAPSHOT_MAX_BYTES,native:entry?[entry.width,entry.height]:null,reason:this.floorSnapshotReason||null}}
+  floorSnapshotKey(room,width,height){
+    if(!this.floorSnapshotEnabled){this.clearFloorSnapshot('disabled');return null}
+    if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height*4>StaticPainter.FLOOR_SNAPSHOT_MAX_BYTES||!Number.isSafeInteger(room.index)){this.clearFloorSnapshot('ineligible-size-or-seed');return null}
+    try{
+      const cells=[];
+      for(let ty=0;ty<GRID_H;ty++)for(let tx=0;tx<GRID_W;tx++){
+        const k=tx+','+ty,bridgeCell=room.bridgeCells.has(k);
+        cells.push(room.border.has(k)||room.walls.has(k)?'b':room.water.has(k)&&(bridgeCell||!room.bridgeOpen(k))?'w':room.paths.has(k)||(!bridgeCell&&room.bridgeOpen(k))?'p':'g');
+      }
+      const colors=['sky','ground','path','water','far_forest','tree_lights'].map(element=>Array.from({length:256},(_,i)=>{
+        const value=this.col(element,i);if(typeof value!=='string'||value.length>16)throw Error('floor palette value');return value;
+      }));
+      const key=JSON.stringify([width,height,room.index,Room.normalizeFloorMicrotile(room.floorMicrotile),cells.join(''),colors]);
+      if(this.floorSnapshot&&this.floorSnapshot.key!==key)this.clearFloorSnapshot('inputs-changed');
+      return key;
+    }catch(error){this.clearFloorSnapshot('key-failed');if(this.lastFloorWork){this.lastFloorWork.keyFailures++;this.lastFloorWork.error=String(error?.message||error).slice(0,160)}return null}
+  }
+
   get colorPolicy(){return StaticPainter.COLOR_POLICY}
   col(e,i){return this.luts.hex(e,i)}
   px(ctx,x,y,w,h,c,a=1){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h));ctx.restore()}
@@ -477,6 +500,8 @@ class StaticPainter{
     const canvasX=region?(r.canvasX??r.x):0,canvasY=region?(r.canvasY??r.y):0,canvasWidth=r.canvasWidth??r.width,canvasHeight=r.canvasHeight??r.height;
     const allocation=this.lastScratchAllocation={attempts:0,count:0,pixels:0,maxMapPixels:0,peakBytes:0};
     const sync=this.lastColorSync={attempts:0,reads:0,pixels:0,ms:0};
+    const floorWork=this.lastFloorWork={contract:StaticPainter.FLOOR_SNAPSHOT_CONTRACT,mode:region?'patch':this.floorSnapshotEnabled?'cold':'reference',tileCalls:0,cacheHits:0,cacheMisses:0,keyFailures:0,captureAttempts:0,captureFailures:0,captureReadbackPixels:0,captureAttemptPixels:0,copyAttempts:0,copyFailures:0,copiedBytes:0,cacheBytesBefore:this.floorSnapshot?.pixels.data.byteLength||0,cacheBytesAfter:0};
+    let copyFailed=false;
     const allocate=()=>{allocation.attempts++;const canvas=new OffscreenCanvas(canvasWidth,canvasHeight),pixels=canvasWidth*canvasHeight;allocation.count++;allocation.pixels+=pixels;allocation.maxMapPixels=Math.max(allocation.maxMapPixels,pixels);allocation.peakBytes=allocation.pixels*4;return canvas};
     let c=null,normalCanvas=null,specCanvas=null,ctx,bctx,sctx;this.lastMaterialMaps=null;this.microtile=Room.normalizeFloorMicrotile(room.floorMicrotile);
     try{
@@ -499,11 +524,25 @@ class StaticPainter{
       });
       this.materialNormalCtx=bctx;this.materialSpecCtx=sctx;
       perfMeasure(phase+'.floor',()=>{
+        const snapshotKey=!region?this.floorSnapshotKey(room,renderW,renderH):null;
         const sky=ctx.createLinearGradient(0,0,0,PLAY_H);sky.addColorStop(0,this.col('sky',4));sky.addColorStop(.55,this.col('sky',19));sky.addColorStop(1,this.col('ground',30));ctx.fillStyle=sky;ctx.fillRect(0,0,W,PLAY_H);
+        if(snapshotKey&&this.floorSnapshot?.key===snapshotKey){
+          floorWork.copyAttempts++;
+          try{perfMeasure(phase+'.floor-snapshot-copy',()=>ctx.putImageData(this.floorSnapshot.pixels,0,0))}
+          catch(error){copyFailed=true;floorWork.copyFailures++;floorWork.error=String(error?.message||error).slice(0,160);this.clearFloorSnapshot('copy-failed');throw error}
+          floorWork.cacheHits++;floorWork.mode='snapshot';floorWork.copiedBytes=this.floorSnapshot.pixels.data.byteLength;
+          // Keep the selected in-bounds row synchronization policy on reuse.
+          for(let ty=r.ty0;ty<r.ty1;ty++)if(r.tx0<r.tx1)perfMeasure(phase+'.color-sync',()=>{
+            sync.attempts++;const start=performance.now();
+            try{ctx.getImageData(0,0,1,1);sync.reads++;sync.pixels++}
+            finally{sync.ms+=performance.now()-start}
+          });
+          return;
+        }
         // Neighboring floor cells are replayed in their original row-major order;
         // microtile strokes can extend beyond the cell which owns them.
         for(let ty=r.ty0;ty<r.ty1;ty++){
-          for(let tx=r.tx0;tx<r.tx1;tx++){const k=`${tx},${ty}`,seed=hash32(tx,ty,room.index+311),bridgeCell=room.bridgeCells.has(k);if(room.border.has(k)||room.walls.has(k))this.baseTile(ctx,tx,ty,seed,'blocker');else if(room.water.has(k)&&(bridgeCell||!room.bridgeOpen(k)))this.baseTile(ctx,tx,ty,seed,'water');else if(room.paths.has(k)||(!bridgeCell&&room.bridgeOpen(k)))this.baseTile(ctx,tx,ty,seed,'path');else this.baseTile(ctx,tx,ty,seed,'ground')}
+          for(let tx=r.tx0;tx<r.tx1;tx++){floorWork.tileCalls++;const k=`${tx},${ty}`,seed=hash32(tx,ty,room.index+311),bridgeCell=room.bridgeCells.has(k);if(room.border.has(k)||room.walls.has(k))this.baseTile(ctx,tx,ty,seed,'blocker');else if(room.water.has(k)&&(bridgeCell||!room.bridgeOpen(k)))this.baseTile(ctx,tx,ty,seed,'water');else if(room.paths.has(k)||(!bridgeCell&&room.bridgeOpen(k)))this.baseTile(ctx,tx,ty,seed,'path');else this.baseTile(ctx,tx,ty,seed,'ground')}
           // End each painted floor row before later commands can be batched with
           // it. The one native pixel is discarded; this is synchronization, not
           // a color source. Explicit false keeps the creation policy distinct
@@ -513,6 +552,19 @@ class StaticPainter{
             try{ctx.getImageData(0,0,1,1);sync.reads++;sync.pixels++}
             finally{sync.ms+=performance.now()-start}
           });
+        }
+        if(snapshotKey){
+          floorWork.cacheMisses++;floorWork.captureAttempts++;floorWork.captureAttemptPixels+=renderW*renderH;
+          try{
+            const pixels=perfMeasure(phase+'.floor-snapshot-capture',()=>ctx.getImageData(0,0,renderW,renderH));
+            floorWork.captureReadbackPixels+=renderW*renderH;
+            if(pixels.width!==renderW||pixels.height!==renderH||pixels.data.byteLength!==renderW*renderH*4||pixels.data.byteLength>StaticPainter.FLOOR_SNAPSHOT_MAX_BYTES)throw Error('floor snapshot capacity');
+            this.floorSnapshot={key:snapshotKey,width:renderW,height:renderH,pixels};this.floorSnapshotReason=null;
+          }catch(error){
+            // The original selected-policy floor is already complete. Failure of
+            // this optional future-use readback cannot invalidate that surface.
+            floorWork.captureFailures++;floorWork.error=String(error?.message||error).slice(0,160);this.clearFloorSnapshot('capture-failed');
+          }
         }
       });
       // Static overlays may reach across many cells. Replaying all of them into
@@ -524,8 +576,25 @@ class StaticPainter{
       this.materialNormalCtx=null;this.materialSpecCtx=null;bctx?.restore();sctx?.restore();
       perfMeasure(phase+'.footer',()=>this.drawFooter(ctx));
       ctx.restore();this.lastMaterialMaps=region?null:{normal:normalCanvas,spec:specCanvas};return c;
-    }catch(err){releaseCanvasBacking(c);releaseCanvasBacking(normalCanvas);releaseCanvasBacking(specCanvas);throw err}
-    finally{this.materialNormalCtx=null;this.materialSpecCtx=null}
+    }catch(err){
+      releaseCanvasBacking(c);releaseCanvasBacking(normalCanvas);releaseCanvasBacking(specCanvas);this.clearFloorSnapshot('build-failed');
+      if(!copyFailed)throw err;
+      // A failed copy may have partly changed its destination. Discard every
+      // surface and retry the unchanged primitives on fresh surfaces once.
+      const enabled=this.floorSnapshotEnabled;this.floorSnapshotEnabled=false;
+      try{return this.buildSurface(room,state,renderW,renderH,region)}
+      finally{
+        this.floorSnapshotEnabled=enabled;
+        const nextAllocation=this.lastScratchAllocation,nextSync=this.lastColorSync,nextWork=this.lastFloorWork;
+        if(nextAllocation!==allocation)this.lastScratchAllocation={attempts:allocation.attempts+nextAllocation.attempts,count:allocation.count+nextAllocation.count,pixels:allocation.pixels+nextAllocation.pixels,maxMapPixels:Math.max(allocation.maxMapPixels,nextAllocation.maxMapPixels),peakBytes:Math.max(allocation.peakBytes,nextAllocation.peakBytes)};
+        if(nextSync!==sync)this.lastColorSync={attempts:sync.attempts+nextSync.attempts,reads:sync.reads+nextSync.reads,pixels:sync.pixels+nextSync.pixels,ms:sync.ms+nextSync.ms};
+        if(nextWork!==floorWork){
+          for(const key of ['tileCalls','cacheHits','cacheMisses','keyFailures','captureAttempts','captureFailures','captureReadbackPixels','captureAttemptPixels','copyAttempts','copyFailures','copiedBytes'])nextWork[key]+=floorWork[key];
+          nextWork.mode='copy-failure-reference-repair';nextWork.cacheBytesBefore=floorWork.cacheBytesBefore;nextWork.error=floorWork.error;
+        }
+      }
+    }
+    finally{floorWork.cacheBytesAfter=this.floorSnapshot?.pixels.data.byteLength||0;this.materialNormalCtx=null;this.materialSpecCtx=null}
   }
 }
 
@@ -1024,7 +1093,7 @@ class GamepadInput{
 class Game{
   constructor(canvas,data,refImg,bumpImg,specImg,normalImg){
     this.canvas=canvas;this.maps=data.maps;this.storyData=data.story;this.sprites=data.sprites;
-    this.luts=new LUTManager(data.luts);this.art=new HDArtSheet(refImg,data.hdAtlas,bumpImg,specImg,normalImg);this.painter=new StaticPainter(this.art,this.luts);this.atlas=new SpriteAtlas(this.sprites);this.graphics=loadGraphicsSettings();this.renderer=new GLRenderer(canvas,this.atlas,this.art,bumpImg,specImg,normalImg,this.graphics);this.effects=new EffectsLibrary(data.effects,this.luts);
+    this.luts=new LUTManager(data.luts);this.art=new HDArtSheet(refImg,data.hdAtlas,bumpImg,specImg,normalImg);this.painter=new StaticPainter(this.art,this.luts,{floorSnapshot:true});this.atlas=new SpriteAtlas(this.sprites);this.graphics=loadGraphicsSettings();this.renderer=new GLRenderer(canvas,this.atlas,this.art,bumpImg,specImg,normalImg,this.graphics);this.effects=new EffectsLibrary(data.effects,this.luts);
     this.state=new StoryState(this.storyData);this.rooms=this.storyData.rooms.map((sp,i)=>new Room(i,sp,this.maps));this.room=this.rooms[this.state.room];this.room.bridgeBuilt=this.room.key==='tin_stream'&&this.state.roomComplete(this.room.spec);this.levelMenuIndex=this.state.room;
     this.mothSpecs=new Map();for(const r of Object.values(this.maps.rooms))for(const m of r.moth_pickups||[])this.mothSpecs.set(m.id,m);this.totalMoths=STARTING_MOTHS+this.mothSpecs.size;
     const spawn=this.room.spawnFromSide(this.room.spec.previous_side,this.room.spec.previous_fraction);[this.x,this.y]=this.room.center(spawn);this.vx=this.vy=0;
@@ -1153,6 +1222,7 @@ class Game{
       resourceSignature:JSON.stringify([this.art.regions,this.art.meta,this.art.roles,this.art.worldScale,imageKey(this.art.img),imageKey(this.art.normalImg),imageKey(this.art.specImg)])};
   }
   refreshEditorStatic({force=false}={}){
+    this.painter.setFloorSnapshotEnabled(!this.graphics?.referenceRendering);
     this.syncEditorRenderStage();this.releaseCurrentStatic();this.art.trimTintCache?.(96);
     const planner=globalThis.RelayStaticTerrain,previous=this.staticTerrainSnapshot,renderer=this.renderer,startCalls=renderer.backgroundUploadCalls||0,startBytes=renderer.backgroundUploadBytes||0;
     let snapshot=null,plan;
@@ -1171,17 +1241,18 @@ class Game{
     if(previous?.valid&&snapshot?.valid&&previous.references[2]===this.art&&(previous.resourceSignature!==snapshot.resourceSignature||previous.references.slice(3).some((ref,i)=>ref!==snapshot.references[i+3]))){
       for(const cache of [this.art.tintCache,this.art.normalTransformCache]){if(cache){for(const canvas of cache.values())releaseCanvasBacking(canvas);cache.clear()}}
     }
-    const stats={mode:plan.kind,reason:plan.reason,colorPolicy:this.painter.colorPolicy,changedCells:plan.changedCellCount||0,rasterCells:0,rasterPixels:0,pixels:0,uploadCalls:0,uploadBytes:0,scratchMode:plan.kind==='patch'?plan.scratchMode:plan.kind==='noop'?'none':'full',scratchPixels:0,scratchBytes:0,scratchAllocationAttempts:0,scratchAllocations:0,scratchAllocationPixels:0,scratchAllocationBytes:0,colorSyncAttempts:0,colorSyncReads:0,colorSyncPixels:0,colorSyncMs:0,readbackPixels:0,regions:[],retainedScratchPixels:0};
+    const stats={mode:plan.kind,reason:plan.reason,colorPolicy:this.painter.colorPolicy,changedCells:plan.changedCellCount||0,rasterCells:0,rasterPixels:0,pixels:0,uploadCalls:0,uploadBytes:0,scratchMode:plan.kind==='patch'?plan.scratchMode:plan.kind==='noop'?'none':'full',scratchPixels:0,scratchBytes:0,scratchAllocationAttempts:0,scratchAllocations:0,scratchAllocationPixels:0,scratchAllocationBytes:0,colorSyncAttempts:0,colorSyncReads:0,colorSyncPixels:0,colorSyncMs:0,readbackPixels:0,floorReplayCells:0,floorSnapshotHits:0,floorSnapshotMisses:0,floorSnapshotCaptureReadbackPixels:0,floorSnapshotCaptureAttemptPixels:0,floorSnapshotCopiedBytes:0,floorSnapshotFailures:0,floorSnapshot:null,regions:[],retainedScratchPixels:0};
     this.staticRefreshStats=stats;
     const paint=build=>{
       this.painter.lastScratchAllocation=null;
-      this.painter.lastColorSync=null;
+      this.painter.lastColorSync=null;this.painter.lastFloorWork=null;
       try{return build()}
       finally{
         const a=this.painter.lastScratchAllocation;
         if(a){stats.scratchAllocationAttempts+=a.attempts;stats.scratchAllocations+=a.count;stats.scratchAllocationPixels+=a.pixels;stats.scratchAllocationBytes+=a.pixels*4;stats.scratchPixels=Math.max(stats.scratchPixels,a.maxMapPixels);stats.scratchBytes=Math.max(stats.scratchBytes,a.peakBytes)}
         const s=this.painter.lastColorSync;
         if(s){stats.colorSyncAttempts+=s.attempts;stats.colorSyncReads+=s.reads;stats.colorSyncPixels+=s.pixels;stats.colorSyncMs+=s.ms;stats.readbackPixels+=s.pixels}
+        const f=this.painter.lastFloorWork;if(f){stats.floorReplayCells+=f.tileCalls;stats.floorSnapshotHits+=f.cacheHits;stats.floorSnapshotMisses+=f.cacheMisses;stats.floorSnapshotCaptureReadbackPixels+=f.captureReadbackPixels;stats.floorSnapshotCaptureAttemptPixels+=f.captureAttemptPixels;stats.floorSnapshotCopiedBytes+=f.copiedBytes;stats.floorSnapshotFailures+=f.keyFailures+f.captureFailures+f.copyFailures;stats.readbackPixels+=f.captureReadbackPixels;stats.floorSnapshot=this.painter.floorSnapshotDiagnostics()}
       }
     };
     const full=()=>{
@@ -1206,8 +1277,8 @@ class Game{
       // The only retained authority is data. Commit after all color regions and
       // their unchanged material baseline are coherent, or full repair succeeds.
       this.staticTerrainSnapshot=snapshot;this.staticBackgroundRevision=renderer.backgroundRevision;this.bgKey=this.editorBackgroundKey();
-    }catch(err){renderer.backgroundReady=false;this.staticTerrainSnapshot=null;this.staticBackgroundRevision=null;this.bgKey='';stats.reason='refresh-failed';throw err}
-    finally{stats.uploadCalls=(renderer.backgroundUploadCalls||0)-startCalls;stats.uploadBytes=(renderer.backgroundUploadBytes||0)-startBytes}
+    }catch(err){renderer.backgroundReady=false;this.staticTerrainSnapshot=null;this.staticBackgroundRevision=null;this.bgKey='';stats.reason='refresh-failed';this.painter.clearFloorSnapshot?.('refresh-failed');throw err}
+    finally{stats.uploadCalls=(renderer.backgroundUploadCalls||0)-startCalls;stats.uploadBytes=(renderer.backgroundUploadBytes||0)-startBytes;stats.floorSnapshot=this.painter.floorSnapshotDiagnostics()}
     perfMeasure('ui.update',()=>this.updateUI());return stats;
   }
   effectiveWaterAuthority(){const out=new Uint8Array(GRID_W*GRID_H);for(const k of this.room.water){if(this.room.bridgeOpen(k))continue;const [tx,ty]=k.split(',').map(Number);if(tx>=0&&tx<GRID_W&&ty>=0&&ty<GRID_H)out[ty*GRID_W+tx]=1}return out}
@@ -1573,7 +1644,7 @@ function buildLevelMenu(){if(!game)return;const box=$('#levelList');box.innerHTM
 
 
 function syncGraphicsMenu(){if(!game)return;for(const el of document.querySelectorAll('[data-gfx]')){const k=el.dataset.gfx;if(el.type==='checkbox')el.checked=!!game.graphics[k];else el.value=game.graphics[k];const out=document.querySelector(`[data-gfx-out="${k}"]`);if(out)out.textContent=typeof game.graphics[k]==='number'?Number(game.graphics[k]).toFixed(k==='grain'?3:2):(game.graphics[k]?'ON':'OFF')}}
-function setupGraphicsMenu(){const syncSurface=(rebuildFoliage=false)=>{game.renderer.surfaceFX?.water?.setQuality(game.graphics.waterQuality??2);game.renderer.surfaceFX?.grass?.rebuild(game.graphics);if(rebuildFoliage)game.renderer.foliageFX?.rebuild(game.graphics)};for(const el of document.querySelectorAll('[data-gfx]')){const apply=()=>{const k=el.dataset.gfx;if(el.type==='checkbox')game.graphics[k]=el.checked;else{let v=Number(el.value);if(!Number.isFinite(v))return;if(typeof el.min==='string'&&el.min!=='')v=Math.max(Number(el.min),v);if(typeof el.max==='string'&&el.max!=='')v=Math.min(Number(el.max),v);game.graphics[k]=v}game.flock?.configure(game.graphics);syncSurface(k==='foliageQuality');saveGraphicsSettings(game.graphics);syncGraphicsMenu()};el.addEventListener('change',apply);el.addEventListener('blur',apply)}$('#resetGraphics').onclick=()=>{game.graphics={...GRAPHICS_DEFAULTS};game.ambientLevel=Number(game.graphics.ambientInitial);game.flock?.configure(game.graphics);syncSurface(true);saveGraphicsSettings(game.graphics);syncGraphicsMenu();game.toast('Graphics defaults restored',1.4)};syncGraphicsMenu()}
+function setupGraphicsMenu(){const syncSurface=(rebuildFoliage=false)=>{game.renderer.surfaceFX?.water?.setQuality(game.graphics.waterQuality??2);game.renderer.surfaceFX?.grass?.rebuild(game.graphics);if(rebuildFoliage)game.renderer.foliageFX?.rebuild(game.graphics)};for(const el of document.querySelectorAll('[data-gfx]')){const apply=()=>{const k=el.dataset.gfx;if(el.type==='checkbox')game.graphics[k]=el.checked;else{let v=Number(el.value);if(!Number.isFinite(v))return;if(typeof el.min==='string'&&el.min!=='')v=Math.max(Number(el.min),v);if(typeof el.max==='string'&&el.max!=='')v=Math.min(Number(el.max),v);game.graphics[k]=v}game.painter?.setFloorSnapshotEnabled(!game.graphics.referenceRendering);game.flock?.configure(game.graphics);syncSurface(k==='foliageQuality');saveGraphicsSettings(game.graphics);syncGraphicsMenu()};el.addEventListener('change',apply);el.addEventListener('blur',apply)}$('#resetGraphics').onclick=()=>{game.graphics={...GRAPHICS_DEFAULTS};game.ambientLevel=Number(game.graphics.ambientInitial);game.painter?.setFloorSnapshotEnabled(!game.graphics.referenceRendering);game.flock?.configure(game.graphics);syncSurface(true);saveGraphicsSettings(game.graphics);syncGraphicsMenu();game.toast('Graphics defaults restored',1.4)};syncGraphicsMenu()}
 
 function setupEditors(){document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const id of ['lutMixer','graphicsMenu','colourLab','advancedLut','helpModal','levelMenu'])$('#'+id).classList.add('hidden')}if(!$('#lutMixer').classList.contains('hidden')){const chs=game.luts.channels();let active=document.querySelector('.channelRow.active'),idx=active?chs.indexOf(active.dataset.channel):0;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();idx=(idx+(e.key==='ArrowDown'?1:-1)+chs.length)%chs.length;document.querySelectorAll('.channelRow').forEach(x=>x.classList.toggle('active',x.dataset.channel===chs[idx]))}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();game.luts.cycleTheme(chs[idx],e.key==='ArrowRight'?1:-1);game.bgKey='';game.ensureBackground(true);buildMixer();setTimeout(()=>document.querySelector(`[data-channel="${chs[idx]}"]`)?.classList.add('active'),0)}}if(!$('#colourLab').classList.contains('hidden')&&/^[1-5]$/.test(e.key)){colourLabTheme=Number(e.key)-1;refreshColourLab()}});
   $('#generatePalette').onclick=()=>generateChildPalette('normal');$('#orderRandom').onclick=()=>generateChildPalette('order');$('#colourRandom').onclick=()=>generateChildPalette('colour');$('#patternRandom').onclick=()=>generateChildPalette('pattern');$('#colourA').addEventListener('keydown',e=>{if(e.key==='Enter')generateChildPalette('normal')});$('#colourB').addEventListener('keydown',e=>{if(e.key==='Enter')generateChildPalette('normal')});
