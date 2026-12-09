@@ -20,6 +20,10 @@ The original Garden conclusion and the Heart conclusion both remain valid;
 visited paths stay open. G offers independent scene resolution/effect quality,
 a retained original-render comparison and a local timing recorder. F9 shows
 recent application frame intervals, simulation advancement and CPU submission.
+Repeated structural refreshes now reuse an exactly matched native floor, with a
+bounded one-entry lifetime and the original uncached builder still available.
+See the [scoped refresh admission](docs/living-forest/FLOOR_REUSE_ADMISSION_002.md)
+for correctness, matched costs and remaining cold-entry limits.
 See [START-HERE](docs/living-forest/START_HERE_002.txt) and the
 [owner evaluation guide](docs/living-forest/OWNER_EVALUATION_002.md).
 

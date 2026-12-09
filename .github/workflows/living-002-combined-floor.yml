@@ -1,5 +1,15 @@
 name: Living 002 combined art and floor admission
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '*.js'
+      - '*.json'
+      - assets/**
+      - tools/perf005_floor_snapshot_matrix.py
+      - tools/perf005_floor_snapshot_diagnostic.py
+      - tests/current/static_terrain_browser_415.js
+      - .github/workflows/living-002-combined-floor.yml
   push:
     branches: [renaissance/living-002-combined-cache-review]
     paths:
@@ -14,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-002-combined-floor-${{ github.sha }}
+  group: living-002-combined-floor-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: false
 jobs:
   frozen-floor-matrix:
@@ -32,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v7

@@ -46,6 +46,21 @@ The source-bound browser receipt is `windows-browser/windows-browser.json`, SHA-
 
 Independent visual inspection of the actual reopened F2 screenshot confirmed the saved resident and machine relationship in the clean inspector. The actual F8 image contains the two authored persistent machines without transient actors or the editor inspector.
 
+## Fresh journey receipts matching the evaluator
+
+The completed 7f campaign artifacts were independently downloaded and hashed after the package review. Every one of their **24 recorded runtime source inputs** is byte-exact to the extracted evaluator. Both reports declare the exact clean 7f source. Completion sets were compared with the actual packaged story data, including the required/optional distinction.
+
+| Trace | Result | Collision-checked steps | Scheduled simulation | Wall time |
+| --- | --- | ---: | ---: | ---: |
+| All discoveries, job 147938467419 | PASS: 17 rooms, 59 unique journal events exactly matching all 59 story IDs, 39 moths, 13 recruited robot IDs plus Pip | 31,426 | 503.488889 s | 152.219653 s |
+| Strict optional-free with reversed pairs, job 147938467321 | PASS: exactly 42 required IDs and 42 unique journal events, no optional IDs | 17,529 | 282.583333 s | 131.314223 s |
+
+These use the **controlled/accelerated scheduler and ordinary production controls**, with continuous collision checks; they are not natural-frame or human blind-play timing. The optional-free journal proves sluice before pump (indices 25/26), east before west Cathedral relay (36/37), and memory before breath at the Heart (39/40). Both runs acknowledged the Heart conclusion, reopened equal progress and room memory, and revisited Tin Stream, Nursery and Heart without errors. The all-discovery trace also passed synthetic standard-controller input through the production debounce, D-pad and A handlers.
+
+The [campaign wrapper](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16236051349) is 50,396,041 bytes, SHA-256 `88bae66509d9f3c1eb8ec64b6a712326f8e9836fbdf30ff8b2d3cddeffc23062`. Its `browser-campaign.json` SHA-256 is `3139965cc3b4244eeeab45f8f0d8d06f8692fcc105fdd87591c2b37d3c3fae00`.
+
+The [optional-free wrapper](https://github.com/techrote/Relay-Moth-Forest/actions/runs/48196761684/artifacts/16234679098) is 32,517,756 bytes, SHA-256 `dd7cce468739781feef7f5dd0e7e9edd8ce9b66c58283a78231e90f787d966f8`. Its report SHA-256 is `14cb812ea722de4e96b42879690d7e6a45d94f75b01aa875f6061ad3fd806912`. The earlier 75d passes and prior failures remain preserved in [GAMEPLAY_002_QUALIFICATION.md](GAMEPLAY_002_QUALIFICATION.md).
+
 ## Supplemental local execution and remaining scope
 
 The freshly extracted server was also launched from outside its package on Linux using host Python 3.12.16. Seven game/story/map assets were served byte-exact through loopback and the process was cleanly terminated. This was a supplemental server check; the Windows PE runtime and `0Play.cmd` were executed on the Windows runner, not locally on Linux.

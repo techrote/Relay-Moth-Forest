@@ -1,0 +1,554 @@
+{
+  "schema": "relay-moth-independent-render-review/v1",
+  "reviewer": "Specialist B /root/art",
+  "status": "FLOOR_CACHE_SUITABLE_FOR_INTEGRATION_COMBINED_GATES_PENDING",
+  "runtime_candidate": "060c813946f3b030aad8673e2651e4b9e899c191",
+  "tested_orchestrator": "f2c7266c20a9fd8ea4fac5a441cdcda99231c0e0",
+  "tested_tree": "54e8da7b33aa963be8959a76a659ae3e0a315e4b",
+  "scope": "Independent source reading and downloaded artifact verification. No local browser execution is claimed.",
+  "source_review": {
+    "floor_cache_contract": "native-floor-snapshot-v1",
+    "source_native_RGBA_limit_bytes": 33177600,
+    "floor_cells_keyed": 760,
+    "palette_entries_keyed": 1536,
+    "preserved": [
+      "Original native Canvas floor primitives on cold builds",
+      "canvas2d-row-sync-v1 and nineteen in-bounds row synchronization reads",
+      "Full native dimensions and fractional logical transform",
+      "Original pattern, blocker, vegetation, decor, footer and material construction",
+      "Independent frozen original-default and selected-policy oracle bytes",
+      "Original bounded patch path and final GL validation"
+    ],
+    "mechanism": "Capture opaque ImageData only after a complete original floor build. Warm full builds putImageData at native origin without interpolation. Key all effective terrain classes, resolved floor palette entries, room seed, normalized microtile and native dimensions. Replay live/static overlays and both material maps normally.",
+    "fallbacks": "Invalid or oversized keys use original primitives. Capture failure preserves already completed floor without caching. Copy failure discards scratch surfaces and retries original primitives once. Build/upload failure clears the cache.",
+    "memory_scope": "One additional retained native RGBA entry, explicitly distinct from released scratch canvases. A 1920×1080 entry is8294400bytes; cap33177600bytes. Cold full builds add one complete native readback.",
+    "limitations": [
+      "Matrix candidate uses authenticated001 map/story content; combined main with refined art and two-room placement changes needs fresh qualification after integration.",
+      "Chrome151/SwiftShader997 old-default RGB failure is retained for both uncached001 control and candidate; do not call that backend gate passed.",
+      "Single sequential cold observations in the parity matrix are diagnostics, not repeated cold-entry performance proof.",
+      "Both explicit Chrome158.0.8127.0/Mesa and additionalChrome159/Mesa matrices are now independently verified. These results do not erase the separate SwiftShader old-default failure."
+    ]
+  },
+  "matrix_artifacts": [
+    {
+      "id": 16235762755,
+      "bytes": 17297,
+      "sha256": "8652b12d99d44b4b1e59cc3ad9ae814c4e98852fe6f100bc10f61ab82a16fc62",
+      "native": [
+        640,
+        360
+      ]
+    },
+    {
+      "id": 16235501353,
+      "bytes": 18921,
+      "sha256": "8569f4931b5a910733ba67ae6d309c074e4046dad8009415ada0284898a47803",
+      "native": [
+        997,
+        563
+      ]
+    },
+    {
+      "id": 16235057253,
+      "bytes": 15999,
+      "sha256": "419d4c634cd43ed326817f8335ebf48419f0fb58b89428e73349ec93b4c01d39",
+      "native": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "matrix_checks": {
+    "run": 48198754619,
+    "room_sizes": 51,
+    "candidate_cold_warm_texture_comparisons": 612,
+    "candidate_uncached_texture_comparisons": 306,
+    "immutable001_texture_comparisons": 306,
+    "nonzero_selected_policy_differences": 0,
+    "candidate_gl_validation_checks": 204,
+    "gl_errors": 0,
+    "original_nine_old_default_max_rgb_difference": 1,
+    "expansion_old_default_diagnostic_max_rgb_difference": 3,
+    "cold_floor_tiles": 760,
+    "warm_floor_tiles": 0,
+    "cache_release": "all entries zero after clear",
+    "texture_channels": [
+      "color",
+      "normal",
+      "specular"
+    ],
+    "native_contexts": "Per-case dimensions verified; top-level environment is recorded before fixture resize. The fourth640×360 observed context belongs to independent water-mask work and is not a fourth floor material canvas."
+  },
+  "event_artifact": {
+    "run": 48198754212,
+    "id": 16236175666,
+    "bytes": 51759,
+    "sha256": "38b378d61fc2fe672087114101f98f68ae15304583fcef78b17f7f00640b7b28",
+    "scope": "Source-pair event evidence,3samples/scenario,1278×718 actual native,1×and4×. Same-source cache-only counterbalanced follow-up still pending.",
+    "warm_full_medians_ms": {
+      "rate1": [
+        924.5,
+        251.9
+      ],
+      "rate4": [
+        1440.8,
+        292.4
+      ]
+    },
+    "retained_regressions": {
+      "rate4_decor_pct": 35.3281853281708,
+      "rate4_objective_pct": 59.69230769237934
+    },
+    "admission": "PENDING; lower warmed full-refresh event/next-marker cost does not erase small-edit regressions or establish a universal performance guarantee."
+  },
+  "production75_parity": {
+    "run": 48195182736,
+    "id": 16235325646,
+    "bytes": 44449,
+    "sha256": "001ca875acba117f27c8db264f0fd7e9ea32c6b5a70b84383077f4503c47fa43",
+    "source": "75d0d217cef8a5df91fb01fde44c1b921ca0b857",
+    "dirty": false,
+    "browser": "151.0.7922.34",
+    "cases": 68,
+    "rooms": 17,
+    "states": 2,
+    "native_sizes": [
+      [
+        640,
+        360
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "modes": [
+      "reference",
+      "reference-control",
+      "optimized"
+    ],
+    "final_frame_and_light_exact": true,
+    "page_errors": 0,
+    "hooks_restored": true,
+    "scope": "Fixed-input production checkbox parity; not natural timing or gameplay traversal."
+  },
+  "production75_cadence": {
+    "run": 48195182736,
+    "id": 16233789928,
+    "bytes": 4380847,
+    "sha256": "bc7cabe46b42ebf693c98ab89dcbbd603bf68360bce479aa13c2502c6be3cf15",
+    "scope": "Same75d source, sameFull/native1920×1080, two counterbalanced checkbox orders, three completed-state fixtures. Natural production render-entry intervals; no GPU completion or scanout claim.",
+    "paired_median_improvement_pct_range": [
+      9.3,
+      20.2
+    ],
+    "all_six_p95_lower": true,
+    "retained_reverse_heart_maximum_ms": [
+      1593.8,
+      2064.1
+    ],
+    "screenshots": "Both source-bound Heart images independently inspected earlier. Same-quality composition/materials readable; natural poses differ so images are not a pixel oracle.",
+    "soak": {
+      "wall_seconds": 180.0699,
+      "simulation_seconds": 21.8161,
+      "frames": 452,
+      "updates": 452,
+      "interval_samples": 451,
+      "median_ms": 363.5,
+      "p95_ms": 734.6,
+      "p99_ms": 1390.65,
+      "max_ms": 1830.7,
+      "heap_start": 16709792,
+      "heap_end": 17184492,
+      "heap_observed_min": 11852888,
+      "heap_observed_max": 45124584,
+      "static_builds": 0,
+      "textures_created": 0,
+      "textures_deleted": 0,
+      "buffers_created": 0,
+      "buffers_deleted": 0,
+      "dropped_probe_samples": 0,
+      "scope": "Bounded resources for the measured workload; not a sustained real-time or target-hardware smoothness pass."
+    }
+  },
+  "pending_water_review": {
+    "status": "NOT_YET_ADMITTED",
+    "proof_requirements": [
+      "Use exact uploaded mask ownership, not only map tile bounds.",
+      "LINEAR field sampling requires conservative texel support padding and outward native rounding.",
+      "Shore/ripple/refraction math runs only after mask threshold; it does not expand output support.",
+      "Empty validated mask must return handled=true so legacy fallback is not invoked.",
+      "Refresh bounds after full/partial mask changes and quality changes.",
+      "Preserve existing viewport/scissor state even on failure; full reference path remains available.",
+      "Actual full-frame parity, update/resize/quality gates and matched natural cohorts required."
+    ],
+    "source": "2b66da728f0c848f01f178bce899e6eeec3bf343",
+    "analytical_execution": {
+      "schema": "relay-moth-independent-water-coverage-review/v1",
+      "source": "2b66da728f0c848f01f178bce899e6eeec3bf343",
+      "surfacefx_git_blob": "bdd5cdd1fcec1ad16ffb40d21b31b7ce501fac55",
+      "executor": "functions.exec V8 isolate; actual extracted production WaterCoverage class",
+      "status": "passed",
+      "checks": 152284,
+      "layouts": 392,
+      "wet_axis_pixel_centres_verified": 150492,
+      "changed_cells_executed": 19473,
+      "fields": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          128,
+          72
+        ],
+        [
+          224,
+          126
+        ],
+        [
+          320,
+          180
+        ],
+        [
+          416,
+          234
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          213,
+          120
+        ],
+        [
+          640,
+          360
+        ],
+        [
+          997,
+          563
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          3840,
+          2160
+        ]
+      ],
+      "oracle": "Independent bilinear CLAMP_TO_EDGE weights at every native pixel centre in each axis, plus full independent enumeration after incremental edits.",
+      "scope": "Pure JavaScript ownership/projection proof. Assumes the existing vertical texture upload orientation. Not WebGL raster, timing or browser state qualification."
+    },
+    "followup": "Requested real F2/production bounded-mask edits beyond prior bounds, outer/last removal and Tin Stream bridge/reversal frames and shore-byte parity. C is implementing."
+  },
+  "matrix158_repeat": {
+    "run": 48200779874,
+    "source": "76fc3406f821ea18495412fd90089681f1394fde",
+    "status": "PASS",
+    "artifacts": [
+      {
+        "id": 16237316936,
+        "bytes": 16005,
+        "sha256": "7e8db2c4660ec39a7c319fbf3a1de54d62ba9ddf5a96d97cdebfde9b7a5a9710",
+        "files": [
+          {
+            "name": "original-1280.json",
+            "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+            "native": [
+              1280,
+              720
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "entries": 17,
+            "selected": 0,
+            "controls": 102,
+            "errors": []
+          },
+          {
+            "name": "production-1280.json",
+            "source": "76fc3406f821ea18495412fd90089681f1394fde",
+            "native": [
+              1280,
+              720
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "entries": 17,
+            "selected": 204,
+            "controls": 102,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "id": 16236802134,
+        "bytes": 18815,
+        "sha256": "8798fc9d3abe90f59b9da25574ea0ff25aac4857aee457a1baa08c09b8bde7c4",
+        "files": [
+          {
+            "name": "original-997.json",
+            "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+            "native": [
+              997,
+              563
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "entries": 17,
+            "selected": 0,
+            "controls": 102,
+            "errors": []
+          },
+          {
+            "name": "production-997.json",
+            "source": "76fc3406f821ea18495412fd90089681f1394fde",
+            "native": [
+              997,
+              563
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "entries": 17,
+            "selected": 204,
+            "controls": 102,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "id": 16235498120,
+        "bytes": 17345,
+        "sha256": "b07adf64375ba2541ca55c14603ba35acd43679ad16aa97bb7b81edf4d208aa7",
+        "files": [
+          {
+            "name": "original-640.json",
+            "source": "8c96037297b322bd1bd9798701a6e92b2912920f",
+            "native": [
+              640,
+              360
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "entries": 17,
+            "selected": 0,
+            "controls": 102,
+            "errors": []
+          },
+          {
+            "name": "production-640.json",
+            "source": "76fc3406f821ea18495412fd90089681f1394fde",
+            "native": [
+              640,
+              360
+            ],
+            "browser": "158.0.8127.0",
+            "driver": {
+              "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)"
+            },
+            "entries": 17,
+            "selected": 204,
+            "controls": 102,
+            "errors": []
+          }
+        ]
+      }
+    ],
+    "room_sizes": 51,
+    "candidate_cold_warm_texture_comparisons": 612,
+    "candidate_uncached_texture_comparisons": 306,
+    "immutable001_texture_comparisons": 306,
+    "original_nine_rgb_max_bound": 1,
+    "alpha_materials_exact": true
+  },
+  "runtime_boundary_artifact": {
+    "run": 48197832168,
+    "id": 16235325100,
+    "bytes": 3756,
+    "sha256": "88524769f46f5ef54a00d35e45482a65acd00a4c73139eddd930d19ca5ec313f",
+    "source": "e1fc0519121b1785b60729dca74d8e69ce38c2ef",
+    "five_native_suites_exit_zero": true,
+    "production_method_scenarios": 189,
+    "scope": "Native production-boundary and failure accounting tests; not browser raster evidence."
+  },
+  "causal_event_artifact": {
+    "run": 48200780080,
+    "id": 16236562122,
+    "bytes": 119152,
+    "sha256": "55b6ea1dcdfb04e3c5b2bed74d832648fa0f91cb6a267374fd69fddf6e3c0c2d",
+    "source": "76fc3406f821ea18495412fd90089681f1394fde",
+    "browser": "158.0.8127.0",
+    "native": [
+      1278,
+      718
+    ],
+    "orders": 2,
+    "samples_per_scenario": 5,
+    "scenarios": 6,
+    "rates": [
+      1,
+      4
+    ],
+    "paired_comparisons": 24,
+    "errors": 0,
+    "scope": "Same source and graphics. Only actual floorSnapshot enable request gated; hook restored after each scenario.",
+    "warm_full": [
+      {
+        "order": 1,
+        "rate": 1,
+        "sync_median_ms": [
+          955.5,
+          274.4
+        ],
+        "sync_p95_ms": [
+          959.32,
+          279.4
+        ],
+        "sync_max_ms": [
+          959.6,
+          279.8
+        ],
+        "frame_gap_median_ms": [
+          961.8,
+          278.4
+        ]
+      },
+      {
+        "order": 1,
+        "rate": 4,
+        "sync_median_ms": [
+          1412,
+          317.3
+        ],
+        "sync_p95_ms": [
+          1420.06,
+          330.92
+        ],
+        "sync_max_ms": [
+          1420.2,
+          332.9
+        ],
+        "frame_gap_median_ms": [
+          1424.5,
+          333.7
+        ]
+      },
+      {
+        "order": 2,
+        "rate": 1,
+        "sync_median_ms": [
+          915.1,
+          273.9
+        ],
+        "sync_p95_ms": [
+          934.02,
+          287.62
+        ],
+        "sync_max_ms": [
+          938.3,
+          289.9
+        ],
+        "frame_gap_median_ms": [
+          918.8,
+          278.1
+        ]
+      },
+      {
+        "order": 2,
+        "rate": 4,
+        "sync_median_ms": [
+          1402.2,
+          310.9
+        ],
+        "sync_p95_ms": [
+          1417.16,
+          328.86
+        ],
+        "sync_max_ms": [
+          1417.8,
+          331.4
+        ],
+        "frame_gap_median_ms": [
+          1418.7,
+          326.6
+        ]
+      }
+    ],
+    "small_edit_scope": "Earlier source-pair4×decor/objective median regressions do not repeat consistently across same-source orders. All raw source-pair negatives remain. Some small-edit medians and tails are worse; no blanket no-regression claim.",
+    "retained_examples": [
+      {
+        "order": 1,
+        "rate": 4,
+        "scenario": "editor-decor",
+        "sync_median_ms": [
+          40.9,
+          43.9
+        ]
+      },
+      {
+        "order": 2,
+        "rate": 1,
+        "scenario": "editor-path",
+        "sync_median_ms": [
+          213.4,
+          215.8
+        ]
+      },
+      {
+        "order": 2,
+        "rate": 4,
+        "scenario": "editor-path",
+        "sync_p95_ms": [
+          284.36,
+          296.12
+        ],
+        "frame_gap_p95_ms": [
+          301.66,
+          326.24
+        ],
+        "frame_gap_max_ms": [
+          302.2,
+          332.5
+        ]
+      }
+    ],
+    "review_decision": "Suitable to integrate for fresh combined-source qualification. Genuine repeated warm-full work removal demonstrated; cold-entry acceleration, universal small-edit improvement and target-hardware FPS are not established."
+  }
+}

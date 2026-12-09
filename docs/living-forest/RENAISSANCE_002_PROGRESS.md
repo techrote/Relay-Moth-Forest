@@ -120,3 +120,25 @@ in one browser process, in both source orders, at full native 1920x1080. Complet
 renderer fixtures are declared, modal/inert states are refused, and CPU, natural
 render-entry intervals, wall/simulation time and source hashes remain separate.
 Its result and the final portable package identity belong in the final ledger.
+
+## Qualified floor and owner-recorder integration
+
+The pending statuses in the historical 75d section above are superseded by the
+source-bound [parent 7f qualification](PARENT_7F_QUALIFICATION.md) and
+[floor admission](FLOOR_REUSE_ADMISSION_002.md). The full campaign, strict 42-ID
+optional-free route, core 116/51/306, completed visual motion, genuine Firefox and
+independently extracted 7f Windows package have passed in their recorded scopes.
+
+Experimental combined cache source e889087811122317a16283d0729cad4b11854e05 passes
+full core 48202169588 and all three strict actual-art/map floor shards 48202169474.
+Its original builder/helpers and thresholds remain unchanged. The explicit
+Chrome 158/Mesa repeat and same-source cache-only timing controls were independently
+inspected by both other specialists. Parent admits warmed floor reuse under the
+separate bounded contract; cold entry and mixed small-edit tails remain open.
+
+The owner recorder at 759d4e24b9d9f743b4427469ec3815ff98264baa passes genuine Chromium
+and Firefox ordinary G resolution round trips and event export in 48204159809.
+The earlier missing-Pillow isolated Firefox workflow remains FAIL; its replacement
+changes no runtime bytes. Main's next checkpoint incorporates these coherent
+changes and retains 7f as a separately verified portable fallback. Water bounding
+remains under independent incremental-edit and natural-cadence qualification.
